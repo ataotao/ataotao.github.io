@@ -85,6 +85,9 @@ eq((table.match(/class="el [^"]*"[^>]*grid-row:9/g) || []).length, 15, '镧系�
 eq((table.match(/class="el [^"]*"[^>]*grid-row:10/g) || []).length, 15, '锕系应排第 10 行 15 个');
 const core = PT.coreHTML({mask: {}, revealed: {}});
 eq((core.match(/class="core-card"/g) || []).length, 20, '前 20 号卡片数');
+eq((core.match(/class="core-line"/g) || []).length, 4, '前 20 号应分四句四行');
+const zOrder = [...core.matchAll(/data-z="(\d+)"/g)].map((m) => Number(m[1]));
+eq(zOrder.join(','), Array.from({length: 20}, (_, i) => i + 1).join(','), '卡片顺序应为 1→20（口诀顺序）');
 const masked = PT.coreHTML({mask: {sym: true, name: true, z: true}, revealed: {}});
 eq((masked.match(/>\?</g) || []).length, 60, '遮住三类时 20 张卡应有 60 个问号');
 eq((PT.coreHTML({mask: {sym: true}, revealed: {3: true}}).match(/>\?</g) || []).length, 19, '单张卡片翻面后其余 19 张仍遮住');
@@ -105,10 +108,11 @@ const d104 = PT.detailOf(104);
 if (!d104 || d104.name !== '𬬻' || d104.pos.indexOf('第 7 周期') < 0) fail('104 号详情不对：' + JSON.stringify(d104));
 eq(PT.quizItem('z2sn', '1', () => 0).z, 1, '抽背（序号→符号名称）第一题');
 if (PT.quizItem('z2sn', '1', () => 0).a !== 'H（氢）') fail('抽背答案格式不对');
-if (PT.quizItem('s2nz', '1', () => 0).q.indexOf('「H」') < 0) fail('抽背（符号→序号名称）问法不对');
-if (PT.quizItem('n2sz', '1', () => 0).a !== 'H，1 号') fail('抽背（名称→符号序号）答案不对');
-eq(PT.quizItem('z2sn', '2', () => 0.999).z, 80, '必背+常见池末位是 80 号汞');
-eq(typeof PT.quizItem('z2sn', '0', () => 0.9995).z, 'number', '全部池');
+eq(PT.quizItem('z2sn', '0', () => 0.9995).z, 20, '给序号只考前 20 号（选全部也只到 20）');
+if (PT.quizItem('s2n', '1', () => 0).q.indexOf('「H」') < 0) fail('抽背（符号→名称）问法不对');
+eq(PT.quizItem('n2s', '1', () => 0).a, 'H', '抽背（名称→符号）答案不对');
+eq(PT.quizItem('s2n', '2', () => 0.999).z, 80, '符号/名称题可抽必背+常见（末位 80 号汞）');
+eq(typeof PT.quizItem('n2s', '0', () => 0.9995).z, 'number', '名称题可抽全部');
 
 /* ---------- ④ DOM 桩跑 init()：四个视图 + 非法 hash 回退 ---------- */
 function mkEl(id) {
@@ -156,6 +160,7 @@ eq((byId.writeTable.innerHTML.match(/<tr>/g) || []).length, 21, '默写表 20 �
 eq((byId.answerKey.innerHTML.match(/<tr>/g) || []).length, 21, '答案表 20 行 + 表头');
 if (!byId['view-table'].classList.contains('active')) fail('深链 #view=table 未落在完整周期表');
 if (byId['view-core'] && byId['view-core'].classList.contains('active')) fail('深链 #view=table 时前 20 页不应同时激活');
+if (!byId.qpool.disabled) fail('给序号模式应锁住范围选择（只考前 20 号）');
 if (!runStub('#view=rules')['view-rules'].classList.contains('active')) fail('深链 #view=rules 未生效');
 if (!runStub('#view=quiz')['view-quiz'].classList.contains('active')) fail('深链 #view=quiz 未生效');
 /* 关键回归：VIEWS 若是普通对象，#view=constructor 会命中原型链并报错白屏 */

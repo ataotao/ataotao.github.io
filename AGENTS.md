@@ -18,13 +18,13 @@
   内核 `工具/trainer/kernel.js` + 配置 `工具/trainer/subjects/化学.mjs` + core `化学/源/flash.core.js`
   → `node 工具/trainer/build.mjs 化学` 生成；改出题/判分改 core、改壳改内核/配置，**产物不手改**。
   验收：`node 化学/题库工具/check-flash.mjs`（出题）+ `node 工具/trainer/selfcheck.mjs 化学`（UI 运行层）；
-  **题库是固定小题库不是无限池**：core 有两张表——`POOLS` 记每题型不重复题干数（89 类共 513 条，4 类数字随机/排列组合标 -1），
-  `SKELS` 记每题型的「情境数」（题干抹平数字后去重，89 类共 435 个）。**覆盖率按情境算**，不按题干：
+  **题库是固定小题库不是无限池**：core 有两张表——`POOLS` 记每题型不重复题干数（89 类共 501 条，4 类数字随机/排列组合标 -1），
+  `SKELS` 记每题型的「情境数」（题干抹平数字后去重，89 类共 423 个）。**覆盖率按情境算**，不按题干：
   物理/数学的题库里同一句话常换十几次数值，拿题干当分母会让百分比永远涨不动。页面显示「情境 a/b」，
   「练未覆盖」只出没见过的情境（kernel 的 `nocover`，按 seed 枚举题库后跳过已做）；
   **改题后必须跑 `node 化学/题库工具/check-flash.mjs pools`**（同时校验 POOLS 与 SKELS），表错了会让报告页的「知识覆盖面」说谎；
   记录键 `chemflash_v1`，见 `docs/plans/单仓发布与记录同步-2026-11-18.md` 段二）；
-  `化学方程式专项.html` 走同一训练器模板（记录键 `chemfocus_v1`）；`元素周期表.html` 是手写源页（无构建，`check-periodic.mjs` 自检，不写 localStorage）；
+  `化学方程式专项.html` 走同一训练器模板（记录键 `chemfocus_v1`）；`元素周期表.html` 是手写源页（无构建，`check-periodic.mjs` 自检，不写 localStorage）；「原子的构成」题只抽前 20 号（Fe/Cu/Ag/Zn 只要求会写符号，不要求背原子序数）；
   `语文/` 是单文件 B 类：`语文思维脚手架.html` 引擎与数据同体，无构建脚本；
   `物理闪练卡.html`、`数学闪练卡.html` 已迁入训练器模板第二族 `scaffold`：
   三源 `物理/源/train.{css,core,ui}.js` / `数学/源/train.*` 逐字节内联，

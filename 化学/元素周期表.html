@@ -39,7 +39,7 @@ p{margin:8px 0}
 .muted{color:var(--sub)}
 .small{font-size:12.5px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
-.card+.card,.card+.core-grid,.core-grid+.hint-line,.table-wrap+.card,.rule-list+.card{margin-top:12px}
+.card+.card,.card+.core-lines,.core-lines+.hint-line,.table-wrap+.card,.rule-list+.card{margin-top:12px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .tools{margin-top:10px}
 .btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:10px;cursor:pointer;transition:border-color .12s,background .12s}
@@ -56,7 +56,12 @@ input[type=text]:focus,select:focus{outline:2px solid var(--brand-soft);border-c
 
 /* ① 前 20 号 */
 .rhyme{margin:6px 0 4px;padding:10px 14px;border-left:3px solid var(--brand);background:#f0f7f8;border-radius:0 10px 10px 0;font-size:19px;font-weight:800;line-height:1.9;letter-spacing:.5px}
-.core-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.core-lines{display:grid;gap:12px}
+.core-line{display:grid;gap:6px}
+.core-line-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
+.core-line-head b{color:var(--brand);font-size:12px}
+.core-line-head::after{content:'';flex:1;height:1px;background:var(--line)}
+.core-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .core-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--sh);cursor:pointer;font:inherit;transition:transform .08s,border-color .12s}
 .core-card:hover{transform:translateY(-2px);border-color:#c3d3d8}
 .cc-z{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums;min-width:20px;text-align:center}
@@ -125,6 +130,15 @@ input[type=text]:focus,select:focus{outline:2px solid var(--brand-soft);border-c
 footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 footer a{color:var(--brand)}
 
+@media(max-width:560px){
+  .core-row{gap:6px}
+  .core-card{padding:8px 3px 6px;border-radius:10px}
+  .cc-z{font-size:10px}
+  .cc-sym{font-size:22px;min-width:34px;min-height:26px}
+  .cc-name{font-size:13px;min-width:38px}
+  .cc-py{font-size:10px;min-width:30px}
+}
+
 @media print{
   body{background:#fff}
   .top,.tabs,.tools,.no-print,footer,.hint-line,.legend,.detail,.answer-key{display:none!important}
@@ -167,15 +181,15 @@ footer a{color:var(--brand)}
         <button class="btn ghost" id="coreReset">全部显示</button>
       </div>
     </div>
-    <div class="core-grid" id="coreGrid"></div>
-    <p class="hint-line">点一张卡片单独翻面；遮住后先自己说，再点开核对。读音在名称下面，遮住名称时一起遮。</p>
+    <div class="core-lines" id="coreGrid"></div>
+    <p class="hint-line">四句各一行、每行 5 张，按口诀顺序排；点一张卡片单独翻面，遮住后先自己说，再点开核对。</p>
   </section>
 
   <!-- ② 完整周期表 -->
   <section class="view" id="view-table">
     <div class="card">
       <h2>完整周期表（1–118）</h2>
-      <p class="muted small">横看周期，竖看族。初中只要求前 20 号；104–118 号是人工合成的超重元素，认识符号即可，不要求中文名。</p>
+      <p class="muted small">横看周期，竖看族。初中只要求前 20 号；<b>序号也只背前 20 号</b>，铁、铜、银等常见元素只要求会写符号，不要求背原子序数。104–118 号是人工合成的超重元素，认识符号即可，不要求中文名。</p>
       <div class="row tools">
         <label class="chk"><input type="checkbox" id="onlyCore"> 只亮必背与常见</label>
         <input type="text" id="search" placeholder="搜：铁 / Fe / 26" aria-label="搜索元素">
@@ -207,9 +221,9 @@ footer a{color:var(--brand)}
       <h2>抽背：说不出就点「看答案」</h2>
       <div class="row tools">
         <select id="qmode" aria-label="抽背方向">
-          <option value="z2sn">给序号 → 说符号和名称</option>
-          <option value="s2nz">给符号 → 说序号和名称</option>
-          <option value="n2sz">给名称 → 说符号和序号</option>
+          <option value="z2sn">给序号 → 说符号和名称（只考前 20 号）</option>
+          <option value="s2n">给符号 → 说名称</option>
+          <option value="n2s">给名称 → 说符号</option>
         </select>
         <select id="qpool" aria-label="抽背范围">
           <option value="1">前 20 号</option>
@@ -218,6 +232,7 @@ footer a{color:var(--brand)}
         </select>
         <button class="btn primary" id="qdraw">抽一题</button>
       </div>
+      <p class="muted small" id="quizNote">序号只考前 20 号；铁、铜、银等常见元素只考符号和名称。</p>
       <div class="quiz-box" id="quizBox">点「抽一题」开始。</div>
     </div>
 
@@ -470,8 +485,15 @@ function coreCardHTML(e, state) {
 }
 
 function coreHTML(state) {
+  var lines = [[1, 5], [6, 10], [11, 15], [16, 20]];
   var h = '';
-  for (var z = 1; z <= 20; z += 1) h += coreCardHTML(BYZ[z], state);
+  lines.forEach(function (g, idx) {
+    h += '<div class="core-line">' +
+      '<div class="core-line-head"><b>第 ' + (idx + 1) + ' 句</b><span>' + g[0] + '–' + g[1] + '</span></div>' +
+      '<div class="core-row">';
+    for (var z = g[0]; z <= g[1]; z += 1) h += coreCardHTML(BYZ[z], state);
+    h += '</div></div>';
+  });
   return h;
 }
 
@@ -527,11 +549,11 @@ function poolZ(pool) {
 
 function quizItem(mode, pool, rand) {
   rand = rand || Math.random;
-  var zs = poolZ(pool);
+  var zs = poolZ(mode === 'z2sn' ? '1' : pool);
   var z = zs[Math.floor(rand() * zs.length)];
   var e = BYZ[z];
-  if (mode === 's2nz') return {z: z, q: '「' + e.sym + '」是几号元素？叫什么？', a: e.z + ' 号，' + e.name};
-  if (mode === 'n2sz') return {z: z, q: '「' + e.name + '」的元素符号和原子序数？', a: e.sym + '，' + e.z + ' 号'};
+  if (mode === 's2n') return {z: z, q: '「' + e.sym + '」的元素名称？', a: e.name + (e.py ? '（' + e.py + '）' : '')};
+  if (mode === 'n2s') return {z: z, q: '「' + e.name + '」的元素符号？', a: e.sym};
   return {z: z, q: '第 ' + e.z + ' 号元素是什么？', a: e.sym + '（' + e.name + '）'};
 }
 
@@ -634,9 +656,18 @@ function applyFilter() {
   });
 }
 
+function syncQuizControls() {
+  var zOnly = ($('qmode').value || 'z2sn') === 'z2sn';
+  $('qpool').disabled = zOnly;
+  if (zOnly) $('qpool').value = '1';
+  $('quizNote').textContent = zOnly
+    ? '给序号只考前 20 号（序号必背）；换成符号/名称时可以抽常见或全部。'
+    : '序号只考前 20 号；铁、铜、银等常见元素只考符号和名称。';
+}
+
 function drawQuiz() {
   var mode = $('qmode').value || 'z2sn';
-  var pool = $('qpool').value || '1';
+  var pool = mode === 'z2sn' ? '1' : ($('qpool').value || '1');
   var it = quizItem(mode, pool);
   var tries = 1;
   while (it.z === lastQuizZ && tries < 8 && poolZ(pool).length > 1) {
@@ -768,6 +799,8 @@ function init() {
   });
 
   $('qdraw').addEventListener('click', drawQuiz);
+  $('qmode').addEventListener('change', syncQuizControls);
+  syncQuizControls();
   $('quizBox').addEventListener('click', function (ev) {
     if (closest(ev.target, '[data-act="show"]')) $('quizBox').classList.add('show');
   });

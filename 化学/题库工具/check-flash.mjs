@@ -187,6 +187,22 @@ if (marked !== 5 || kclo3Display.indexOf('⟦MnO₂|△⟧') < 0 || kclo3Display
   }
 }
 
+/* 原子的构成只用前 20 号元素：Fe/Cu/Ag/Zn 只要求会写符号，不要求背原子序数。
+   否则「铁原子的质子数是」会把 26 当成已知条件（2026-11-29 反馈）。 */
+{
+  const forbidden = ['铁', '铜', '银', '锌'];
+  for (let i = 1; i <= 600; i++) {
+    const q = CH.gen('struct', 'atom', i * 104729 + 7);
+    if (!q || q.id !== 'struct.atom') { console.error('✗ struct.atom 没有出题'); process.exit(1); }
+    const text = q.prompt + (q.explain || []).join('');
+    const hit = forbidden.find((n) => text.includes(n));
+    if (hit) {
+      console.error('✗ 原子的构成题超纲：' + hit + ' 的原子序数不要求背 → ' + q.prompt);
+      process.exit(1);
+    }
+  }
+}
+
 /* 归一化边界用例 */
 const cases = [
   ['Mg²⁺', 'Mg2+', true], ['Mg²⁺', 'Ｍｇ２＋', true],

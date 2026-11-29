@@ -288,12 +288,13 @@ var CH = (function () {
       kp: ['分子与原子', '第三单元', '微粒基本性质']
     };
   }
+  /* 原子的构成只抽前 20 号：Fe/Cu/Ag/Zn 只要求会写符号，不要求背原子序数。
+     否则「铁原子的质子数是」会把超纲记忆当成解题前提（2026-11-29 反馈）。 */
   var ATOMS = [
     { n: '氢', s: 'H', z: 1, ar: 1 }, { n: '碳', s: 'C', z: 6, ar: 12 }, { n: '氮', s: 'N', z: 7, ar: 14 },
     { n: '氧', s: 'O', z: 8, ar: 16 }, { n: '钠', s: 'Na', z: 11, ar: 23 }, { n: '镁', s: 'Mg', z: 12, ar: 24 },
     { n: '铝', s: 'Al', z: 13, ar: 27 }, { n: '氯', s: 'Cl', z: 17, ar: 35 }, { n: '钾', s: 'K', z: 19, ar: 39 },
-    { n: '钙', s: 'Ca', z: 20, ar: 40 }, { n: '铁', s: 'Fe', z: 26, ar: 56 }, { n: '铜', s: 'Cu', z: 29, ar: 64 },
-    { n: '锌', s: 'Zn', z: 30, ar: 65 }, { n: '银', s: 'Ag', z: 47, ar: 108 }, { n: '硫', s: 'S', z: 16, ar: 32 }
+    { n: '钙', s: 'Ca', z: 20, ar: 40 }, { n: '硫', s: 'S', z: 16, ar: 32 }
   ];
   function genAtomStruct(r) {
     var a = pick(r, ATOMS), v = ri(r, 0, 2);
@@ -1808,7 +1809,7 @@ var CH = (function () {
     /* ② 空气和氧气 */
     'air.comp': 3, 'air.measure': 1, 'air.o2prop': 4, 'air.o2prep': 4, 'air.breath': 5, 'air.pollution': 1, 'air.aqi': 5,
     /* ③ 物质构成的奥秘 */
-    'struct.molatom': 4, 'struct.atom': 45, 'struct.symbol': 8, 'struct.ion': 10, 'struct.cons': 4,
+    'struct.molatom': 4, 'struct.atom': 33, 'struct.symbol': 8, 'struct.ion': 10, 'struct.cons': 4,
     'struct.diagram': -1, 'struct.micsvg': 3, 'struct.ptable': 5,
     /* ④ 自然界的水 */
     'water.purify': 4, 'water.hardsoft': 6, 'water.electro': 3, 'water.formula': 8,
@@ -1847,7 +1848,7 @@ var CH = (function () {
     /* ② 空气和氧气 */
     'air.comp': 2, 'air.measure': 1, 'air.o2prop': 4, 'air.o2prep': 4, 'air.breath': 5, 'air.pollution': 1, 'air.aqi': 5,
     /* ③ 物质构成的奥秘 */
-    'struct.molatom': 4, 'struct.atom': 45, 'struct.symbol': 8, 'struct.ion': 10, 'struct.cons': 4, 'struct.diagram': -1, 'struct.micsvg': 3, 'struct.ptable': 5,
+    'struct.molatom': 4, 'struct.atom': 33, 'struct.symbol': 8, 'struct.ion': 10, 'struct.cons': 4, 'struct.diagram': -1, 'struct.micsvg': 3, 'struct.ptable': 5,
     /* ④ 自然界的水 */
     'water.purify': 4, 'water.hardsoft': 6, 'water.electro': 3, 'water.formula': 8, 'water.valence': 8, 'water.mr': 11, 'water.mf': 6,
     /* ⑤ 化学反应的定量关系 */
