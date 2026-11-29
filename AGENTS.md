@@ -24,7 +24,7 @@
   「练未覆盖」只出没见过的情境（kernel 的 `nocover`，按 seed 枚举题库后跳过已做）；
   **改题后必须跑 `node 化学/题库工具/check-flash.mjs pools`**（同时校验 POOLS 与 SKELS），表错了会让报告页的「知识覆盖面」说谎；
   记录键 `chemflash_v1`，见 `docs/plans/单仓发布与记录同步-2026-11-18.md` 段二）；
-  `化学方程式专项.html` 走同一训练器模板（记录键 `chemfocus_v1`）；`元素周期表.html` 是手写源页（无构建，`check-periodic.mjs` 自检，不写 localStorage）；「原子的构成」题只抽前 20 号（Fe/Cu/Ag/Zn 只要求会写符号，不要求背原子序数）；
+  `化学方程式专项.html` 走同一训练器模板（记录键 `chemfocus_v1`）；`元素周期表.html` 是手写源页（无构建，`check-periodic.mjs` 自检，不写 localStorage），2026-11-29 起站内叫「化学必背」，8 视图 = 前20 + 周期表 + 化合价 + 写化学式 + 原子和离子 + 必背清单（人教版 2024 版 11 单元）+ 口诀规律 + 抽背默写；「原子的构成」题只抽前 20 号（Fe/Cu/Ag/Zn 只要求会写符号，不要求背原子序数）；
   `语文/` 是单文件 B 类：`语文思维脚手架.html` 引擎与数据同体，无构建脚本；
   `物理闪练卡.html`、`数学闪练卡.html` 已迁入训练器模板第二族 `scaffold`：
   三源 `物理/源/train.{css,core,ui}.js` / `数学/源/train.*` 逐字节内联，
