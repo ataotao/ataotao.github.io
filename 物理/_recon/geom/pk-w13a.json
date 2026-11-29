@@ -1,0 +1,656 @@
+{
+  "packId": "pk-w13a",
+  "file": "第13周周练卷（A层）.docx",
+  "title": "第13周周练卷（A层）",
+  "pages": 5,
+  "meta": {
+    "pageWidth": 595.299987792969,
+    "pageHeight": 841.900024414063,
+    "leftMargin": 56.7000007629395,
+    "rightMargin": 56.7000007629395,
+    "topMargin": 48.2000007629395,
+    "bottomMargin": 48.2000007629395,
+    "headerDistance": 17,
+    "footerDistance": 28.3500003814697,
+    "pages": 5,
+    "paraCount": 98
+  },
+  "anomalies": [
+    "有 1 个浮动图形未能归到某题（未参与边界扩展）",
+    "第6题跨页（共2页）：已出 q06_1..q06_2.png 并竖向合成 q06.png 单图",
+    "第10题跨页（共2页）：已出 q10_1..q10_2.png 并竖向合成 q10.png 单图",
+    "第14题跨页（共2页）：已出 q14_1..q14_2.png 并竖向合成 q14.png 单图"
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "group": "选择",
+      "isChoice": true,
+      "guessType": "choice",
+      "askText": "1．下列有关热和能的说法正确的是（  ）\nA．发生热传递时，温度总是从高温物体传递到低温物体\nB．一杯热水逐渐冷却，温度下降，内能减小\nC．改变内能的方法只有热传递\nD．夏天在室内洒水降温，主要利用了水的比热容较大的性质",
+      "opts": [],
+      "answerKey": "B",
+      "answerText": "B",
+      "section": "一、单选题",
+      "askImg": [
+        "图片/pk-w13a/q01.png"
+      ],
+      "ansImg": [],
+      "range": {
+        "startPage": 1,
+        "startY": 115.5,
+        "endPage": 1,
+        "endY": 232.5,
+        "lastContentPage": 1
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 169.5,
+        "endPage": 5,
+        "endY": 192.75,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 2,
+      "group": "选择",
+      "isChoice": true,
+      "guessType": "choice",
+      "askText": "2．下列常见的自然现象，能用分子运动知识解释的是（     ）",
+      "opts": [
+        "春天柳絮飞扬",
+        "夏天荷花飘香",
+        "秋天落叶飘零",
+        "冬天雪花飘飘"
+      ],
+      "answerKey": "B",
+      "answerText": "B",
+      "section": "一、单选题",
+      "askImg": [
+        "图片/pk-w13a/q02.png"
+      ],
+      "ansImg": [],
+      "range": {
+        "startPage": 1,
+        "startY": 232.5,
+        "endPage": 1,
+        "endY": 303,
+        "lastContentPage": 1
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 192.75,
+        "endPage": 5,
+        "endY": 216,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 3,
+      "group": "选择",
+      "isChoice": true,
+      "guessType": "choice",
+      "askText": "3．关于比热容，下列说法中正确的是（    ）\nA．物质的比热容跟物质吸收或者放出的热量有关\nB．物质的比热容跟物质的温度有关\nC．物体的质量越大，它的比热容就越大\nD．比热容是物质本身的特性，与物质吸、放热及温度和质量都没关系",
+      "opts": [],
+      "answerKey": "D",
+      "answerText": "D",
+      "section": "一、单选题",
+      "askImg": [
+        "图片/pk-w13a/q03.png"
+      ],
+      "ansImg": [],
+      "range": {
+        "startPage": 1,
+        "startY": 303,
+        "endPage": 1,
+        "endY": 420,
+        "lastContentPage": 1
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 216,
+        "endPage": 5,
+        "endY": 239.25,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 4,
+      "group": "选择",
+      "isChoice": true,
+      "guessType": "choice",
+      "askText": "4．下面四种生活中常见的工具，以如图所示的方式使用，属于省力杠杆的是（  ）",
+      "opts": [
+        "[图]食品夹",
+        "[图]筷子",
+        "[图]核桃夹",
+        "[图]鱼竿"
+      ],
+      "answerKey": "C",
+      "answerText": "C",
+      "section": "一、单选题",
+      "askImg": [
+        "图片/pk-w13a/q04.png"
+      ],
+      "ansImg": [],
+      "range": {
+        "startPage": 1,
+        "startY": 420,
+        "endPage": 1,
+        "endY": 583.5,
+        "lastContentPage": 1
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 239.25,
+        "endPage": 5,
+        "endY": 262.5,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 5,
+      "group": "选择",
+      "isChoice": true,
+      "guessType": "choice",
+      "askText": "5．若将完好的电流表、电压表、小灯泡连接成如图所示的电路，各处接触良好。当开关S闭合后，会出现（  ）\n[图]",
+      "opts": [
+        "电流表指针明显偏转",
+        "小灯泡发光",
+        "电压表指针明显偏转",
+        "电池被烧坏"
+      ],
+      "answerKey": "C",
+      "answerText": "C",
+      "section": "一、单选题",
+      "askImg": [
+        "图片/pk-w13a/q05.png"
+      ],
+      "ansImg": [],
+      "range": {
+        "startPage": 1,
+        "startY": 583.5,
+        "endPage": 1,
+        "endY": 771,
+        "lastContentPage": 1
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 262.5,
+        "endPage": 5,
+        "endY": 286.5,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 6,
+      "group": "选择",
+      "isChoice": true,
+      "guessType": "choice",
+      "askText": "6．如图所示的电路，闭合开关S1和S2后，下列分析正确的是（  ）\n[图]",
+      "opts": [
+        "小灯泡亮、电铃不响",
+        "小灯泡亮、电铃响",
+        "小灯泡不亮、电铃响",
+        "小灯泡不亮、电铃不响"
+      ],
+      "answerKey": "A",
+      "answerText": "A",
+      "section": "一、单选题",
+      "askImg": [
+        "图片/pk-w13a/q06.png"
+      ],
+      "ansImg": [],
+      "range": {
+        "startPage": 1,
+        "startY": 771,
+        "endPage": 2,
+        "endY": 193.5,
+        "lastContentPage": 2
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 286.5,
+        "endPage": 5,
+        "endY": 309.75,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 7,
+      "group": "选择",
+      "isChoice": true,
+      "guessType": "choice",
+      "askText": "7．如图所示电路中，两灯属于串联的是（  ）",
+      "opts": [
+        "[图]",
+        "[图]",
+        "[图]",
+        "[图]"
+      ],
+      "answerKey": "A",
+      "answerText": "A",
+      "section": "一、单选题",
+      "askImg": [
+        "图片/pk-w13a/q07.png"
+      ],
+      "ansImg": [],
+      "range": {
+        "startPage": 2,
+        "startY": 193.5,
+        "endPage": 2,
+        "endY": 279.75,
+        "lastContentPage": 2
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 309.75,
+        "endPage": 5,
+        "endY": 333,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 8,
+      "group": "选择",
+      "isChoice": true,
+      "guessType": "choice",
+      "askText": "8．小明在按压式订书机的N点施加压力，将订书针钉入M点下方的纸张中，能正确表示他使用该订书机时杠杆示意图的是（  ）\n[图]",
+      "opts": [
+        "[图]",
+        "[图]",
+        "[图]",
+        "[图]"
+      ],
+      "answerKey": "A",
+      "answerText": "A",
+      "section": "一、单选题",
+      "askImg": [
+        "图片/pk-w13a/q08.png"
+      ],
+      "ansImg": [],
+      "range": {
+        "startPage": 2,
+        "startY": 279.75,
+        "endPage": 2,
+        "endY": 560.25,
+        "lastContentPage": 2
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 333,
+        "endPage": 5,
+        "endY": 356.25,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 9,
+      "group": "选择",
+      "isChoice": true,
+      "guessType": "choice",
+      "askText": "9．如图所示，当开关S闭合时，灯泡能正常发光，各电表都能正常工作。下列判断正确的是（  ）\n[图]",
+      "opts": [
+        "甲是电流表，乙是电压表",
+        "甲、乙都是电压表",
+        "甲是电压表，乙是电流表",
+        "甲、乙都是电流表"
+      ],
+      "answerKey": "C",
+      "answerText": "C",
+      "section": "一、单选题",
+      "askImg": [
+        "图片/pk-w13a/q09.png"
+      ],
+      "ansImg": [],
+      "range": {
+        "startPage": 2,
+        "startY": 560.25,
+        "endPage": 2,
+        "endY": 708.75,
+        "lastContentPage": 2
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 356.25,
+        "endPage": 5,
+        "endY": 379.5,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 10,
+      "group": "选择",
+      "isChoice": true,
+      "guessType": "choice",
+      "askText": "10．为了减少碳排放，国家大力推行电动汽车。电动汽车的速度由流经电动机的电流大小控制，当驾驶员向下踩油门踏板时，改变接入电路的变阻器阻值，车速变大。下列是该电动汽车的模拟电路，其中符合要求的是（  ）",
+      "opts": [
+        "[图]",
+        "[图]",
+        "[图]",
+        "[图]"
+      ],
+      "answerKey": "A",
+      "answerText": "A",
+      "section": "一、单选题",
+      "askImg": [
+        "图片/pk-w13a/q10.png"
+      ],
+      "ansImg": [],
+      "range": {
+        "startPage": 2,
+        "startY": 708.75,
+        "endPage": 3,
+        "endY": 267,
+        "lastContentPage": 3
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 379.5,
+        "endPage": 5,
+        "endY": 403.5,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 11,
+      "group": "非选择",
+      "isChoice": false,
+      "guessType": "fill",
+      "askText": "11．在如图甲所示的电路中，电源电压恒为6V，闭合开关，则灯泡L1两端的电压为_____V。\n[图]",
+      "opts": [],
+      "answerKey": "",
+      "answerText": "6",
+      "section": "二、填空题",
+      "askImg": [
+        "图片/pk-w13a/q11.png"
+      ],
+      "ansImg": [
+        "图片/pk-w13a/q11-a.png"
+      ],
+      "range": {
+        "startPage": 3,
+        "startY": 287.25,
+        "endPage": 3,
+        "endY": 420,
+        "lastContentPage": 3
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 403.5,
+        "endPage": 5,
+        "endY": 426.75,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 12,
+      "group": "非选择",
+      "isChoice": false,
+      "guessType": "fill",
+      "askText": "12．在炉旁烤火身体感到暖和，这是利用_______ 的方法使人体温度升高。两手相互摩擦，手心发热，这是通过__________的方法使温度升高。",
+      "opts": [],
+      "answerKey": "",
+      "answerText": "热传递     做功",
+      "section": "二、填空题",
+      "askImg": [
+        "图片/pk-w13a/q12.png"
+      ],
+      "ansImg": [
+        "图片/pk-w13a/q12-a.png"
+      ],
+      "range": {
+        "startPage": 3,
+        "startY": 420,
+        "endPage": 3,
+        "endY": 466.5,
+        "lastContentPage": 3
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 426.75,
+        "endPage": 5,
+        "endY": 450,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 13,
+      "group": "非选择",
+      "isChoice": false,
+      "guessType": "fill",
+      "askText": "13．如图是我国古代的取火器模型图，把推杆迅速推入牛角套筒时，套筒内空气被压缩，套筒内空气的内能________（选填“增大”或“减小”），推杆前端的艾绒立刻燃烧起来，此过程中机械能转化为________能。在能量的转化和转移过程中，能的总量________（选填“不断减少”“保持不变”或“不断增加”）。\n[图]",
+      "opts": [],
+      "answerKey": "",
+      "answerText": "增大     内     保持不变",
+      "section": "二、填空题",
+      "askImg": [
+        "图片/pk-w13a/q13.png"
+      ],
+      "ansImg": [
+        "图片/pk-w13a/q13-a.png"
+      ],
+      "range": {
+        "startPage": 3,
+        "startY": 466.5,
+        "endPage": 3,
+        "endY": 599.25,
+        "lastContentPage": 3
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 450,
+        "endPage": 5,
+        "endY": 473.25,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 14,
+      "group": "非选择",
+      "isChoice": false,
+      "guessType": "fill",
+      "askText": "14．2019年衢江抽水蓄能电站开建，其工作原理如图，用电低谷时（如深夜），电站利用电网多余电能把水从下水库抽到上水库中储存起来；用电高峰时，再利用上水库中的水发电．\n[图]\n（1）蓄能时，水被抽到上水库，此过程是将____能转化为水的机械能．\n（2）抽水蓄能电站选址衢江黄坛口，不仅因当地水资源丰富，同时还考虑到当地地势较陡，这样建成的电站上、下水库的高度差比较____，有利于蓄能与发电．",
+      "opts": [],
+      "answerKey": "",
+      "answerText": "电     大",
+      "section": "二、填空题",
+      "askImg": [
+        "图片/pk-w13a/q14.png"
+      ],
+      "ansImg": [
+        "图片/pk-w13a/q14-a.png"
+      ],
+      "range": {
+        "startPage": 3,
+        "startY": 599.25,
+        "endPage": 4,
+        "endY": 96,
+        "lastContentPage": 4
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 473.25,
+        "endPage": 5,
+        "endY": 496.5,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    },
+    {
+      "no": 15,
+      "group": "非选择",
+      "isChoice": false,
+      "guessType": "solve",
+      "askText": "15．如图所示，电源两端电压保持不变，[式]和[式]均为定值电阻，已知[式]、[式]。闭合开关[式]，通过[式]的电流[式]。求：\n[图]\n(1)电源两端电压[式]；\n(2)通过[式]的电流[式]。",
+      "opts": [],
+      "answerKey": "",
+      "answerText": "(1)3V\n(2)0.5A",
+      "section": "三、计算题",
+      "askImg": [
+        "图片/pk-w13a/q15.png"
+      ],
+      "ansImg": [
+        "图片/pk-w13a/q15-a.png"
+      ],
+      "range": {
+        "startPage": 4,
+        "startY": 117,
+        "endPage": 5,
+        "endY": 48.75,
+        "lastContentPage": 4
+      },
+      "extraRanges": [],
+      "ansRange": {
+        "startPage": 5,
+        "startY": 496.5,
+        "endPage": null,
+        "endY": null,
+        "lastContentPage": 5
+      },
+      "hasAnswerBlock": true,
+      "ansInferred": false
+    }
+  ],
+  "shapeBoxes": [
+    {
+      "page": 5,
+      "x0": -999939.3,
+      "y0": 50.8,
+      "x1": -999857.2,
+      "y1": 116,
+      "owner": "",
+      "ownerName": ""
+    }
+  ],
+  "answerBlocks": [
+    {
+      "no": 1,
+      "startIdx": 83,
+      "endIdx": 84
+    },
+    {
+      "no": 2,
+      "startIdx": 84,
+      "endIdx": 85
+    },
+    {
+      "no": 3,
+      "startIdx": 85,
+      "endIdx": 86
+    },
+    {
+      "no": 4,
+      "startIdx": 86,
+      "endIdx": 87
+    },
+    {
+      "no": 5,
+      "startIdx": 87,
+      "endIdx": 88
+    },
+    {
+      "no": 6,
+      "startIdx": 88,
+      "endIdx": 89
+    },
+    {
+      "no": 7,
+      "startIdx": 89,
+      "endIdx": 90
+    },
+    {
+      "no": 8,
+      "startIdx": 90,
+      "endIdx": 91
+    },
+    {
+      "no": 9,
+      "startIdx": 91,
+      "endIdx": 92
+    },
+    {
+      "no": 10,
+      "startIdx": 92,
+      "endIdx": 93
+    },
+    {
+      "no": 11,
+      "startIdx": 93,
+      "endIdx": 94
+    },
+    {
+      "no": 12,
+      "startIdx": 94,
+      "endIdx": 95
+    },
+    {
+      "no": 13,
+      "startIdx": 95,
+      "endIdx": 96
+    },
+    {
+      "no": 14,
+      "startIdx": 96,
+      "endIdx": 97
+    },
+    {
+      "no": 15,
+      "startIdx": 97,
+      "endIdx": 99
+    }
+  ],
+  "answerTable": {
+    "10": "A",
+    "9": "C",
+    "8": "A",
+    "7": "A",
+    "6": "A",
+    "5": "C",
+    "4": "C",
+    "3": "D",
+    "2": "B",
+    "1": "B"
+  }
+}

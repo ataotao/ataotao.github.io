@@ -947,7 +947,7 @@ var PT = (function () {
 
   /* ---------- 电压表 / 电流表的使用（第11周：电压、电阻与电路连接） ---------- */
   function genModelMeter(r) {
-    var v = ri(r, 0, 2);
+    var v = ri(r, 0, 4);
     if (v === 0) {
       return {
         id: 'model.meter', kind: 'meter', title: '电压表测的是哪段电压',
@@ -967,6 +967,32 @@ var PT = (function () {
         tip: '电压表并联、电流表串联；都要「+」进「−」出，先看量程。',
         explain: ['电压表要并联在被测用电器两端。', '接线时电流从「+」接线柱流入、从「−」接线柱流出；量程要按被测电压选，指针偏转太小读数不准。'],
         kp: ['电压表', '使用规则']
+      };
+    }
+    if (v === 3) {
+      return {
+        id: 'model.meter', kind: 'meter', title: '电压表串进电路的后果',
+        prompt: '某同学把电压表和灯泡、电流表一起串联接入电路（电压表没有并联在灯泡两端）。闭合开关后会出现（　）',
+        fields: [choiceField(r, '电压表指针明显偏转，灯泡不亮、电流表几乎不动',
+          ['灯泡正常发光，电流表读数正常', '灯泡不亮，电压表也没有示数', '电流表指针打满，灯泡格外亮'])],
+        tip: '电压表内阻极大，串进电路等于把电路断开：电流极小，但电压表两端分到接近电源电压。',
+        explain: ['电压表内阻很大，串联进电路后总电阻极大，电流极小。',
+                  '所以灯泡不亮、电流表几乎不偏转；而电压表两端电压接近电源电压，指针明显偏转。',
+                  '结论：电流表串联、电压表并联，接错位置电路就不能正常工作。'],
+        kp: ['电压表', '使用规则']
+      };
+    }
+    if (v === 4) {
+      return {
+        id: 'model.meter', kind: 'meter', title: '哪个位置填电流表',
+        prompt: '电路要能正常工作：甲表并联在灯泡两端、乙表串联在干路上。甲、乙分别应填（　）',
+        fields: [choiceField(r, '甲填电压表，乙填电流表',
+          ['甲填电流表，乙填电压表', '甲、乙都填电压表', '甲、乙都填电流表'])],
+        tip: '位置定表种：串联位置是电流表，并联位置是电压表；填反会短路或断路。',
+        explain: ['乙表串在干路上，必须让电流通过，所以是电流表（内阻很小）。',
+                  '甲表并联在灯泡两端，测量它两端的电压，所以是电压表（内阻很大）。',
+                  '若把甲填成电流表，等于用导线把灯泡短路；把乙填成电压表，干路就被「断开」了。'],
+        kp: ['电流表', '电压表', '电表位置']
       };
     }
     return {
@@ -1114,7 +1140,7 @@ var PT = (function () {
   }
 
   function genModelConnection(r) {
-    var v = ri(r, 0, 2);
+    var v = ri(r, 0, 3);
     if (v === 0) {
       var isSeries = r() < 0.5;
       var right = isSeries ? '串联' : '并联';
@@ -1137,6 +1163,20 @@ var PT = (function () {
         explain: ['并联电路中，L₁、L₂ 各在一条支路，互不影响。', 'L₁ 断路后，L₂ 所在支路仍是通路，所以 L₂ 仍发光。'],
         fig: { type: 'circuit', kind: 'parallel-plain' }, figBefore: true,
         kp: ['电路', '并联', '故障']
+      };
+    }
+    if (v === 2) {
+      var device = pick(r, ['电铃', '发声器']);
+      return {
+        id: 'model.connection', kind: 'connection', title: '开关并联把元件短路',
+        prompt: '电路里' + device + '与小灯泡 L 并联在电源两端，但开关 S 与' + device + '并联（不是串在它的支路上）。闭合 S 后（　）',
+        fields: [choiceField(r, '灯 L 亮，' + device + '不工作（被短路）',
+          ['灯 L 不亮，' + device + '工作', '灯 L 和' + device + '都工作', '电源被短路，两样都坏'])],
+        tip: '开关与用电器并联 ≠ 控制它：闭合后电流走开关这条「零电阻通道」，把用电器短路。',
+        explain: ['开关 S 与' + device + '并联，相当于给它并了一条电阻几乎为 0 的导线。',
+                  '闭合 S 后电流从这条导线绕过' + device + '，' + device + '里没有电流，所以不工作。',
+                  '灯 L 仍在自己的支路上，所以照常发光。'],
+        kp: ['电路', '开关', '短路']
       };
     }
     return {
@@ -1704,7 +1744,27 @@ var PT = (function () {
   })();
 
   function genCalcOhm(r) {
-    var v = ri(r, 0, 2);
+    var v = ri(r, 0, 3);
+    if (v === 3) {
+      var R1p = pick(r, [10, 12, 15, 20]);
+      var I1p = pick(r, [0.2, 0.3, 0.4]);
+      var supplyU = Math.round(R1p * I1p * 100) / 100;
+      var R2p = pick(r, [6, 8, 10, 12]);
+      var I2p = Math.round(supplyU / R2p * 1000) / 1000;
+      return {
+        id: 'calc.ohm', kind: 'ohm', title: '并联两步：先求电压再求电流',
+        prompt: 'R₁ 与 R₂ 并联在电源两端，已知 R₁ = ' + R1p + ' Ω、R₂ = ' + R2p + ' Ω，通过 R₁ 的电流 I₁ = ' + fmtNum(I1p) + ' A。求(1)电源电压 U；(2)通过 R₂ 的电流 I₂。',
+        fields: [
+          choiceField(r, 'U = I₁R₁（并联各支路电压相等）', ['U = I₁(R₁+R₂)', 'U = I₁/R₁', 'U = R₁/R₂'], '第 1 步 选公式：'),
+          { type: 'num', label: '第 2 步 代入：U =', ans: supplyU, unit: 'V' },
+          { type: 'num', label: '第 3 步：I₂ = U/R₂ =', ans: I2p, unit: 'A' }
+        ],
+        tip: '并联题先把一条支路的电压求出来，这个电压另一条支路也照样用。',
+        explain: ['并联各支路电压相等，且都等于电源电压：U = I₁R₁ = ' + fmtNum(I1p) + ' × ' + R1p + ' = ' + fmtNum(supplyU) + ' V。',
+                  '再用欧姆定律求另一条支路：I₂ = U/R₂ = ' + fmtNum(supplyU) + ' ÷ ' + R2p + ' = ' + fmtNum(I2p) + ' A。'],
+        kp: ['欧姆定律', '并联', '计算']
+      };
+    }
     var kase = pick(r, CALC_OHM_CASES);
     var U = kase.U, R = kase.R, I = kase.I;
     if (v === 0) {
@@ -1777,6 +1837,27 @@ var PT = (function () {
   }
 
   function genCalcParallelI(r) {
+    var v = ri(r, 0, 1);
+    if (v === 1) {
+      var I2b = pick(r, [0.2, 0.3, 0.4, 0.5]);
+      var I1b = pick(r, [0.3, 0.4, 0.5, 0.6]);
+      var Itot = Math.round((I1b + I2b) * 100) / 100;
+      return {
+        id: 'calc.parallelI', kind: 'parallelI', title: '开关控一条支路：示数差',
+        prompt: '两灯并联，开关 S 只控制 L₁ 支路，电流表接在干路上。S 闭合时电流表示数为 ' + fmtNum(Itot) + ' A；S 断开时示数为 ' + fmtNum(I2b) + ' A。求 S 闭合时通过 L₁ 的电流。',
+        fields: [
+          choiceField(r, 'I总 = I₁ + I₂', ['I总 = I₁ = I₂', 'I总 = I₁ − I₂', 'I总 = I₁ × I₂'], '第 1 步 选公式：'),
+          { type: 'num', label: '第 2 步 指认量：I₂ =', ans: I2b, unit: 'A' },
+          { type: 'num', label: 'I总 =', ans: Itot, unit: 'A' },
+          { type: 'num', label: '第 3 步 代入：I₁ =', ans: I1b, unit: 'A' }
+        ],
+        tip: '开关只控一条支路时，两次示数之差就是这条支路的电流。',
+        explain: ['S 断开时 L₁ 支路断路，电流表只测 L₂：I₂ = ' + fmtNum(I2b) + ' A。',
+                  'S 闭合时两灯都工作，干路 I总 = ' + fmtNum(Itot) + ' A。',
+                  'I₁ = I总 − I₂ = ' + fmtNum(Itot) + ' − ' + fmtNum(I2b) + ' = ' + fmtNum(I1b) + ' A。'],
+        kp: ['并联', '电流', '开关控制']
+      };
+    }
     var I1 = pick(r, [0.1, 0.2, 0.3, 0.4]);
     var I2 = pick(r, [0.1, 0.2, 0.3, 0.5]);
     var I = Math.round((I1 + I2) * 100) / 100;
@@ -2062,7 +2143,22 @@ var PT = (function () {
   }
 
   function genModelPhaseGraph(r) {
-    var crystal = ri(r, 0, 1) === 1;
+    var v = ri(r, 0, 2);
+    if (v === 2) {
+      return {
+        id: 'model.phasegraph', kind: 'phasegraph', title: '冰熔化的三段图像',
+        prompt: '把 500 g 冰放进容器用酒精灯均匀加热，测得的温度—时间图像中出现了一段水平（温度不变）的部分。已知 c水 = 4.2×10³ J/(kg·℃)。下列说法正确的是（　）',
+        fields: [choiceField(r, '水平段物质继续吸热、温度不变、内能增大',
+          ['水平段物质不吸热，内能也不变', '冰没有固定熔点，属于非晶体', '水平段吸收的热量可以直接用 Q = cmΔt 算出来'])],
+        tip: '图像三段各有分工：上升段用 Q = cmΔt；水平段是熔化，吸热但不升温，不能用 Q = cmΔt。',
+        explain: ['第一段升温：固态冰吸热、温度升高。',
+                  '水平段是熔化过程：继续吸热，温度停在熔点 0℃ 不变，内能增大。',
+                  '熔化吸的热用于改变状态，不能用 Q = cmΔt（那条式子只管同一种状态下的升温）。'],
+        fig: { type: 'phasegraph', flat: true }, figBefore: true,
+        kp: ['内能', '物态变化', '比热容']
+      };
+    }
+    var crystal = v === 1;
     if (crystal) {
       return {
         id: 'model.phasegraph', kind: 'phasegraph', title: '晶体熔化曲线',
@@ -2088,7 +2184,7 @@ var PT = (function () {
   }
 
   function genModelEnergy(r) {
-    var v = ri(r, 0, 2);
+    var v = ri(r, 0, 3);
     if (v === 0) {
       return {
         id: 'model.energy', kind: 'energy', title: '充电与供电',
@@ -2110,6 +2206,19 @@ var PT = (function () {
         tip: 'η = W有用 / Q放，分子是有用的那一份，分母是燃料放出的总能量。',
         explain: ['效率永远小于 1：损失不可避免。', '废气、散热、摩擦都属于损失，不能放进分子。'],
         kp: ['热机效率', '能量守恒']
+      };
+    }
+    if (v === 3) {
+      return {
+        id: 'model.energy', kind: 'energy', title: '抽水蓄能：电能与机械能',
+        prompt: '抽水蓄能电站：用电低谷时用多余的电把水从下水库抽到上水库；用电高峰时放水发电。下列说法正确的是（　）',
+        fields: [choiceField(r, '蓄能时电能→水的机械能；发电时水的机械能→电能',
+          ['蓄能时水的机械能→电能；发电时电能→水的机械能', '蓄能和发电都只是电能→机械能', '蓄能过程能量凭空减少，所以不划算'])],
+        tip: '抽水 = 把电能存成水的重力势能；放水 = 把势能换回电能。能量总量守恒，只是形式在变。',
+        explain: ['蓄能：电动机带动水泵把水抽高，电能转化为水的机械能（重力势能）。',
+                  '发电：水从高处流下推动水轮机，水的机械能转化为电能。',
+                  '落差越大（h 越大），同质量的水储存的 E = mgh 越多，蓄能和发电都更划算。'],
+        kp: ['能量守恒', '能量转化']
       };
     }
     return {
@@ -2151,6 +2260,33 @@ var PT = (function () {
   }
 
   function genModelRheostat(r) {
+    var v = ri(r, 0, 2);
+    if (v === 1) {
+      return {
+        id: 'model.rheostat', kind: 'rheostat', title: '滑动变阻器接哪两个接线柱',
+        prompt: '要求「向左移动滑片时，滑动变阻器接入电路的阻值变大」。变阻器应接入的两个接线柱是（　）',
+        fields: [choiceField(r, '右下接线柱和右上接线柱',
+          ['左下接线柱和右上接线柱', '左上接线柱和右上接线柱（都接上面）', '左下接线柱和右下接线柱（都接下面）'])],
+        tip: '一上一下接线才起变阻作用，且接入的是「下接线柱到滑片」这一段；离下接线柱越远电阻越大。',
+        explain: ['滑动变阻器必须一上一下接线才起变阻作用；两个都接下面，电阻丝全部接入，滑片不起作用。',
+                  '接右下接线柱时，接入的是右端到滑片这一段。',
+                  '滑片向左移动，这一段变长、电阻变大，符合要求。'],
+        kp: ['滑动变阻器', '接线柱']
+      };
+    }
+    if (v === 2) {
+      return {
+        id: 'model.rheostat', kind: 'rheostat', title: '踏板调速：变阻器接法',
+        prompt: '电动汽车用「踏板带动滑片」改变变阻器阻值，从而控制通过电动机的电流：踩下踏板车速变大。符合要求的模拟电路是（　）',
+        fields: [choiceField(r, '变阻器与电动机串联，踏板踩下时接入电阻变小',
+          ['变阻器与电动机并联，踏板踩下时接入电阻变小', '变阻器与电动机串联，踏板踩下时接入电阻变大', '变阻器与电动机并联，踏板踩下时接入电阻变大'])],
+        tip: '要改变通过用电器的电流，变阻器必须与它串联；再按「踩下→电流变大→电阻变小」定方向。',
+        explain: ['串联才能让变阻器改变通过电动机的电流；并联只改变自身支路电流，管不到电动机。',
+                  '踩下踏板要求车速变大，即电流变大；电压不变时电阻要变小。',
+                  '所以选「串联 + 踩下时接入电阻变小」的接法。'],
+        kp: ['滑动变阻器', '动态电路', '欧姆定律']
+      };
+    }
     return {
       id: 'model.rheostat', kind: 'rheostat', title: '滑片移动与灯泡亮暗',
       prompt: '串联电路中，滑动变阻器接入的是「左下接线柱 + 滑片」这一段。滑片向右移动时（　）',
@@ -2282,11 +2418,149 @@ var PT = (function () {
     };
   }
 
+  /* ---------- 电路故障判断（第13周 B 卷第 9 题） ---------- */
+  function genModelFault(r) {
+    var v = ri(r, 0, 2);
+    if (v === 0) {
+      return {
+        id: 'model.fault', kind: 'fault', title: '两表都没示数：断在哪',
+        prompt: '两灯串联，电流表串在电路中，电压表并联在 L₁ 两端。闭合开关后，电流表指针不偏转，电压表指针也不动。故障可能是（　）',
+        fields: [choiceField(r, '灯 L₂ 的灯丝断了',
+          ['灯 L₁ 的灯丝断了', '灯 L₁ 的接线短路', '灯 L₂ 的接线短路'])],
+        tip: '电流表无示数先判「断路」；电压表也没示数，说明与它并联的元件是通的，断点在另一边。',
+        explain: ['电流表不偏转 → 电路中几乎没有电流，是断路（短路时电流反而大）。',
+                  '电压表并联在 L₁ 两端也没有示数，说明 L₁ 是通的、只是没有电流经过它。',
+                  '所以断点在串联的另一只灯 L₂ 上。'],
+        kp: ['电路', '故障', '电表']
+      };
+    }
+    if (v === 1) {
+      return {
+        id: 'model.fault', kind: 'fault', title: '电压表示数=电源电压：断在哪',
+        prompt: '两灯串联，电压表并联在 L₁ 两端。闭合开关后两灯都不亮，电流表几乎无示数，电压表示数接近电源电压。故障可能是（　）',
+        fields: [choiceField(r, '灯 L₁ 的灯丝断了',
+          ['灯 L₂ 的灯丝断了', '灯 L₁ 被短路', '灯 L₂ 被短路'])],
+        tip: '电压表示数接近电源电压 = 它与电源之间是通的、断点就在它并联的那个元件上。',
+        explain: ['电流表几乎无示数 → 电路断路。',
+                  '电压表示数接近电源电压，说明电压表的两个接线柱经过电源是通的，断点正好在它并联的 L₁ 内部。',
+                  '此时没有电流通过灯，所以两灯都不亮。'],
+        kp: ['电路', '故障', '电压表']
+      };
+    }
+    return {
+      id: 'model.fault', kind: 'fault', title: '有电流、某灯不亮：谁被短路',
+      prompt: '两灯串联，闭合开关后电流表有明显示数，L₂ 正常发光，L₁ 不亮。原因可能是（　）',
+      fields: [choiceField(r, '灯 L₁ 被短路',
+        ['灯 L₁ 的灯丝断了', '灯 L₂ 被短路', '灯 L₂ 的灯丝断了'])],
+      tip: '有电流 = 不断路；某灯不亮而其他灯正常工作，多半是这只灯被短路（两端电压为 0）。',
+      explain: ['电流表有明显示数，说明电路是通的，不是断路。',
+                'L₁ 不亮但 L₂ 正常发光，说明电流绕过了 L₁，即 L₁ 被短路。',
+                '短路后 L₁ 两端电压为 0，所以它不发光。'],
+      kp: ['电路', '故障', '短路']
+    };
+  }
+
+  /* ---------- 省力/费力杠杆与杆秤（第13周 A 卷第 4 题、B 卷第 13(4) 题） ---------- */
+  function genModelLevertype(r) {
+    var v = ri(r, 0, 2);
+    if (v === 0) {
+      return {
+        id: 'model.levertype', kind: 'levertype', title: '哪种工具是省力杠杆',
+        prompt: '食品夹、筷子、核桃夹、鱼竿，按正常使用方式，属于省力杠杆的是（　）',
+        fields: [choiceField(r, '核桃夹',
+          ['食品夹', '筷子', '鱼竿'])],
+        tip: '动力臂 > 阻力臂才省力：手离支点远、被夹的东西离支点近。',
+        explain: ['食品夹、筷子、鱼竿使用时手都在靠近支点的那一端，动力臂小于阻力臂，是费力杠杆（换来省距离）。',
+                  '核桃夹的转轴在中间，手握的一端离转轴远、核桃离转轴近，动力臂大于阻力臂，是省力杠杆。'],
+        kp: ['杠杆', '杠杆分类']
+      };
+    }
+    if (v === 1) {
+      return {
+        id: 'model.levertype', kind: 'levertype', title: '杆秤提纽：提哪边称得重',
+        prompt: '杆秤有两个提纽 B、C，B 离秤钩更近。要用它称更重的物体，应该（　）',
+        fields: [choiceField(r, '提 B 处的提纽',
+          ['提 C 处的提纽', '提 B、C 都一样', '必须把秤砣换成更轻的'])],
+        tip: '提纽越靠近秤钩，重物的力臂越短，同样重的秤砣就能平衡更重的物体。',
+        explain: ['杆秤平衡时：物重 × 物臂 = 秤砣重 × 砣臂。',
+                  '提 B 时物臂更短，秤砣可以移到更远（砣臂更大），所以能称更大的质量。',
+                  '这就是杆秤把提纽做成两个的原因：一个称小质量、一个称大质量。'],
+        kp: ['杠杆', '杠杆平衡']
+      };
+    }
+    return {
+      id: 'model.levertype', kind: 'levertype', title: '等臂杠杆的特点',
+      prompt: '天平是等臂杠杆。它的特点是（　）',
+      fields: [choiceField(r, '既不省力也不省距离，只能用来测质量',
+        ['省力但费距离', '费力但省距离', '既省力又省距离'])],
+      tip: '等臂杠杆 F₁l₁ = F₂l₂ 且 l₁ = l₂ → F₁ = F₂：不省力也不费力，用来「比多少」。',
+      explain: ['天平两臂等长，动力臂 = 阻力臂。',
+                '由 F₁l₁ = F₂l₂ 得 F₁ = F₂，所以既不省力也不省距离。',
+                '它的用处是比较质量，不是省力。'],
+      kp: ['杠杆', '杠杆分类']
+    };
+  }
+
+  /* ---------- 热学概念辨析（第13周 A 卷第 1、3、12 题） ---------- */
+  function genModelConcept(r) {
+    var v = ri(r, 0, 3);
+    if (v === 0) {
+      return {
+        id: 'model.concept', kind: 'concept', title: '热传递传的是热量',
+        prompt: '关于温度、热量和内能，下列说法正确的是（　）',
+        fields: [choiceField(r, '发生热传递时，传递的是热量，不是温度',
+          ['热传递时温度从高温物体传到低温物体', '温度高的物体含有的热量多', '物体温度不变，内能一定不变'])],
+        tip: '热量是过程量（传了多少），温度是状态量；「传递温度」「含有热量」都是错句。',
+        explain: ['热传递时，热量从高温物体传到低温物体，温度并不会「传过去」。',
+                  '热量只在传递过程中才有意义，不能说「含有多少热量」。',
+                  '晶体熔化时温度不变，但一直在吸热、内能增大，所以温度不变内能也可能变。'],
+        kp: ['温度', '热量', '内能']
+      };
+    }
+    if (v === 1) {
+      return {
+        id: 'model.concept', kind: 'concept', title: '比热容跟什么有关',
+        prompt: '关于比热容，下列说法正确的是（　）',
+        fields: [choiceField(r, '比热容是物质本身的特性，与质量、温度、吸放热都无关',
+          ['物质吸收的热量越多，比热容越大', '物体的质量越大，比热容越大', '物质的温度越高，比热容越大'])],
+        tip: '比热容只由物质的种类和状态决定：一杯水和一桶水的比热容一样。',
+        explain: ['c = Q/(mΔt) 是计算式，不是决定式。',
+                  '同种物质（同状态）比热容不变，与吸放热多少、温度高低、质量大小都无关。',
+                  '冰和水的比热容不同，是因为状态变了。'],
+        kp: ['比热容']
+      };
+    }
+    if (v === 2) {
+      return {
+        id: 'model.concept', kind: 'concept', title: '改变内能的两种方式',
+        prompt: '下列现象中，与「两手相互摩擦，手心发热」改变内能方式相同的是（　）',
+        fields: [choiceField(r, '用锤子反复敲打铁块，铁块变热',
+          ['在炉旁烤火，身体变暖', '把热水倒进冷水里，水变温', '用暖水袋捂手，手变暖'])],
+        tip: '搓、敲、压、弯 = 做功（机械能→内能）；烤、晒、捂、倒 = 热传递。',
+        explain: ['搓手是克服摩擦做功，机械能转化为内能，属于做功改变内能。',
+                  '敲打铁块同样是做功。',
+                  '烤火、倒热水、暖水袋都是热量从高温物体传到低温物体，属于热传递。'],
+        kp: ['改变内能的方式']
+      };
+    }
+    return {
+      id: 'model.concept', kind: 'concept', title: '温度降低，内能减小',
+      prompt: '一杯热水逐渐冷却。关于它的内能，下列说法正确的是（　）',
+      fields: [choiceField(r, '温度降低，分子热运动变慢，内能减小',
+        ['温度降低，但内能不变', '内能先减小后增大', '温度降低，内能反而增大'])],
+      tip: '同一物体：温度降低 → 分子热运动变慢 → 内能减小。',
+      explain: ['内能由分子热运动的动能和分子势能决定。',
+                '水温降低，分子无规则运动变慢，分子动能减小，所以内能减小。',
+                '注意区分：内能减小是「结果」，热传递是「原因」。'],
+      kp: ['内能', '温度']
+    };
+  }
+
   /* ================= 模块注册表：顺序 = 每日顺序 = 页签顺序 ================= */
   var MODULES = [
     {
       id: 'model', name: '认模型', icon: '🧭',
-      desc: '看图认模型：电压与电池组 / 电阻与材料 / 导体绝缘体 / 串并联 / 表位置 / 电压表测哪段 / 测力计张力 / LED / 电荷 / 四冲程 / 滑轮组；第12周补：扩散、分子力、熔化曲线、能量转化、验电器与电流方向、滑动变阻器。',
+      desc: '看图认模型：电压与电池组 / 电阻与材料 / 导体绝缘体 / 串并联 / 表位置 / 电压表测哪段 / 测力计张力 / LED / 电荷 / 四冲程 / 滑轮组；第12周补：扩散、分子力、熔化曲线、能量转化、验电器与电流方向、滑动变阻器；第13周补：电路故障判断、省力/费力杠杆（含杆秤提纽）、热学概念辨析、开关并联短路、电表位置与电压表串接、变阻器接线柱、并联两步计算。',
       kinds: [
         { id: 'voltage', name: '电压与电池组', gen: genModelVoltage },
         { id: 'resistance', name: '电阻与材料', gen: genModelResistance },
@@ -2304,7 +2578,10 @@ var PT = (function () {
         { id: 'phasegraph', name: '熔化/沸腾图像', gen: genModelPhaseGraph },
         { id: 'energy', name: '能量转化与元件角色', gen: genModelEnergy },
         { id: 'electroscope', name: '验电器与电流方向', gen: genModelElectroscope },
-        { id: 'rheostat', name: '滑动变阻器动态判断', gen: genModelRheostat }
+        { id: 'rheostat', name: '滑动变阻器动态判断', gen: genModelRheostat },
+        { id: 'fault', name: '电路故障判断', gen: genModelFault },
+        { id: 'levertype', name: '省力/费力杠杆', gen: genModelLevertype },
+        { id: 'concept', name: '热学概念辨析', gen: genModelConcept }
       ]
     },
     {
@@ -2378,17 +2655,17 @@ var PT = (function () {
           `node 物理/题库工具/check-training.mjs pools` 会重扫并逐项比对，
           不一致时按打印出的新数字改这里，不要手估。 */
   var POOLS = {
-    'model.voltage': 5, 'model.resistance': -1, 'model.conductor': 3, 'model.connection': 4,
+    'model.voltage': 5, 'model.resistance': -1, 'model.conductor': 3, 'model.connection': 6,
     'model.tension': 19, 'model.led': 2, 'model.charge': 2, 'model.stroke': 8,
-    'model.circuit': 3, 'model.meter': 3, 'model.pulley': 3, 'model.diffusion': 2,
-    'model.interforce': 2, 'model.phasegraph': 2, 'model.energy': 3, 'model.electroscope': 2,
-    'model.rheostat': 1,
+    'model.circuit': 3, 'model.meter': 5, 'model.pulley': 3, 'model.diffusion': 2,
+    'model.interforce': 2, 'model.phasegraph': 3, 'model.energy': 4, 'model.electroscope': 2,
+    'model.rheostat': 3, 'model.fault': 3, 'model.levertype': 3, 'model.concept': 4,
     'amount.heatmass': 48, 'amount.heatrise': 96, 'amount.fuelmass': 32, 'amount.fuelq': 12,
     'amount.pulleyamount': 8, 'amount.pulleyh': 8, 'amount.effamount': 72, 'amount.heatm': 16,
     'amount.seriesI': 4, 'amount.parallelU': 4, 'amount.ccompare': 15, 'amount.resfold': 1,
     'calc.qheat': 270, 'calc.heatdt': 48, 'calc.qfuel': 21, 'calc.qeff': 36, 'calc.workpower': 64,
     'calc.pulleycalc': 40, 'calc.effforce': 40, 'calc.lever': 78, 'calc.leversolve': 86,
-    'calc.ohm': 117, 'calc.seriesU': 16, 'calc.parallelI': 16, 'calc.heatengineeff': 16,
+    'calc.ohm': 165, 'calc.seriesU': 16, 'calc.parallelI': 32, 'calc.heatengineeff': 16,
     'calc.fusionheat': 48, 'calc.powerdrive': 16,
     'draw.lever': 2, 'draw.armdraw': 2, 'draw.rope': 2, 'draw.wire': 3,
     'read.ammeter': 52, 'read.voltmeter': 52, 'read.thermometer': 117, 'read.spring': 23,
@@ -2403,11 +2680,11 @@ var PT = (function () {
      改题后跑 `check-*.mjs pools` 会重扫并逐项比对。 */
   var SKELS = {
     /* 认模型 */
-    'model.voltage': 3, 'model.resistance': -1, 'model.conductor': 3, 'model.connection': 3, 'model.tension': 3, 'model.led': 2, 'model.charge': 2, 'model.stroke': 5, 'model.circuit': 3, 'model.meter': 3, 'model.pulley': 2, 'model.diffusion': 2, 'model.interforce': 2, 'model.phasegraph': 2, 'model.energy': 3, 'model.electroscope': 2, 'model.rheostat': 1,
+    'model.voltage': 3, 'model.resistance': -1, 'model.conductor': 3, 'model.connection': 5, 'model.tension': 3, 'model.led': 2, 'model.charge': 2, 'model.stroke': 5, 'model.circuit': 3, 'model.meter': 5, 'model.pulley': 2, 'model.diffusion': 2, 'model.interforce': 2, 'model.phasegraph': 3, 'model.energy': 4, 'model.electroscope': 2, 'model.rheostat': 3, 'model.fault': 3, 'model.levertype': 3, 'model.concept': 4,
     /* 认量 */
     'amount.heatmass': 1, 'amount.heatrise': 2, 'amount.fuelmass': 2, 'amount.fuelq': 6, 'amount.pulleyamount': 1, 'amount.pulleyh': 1, 'amount.effamount': 1, 'amount.heatm': 2, 'amount.seriesI': 1, 'amount.parallelU': 1, 'amount.ccompare': 1, 'amount.resfold': 1,
     /* 算到底 */
-    'calc.qheat': 3, 'calc.heatdt': 6, 'calc.qfuel': 3, 'calc.qeff': 1, 'calc.workpower': 2, 'calc.pulleycalc': 3, 'calc.effforce': 1, 'calc.lever': 1, 'calc.leversolve': 1, 'calc.ohm': 3, 'calc.seriesU': 1, 'calc.parallelI': 1, 'calc.heatengineeff': 1, 'calc.fusionheat': 1, 'calc.powerdrive': 1,
+    'calc.qheat': 3, 'calc.heatdt': 6, 'calc.qfuel': 3, 'calc.qeff': 1, 'calc.workpower': 2, 'calc.pulleycalc': 3, 'calc.effforce': 1, 'calc.lever': 1, 'calc.leversolve': 1, 'calc.ohm': 4, 'calc.seriesU': 1, 'calc.parallelI': 2, 'calc.heatengineeff': 1, 'calc.fusionheat': 1, 'calc.powerdrive': 1,
     /* 作图判断 */
     'draw.lever': 2, 'draw.armdraw': 2, 'draw.rope': 2, 'draw.wire': 3,
     /* 读数 */

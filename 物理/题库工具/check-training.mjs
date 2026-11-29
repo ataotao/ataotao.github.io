@@ -65,8 +65,9 @@ function runCore() {
     process.exit(1);
   }
 
-  /* 模块注册表：顺序 = model/amount/calc/draw/read，类数 17/12/15/4/5（2026-11-22 第12周补题后的现状） */
-  const want = [['model', 17], ['amount', 12], ['calc', 15], ['draw', 4], ['read', 5]];
+  /* 模块注册表：顺序 = model/amount/calc/draw/read，类数 20/12/15/4/5（2026-11-29 第13周补题后的现状：
+     model 新增 fault 电路故障 / levertype 省力费力杠杆 / concept 热学概念辨析） */
+  const want = [['model', 20], ['amount', 12], ['calc', 15], ['draw', 4], ['read', 5]];
   const got = PT.modules.map((m) => [m.id, (m.kinds || []).length]);
   const bad = want.filter((w, i) => !got[i] || got[i][0] !== w[0] || got[i][1] !== w[1]);
   if (got.length !== want.length || bad.length) {
@@ -239,8 +240,14 @@ function runRegression(PT) {
     const F1p = Number((ls.prompt.match(/动力 F₁ = ([\d.]+) N/) || [])[1]);
     ok('反求 l₁：l₁ = F₂l₂/F₁', Math.abs(ls.fields[3].ans - ls.fields[1].ans * ls.fields[2].ans / F1p) < 1e-9);
     const oh = gen('calc', 'ohm', s * 7919);
-    const fv = (re) => (oh.fields.find((f) => f.type === 'num' && re.test(f.label)) || {}).ans;
-    ok('欧姆定律三式自洽', Math.abs(fv(/U =/) - fv(/I =/) * fv(/R =/)) < 1e-9);
+    if (/并联两步/.test(oh.title)) {
+      ok('并联两步：U 与 I₂ 都是三位小数以内的值', [oh.fields[1].ans, oh.fields[2].ans].every((x) => Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-9));
+    } else if (/^欧姆定律/.test(oh.title)) {
+      const fv = (re) => (oh.fields.find((f) => f.type === 'num' && re.test(f.label)) || {}).ans;
+      ok('欧姆定律三式自洽', Math.abs(fv(/U =/) - fv(/I =/) * fv(/R =/)) < 1e-9);
+    } else {
+      ok('calc.ohm 出现未登记变式（回归断言没覆盖）：' + oh.title, false);
+    }
   }
   /* 15) 电学单元补全（2026-11-18）：电压表读数/接法 + 串并联规律 */
   for (let s = 1; s <= 20; s++) {
@@ -256,11 +263,23 @@ function runRegression(PT) {
     const su = gen('calc', 'seriesU', s * 7919);
     ok('串联分压 U₂ = U总 − U₁', Math.abs(su.fields[3].ans - (su.fields[1].ans - su.fields[2].ans)) < 1e-9);
     const pi = gen('calc', 'parallelI', s * 7919);
-    ok('并联分流 I总 = I₁ + I₂', Math.abs(pi.fields[3].ans - (pi.fields[1].ans + pi.fields[2].ans)) < 1e-9);
+    if (/示数差/.test(pi.title)) {
+      ok('并联分流（开关控一条支路）I₁ = I总 − I₂', Math.abs(pi.fields[3].ans - (pi.fields[2].ans - pi.fields[1].ans)) < 1e-9);
+    } else if (/^并联：I总/.test(pi.title)) {
+      ok('并联分流 I总 = I₁ + I₂', Math.abs(pi.fields[3].ans - (pi.fields[1].ans + pi.fields[2].ans)) < 1e-9);
+    } else {
+      ok('calc.parallelI 出现未登记变式（回归断言没覆盖）：' + pi.title, false);
+    }
     const lv = gen('calc', 'leversolve', s * 7919);
     ok('反求 l₁ 是两位小数以内的整值', Math.abs(lv.fields[3].ans * 100 - Math.round(lv.fields[3].ans * 100)) < 1e-9);
     const oh2 = gen('calc', 'ohm', s * 7919);
-    ok('欧姆定律三量都是两位小数以内的整值', [oh2.fields[1].ans, oh2.fields[2].ans, oh2.fields[3].ans].every((x) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9));
+    if (/并联两步/.test(oh2.title)) {
+      ok('并联两步：U 与 I₂ 都是三位小数以内的值 ②', [oh2.fields[1].ans, oh2.fields[2].ans].every((x) => Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-9));
+    } else if (/^欧姆定律/.test(oh2.title)) {
+      ok('欧姆定律三量都是两位小数以内的整值', [oh2.fields[1].ans, oh2.fields[2].ans, oh2.fields[3].ans].every((x) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9));
+    } else {
+      ok('calc.ohm 出现未登记变式（回归断言没覆盖）②：' + oh2.title, false);
+    }
     const mt = gen('model', 'meter', s * 7919);
     ok('电压表题图可画', !mt.fig || PT.svgFor(mt).indexOf('<svg') === 0);
   }
