@@ -35,7 +35,9 @@ var EW = (function () {
               pos: String(w[2] || '').trim(),
               zh: String(w[3] || '').trim(),
               ex: String(w[4] || '').trim(),      // 例句（粤学词词典语料）
-              exZh: String(w[5] || '').trim()     // 例句中文
+              exZh: String(w[5] || '').trim(),    // 例句中文
+              ts: String(w[6] || '').trim(),      // 课文原句（英语/源/textbook.js，无则空）
+              tsSrc: String(w[7] || '').trim()    // 课文出处（Reading / Section 4 …）
             };
           }).filter(function (w) { return w.en && w.zh; });
           var m = {
@@ -160,7 +162,7 @@ var EW = (function () {
       tip: w.en + (w.ipa ? ' ' + w.ipa : '') + (w.pos ? ' ' + w.pos : '') + ' · ' + w.zh,
       kp: [m.gradeName, m.unitName, nameOf(kind)],
       answerText: correct.answer,
-      word: w.en, ex: w.ex, exZh: w.exZh,
+      word: w.en, ex: w.ex, exZh: w.exZh, ts: w.ts, tsSrc: w.tsSrc,
       // 调试/自检用：干扰项英文；短语题必须全是短语结构
       disWords: chosenWords
     };
@@ -321,52 +323,99 @@ var EW = (function () {
     return String(f.ans || '');
   }
 
-  /* 例句高亮：把目标词在句子中标出来。
-     先按词边界找出所有匹配（大小写不敏感 + 常见词形），再把句子分段转义，
-     命中的段包 <mark class="hlword">。避免误伤：art 不会命中 cart（词边界）。
+  /* 例句/课文原句高亮：把目标词在句子中标出来。
+     单词按词边界 + 常见词形；短语先试整条、再按「实词」逐个试（跳过 be/with/somebody
+     这类虚词/占位词），命中就标该实词的全部出现 —— 短语在句子里常变形换代词，
+     只按整条匹配会漏标，孩子就看不见这个词在哪。避免误伤：art 不会命中 cart（词边界）。
      返回 HTML 字符串，调用方直接用 h('...', {html: ...})。 */
   function escapeHtml(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* 不规则变形：只收词库里真会出现的（run→ran、sink→sank、lie→lay/lying 等） */
+  var IRREG = {
+    run: ['ran', 'runs', 'running'], sink: ['sank', 'sunk', 'sinking'], spring: ['sprang'],
+    tear: ['tore', 'torn', 'tearing'], lie: ['lay', 'lain', 'lying'], hit: ['hit', 'hitting'],
+    bet: ['bet', 'betting'], fight: ['fought', 'fighting'], catch: ['caught'], find: ['found'],
+    hold: ['held'], teach: ['taught'], think: ['thought'], buy: ['bought'], bring: ['brought'],
+    sit: ['sat'], stand: ['stood'], get: ['got', 'gotten'], go: ['went', 'gone'], do: ['did', 'done'],
+    make: ['made'], take: ['took', 'taken'], see: ['saw', 'seen'], eat: ['ate', 'eaten'],
+    fall: ['fell', 'fallen'], feel: ['felt'], keep: ['kept'], lose: ['lost'], meet: ['met'],
+    pay: ['paid'], say: ['said'], sell: ['sold'], send: ['sent'], spend: ['spent'], tell: ['told'],
+    win: ['won'], write: ['wrote', 'written'], leave: ['left'], sleep: ['slept'],
+    freeze: ['froze', 'frozen'], wear: ['wore', 'worn'], swim: ['swam', 'swum'],
+    blow: ['blew', 'blown'], grow: ['grew', 'grown'], know: ['knew', 'known'],
+    throw: ['threw', 'thrown'], fly: ['flew', 'flown'], begin: ['began', 'begun'],
+    break: ['broke', 'broken'], choose: ['chose', 'chosen'], drive: ['drove', 'driven'],
+    rise: ['rose', 'risen'], shake: ['shook', 'shaken'], forget: ['forgot', 'forgotten'],
+    light: ['lit'], learn: ['learnt', 'learned'], burn: ['burnt', 'burned'], smell: ['smelt', 'smelled'],
+    spell: ['spelt', 'spelled'], spoil: ['spoilt', 'spoiled'], deal: ['dealt'], mean: ['meant'],
+    lead: ['led'], feed: ['fed'], build: ['built'], lend: ['lent'], bend: ['bent'],
+    hide: ['hid', 'hidden'], bite: ['bit', 'bitten'], steal: ['stole', 'stolen'],
+    stick: ['stuck'], strike: ['struck'], hang: ['hung'], dig: ['dug'], draw: ['drew', 'drawn'],
+    beat: ['beat', 'beaten'], seek: ['sought'], understand: ['understood'], prove: ['proved', 'proven'],
+    show: ['showed', 'shown'], shut: ['shut'], hurt: ['hurt'], quit: ['quit'], cost: ['cost']
+  };
+  /* 短语里不参与高亮的虚词/占位词（somebody/something 等在课文里会换成具体词） */
+  var FUNC = /^(a|an|the|be|is|are|was|were|sb|sth|somebody|someone|something|one|one's|ones|it|this|that|them|him|her|us|me|you)$/i;
+
+  function normalizeWord(w) {
+    return String(w || '').trim().toLowerCase().replace(/[’]/g, "'").replace(/\.\.\.|…/g, ' ').replace(/\s+/g, ' ');
+  }
   function wordForms(w) {
-    var s = String(w || '').trim().toLowerCase();
+    var s = normalizeWord(w);
     if (!s) return [];
     var f = [s];
-    if (/[^aeiou]y$/.test(s)) { f.push(s.slice(0, -1) + 'ies', s.slice(0, -1) + 'ied', s.slice(0, -1) + 'ying'); }
-    else if (/(fe|f)$/.test(s)) { f.push(s.replace(/(fe|f)$/, 'ves')); }   // leaf→leaves
+    var add = function (x) { if (x && f.indexOf(x) < 0) f.push(x); };
+    (IRREG[s] || []).forEach(add);
+    if (/[^aeiou]y$/.test(s)) { add(s.slice(0, -1) + 'ies'); add(s.slice(0, -1) + 'ied'); add(s.slice(0, -1) + 'ying'); }
+    else if (/ie$/.test(s)) { add(s.slice(0, -2) + 'ying'); }              // lie→lying / tie→tying
+    else if (/(fe|f)$/.test(s)) { add(s.replace(/(fe|f)$/, 'ves')); }      // leaf→leaves
     else {
-      f.push(s + 's', s + 'es');
-      if (/e$/.test(s)) f.push(s + 'd', s + 'ing');
-      else f.push(s + 'ed', s + 'ing');
-      if (/([^aeiou])([aeiou])([^aeiou])$/.test(s)) f.push(s + s.slice(-1) + 'ed', s + s.slice(-1) + 'ing'); // run 类双写
+      add(s + 's'); add(s + 'es');
+      if (/e$/.test(s)) { add(s + 'd'); add(s.slice(0, -1) + 'ing'); }    // drive→driving
+      else { add(s + 'ed'); add(s + 'ing'); }
+      if (/([^aeiou])([aeiou])([^aeiou])$/.test(s)) { add(s + s.slice(-1) + 'ed'); add(s + s.slice(-1) + 'ing'); } // run 类双写
     }
     return f;
+  }
+  /* 短语拆实词：保留顺序，去掉虚词/占位词；单词返回自身 */
+  function contentTokens(word) {
+    var parts = normalizeWord(word).split(/\s+/).filter(Boolean);
+    var out = parts.filter(function (t) { return t && !FUNC.test(t); });
+    return out.length ? out : parts;
   }
   function highlightExample(ex, word) {
     var text = String(ex || '');
     if (!text || !word) return escapeHtml(text);
-    /* 整词优先；整词在例句里找不到时，退到首个实词（长短语在例句中常有变体）。
-       与提取脚本 exampleHasWord 的判定保持一致：判定有例句就一定能高亮。 */
-    var candidates = [String(word).trim().toLowerCase()];
-    var stop = /^(a|an|the|of|to|in|on|for|and|or)$/;
-    var firstContent = candidates[0].split(/\s+/).filter(function (x) { return x && !stop.test(x); })[0];
-    if (firstContent && candidates.indexOf(firstContent) < 0) candidates.push(firstContent);
-    var forms = [];
-    candidates.forEach(function (c) { wordForms(c).forEach(function (f) { if (forms.indexOf(f) < 0) forms.push(f); }); });
-    var pattern = '\\b(?:' + forms.map(function (f) { return f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\\b';
-    var re;
-    try { re = new RegExp(pattern, 'gi'); } catch (e) { return escapeHtml(text); }
-    var out = '', last = 0, m;
-    while ((m = re.exec(text)) !== null) {
-      out += escapeHtml(text.slice(last, m.index));
-      out += '<mark class="hlword">' + escapeHtml(m[0]) + '</mark>';
-      last = m.index + m[0].length;
-      if (m[0].length === 0) re.lastIndex++;
+    var toks = contentTokens(word);
+    /* 整词优先（单词/整条短语都在句子里时，直接标整条） */
+    var whole = normalizeWord(word);
+    var candidates = [];
+    if (whole && whole.indexOf(' ') < 0) candidates.push(whole);
+    else if (whole) candidates.push(whole);
+    toks.forEach(function (t) { if (candidates.indexOf(t) < 0) candidates.push(t); });
+
+    for (var c = 0; c < candidates.length; c++) {
+      var forms = wordForms(candidates[c]);
+      if (!forms.length) continue;
+      var pattern = '\\b(?:' + forms.map(function (f) { return f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\\b';
+      var re;
+      try { re = new RegExp(pattern, 'gi'); } catch (e) { continue; }
+      if (!re.test(text)) continue;
+      re.lastIndex = 0;
+      var out = '', last = 0, m;
+      while ((m = re.exec(text)) !== null) {
+        out += escapeHtml(text.slice(last, m.index));
+        out += '<mark class="hlword">' + escapeHtml(m[0]) + '</mark>';
+        last = m.index + m[0].length;
+        if (m[0].length === 0) re.lastIndex++;
+      }
+      out += escapeHtml(text.slice(last));
+      return out;
     }
-    out += escapeHtml(text.slice(last));
-    return out;
+    return escapeHtml(text);
   }
 
   /* 自检：每方向 × 若干单元 × 多 seed，校验题量与判分 */
@@ -399,6 +448,13 @@ var EW = (function () {
             if (hl.indexOf('<mark class="hlword">') < 0) fails.push('例句未高亮目标词: ' + q.id + ' / ' + q.ex);
             if (/<script|<img|onerror=/i.test(hl)) fails.push('例句含未转义标签: ' + q.id);
           }
+          // 课文原句：有就必须能高亮出目标词（数据错配在这里暴露），并注明出处
+          if (q.ts) {
+            var th = highlightExample(q.ts, q.word);
+            if (th.indexOf('<mark class="hlword">') < 0) fails.push('课文原句未高亮目标词: ' + q.id + ' / ' + q.ts);
+            if (!q.tsSrc) fails.push('课文原句缺出处: ' + q.id);
+            if (/<script|<img|onerror=/i.test(th)) fails.push('课文原句含未转义标签: ' + q.id);
+          }
         });
       }
     });
@@ -415,3 +471,4 @@ var EW = (function () {
     highlightExample: highlightExample
   };
 })();
+

@@ -376,7 +376,20 @@
         }, '🔊 再听') : null
       ));
       fb.appendChild(h('div', { class: 'small', style: 'margin-top:4px' }, q.tip || ''));
-      // 例句：提交后才显示，避免泄露答案；目标词高亮。来自粤学词词典语料，非课文原文。
+      // 课文原句：提交后才显示（中→英/音→中提前显示英文句子等于泄题）；来自教材课文，标出处。
+      if (q.ts) {
+        var tsBox = h('div', { class: 'exbox tsbox' },
+          h('div', { class: 'exlabel' }, '课文原句 · ' + (q.tsSrc || '课文') + '（‹' + esc(q.word || q.prompt) + '› 已标出）',
+            h('button', {
+              class: 'speakbtn',
+              style: 'margin:0 0 0 8px;padding:1px 9px;font-size:12px',
+              onclick: (function (text) { return function () { speak(text, 0.95); }; })(q.ts)
+            }, '🔊 读原句')),
+          h('div', { class: 'exen', html: EW.highlightExample(q.ts, q.word || q.prompt) })
+        );
+        fb.appendChild(tsBox);
+      }
+      // 用法例句：粤学词词典语料，非课文原文；只在没有课文原句时不抢位置，但与课文原句并存可对照。
       if (q.ex) {
         var exBox = h('div', { class: 'exbox' },
           h('div', { class: 'exlabel' }, '用法例句（‹' + esc(q.word || q.prompt) + '› 已标出）'),
@@ -435,7 +448,7 @@
         w = {
           id: q.id, qid: qid, mod: q.mod, kind: q.kind, prompt: q.prompt, speak: q.speak, ipa: q.ipa,
           fields: q.fields, tip: q.tip, answerText: q.answerText, kp: q.kp,
-          word: q.word, ex: q.ex, exZh: q.exZh, kn: q.tip || q.prompt
+          word: q.word, ex: q.ex, exZh: q.exZh, ts: q.ts, tsSrc: q.tsSrc, kn: q.tip || q.prompt
         };
         DB.wrong[k] = w;
       }

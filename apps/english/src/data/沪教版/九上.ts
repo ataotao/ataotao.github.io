@@ -24,16 +24,16 @@ export const 九上: Category = {
         { english: 'background', phonetic: '/ˈbækgraʊnd/', pos: 'n.', chinese: '背景' },
         { english: 'significant', phonetic: '/sɪɡˈnɪfɪkənt/', pos: 'adj.', chinese: '有重大意义的；显著的' },
         { english: 'milestone', phonetic: '/ˈmaɪlstəʊn/', pos: 'n.', chinese: '重要事件；里程碑' },
-        { english: 'manage', phonetic: '/ˈmænɪdʒ/', pos: 'v.', chinese: '完成(困难的事)' },
+        { english: 'manage', phonetic: '/ˈmænɪdʒ/', pos: 'v.', chinese: '完成（困难的事）' },
         { english: 'impact', phonetic: '/ˈɪmpækt/', pos: 'n.', chinese: '巨大影响；强大作用' },
         { english: 'truth', phonetic: '/truːθ/', pos: 'n.', chinese: '真理' },
         { english: 'concentrated', phonetic: '/ˈkɒnsntreɪtɪd/', pos: 'adj.', chinese: '全神贯注的；全力以赴的' },
         { english: 'belief', phonetic: '/bɪˈliːf/', pos: 'n.', chinese: '相信' },
-        { english: 'take ... into consideration', phonetic: '', pos: 'phrase', chinese: '考虑到……' },
-        { english: 'apart from', phonetic: '', pos: 'phrase', chinese: '除……之外' },
+        { english: 'with something in mind', phonetic: '', pos: 'phrase', chinese: '考虑到……' },
+        { english: 'in addition to', phonetic: '', pos: 'phrase', chinese: '除……之外' },
         { english: 'be fond of', phonetic: '', pos: 'phrase', chinese: '喜爱' },
         { english: 'reach for', phonetic: '', pos: 'phrase', chinese: '伸手去拿' },
-        { english: 'struggle for', phonetic: '', pos: 'phrase', chinese: '为……作斗争' }
+        { english: 'fight for', phonetic: '', pos: 'phrase', chinese: '为……作斗争' }
       ]
     },
     {
@@ -56,12 +56,12 @@ export const 九上: Category = {
         { english: 'reject', phonetic: '/rɪˈdʒekt/', pos: 'v.', chinese: '拒绝接受；不予考虑' },
         { english: 'thus', phonetic: '/ðʌs/', pos: 'adv.', chinese: '因此；如此' },
         { english: 'be satisfied with', phonetic: '', pos: 'phrase', chinese: '对……感到满足' },
-        { english: 'be filled with', phonetic: '', pos: 'phrase', chinese: '充满；装满' },
-        { english: 'spill over', phonetic: '', pos: 'phrase', chinese: '溢出' },
-        { english: 'head straight for', phonetic: '', pos: 'phrase', chinese: '直奔' },
+        { english: 'fill... with', phonetic: '', pos: 'phrase', chinese: '充满；装满' },
+        { english: 'run over', phonetic: '', pos: 'phrase', chinese: '溢出' },
+        { english: 'go straight to', phonetic: '', pos: 'phrase', chinese: '直奔' },
         { english: 'lightning rod', phonetic: '', pos: 'phrase', chinese: '避雷针' },
         { english: 'as a whole', phonetic: '', pos: 'phrase', chinese: '作为一个整体；总体上' },
-        { english: 'make sth. clear', phonetic: '', pos: 'phrase', chinese: '把某事讲清楚' }
+        { english: 'get something across', phonetic: '', pos: 'phrase', chinese: '把某事讲清楚' }
       ]
     },
     {
@@ -73,13 +73,13 @@ export const 九上: Category = {
         { english: 'shame', phonetic: '/ʃeɪm/', pos: 'n.', chinese: '令人惋惜的事；让人遗憾的事' },
         { english: 'remove', phonetic: '/rɪˈmuːv/', pos: 'v.', chinese: '去掉' },
         { english: 'lower', phonetic: '/ˈləʊə(r)/', pos: 'v.', chinese: '把……放低' },
-        { english: 'practise', phonetic: '/ˈpræktɪs/', pos: 'v.', chinese: '实践；实际行动' },
+        { english: 'practice', phonetic: '/ˈpræktɪs/', pos: 'n.', chinese: '实践；实际行动' },
         { english: 'decision', phonetic: '/dɪˈsɪʒn/', pos: 'n.', chinese: '决定' },
         { english: 'cheat', phonetic: '/tʃiːt/', pos: 'v.', chinese: '欺骗；蒙骗' },
         { english: 'strengthen', phonetic: '/ˈstreŋθn/', pos: 'v.', chinese: '加强；增强；巩固' },
         { english: 'fold', phonetic: '/fəʊld/', pos: 'v.', chinese: '折叠' },
         { english: 'repetition', phonetic: '/ˌrepəˈtɪʃn/', pos: 'n.', chinese: '重复' },
-        { english: 'pardon', phonetic: '/ˈpɑːdn/', pos: 'int.', chinese: '（用于请求别人重复某事）请再说一遍' },
+        { english: 'pardon', phonetic: '/ˈpɑːdn/', pos: 'exclamation', chinese: '（用于请求别人重复某事）请再说一遍' },
         { english: 'vacation', phonetic: '/veɪˈkeɪʃn/', pos: 'n.', chinese: '假期' },
         { english: 'somehow', phonetic: '/ˈsʌmhaʊ/', pos: 'adv.', chinese: '不知为什么' },
         { english: 'awkward', phonetic: '/ˈɔːkwəd/', pos: 'adj.', chinese: '令人尴尬的' },
@@ -87,7 +87,7 @@ export const 九上: Category = {
         { english: 'tear', phonetic: '/tɪə(r)/', pos: 'n.', chinese: '眼泪' },
         { english: 'with admiration', phonetic: '', pos: 'phrase', chinese: '钦佩地；赞赏地' },
         { english: 'right and wrong', phonetic: '', pos: 'phrase', chinese: '是非' },
-        { english: 'remain fresh in one\'s memory', phonetic: '', pos: 'phrase', chinese: '记忆犹新' },
+        { english: 'fresh in one\'s memory', phonetic: '', pos: 'phrase', chinese: '记忆犹新' },
         { english: 'bed sheet', phonetic: '', pos: 'phrase', chinese: '床单' }
       ]
     },
@@ -116,16 +116,16 @@ export const 九上: Category = {
         { english: 'operate', phonetic: '/ˈɒpəreɪt/', pos: 'v.', chinese: '运营；管理' },
         { english: 'helpline', phonetic: '/ˈhelplaɪn/', pos: 'n.', chinese: '服务热线（提供咨询和信息的电话）' },
         { english: 'click', phonetic: '/klɪk/', pos: 'n.', chinese: '（对鼠标的）点击' },
-        { english: 'be addicted to', phonetic: '', pos: 'phrase', chinese: '对……上瘾；沉溺于……' },
+        { english: 'get addicted to', phonetic: '', pos: 'phrase', chinese: '对……上瘾；沉溺于……' },
         { english: 'be in charge of', phonetic: '', pos: 'phrase', chinese: '负责' },
         { english: 'focus on', phonetic: '', pos: 'phrase', chinese: '集中' },
-        { english: 'drive sb. mad', phonetic: '', pos: 'phrase', chinese: '使某人发狂' },
-        { english: 'mess up', phonetic: '', pos: 'phrase', chinese: '弄脏；弄乱' },
-        { english: 'click with sb.', phonetic: '', pos: 'phrase', chinese: '和某人投缘' },
-        { english: 'fall out with sb.', phonetic: '', pos: 'phrase', chinese: '与某人闹翻' },
-        { english: 'feel ashamed', phonetic: '', pos: 'phrase', chinese: '感到羞耻' },
+        { english: 'drive somebody mad', phonetic: '', pos: 'phrase', chinese: '使某人发狂' },
+        { english: 'mess something up', phonetic: '', pos: 'phrase', chinese: '弄脏；弄乱' },
+        { english: 'hit it off with somebody', phonetic: '', pos: 'phrase', chinese: '和某人投缘' },
+        { english: 'fall out with somebody', phonetic: '', pos: 'phrase', chinese: '与某人闹翻' },
+        { english: 'feel ashamed of', phonetic: '', pos: 'phrase', chinese: '感到羞耻' },
         { english: 'advice column', phonetic: '', pos: 'phrase', chinese: '（报纸或杂志的）答问专栏' },
-        { english: 'advice columnist', phonetic: '', pos: 'phrase', chinese: '（报纸或杂志的）答问专栏作者' }
+        { english: 'agony aunt', phonetic: '', pos: 'phrase', chinese: '（报纸或杂志的）答问专栏作者' }
       ]
     },
     {
@@ -148,16 +148,16 @@ export const 九上: Category = {
         { english: 'challenging', phonetic: '/ˈtʃælɪndʒɪŋ/', pos: 'adj.', chinese: '挑战性的；考验能力的' },
         { english: 'aim', phonetic: '/eɪm/', pos: 'n.', chinese: '目的；目标' },
         { english: 'various', phonetic: '/ˈveəriəs/', pos: 'adj.', chinese: '各种不同的；各种各样的' },
-        { english: 'lighting engineer', phonetic: '', pos: 'phrase', chinese: '灯光师' },
+        { english: 'lighting operator', phonetic: '', pos: 'phrase', chinese: '灯光师' },
         { english: 'make-up artist', phonetic: '', pos: 'phrase', chinese: '化妆师' },
-        { english: 'sound engineer', phonetic: '', pos: 'phrase', chinese: '音响师' },
+        { english: 'sound operator', phonetic: '', pos: 'phrase', chinese: '音响师' },
         { english: 'quiz show', phonetic: '', pos: 'phrase', chinese: '智力竞赛节目' },
         { english: 'reality show', phonetic: '', pos: 'phrase', chinese: '真人秀节目' },
         { english: 'talent show', phonetic: '', pos: 'phrase', chinese: '才艺表演' },
         { english: 'talk show', phonetic: '', pos: 'phrase', chinese: '脱口秀' },
-        { english: 'travel programme', phonetic: '', pos: 'phrase', chinese: '旅游节目' },
-        { english: 'TV series', phonetic: '', pos: 'phrase', chinese: '电视连续剧' },
-        { english: 'shine on sb.', phonetic: '', pos: 'phrase', chinese: '照在某人身上' },
+        { english: 'travel show', phonetic: '', pos: 'phrase', chinese: '旅游节目' },
+        { english: 'TV drama', phonetic: '', pos: 'phrase', chinese: '电视连续剧' },
+        { english: 'shine down upon somebody', phonetic: '', pos: 'phrase', chinese: '照在某人身上' },
         { english: 'pass out', phonetic: '', pos: 'phrase', chinese: '昏迷；失去知觉' },
         { english: 'time zone', phonetic: '', pos: 'phrase', chinese: '时区' },
         { english: 'hang out', phonetic: '', pos: 'phrase', chinese: '常去某处' },
@@ -192,10 +192,10 @@ export const 九上: Category = {
         { english: 'fried food', phonetic: '', pos: 'phrase', chinese: '油炸食品' },
         { english: 'a balanced diet', phonetic: '', pos: 'phrase', chinese: '均衡的饮食' },
         { english: 'in general', phonetic: '', pos: 'phrase', chinese: '通常；大体上' },
-        { english: 'dairy products', phonetic: '', pos: 'phrase', chinese: '乳制品' },
+        { english: 'dairy product', phonetic: '', pos: 'phrase', chinese: '乳制品' },
         { english: 'get through', phonetic: '', pos: 'phrase', chinese: '度过；通过' },
         { english: 'would rather', phonetic: '', pos: 'phrase', chinese: '宁愿；更喜欢' },
-        { english: 'remind sb. of', phonetic: '', pos: 'phrase', chinese: '使某人想起（类似的人、地方、事物等）' }
+        { english: 'remind somebody of …', phonetic: '', pos: 'phrase', chinese: '使某人想起（类似的人、地方、事物等）' }
       ]
     },
     {
@@ -223,14 +223,14 @@ export const 九上: Category = {
         { english: 'regard', phonetic: '/rɪˈɡɑːd/', pos: 'v.', chinese: '把……视为；看待' },
         { english: 'first-person point of view', phonetic: '', pos: 'phrase', chinese: '第一人称视角' },
         { english: 'pick up', phonetic: '', pos: 'phrase', chinese: '捡起；重新开始' },
-        { english: 'keep on doing sth.', phonetic: '', pos: 'phrase', chinese: '继续做某事；坚持干某事' },
-        { english: 'carry on', phonetic: '', pos: 'phrase', chinese: '继续下去；持续' },
+        { english: 'carry on with something', phonetic: '', pos: 'phrase', chinese: '继续做某事；坚持干某事' },
+        { english: 'go on', phonetic: '', pos: 'phrase', chinese: '继续下去；持续' },
         { english: 'be particular about', phonetic: '', pos: 'phrase', chinese: '讲究；挑剔' },
         { english: 'get tired', phonetic: '', pos: 'phrase', chinese: '变得疲倦' },
-        { english: 'with a light step', phonetic: '', pos: 'phrase', chinese: '迈着轻快的步伐' },
-        { english: 'speaker', phonetic: '', pos: 'n.', chinese: '发言人；演讲者' },
+        { english: 'with a spring in one\'s step', phonetic: '', pos: 'phrase', chinese: '迈着轻快的步伐' },
+        { english: 'public speaker', phonetic: '', pos: 'phrase', chinese: '发言人；演讲者' },
         { english: 'make a fortune', phonetic: '', pos: 'phrase', chinese: '发财；赚大钱' },
-        { english: 'pay sb. back', phonetic: '', pos: 'phrase', chinese: '（向某人）还钱' }
+        { english: 'pay ... back', phonetic: '', pos: 'phrase', chinese: '（向某人）还钱' }
       ]
     },
     {
@@ -242,7 +242,7 @@ export const 九上: Category = {
         { english: 'knee', phonetic: '/niː/', pos: 'n.', chinese: '膝；膝盖' },
         { english: 'scarf', phonetic: '/skɑːf/', pos: 'n.', chinese: '围巾' },
         { english: 'cash', phonetic: '/kæʃ/', pos: 'n.', chinese: '现金' },
-        { english: 'scissors', phonetic: '/ˈsɪzəz/', pos: 'n.[pl.]', chinese: '剪刀' },
+        { english: 'scissors', phonetic: '/ˈsɪzəz/', pos: 'n.', chinese: '（pl.）剪刀' },
         { english: 'chain', phonetic: '/tʃeɪn/', pos: 'n.', chinese: '链子' },
         { english: 'display', phonetic: '/dɪˈspleɪ/', pos: 'n.', chinese: '陈列；展览' },
         { english: 'shelf', phonetic: '/ʃelf/', pos: 'n.', chinese: '架子；搁板' },
@@ -263,14 +263,14 @@ export const 九上: Category = {
         { english: 'upstairs', phonetic: '/ˌʌpˈsteəz/', pos: 'adv.', chinese: '在（或向）楼上' },
         { english: 'freeze', phonetic: '/friːz/', pos: 'v.', chinese: '（使）冻结；结冰' },
         { english: 'porridge', phonetic: '/ˈpɒrɪdʒ/', pos: 'n.', chinese: '粥' },
-        { english: 'pass down from generation to generation', phonetic: '', pos: 'phrase', chinese: '使……世代相传' },
+        { english: 'pass something down', phonetic: '', pos: 'phrase', chinese: '使……世代相传' },
         { english: 'have no choice', phonetic: '', pos: 'phrase', chinese: '别无选择' },
-        { english: 'stare at', phonetic: '', pos: 'phrase', chinese: '凝视（某人）' },
+        { english: 'fix one\'s eyes on', phonetic: '', pos: 'phrase', chinese: '凝视（某人）' },
         { english: 'a set of', phonetic: '', pos: 'phrase', chinese: '一套；一副；一组' },
         { english: 'take away', phonetic: '', pos: 'phrase', chinese: '带走；记住' },
         { english: 'photo album', phonetic: '', pos: 'phrase', chinese: '相册' },
         { english: 'turn out', phonetic: '', pos: 'phrase', chinese: '结果是' },
-        { english: 'ivy', phonetic: '', pos: 'n.', chinese: '常青藤' }
+        { english: 'ivy vine', phonetic: '', pos: 'phrase', chinese: '常青藤' }
       ]
     }
   ]

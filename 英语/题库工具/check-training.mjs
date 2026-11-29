@@ -232,6 +232,13 @@ function runUI() {
     const m = textOf(app.children[0]).match(/(\d+) \/ (\d+)/);
     return m ? m[0] : '';
   };
+  // innerHTML 也计入（题干/原句高亮走 html 字段）
+  const htmlOf = (node) => {
+    if (!node) return '';
+    let s = typeof node._html === 'string' ? node._html : '';
+    if (typeof node._text === 'string') s += node._text;
+    return s + (node.children || []).map(htmlOf).join('');
+  };
 
   // 今日渲染：有单元选择卡
   T.go('today');
@@ -257,6 +264,22 @@ function runUI() {
     T.next();
     ok('下一题推进计数 ' + kind, T.S.sess.done === 1);
   }
+
+  // 课文原句：九上 U4 有教材原句的词，提交后在解析区显示出处 + 高亮 + 读原句按钮
+  T.startUnitAll('hb.hb9a.unit4', 'e2c');
+  let tbHit = null;
+  for (let i = 0; i < (T.S.sess.total || 0); i++) {
+    const q = T.S.q;
+    T.S.choice[0] = q.fields[0].ans;
+    T.submit();
+    if (q.ts) { tbHit = q; break; }
+    T.next();
+  }
+  ok('课文原句进题面（U4 有原句的词）', !!tbHit && T.S.answered === true);
+  ok('解析区显示课文原句与出处', !!tbHit && textOf(app).indexOf('课文原句 · ' + tbHit.tsSrc) >= 0, textOf(app).slice(0, 200));
+  ok('课文原句目标词高亮', !!tbHit && htmlOf(app).indexOf('<mark class="hlword">') >= 0);
+  ok('有「读原句」按钮', !!tbHit && textOf(app).indexOf('读原句') >= 0);
+  ok('没有课文原句的词不显示空框', !!(T.EW.moduleById('hb.hb9a.unit1') && !T.EW.moduleById('hb.hb9a.unit1').words.some((w) => w.ts && !w.tsSrc)));
 
   // 双向混合：只轮换 e2c/c2e，不出现 p2c
   T.startSession('primary.ox3a.unit1', ['e2c', 'c2e'], 6);
@@ -410,3 +433,4 @@ function runUI() {
 }
 
 if (UI_MODE) runUI(); else runCore();
+

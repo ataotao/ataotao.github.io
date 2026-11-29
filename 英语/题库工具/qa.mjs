@@ -112,6 +112,30 @@ for (const kind of ['e2c', 'c2e', 'p2c']) {
   if (info && info.ex) ok("提交后例句高亮 " + kind, exInfo && exInfo.has && exInfo.hasMark, JSON.stringify(exInfo));
 }
 
+// 课文原句：九上 U4 有教材原句的词，答后应出现「课文原句 · Unit N · Reading」框并高亮
+const tsInfo = await $(`(() => {
+  const T = window.__ew;
+  T.startUnitAll('hb.hb9a.unit4', 'e2c');
+  for (let i = 0; i < (T.S.sess.total || 0); i++) {
+    const q = T.S.q;
+    T.S.choice[0] = q.fields[0].ans; T.submit();
+    if (q.ts) {
+      const box = document.querySelector('.tsbox');
+      return { word: q.word, src: q.tsSrc, has: !!box,
+        label: box ? ((box.querySelector('.exlabel') || {}).textContent || '') : '',
+        mark: box ? ((box.querySelector('mark.hlword') || {}).textContent || '') : '',
+        en: box ? ((box.querySelector('.exen') || {}).textContent || '') : '' };
+    }
+    T.next();
+  }
+  return { has: false };
+})()`);
+ok("答后显示课文原句框", tsInfo && tsInfo.has, JSON.stringify(tsInfo));
+ok("课文原句标出处", tsInfo && tsInfo.label.indexOf('课文原句 · Unit ') >= 0, tsInfo && tsInfo.label);
+ok("课文原句目标词高亮", tsInfo && !!tsInfo.mark, tsInfo && tsInfo.mark);
+ok("课文原句有完整句子文本", !!(tsInfo && tsInfo.en && tsInfo.en.length > 10), tsInfo && tsInfo.en.slice(0, 80));
+await shot('02c-ts');
+
 // 双向混合：只出 e2c/c2e，不出 p2c
 const mixInfo = await $(`(() => {
   const T = window.__ew;
@@ -245,3 +269,4 @@ for (const c of checks) { console.log((c.pass ? '  ok  ' : '  ✗   ') + c.name 
 console.log(failed ? `\n✗ ${failed}/${checks.length} 项失败` : `\n✓ ${checks.length}/${checks.length} 项全部通过`);
 try { chrome.kill('SIGKILL'); } catch {}
 process.exit(failed ? 1 : 0);
+

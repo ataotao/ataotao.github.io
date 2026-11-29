@@ -79,6 +79,8 @@ p{margin:8px 0}
 .fb.bad{border-color:#f3c4bf;background:var(--bad-soft)}
 .fb .ftitle{font-weight:800;margin-bottom:6px}
 .exbox{margin-top:12px;padding:12px 14px;border-radius:11px;background:#fff;border:1px dashed #b9d6c5}
+.exbox.tsbox{background:#f2faf6;border-style:solid;border-color:#b9d6c5;border-left:4px solid var(--brand)}
+.tsbox .exlabel{color:var(--brand);display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .exlabel{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
 .exen{font-size:16px;line-height:1.75}
 .exzh{margin-top:4px}

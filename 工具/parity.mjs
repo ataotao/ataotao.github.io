@@ -71,6 +71,12 @@ const TARGETS = [
     watch: ['英语/九上英语过关练习.html', '英语/练习工具/data/bundle.js'],
   },
   {
+    name: '英语 · 词库提取（apps/english + textbook.js → train.data.js）',
+    cmd: ['node', ['英语/题库工具/extract-vocab.mjs']],
+    watch: ['英语/源/train.data.js'],
+    note: '词库/例句/课文原句改源后必须重提取；漏了这一步，下面的单词闪练卡产物会拿旧数据重建',
+  },
+  {
     name: '英语 · 单词闪练卡（训练器模板）',
     cmd: ['node', ['工具/trainer/build.mjs', '英语单词']],
     watch: ['英语/英语单词闪练卡.html', '工具/trainer/review.js', '英语/词库.js'],
