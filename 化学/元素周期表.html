@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>元素周期表 · 背诵版（前20必背 + 完整周期表）</title>
+<!--
+  化学 · 元素周期表（背诵版）
+  真源就是本文件（独立单文件，无构建步骤）。改完跑：
+    node 化学/题库工具/check-periodic.mjs
+  发布白名单：工具/assemble-site.sh 的 pub 行；入口：开始.html 的 SUBJECTS/GROUP_OF。
+  本页不写 localStorage，不进「今天做什么」，也不进错题回炉（纯背诵工具）。
+-->
+<style>
+:root{
+  --bg:#f4f7f8; --card:#fff; --ink:#17232b; --sub:#5f6f7a; --line:#dfe7ea;
+  --brand:#0e7490; --brand-soft:#e0f2f6; --ok:#0f7b4f; --bad:#b42318; --warn:#a16207;
+  --r:14px; --sh:0 1px 2px rgba(16,40,50,.05),0 10px 28px -20px rgba(16,40,50,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 48px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(244,247,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1000px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;letter-spacing:.2px}
+.ver{font-size:11px;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:20px;padding:1px 8px;vertical-align:2px}
+.top-note{font-size:12px;color:var(--sub);margin-left:auto}
+.tabs{max-width:1000px;margin:0 auto;padding:6px 16px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:0;background:transparent;color:var(--sub);font:inherit;font-size:14px;padding:8px 12px;border-radius:10px 10px 0 0;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button:hover{color:var(--ink);background:#eaf0f2}
+.tabs button.active{color:var(--brand);font-weight:700;border-bottom-color:var(--brand)}
+.view{display:none}
+.view.active{display:block}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:8px 0}
+.muted{color:var(--sub)}
+.small{font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.card+.card,.card+.core-grid,.core-grid+.hint-line,.table-wrap+.card,.rule-list+.card{margin-top:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tools{margin-top:10px}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:10px;cursor:pointer;transition:border-color .12s,background .12s}
+.btn:hover{border-color:#c3d3d8}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:#0b6379}
+.btn.ghost{background:transparent}
+.btn.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+select{font:inherit;font-size:13.5px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]{font:inherit;font-size:13.5px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:170px}
+input[type=text]:focus,select:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer;user-select:none}
+.hint-line{font-size:12px;color:var(--sub);margin:8px 2px 0}
+
+/* ① 前 20 号 */
+.rhyme{margin:6px 0 4px;padding:10px 14px;border-left:3px solid var(--brand);background:#f0f7f8;border-radius:0 10px 10px 0;font-size:19px;font-weight:800;line-height:1.9;letter-spacing:.5px}
+.core-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.core-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--sh);cursor:pointer;font:inherit;transition:transform .08s,border-color .12s}
+.core-card:hover{transform:translateY(-2px);border-color:#c3d3d8}
+.cc-z{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums;min-width:20px;text-align:center}
+.cc-sym{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:.5px;min-width:40px;text-align:center;min-height:30px}
+.cc-name{font-size:14px;font-weight:600;min-width:44px;text-align:center}
+.cc-py{font-size:11px;color:var(--sub);min-height:15px;min-width:36px;text-align:center}
+.cc-z.masked,.cc-sym.masked,.cc-name.masked,.cc-py.masked{background:#e8eef0;border-radius:6px;color:var(--sub)}
+
+/* ② 完整周期表 */
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;color:var(--sub);cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:3px;background:var(--b,#fff);border:1px solid var(--c,#ccc);display:inline-block}
+.chip.active{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.table-wrap{overflow-x:auto;margin-top:12px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.ptable{display:grid;grid-template-columns:26px repeat(18,minmax(0,1fr));gap:3px;min-width:780px;user-select:none}
+.gh,.ph{display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--sub);font-variant-numeric:tabular-nums;text-align:center}
+.ph-series{font-size:9px;line-height:1.2;flex-direction:column}
+.el{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:46px;padding:1px;border:1px solid var(--cbd,var(--line));border-radius:7px;background:var(--cbg,#fff);cursor:pointer;font:inherit;line-height:1.1;transition:opacity .12s,box-shadow .12s}
+.el:hover{box-shadow:0 0 0 2px var(--brand-soft)}
+.el .z{font-size:9px;color:var(--sub);font-variant-numeric:tabular-nums}
+.el .sym{font-size:13px;font-weight:800;letter-spacing:.2px;color:var(--cink,var(--ink))}
+.el .nm{font-size:10px;color:var(--cink,var(--sub))}
+.el.dim{opacity:.16;filter:saturate(.15)}
+.el.sel{outline:2px solid var(--brand);outline-offset:1px;box-shadow:0 0 0 4px var(--brand-soft)}
+.el.cat-alkali{--cbg:#fff1d9;--cbd:#f0cf9a;--cink:#a34d00}
+.el.cat-alkaline{--cbg:#ffe8e6;--cbd:#f3bcb7;--cink:#b42318}
+.el.cat-transition{--cbg:#e6ebff;--cbd:#bcc7f2;--cink:#3447a8}
+.el.cat-post{--cbg:#eef1f4;--cbd:#cfd6de;--cink:#475467}
+.el.cat-metalloid{--cbg:#e4f6ea;--cbd:#abdcc0;--cink:#1e7a46}
+.el.cat-nonmetal{--cbg:#e0f4f2;--cbd:#a7d9d4;--cink:#0f766e}
+.el.cat-halogen{--cbg:#f9e8ff;--cbd:#e7b5f4;--cink:#a21caf}
+.el.cat-noble{--cbg:#efe9ff;--cbd:#d1c4f7;--cink:#6d28d9}
+.el.cat-lanthanide{--cbg:#f1f6dc;--cbd:#d3dfa3;--cink:#5b6b1a}
+.el.cat-actinide{--cbg:#f9e9f2;--cbd:#e5b9d4;--cink:#8a3a6b}
+.detail{margin-top:12px}
+.detail-top{display:flex;align-items:center;gap:14px}
+.detail-sym{font-size:34px;font-weight:800;color:var(--brand);line-height:1}
+.detail-name{font-size:18px;font-weight:700}
+.detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:12px 0 0}
+.detail dl div{border-top:1px dashed var(--line);padding-top:6px}
+.detail dt{font-size:11px;color:var(--sub)}
+.detail dd{margin:2px 0 0;font-size:14px;font-weight:600}
+
+/* ③ 口诀规律 */
+.rule-list{display:grid;gap:10px;margin-top:12px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.recite{margin:4px 0 8px;padding:9px 12px;background:#f0f7f8;border-left:3px solid var(--brand);border-radius:0 8px 8px 0;font-size:15px;font-weight:700;line-height:1.85;transition:filter .15s}
+.rule.masked .recite{filter:blur(6px);cursor:pointer;user-select:none}
+.rule.masked .recite.revealed{filter:none}
+.rule-body{margin:0;font-size:14px;line-height:1.75}
+
+/* ④ 抽背默写 */
+.quiz-box{margin-top:12px;padding:18px;border:1px dashed #c7d7dc;border-radius:12px;background:#fbfdfd;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.quiz-q{font-size:18px;font-weight:700}
+.quiz-a{display:none;font-size:15px;color:var(--ok)}
+.quiz-box.show .quiz-a{display:block}
+.quiz-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.write-table{width:100%;border-collapse:collapse;margin-top:6px}
+.write-table th,.write-table td{border:1px solid var(--line);padding:5px 8px;text-align:center;font-size:13px}
+.write-table th{background:#f0f7f8;font-size:12px;color:var(--sub);font-weight:600}
+.write-table td{height:32px}
+.write-table.key td{font-weight:600}
+.answer-key{margin-top:12px}
+.print-only{display:none}
+
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:var(--brand)}
+
+@media print{
+  body{background:#fff}
+  .top,.tabs,.tools,.no-print,footer,.hint-line,.legend,.detail,.answer-key{display:none!important}
+  main{padding:0;max-width:none}
+  .view{display:none!important}
+  .view.active{display:block!important}
+  .card{box-shadow:none;border:0;padding:0;margin:0}
+  .print-only{display:block}
+  .write-table th,.write-table td{border-color:#888}
+  .write-table td{height:34px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">元素周期表 <span class="ver">背诵版</span></div>
+    <div class="top-note">前 20 号必背 · 完整周期表查阅 · 口诀规律 · 抽背默写</div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="页面视图">
+    <button class="active" data-v="core">① 前20必背</button>
+    <button data-v="table">② 完整周期表</button>
+    <button data-v="rules">③ 口诀规律</button>
+    <button data-v="quiz">④ 抽背默写</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ① 前 20 号 -->
+  <section class="view active" id="view-core">
+    <div class="card intro">
+      <h2>先背口诀，再用卡片自测</h2>
+      <p class="rhyme" id="rhyme"></p>
+      <p class="muted small">四句各 5 个，按原子序数 1→20 排。背的时候把「序号—符号—名称」连在一起念。</p>
+      <div class="row tools">
+        <button class="btn" data-mask="sym" aria-pressed="false">遮住符号</button>
+        <button class="btn" data-mask="name" aria-pressed="false">遮住名称</button>
+        <button class="btn" data-mask="z" aria-pressed="false">遮住序号</button>
+        <button class="btn ghost" id="coreReset">全部显示</button>
+      </div>
+    </div>
+    <div class="core-grid" id="coreGrid"></div>
+    <p class="hint-line">点一张卡片单独翻面；遮住后先自己说，再点开核对。读音在名称下面，遮住名称时一起遮。</p>
+  </section>
+
+  <!-- ② 完整周期表 -->
+  <section class="view" id="view-table">
+    <div class="card">
+      <h2>完整周期表（1–118）</h2>
+      <p class="muted small">横看周期，竖看族。初中只要求前 20 号；104–118 号是人工合成的超重元素，认识符号即可，不要求中文名。</p>
+      <div class="row tools">
+        <label class="chk"><input type="checkbox" id="onlyCore"> 只亮必背与常见</label>
+        <input type="text" id="search" placeholder="搜：铁 / Fe / 26" aria-label="搜索元素">
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="table-wrap">
+      <div class="ptable" id="ptable"></div>
+    </div>
+    <div class="card detail" id="detail"></div>
+  </section>
+
+  <!-- ③ 口诀规律 -->
+  <section class="view" id="view-rules">
+    <div class="card">
+      <h2>口诀与规律</h2>
+      <p class="muted small">先遮住口诀自己背，再逐条核对；青色底的是要原样背下来的。</p>
+      <div class="row tools">
+        <button class="btn" id="ruleMask" aria-pressed="false">遮住口诀</button>
+        <button class="btn ghost" id="ruleReset">全部显示</button>
+      </div>
+    </div>
+    <div class="rule-list" id="rules"></div>
+  </section>
+
+  <!-- ④ 抽背默写 -->
+  <section class="view" id="view-quiz">
+    <div class="card no-print">
+      <h2>抽背：说不出就点「看答案」</h2>
+      <div class="row tools">
+        <select id="qmode" aria-label="抽背方向">
+          <option value="z2sn">给序号 → 说符号和名称</option>
+          <option value="s2nz">给符号 → 说序号和名称</option>
+          <option value="n2sz">给名称 → 说符号和序号</option>
+        </select>
+        <select id="qpool" aria-label="抽背范围">
+          <option value="1">前 20 号</option>
+          <option value="2">必背 + 常见</option>
+          <option value="0">全部 118 个</option>
+        </select>
+        <button class="btn primary" id="qdraw">抽一题</button>
+      </div>
+      <div class="quiz-box" id="quizBox">点「抽一题」开始。</div>
+    </div>
+
+    <div class="card">
+      <h2 class="print-only">元素符号默写表（前 20 号）</h2>
+      <div class="row tools no-print">
+        <h2>默写表</h2>
+        <button class="btn" id="printQuiz">打印默写表</button>
+      </div>
+      <p class="muted small no-print">打印出来，按序号写符号和名称；写完再对下面的答案。答案不打印。</p>
+      <div id="writeTable"></div>
+    </div>
+
+    <div class="card answer-key no-print">
+      <h3>答案</h3>
+      <div id="answerKey"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>化学 · 元素周期表（背诵版）—— 不记作答，不进「今天做什么」</span>
+    <a href="../开始.html">← 回开始页</a>
+  </footer>
+</main>
+
+<script>
+/* =====================================================================
+   数据：118 号元素
+   字段：[原子序数, 符号, 中文名, 读音, 周期, 列(1–18；镧/锕系填 0), 类别, 级别]
+   级别：1 = 必背（前 20 号）／2 = 常见（初中常写错的元素符号）／0 = 了解
+   ===================================================================== */
+var ELEMENTS = [
+  [1,'H','氢','qīng',1,1,'nonmetal',1],
+  [2,'He','氦','hài',1,18,'noble',1],
+  [3,'Li','锂','lǐ',2,1,'alkali',1],
+  [4,'Be','铍','pí',2,2,'alkaline',1],
+  [5,'B','硼','péng',2,13,'metalloid',1],
+  [6,'C','碳','tàn',2,14,'nonmetal',1],
+  [7,'N','氮','dàn',2,15,'nonmetal',1],
+  [8,'O','氧','yǎng',2,16,'nonmetal',1],
+  [9,'F','氟','fú',2,17,'halogen',1],
+  [10,'Ne','氖','nǎi',2,18,'noble',1],
+  [11,'Na','钠','nà',3,1,'alkali',1],
+  [12,'Mg','镁','měi',3,2,'alkaline',1],
+  [13,'Al','铝','lǚ',3,13,'post',1],
+  [14,'Si','硅','guī',3,14,'metalloid',1],
+  [15,'P','磷','lín',3,15,'nonmetal',1],
+  [16,'S','硫','liú',3,16,'nonmetal',1],
+  [17,'Cl','氯','lǜ',3,17,'halogen',1],
+  [18,'Ar','氩','yà',3,18,'noble',1],
+  [19,'K','钾','jiǎ',4,1,'alkali',1],
+  [20,'Ca','钙','gài',4,2,'alkaline',1],
+  [21,'Sc','钪','kàng',4,3,'transition',0],
+  [22,'Ti','钛','tài',4,4,'transition',0],
+  [23,'V','钒','fán',4,5,'transition',0],
+  [24,'Cr','铬','gè',4,6,'transition',0],
+  [25,'Mn','锰','měng',4,7,'transition',2],
+  [26,'Fe','铁','tiě',4,8,'transition',2],
+  [27,'Co','钴','gǔ',4,9,'transition',0],
+  [28,'Ni','镍','niè',4,10,'transition',0],
+  [29,'Cu','铜','tóng',4,11,'transition',2],
+  [30,'Zn','锌','xīn',4,12,'transition',2],
+  [31,'Ga','镓','jiā',4,13,'post',0],
+  [32,'Ge','锗','zhě',4,14,'metalloid',0],
+  [33,'As','砷','shēn',4,15,'metalloid',0],
+  [34,'Se','硒','xī',4,16,'nonmetal',0],
+  [35,'Br','溴','xiù',4,17,'halogen',0],
+  [36,'Kr','氪','kè',4,18,'noble',0],
+  [37,'Rb','铷','rú',5,1,'alkali',0],
+  [38,'Sr','锶','sī',5,2,'alkaline',0],
+  [39,'Y','钇','yǐ',5,3,'transition',0],
+  [40,'Zr','锆','gào',5,4,'transition',0],
+  [41,'Nb','铌','ní',5,5,'transition',0],
+  [42,'Mo','钼','mù',5,6,'transition',0],
+  [43,'Tc','锝','dé',5,7,'transition',0],
+  [44,'Ru','钌','liǎo',5,8,'transition',0],
+  [45,'Rh','铑','lǎo',5,9,'transition',0],
+  [46,'Pd','钯','bǎ',5,10,'transition',0],
+  [47,'Ag','银','yín',5,11,'transition',2],
+  [48,'Cd','镉','gé',5,12,'transition',0],
+  [49,'In','铟','yīn',5,13,'post',0],
+  [50,'Sn','锡','xī',5,14,'post',0],
+  [51,'Sb','锑','tī',5,15,'metalloid',0],
+  [52,'Te','碲','dì',5,16,'metalloid',0],
+  [53,'I','碘','diǎn',5,17,'halogen',2],
+  [54,'Xe','氙','xiān',5,18,'noble',0],
+  [55,'Cs','铯','sè',6,1,'alkali',0],
+  [56,'Ba','钡','bèi',6,2,'alkaline',2],
+  [57,'La','镧','lán',6,0,'lanthanide',0],
+  [58,'Ce','铈','shì',6,0,'lanthanide',0],
+  [59,'Pr','镨','pǔ',6,0,'lanthanide',0],
+  [60,'Nd','钕','nǚ',6,0,'lanthanide',0],
+  [61,'Pm','钷','pǒ',6,0,'lanthanide',0],
+  [62,'Sm','钐','shān',6,0,'lanthanide',0],
+  [63,'Eu','铕','yǒu',6,0,'lanthanide',0],
+  [64,'Gd','钆','gá',6,0,'lanthanide',0],
+  [65,'Tb','铽','tè',6,0,'lanthanide',0],
+  [66,'Dy','镝','dí',6,0,'lanthanide',0],
+  [67,'Ho','钬','huǒ',6,0,'lanthanide',0],
+  [68,'Er','铒','ěr',6,0,'lanthanide',0],
+  [69,'Tm','铥','diū',6,0,'lanthanide',0],
+  [70,'Yb','镱','yì',6,0,'lanthanide',0],
+  [71,'Lu','镥','lǔ',6,0,'lanthanide',0],
+  [72,'Hf','铪','hā',6,4,'transition',0],
+  [73,'Ta','钽','tǎn',6,5,'transition',0],
+  [74,'W','钨','wū',6,6,'transition',0],
+  [75,'Re','铼','lái',6,7,'transition',0],
+  [76,'Os','锇','é',6,8,'transition',0],
+  [77,'Ir','铱','yī',6,9,'transition',0],
+  [78,'Pt','铂','bó',6,10,'transition',0],
+  [79,'Au','金','jīn',6,11,'transition',0],
+  [80,'Hg','汞','gǒng',6,12,'transition',2],
+  [81,'Tl','铊','tā',6,13,'post',0],
+  [82,'Pb','铅','qiān',6,14,'post',0],
+  [83,'Bi','铋','bì',6,15,'post',0],
+  [84,'Po','钋','pō',6,16,'metalloid',0],
+  [85,'At','砹','ài',6,17,'halogen',0],
+  [86,'Rn','氡','dōng',6,18,'noble',0],
+  [87,'Fr','钫','fāng',7,1,'alkali',0],
+  [88,'Ra','镭','léi',7,2,'alkaline',0],
+  [89,'Ac','锕','ā',7,0,'actinide',0],
+  [90,'Th','钍','tǔ',7,0,'actinide',0],
+  [91,'Pa','镤','pú',7,0,'actinide',0],
+  [92,'U','铀','yóu',7,0,'actinide',0],
+  [93,'Np','镎','ná',7,0,'actinide',0],
+  [94,'Pu','钚','bù',7,0,'actinide',0],
+  [95,'Am','镅','méi',7,0,'actinide',0],
+  [96,'Cm','锔','jú',7,0,'actinide',0],
+  [97,'Bk','锫','péi',7,0,'actinide',0],
+  [98,'Cf','锎','kāi',7,0,'actinide',0],
+  [99,'Es','锿','āi',7,0,'actinide',0],
+  [100,'Fm','镄','fèi',7,0,'actinide',0],
+  [101,'Md','钔','mén',7,0,'actinide',0],
+  [102,'No','锘','nuò',7,0,'actinide',0],
+  [103,'Lr','铹','láo',7,0,'actinide',0],
+  [104,'Rf','𬬻','lú',7,4,'transition',0],
+  [105,'Db','𬭊','dù',7,5,'transition',0],
+  [106,'Sg','𬭳','xǐ',7,6,'transition',0],
+  [107,'Bh','𬭛','bō',7,7,'transition',0],
+  [108,'Hs','𬭶','hēi',7,8,'transition',0],
+  [109,'Mt','鿏','mài',7,9,'transition',0],
+  [110,'Ds','𫟼','dá',7,10,'transition',0],
+  [111,'Rg','𬬭','lún',7,11,'transition',0],
+  [112,'Cn','鿔','gē',7,12,'transition',0],
+  [113,'Nh','鿭','nǐ',7,13,'post',0],
+  [114,'Fl','𫓧','fū',7,14,'post',0],
+  [115,'Mc','镆','mò',7,15,'post',0],
+  [116,'Lv','𫟷','lì',7,16,'post',0],
+  [117,'Ts','鿬','tián',7,17,'halogen',0],
+  [118,'Og','鿫','ào',7,18,'noble',0]
+];
+
+var CATS = {
+  alkali:     {n:'碱金属',   c:'#a34d00', b:'#fff1d9'},
+  alkaline:   {n:'碱土金属', c:'#b42318', b:'#ffe8e6'},
+  transition: {n:'过渡金属', c:'#3447a8', b:'#e6ebff'},
+  post:       {n:'其他金属', c:'#475467', b:'#eef1f4'},
+  metalloid:  {n:'类金属',   c:'#1e7a46', b:'#e4f6ea'},
+  nonmetal:   {n:'非金属',   c:'#0f766e', b:'#e0f4f2'},
+  halogen:    {n:'卤素',     c:'#a21caf', b:'#f9e8ff'},
+  noble:      {n:'稀有气体', c:'#6d28d9', b:'#efe9ff'},
+  lanthanide: {n:'镧系',     c:'#5b6b1a', b:'#f1f6dc'},
+  actinide:   {n:'锕系',     c:'#8a3a6b', b:'#f9e9f2'}
+};
+
+var LEVELS = {1:'必背（前 20 号）', 2:'常见（课本要求会写）', 0:'了解'};
+var GROUP_LABEL = {1:'ⅠA',2:'ⅡA',3:'ⅢB',4:'ⅣB',5:'ⅤB',6:'ⅥB',7:'ⅦB',8:'Ⅷ',9:'Ⅷ',10:'Ⅷ',11:'ⅠB',12:'ⅡB',13:'ⅢA',14:'ⅣA',15:'ⅤA',16:'ⅥA',17:'ⅦA',18:'0'};
+
+/* =====================================================================
+   纯函数（node vm 自检直接调；不碰 document）
+   ===================================================================== */
+var LIST = ELEMENTS.map(function (a) {
+  return {z:a[0], sym:a[1], name:a[2], py:a[3], p:a[4], g:a[5], cat:a[6], lv:a[7]};
+});
+var BYZ = {};
+LIST.forEach(function (e) { BYZ[e.z] = e; });
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+function groupLabel(g) {
+  if (!GROUP_LABEL[g]) return '';
+  return g === 18 ? '0 族' : GROUP_LABEL[g] + '族';
+}
+
+function position(e) {
+  if (e.cat === 'lanthanide') return '第 6 周期 · 镧系第 ' + (e.z - 56) + ' 位';
+  if (e.cat === 'actinide') return '第 7 周期 · 锕系第 ' + (e.z - 88) + ' 位';
+  return '第 ' + e.p + ' 周期 · 第 ' + e.g + ' 列（' + groupLabel(e.g) + '）';
+}
+
+function cellHTML(e, row, col) {
+  return '<button class="el cat-' + e.cat + ' lv-' + e.lv + '" data-z="' + e.z + '"' +
+    ' title="' + esc(e.z + ' ' + e.sym + ' ' + e.name) + '"' +
+    ' style="grid-column:' + col + ';grid-row:' + row + '">' +
+    '<span class="z">' + e.z + '</span>' +
+    '<span class="sym">' + esc(e.sym) + '</span>' +
+    '<span class="nm">' + esc(e.name) + '</span>' +
+    '</button>';
+}
+
+function tableHTML() {
+  var h = '<div class="gh" style="grid-column:1;grid-row:1"></div>';
+  var g;
+  for (g = 1; g <= 18; g += 1) {
+    h += '<div class="gh" style="grid-column:' + (g + 1) + ';grid-row:1">' + g + '</div>';
+  }
+  var p;
+  for (p = 1; p <= 7; p += 1) {
+    h += '<div class="ph" style="grid-column:1;grid-row:' + (p + 1) + '">' + p + '</div>';
+    LIST.forEach(function (e) {
+      if (e.p === p && e.g > 0) h += cellHTML(e, p + 1, e.g + 1);
+    });
+  }
+  h += '<div class="ph ph-series" style="grid-column:4;grid-row:7">57–71<br>镧系</div>';
+  h += '<div class="ph ph-series" style="grid-column:4;grid-row:8">89–103<br>锕系</div>';
+  h += '<div class="ph" style="grid-column:1;grid-row:9">镧系</div>';
+  h += '<div class="ph" style="grid-column:1;grid-row:10">锕系</div>';
+  LIST.forEach(function (e) {
+    if (e.cat === 'lanthanide') h += cellHTML(e, 9, 4 + (e.z - 57));
+  });
+  LIST.forEach(function (e) {
+    if (e.cat === 'actinide') h += cellHTML(e, 10, 4 + (e.z - 89));
+  });
+  return h;
+}
+
+function rhymeHTML() {
+  var groups = [[1, 5], [6, 10], [11, 15], [16, 20]];
+  return groups.map(function (g) {
+    var line = '';
+    for (var z = g[0]; z <= g[1]; z += 1) line += BYZ[z].name;
+    return line;
+  }).join('，<br>') + '。';
+}
+
+function coreCardHTML(e, state) {
+  var hideS = state.mask.sym && !state.revealed[e.z];
+  var hideN = state.mask.name && !state.revealed[e.z];
+  var hideZ = state.mask.z && !state.revealed[e.z];
+  return '<button class="core-card" data-z="' + e.z + '" title="' + esc(e.z + ' ' + e.sym + ' ' + e.name) + '">' +
+    '<span class="cc-z' + (hideZ ? ' masked' : '') + '">' + (hideZ ? '?' : e.z) + '</span>' +
+    '<span class="cc-sym' + (hideS ? ' masked' : '') + '">' + (hideS ? '?' : esc(e.sym)) + '</span>' +
+    '<span class="cc-name' + (hideN ? ' masked' : '') + '">' + (hideN ? '?' : esc(e.name)) + '</span>' +
+    '<span class="cc-py' + (hideN ? ' masked' : '') + '">' + (hideN ? '' : esc(e.py)) + '</span>' +
+    '</button>';
+}
+
+function coreHTML(state) {
+  var h = '';
+  for (var z = 1; z <= 20; z += 1) h += coreCardHTML(BYZ[z], state);
+  return h;
+}
+
+function legendHTML() {
+  var h = '<button class="chip active" data-cat="">全部</button>';
+  Object.keys(CATS).forEach(function (k) {
+    var c = CATS[k];
+    h += '<button class="chip" data-cat="' + k + '" style="--c:' + c.c + ';--b:' + c.b + '">' +
+      '<i></i>' + c.n + '</button>';
+  });
+  return h;
+}
+
+function matches(e, q) {
+  if (!q) return true;
+  var s = q.toLowerCase();
+  if (String(e.z) === q) return true;
+  if (e.name.indexOf(q) >= 0) return true;
+  if (e.sym.toLowerCase() === s) return true;
+  if (e.py && e.py.indexOf(q) >= 0) return true;
+  return false;
+}
+
+function visibleZ(opts) {
+  opts = opts || {};
+  var out = [];
+  LIST.forEach(function (e) {
+    if (opts.onlyCore && e.lv === 0) return;
+    if (opts.cat && e.cat !== opts.cat) return;
+    if (opts.q && !matches(e, String(opts.q).trim())) return;
+    out.push(e.z);
+  });
+  return out;
+}
+
+function detailOf(z) {
+  var e = BYZ[z];
+  if (!e) return null;
+  return {
+    z: e.z, sym: e.sym, name: e.name, py: e.py,
+    cat: e.cat, catName: CATS[e.cat] ? CATS[e.cat].n : '',
+    pos: position(e), lv: e.lv, lvName: LEVELS[e.lv] || ''
+  };
+}
+
+function poolZ(pool) {
+  return LIST.filter(function (e) {
+    if (pool === '1') return e.z <= 20;
+    if (pool === '2') return e.lv > 0;
+    return true;
+  }).map(function (e) { return e.z; });
+}
+
+function quizItem(mode, pool, rand) {
+  rand = rand || Math.random;
+  var zs = poolZ(pool);
+  var z = zs[Math.floor(rand() * zs.length)];
+  var e = BYZ[z];
+  if (mode === 's2nz') return {z: z, q: '「' + e.sym + '」是几号元素？叫什么？', a: e.z + ' 号，' + e.name};
+  if (mode === 'n2sz') return {z: z, q: '「' + e.name + '」的元素符号和原子序数？', a: e.sym + '，' + e.z + ' 号'};
+  return {z: z, q: '第 ' + e.z + ' 号元素是什么？', a: e.sym + '（' + e.name + '）'};
+}
+
+var RULES = [
+  {t:'前 20 号口诀',
+   r:'氢氦锂铍硼，碳氮氧氟氖；<br>钠镁铝硅磷，硫氯氩钾钙。',
+   b:'四句各 5 个，按原子序数 1→20 排。先把顺序背顺，再把「序号—符号—名称」对上；符号见 ① 的卡片。'},
+  {t:'元素符号怎么写',
+   r:'第一个字母大写，第二个字母小写。',
+   b:'只有一个字母时大写（H、O、C）；两个字母时第二个必须小写（Na、Mg、Cl）。大小写一变就是另一种物质：<b>CO</b> 是一氧化碳，<b>Co</b> 是钴。初中常写错的几个：<b>Fe</b> 铁、<b>Cu</b> 铜、<b>Zn</b> 锌、<b>Ag</b> 银、<b>Ba</b> 钡、<b>I</b> 碘、<b>Hg</b> 汞、<b>Mn</b> 锰。'},
+  {t:'常见化合价口诀',
+   r:'一价钾钠氯氢银，二价氧钙钡镁锌；<br>三铝四硅五价磷，二三铁、二四碳；<br>二四六硫都齐全，铜汞二价最常见。',
+   b:'单质里元素化合价为 0；化合物里各元素化合价的代数和为 0。原子团：OH⁻、NO₃⁻ 为 −1，SO₄²⁻、CO₃²⁻ 为 −2，PO₄³⁻ 为 −3，NH₄⁺ 为 +1。'},
+  {t:'金属活动性顺序',
+   r:'钾钙钠镁铝，锌铁锡铅（氢），铜汞银铂金。',
+   b:'排在（氢）前面的金属能置换出酸里的氢；排在前面的金属能把后面的金属从它的盐溶液里置换出来。'},
+  {t:'地壳里元素含量',
+   r:'氧 &gt; 硅 &gt; 铝 &gt; 铁 &gt; 钙 &gt; 钠 &gt; 钾 &gt; 镁。',
+   b:'前四位记「氧硅铝铁」。地壳中含量最多的元素是氧；含量最多的金属元素是铝。'},
+  {t:'周期表怎么读',
+   r:'横行是周期，纵列是族；<br>原子序数 = 质子数 = 核外电子数。',
+   b:'7 个横行（周期）对应 7 个电子层；18 个纵列分成 16 个族。同一主族元素最外层电子数相同，化学性质相似。原子序数 = 核电荷数 = 质子数 = 核外电子数（原子不带电时）。'},
+  {t:'原子和离子',
+   r:'金属失电子带正电，非金属得电子带负电。',
+   b:'Na 失 1 个电子 → Na⁺；Mg 失 2 个 → Mg²⁺；Al 失 3 个 → Al³⁺；Cl 得 1 个 → Cl⁻；O 得 2 个 → O²⁻。离子符号先写元素符号，再在右上角标电荷：数字在前、正负在后，1 省略不写。'},
+  {t:'用化合价写化学式',
+   r:'正价在左，负价在右；<br>交叉约简，代数和为零。',
+   b:'例：Al 为 +3、O 为 −2 → Al₂O₃；Ca 为 +2、Cl 为 −1 → CaCl₂；Na 为 +1、OH 为 −1 → NaOH。原子团多于 1 个要加括号，如 Ca(OH)₂、Al₂(SO₄)₃。'}
+];
+
+var PT = {
+  ELEMENTS: LIST,
+  CATS: CATS,
+  LEVELS: LEVELS,
+  RULES: RULES,
+  VIEWS: ['core', 'table', 'rules', 'quiz'],
+  tableHTML: tableHTML,
+  coreHTML: coreHTML,
+  legendHTML: legendHTML,
+  rhymeHTML: rhymeHTML,
+  visibleZ: visibleZ,
+  detailOf: detailOf,
+  quizItem: quizItem
+};
+
+/* =====================================================================
+   渲染与交互（只在浏览器里跑；check-periodic.mjs 用 DOM 桩也能跑）
+   ===================================================================== */
+function $(id) { return document.getElementById(id); }
+
+function closest(node, sel) {
+  while (node && node.nodeType === 1) {
+    if (node.matches && node.matches(sel)) return node;
+    node = node.parentNode;
+  }
+  return null;
+}
+
+var coreState = {mask: {sym: false, name: false, z: false}, revealed: {}};
+var catFilter = '';
+var onlyCoreFilter = false;
+var drawnCount = 0;
+var lastQuizZ = 0;
+
+function renderCore() {
+  $('coreGrid').innerHTML = coreHTML(coreState);
+}
+
+function eachCell(fn) {
+  Array.prototype.forEach.call($('ptable').querySelectorAll('.el[data-z]'), fn);
+}
+
+function renderDetail(z) {
+  var d = detailOf(z);
+  if (!d) return;
+  $('detail').innerHTML =
+    '<div class="detail-top"><span class="detail-sym">' + esc(d.sym) + '</span>' +
+    '<div><div class="detail-name">' + esc(d.name) + (d.py ? ' <span class="muted small">' + esc(d.py) + '</span>' : '') + '</div>' +
+    '<div class="muted small">' + esc(d.pos) + '</div></div></div>' +
+    '<dl>' +
+    '<div><dt>原子序数</dt><dd>' + d.z + '</dd></div>' +
+    '<div><dt>元素符号</dt><dd>' + esc(d.sym) + '</dd></div>' +
+    '<div><dt>类别</dt><dd>' + esc(d.catName) + '</dd></div>' +
+    '<div><dt>背诵要求</dt><dd>' + esc(d.lvName) + '</dd></div>' +
+    '</dl>';
+  eachCell(function (el) {
+    el.classList.toggle('sel', Number(el.getAttribute('data-z')) === z);
+  });
+}
+
+function applyFilter() {
+  var vis = {};
+  var search = $('search');
+  visibleZ({onlyCore: onlyCoreFilter, cat: catFilter, q: search ? search.value : ''}).forEach(function (z) {
+    vis[z] = 1;
+  });
+  eachCell(function (el) {
+    var z = Number(el.getAttribute('data-z'));
+    el.classList.toggle('dim', !vis[z]);
+  });
+}
+
+function drawQuiz() {
+  var mode = $('qmode').value || 'z2sn';
+  var pool = $('qpool').value || '1';
+  var it = quizItem(mode, pool);
+  var tries = 1;
+  while (it.z === lastQuizZ && tries < 8 && poolZ(pool).length > 1) {
+    it = quizItem(mode, pool);
+    tries += 1;
+  }
+  lastQuizZ = it.z;
+  drawnCount += 1;
+  var box = $('quizBox');
+  box.className = 'quiz-box';
+  box.innerHTML =
+    '<div class="quiz-q">' + esc(it.q) + '</div>' +
+    '<div class="quiz-a">' + esc(it.a) + '</div>' +
+    '<div class="quiz-actions">' +
+    '<button class="btn primary" data-act="show">看答案</button>' +
+    '<span class="muted small">本次第 ' + drawnCount + ' 题</span>' +
+    '</div>';
+}
+
+function rows20(cells) {
+  var h = '';
+  for (var z = 1; z <= 20; z += 1) h += '<tr>' + cells(BYZ[z]) + '</tr>';
+  return h;
+}
+
+function writeTableHTML() {
+  return '<table class="write-table"><thead><tr><th>序号</th><th>元素符号</th><th>元素名称</th></tr></thead><tbody>' +
+    rows20(function (e) { return '<td>' + e.z + '</td><td></td><td></td>'; }) +
+    '</tbody></table>';
+}
+
+function answerKeyHTML() {
+  return '<table class="write-table key"><thead><tr><th>序号</th><th>符号</th><th>名称</th><th>读音</th></tr></thead><tbody>' +
+    rows20(function (e) {
+      return '<td>' + e.z + '</td><td>' + esc(e.sym) + '</td><td>' + esc(e.name) + '</td><td>' + esc(e.py) + '</td>';
+    }) +
+    '</tbody></table>';
+}
+
+function rulesHTML() {
+  return RULES.map(function (r, i) {
+    return '<div class="rule"><h3>' + (i + 1) + '. ' + esc(r.t) + '</h3>' +
+      '<p class="recite">' + r.r + '</p>' +
+      '<p class="rule-body">' + r.b + '</p></div>';
+  }).join('');
+}
+
+function showView(v) {
+  Array.prototype.forEach.call(document.querySelectorAll('.view'), function (s) {
+    s.classList.remove('active');
+  });
+  $('view-' + v).classList.add('active');
+  Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function (b) {
+    b.classList.toggle('active', b.getAttribute('data-v') === v);
+  });
+}
+
+function hashView() {
+  var m = (location.hash || '').match(/(?:^#|&)view=([a-z]+)/);
+  return m && PT.VIEWS.indexOf(m[1]) >= 0 ? m[1] : 'core';
+}
+
+function init() {
+  $('rhyme').innerHTML = rhymeHTML();
+  $('legend').innerHTML = legendHTML();
+  $('ptable').innerHTML = tableHTML();
+  $('detail').innerHTML = '<p class="muted">点表格里的任一元素，看它的名称、符号、序号、位置和背诵要求。</p>';
+  $('rules').innerHTML = rulesHTML();
+  $('writeTable').innerHTML = writeTableHTML();
+  $('answerKey').innerHTML = answerKeyHTML();
+  renderCore();
+
+  Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () { showView(b.getAttribute('data-v')); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mask]'), function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-mask');
+      coreState.mask[k] = !coreState.mask[k];
+      coreState.revealed = {};             // 新遮罩生效时，全部卡片盖回去
+      b.setAttribute('aria-pressed', coreState.mask[k] ? 'true' : 'false');
+      b.classList.toggle('on', coreState.mask[k]);
+      renderCore();
+    });
+  });
+
+  $('coreReset').addEventListener('click', function () {
+    coreState.mask = {sym: false, name: false, z: false};
+    coreState.revealed = {};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mask]'), function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.classList.remove('on');
+    });
+    renderCore();
+  });
+
+  $('coreGrid').addEventListener('click', function (ev) {
+    var card = closest(ev.target, '.core-card');
+    if (!card) return;
+    if (!coreState.mask.sym && !coreState.mask.name && !coreState.mask.z) return;
+    var z = Number(card.getAttribute('data-z'));
+    coreState.revealed[z] = !coreState.revealed[z];
+    renderCore();
+  });
+
+  $('onlyCore').addEventListener('change', function () {
+    onlyCoreFilter = this.checked;
+    applyFilter();
+  });
+
+  $('search').addEventListener('input', applyFilter);
+  $('search').addEventListener('change', applyFilter);
+
+  $('legend').addEventListener('click', function (ev) {
+    var chip = closest(ev.target, '.chip');
+    if (!chip) return;
+    catFilter = chip.getAttribute('data-cat') || '';
+    Array.prototype.forEach.call($('legend').querySelectorAll('.chip'), function (c) {
+      c.classList.toggle('active', (c.getAttribute('data-cat') || '') === catFilter);
+    });
+    applyFilter();
+  });
+
+  $('ptable').addEventListener('click', function (ev) {
+    var cell = closest(ev.target, '.el[data-z]');
+    if (!cell) return;
+    renderDetail(Number(cell.getAttribute('data-z')));
+  });
+
+  $('qdraw').addEventListener('click', drawQuiz);
+  $('quizBox').addEventListener('click', function (ev) {
+    if (closest(ev.target, '[data-act="show"]')) $('quizBox').classList.add('show');
+  });
+
+  $('ruleMask').addEventListener('click', function () {
+    var on = !$('rules').classList.contains('masked');
+    $('rules').classList.toggle('masked', on);
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    this.classList.toggle('on', on);
+  });
+  $('ruleReset').addEventListener('click', function () {
+    $('rules').classList.remove('masked');
+    Array.prototype.forEach.call($('rules').querySelectorAll('.rule'), function (r) {
+      r.classList.remove('revealed');
+    });
+    $('ruleMask').setAttribute('aria-pressed', 'false');
+    $('ruleMask').classList.remove('on');
+  });
+  $('rules').addEventListener('click', function (ev) {
+    var rule = closest(ev.target, '.rule');
+    if (rule && $('rules').classList.contains('masked')) rule.classList.toggle('revealed');
+  });
+
+  ['printQuiz'].forEach(function (id) {
+    var btn = $(id);
+    if (btn) btn.addEventListener('click', function () { window.print(); });
+  });
+
+  showView(hashView());
+}
+
+if (typeof document !== 'undefined' && document.getElementById('ptable')) init();
+</script>
+</body>
+</html>
