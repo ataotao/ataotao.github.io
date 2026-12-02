@@ -29,6 +29,7 @@ jobs:
       - name: 校验（任一红即不发布，禁止加 continue-on-error）
         run: |
           node 物理/题库工具/check-training.mjs
+          node 物理/题库工具/check-nav.mjs
           node 数学/题库工具/check-training.mjs
           node 化学/题库工具/check-flash.mjs
           node 化学/题库工具/check-focus.mjs
