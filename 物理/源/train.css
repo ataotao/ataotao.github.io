@@ -146,6 +146,31 @@ table.tb td.n,table.tb th.n{text-align:right;font-variant-numeric:tabular-nums}
 .footer{margin-top:36px;text-align:center;font-size:12px;color:#9aa3b5}
 .empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
 kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fff}
+/* 导航快速练习（2026-11-27 电路小测）：小测错题型模块，参照数学闪练卡「小测错题」 */
+.gsec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.gsec b{font-size:16px}
+.gsec span{font-size:12px;color:var(--muted)}
+.gsec .btn{margin-left:auto}
+.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0 4px}
+.scoregrid .s{background:#fbfcff;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.scoregrid .s b{display:block;font-size:22px;line-height:1.2}
+.scoregrid .s span{font-size:12px;color:var(--muted)}
+.scorebar{height:10px;background:#eef1f8;border-radius:8px;overflow:hidden;margin:10px 0 4px}
+.scorebar>i{display:block;height:100%;background:var(--brand);border-radius:8px}
+.ansline{font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ansline:last-child{border-bottom:0}
+.ansline b{display:inline-block;min-width:52px}
+.ansline .mine{color:var(--bad);font-weight:600}
+.ansline .right{color:var(--ok);font-weight:600}
+.learnbox{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;padding:10px 12px;margin-top:10px;font-size:14px}
+.learnbox b{display:block;margin-top:6px}
+.learnbox ol,.learnbox ul{margin:4px 0;padding-left:20px}
+.learnbox li{margin:3px 0}
+.records{font-size:13px}
+.records .r{padding:7px 0;border-bottom:1px dashed var(--line)}
+.records .r:last-child{border-bottom:0}
+details.quizdetail{margin-top:10px;font-size:13px}
+details.quizdetail summary{cursor:pointer;color:var(--brand);font-weight:600}
 @media (max-width:520px){
   .top-note{display:none}
   .qbody{font-size:16px}

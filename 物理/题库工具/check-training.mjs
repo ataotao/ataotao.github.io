@@ -65,9 +65,10 @@ function runCore() {
     process.exit(1);
   }
 
-  /* 模块注册表：顺序 = model/amount/calc/draw/read，类数 20/12/15/4/5（2026-11-29 第13周补题后的现状：
-     model 新增 fault 电路故障 / levertype 省力费力杠杆 / concept 热学概念辨析） */
-  const want = [['model', 20], ['amount', 12], ['calc', 15], ['draw', 4], ['read', 5]];
+  /* 模块注册表：顺序 = model/amount/calc/draw/read，类数 23/12/15/4/7（2026-12-02 11.27 小测补题后：
+     model 新增 rubbing 摩擦起电正负 / resistprop 电阻本身性质 / estimate 数量级估测；
+     read 新增 resistancebox 电阻箱读数 / iugraph I-U 图像读点） */
+  const want = [['model', 23], ['amount', 12], ['calc', 15], ['draw', 4], ['read', 7]];
   const got = PT.modules.map((m) => [m.id, (m.kinds || []).length]);
   const bad = want.filter((w, i) => !got[i] || got[i][0] !== w[0] || got[i][1] !== w[1]);
   if (got.length !== want.length || bad.length) {

@@ -240,6 +240,7 @@
     { key: 'gs_v1_数学', subject: 'formula' },
     { key: 'physScaffold.v2', subject: 'physics' },
     { key: 'physTrain_v1', subject: 'phystrain' },
+    { key: 'physNavQuizLog_v1', subject: 'phystrain' },
     { key: 'chemScaffold.v1', subject: 'chem' },
     { key: 'chemflash_v1', subject: 'chemflash' },
     { key: 'chemfocus_v1', subject: 'chemfocus' },
@@ -817,10 +818,16 @@
 
     // 记录摘要
     var summary = document.getElementById('record-summary');
-    var total = 0, keys = 0;
+    /* 按学科去重：一个学科有多份记录（物理 = 训练 + 导航快速练习；化学三份；数学五份），
+       只算一科，否则「有记录」的数目会虚高。subject 只到「一份记录」，要再经 GROUP_OF 收到学科 */
+    var total = 0, seen = {}, keys = 0;
     RECORD_KEYS.forEach(function (item) {
-      if (readJSON(item.key)) { keys += 1; }
+      if (readJSON(item.key)) {
+        var subject = item.subject || item.key;
+        seen[GROUP_OF[subject] || subject] = 1;
+      }
     });
+    keys = Object.keys(seen).length;
     Object.keys(stats).forEach(function (k) { total += stats[k].attempts || 0; });
     summary.textContent = keys ? keys + ' 科有记录 · 累计 ' + total + ' 次作答' : '还没读到记录';
   }

@@ -27,6 +27,35 @@
   function dayKey(ts) { var t = new Date(ts); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); }
   function today() { return dayKey(Date.now()); }
 
+  /* ---------- 导航快速练习 · 正式做题记录 ----------
+     与闪练卡 DB.recs 分开存：这里预留完整的「小测复盘」字段（卷面出处/分组/答题卡原始作答/
+     是否看过详解/题型指纹），以后加复盘列表、错题回流、导出都只扩这个数组，不改判分口径。
+     每条结构：{ v, ts, quiz, kind, title, group, ref, mine, right, mode, got, total, ok, sec, hint, learnShown, sig }
+  */
+  var NAV_LOG_KEY = 'physNavQuizLog_v1';
+  function navLogs() {
+    try {
+      var a = JSON.parse(localStorage.getItem(NAV_LOG_KEY) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function navLogAdd(entry) {
+    var list = navLogs();
+    entry.v = 1; entry.ts = Date.now();
+    list.push(entry);
+    if (list.length > 500) list = list.slice(list.length - 500);
+    try { localStorage.setItem(NAV_LOG_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function navExportLogs() {
+    var data = JSON.stringify({ quiz: PT.navQuiz.id, exportedAt: new Date().toISOString(), records: navLogs() }, null, 2);
+    var blob = new Blob([data], { type: 'application/json;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '物理-导航快速练习记录-' + today() + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 0);
+  }
+
   /* ---------- 小工具 ---------- */
   function h(tag, attrs) {
     var e = document.createElement(tag);
@@ -65,13 +94,13 @@
   var S = {
     view: 'today', sess: null, q: null, res: null, answered: false,
     choice: {}, draw: {}, hint: false, t0: 0, mode: 'new', draft: null, lastVals: null,
-    scratch: false, fix: null, example: false
+    scratch: false, fix: null, example: false, learnShown: false
   };
 
   /* ---------- 路由 ---------- */
   var VIEWS = {
     today: renderToday, model: renderModule, amount: renderModule, calc: renderModule,
-    draw: renderModule, read: renderModule, wrong: renderWrong, report: renderReport,
+    draw: renderModule, read: renderModule, nav: renderNavModule, wrong: renderWrong, report: renderReport,
     practice: renderPractice, summary: renderSummary
   };
   function go(view) { S.view = view; render(); try { window.scrollTo(0, 0); } catch (e) { } }
@@ -190,6 +219,126 @@
   function statCard(label, val) { return h('div', { class: 'stat' }, h('span', null, label), h('b', null, String(val))); }
 
   /* ---------- 模块首页 ---------- */
+  /* ---------- 导航快速练习（2026-11-27 电路小测）---------- */
+  function navQueueStart(kinds, label) {
+    var rnd = beginRound('nav');
+    var queue = kinds.map(function (k) {
+      var q = PT.gen('nav', k.id, (Math.random() * 1e9) | 0);
+      recordQuestion(rnd.rec, q, k.id);
+      return q;
+    });
+    S.mode = 'new'; S.example = false; S.back = null; S.learnShown = false;
+    S.sess = { mod: 'nav', kind: null, groupLabel: label, total: queue.length, done: 0, right: 0,
+      t0: Date.now(), queue: queue, round: rnd.rec };
+    S.view = 'practice'; nextQuestion();
+  }
+  function navScoreCard() {
+    var z = PT.navQuiz, sc = z.score;
+    var grid = h('div', { class: 'scoregrid' });
+    grid.appendChild(h('div', { class: 's' },
+      h('b', { style: 'color:' + (sc.got / sc.total >= .6 ? 'var(--ok)' : 'var(--bad)') }, sc.got + ' / ' + sc.total),
+      h('span', null, '本次得分 · ' + pct(sc.got, sc.total) + '%')));
+    sc.parts.forEach(function (p) {
+      grid.appendChild(h('div', { class: 's' }, h('b', null, p.got + ' / ' + p.total), h('span', null, p.name)));
+    });
+    var tb = h('table', { class: 'tb' },
+      h('tr', null, h('th', null, '题号'), h('th', null, '得分'), h('th', null, '答题卡作答'), h('th', null, '正确作答'), h('th', null, '错因 / 说明')));
+    z.rows.forEach(function (row) {
+      tb.appendChild(h('tr', null,
+        h('td', null, row.no + '（' + row.part + '）'),
+        h('td', null, row.got + ' / ' + row.max),
+        h('td', { class: row.got < row.max ? 'mine' : '' }, row.mine),
+        h('td', { class: 'right' }, row.right),
+        h('td', { class: 'small muted' }, row.note)));
+    });
+    return h('div', { class: 'card', style: 'margin-top:12px' },
+      h('div', { class: 'row' },
+        h('h2', { style: 'margin:0;font-size:17px' }, '本次小测得分 · 只认答题卡'),
+        h('span', { class: 'pill' + (sc.got / sc.total >= .6 ? ' ok' : ' bad') }, z.date)),
+      h('div', { class: 'small muted', style: 'margin-top:4px' }, z.name + ' · ' + z.who + ' · ' + z.basis),
+      grid,
+      h('div', { class: 'scorebar' }, h('i', { style: 'width:' + pct(sc.got, sc.total) + '%' })),
+      h('div', { class: 'small muted' }, z.rule),
+      h('div', { class: 'small', style: 'margin-top:8px' }, '本次答对：' + z.rightList),
+      h('details', { class: 'quizdetail' },
+        h('summary', null, '展开逐题得分明细（' + z.rows.length + ' 题，含做对的题）'), tb));
+  }
+  function navRecordsCard() {
+    var logs = navLogs().slice(-8).reverse();
+    var card = h('div', { class: 'card', style: 'margin-top:16px' },
+      h('div', { class: 'row' }, h('h3', { style: 'margin:0' }, '正式做题记录（可持续扩充）'), h('span', { class: 'grow' }),
+        h('button', { class: 'btn btn-sm', onclick: navExportLogs }, '导出 JSON')),
+      h('p', { class: 'small muted', style: 'margin:6px 0 0' },
+        '每次提交单独记录：卷面出处、基础/进阶分组、答题卡原始作答、得分、用时、是否看过详解。本机最多留 500 条，结构固定后可继续加复盘筛选与错题回流。'));
+    if (!logs.length) {
+      card.appendChild(h('div', { class: 'empty' }, '还没有做题记录，先点上面的「练这道题」或板块练习。'));
+      return card;
+    }
+    var box = h('div', { class: 'records' });
+    logs.forEach(function (g) {
+      var d = new Date(g.ts);
+      box.appendChild(h('div', { class: 'r' },
+        h('span', { class: 'pill ' + (g.ok ? 'ok' : 'bad') }, g.ok ? '✓ ' + g.got + '/' + g.total : '✗ ' + g.got + '/' + g.total),
+        ' ' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' · ',
+        h('b', null, g.title || ''),
+        h('span', { class: 'small muted' }, ' · ' + (g.group || '') + ' · ' + (g.refLabel || '') + ' · ' + (g.sec || 0) + ' 秒' +
+          (g.learnShown ? ' · 看过详解' : '') + (g.hint ? ' · 看过提示' : ''))));
+    });
+    card.appendChild(box);
+    return card;
+  }
+  function renderNavModule() {
+    var m = PT.moduleById('nav');
+    var recs = DB.recs.filter(function (r) { return r.mod === 'nav'; });
+    var okN = recs.filter(function (r) { return r.ok; }).length;
+    var base = m.kinds.filter(function (k) { return k.group.indexOf('基础题') === 0; });
+    var adv = m.kinds.filter(function (k) { return k.group.indexOf('进阶题') === 0; });
+    app.appendChild(h('div', { class: 'card' },
+      h('div', { class: 'row' }, h('h2', { style: 'margin:0;font-size:19px' }, m.icon + ' ' + m.name)),
+      h('p', { class: 'muted small', style: 'margin:6px 0 0' }, m.desc),
+      h('p', { class: 'small' + (recs.length ? '' : ' muted'), style: 'margin:6px 0 0' },
+        recs.length ? '本模块已练 ' + recs.length + ' 题 · 正确率 ' + pct(okN, recs.length) + '%' : '还没开始练（做题记录会留在下面的「正式做题记录」里）'),
+      h('div', { class: 'row', style: 'margin-top:12px' },
+        h('button', { class: 'btn btn-primary', onclick: function () { navQueueStart(base, '基础题'); } }, '基础题 ' + base.length + ' 道 · 练一遍'),
+        h('button', { class: 'btn', onclick: function () { navQueueStart(adv, '进阶题'); } }, '进阶题 ' + adv.length + ' 道 · 练一遍'),
+        h('button', { class: 'btn', onclick: function () { startSession('nav', null, 6); } }, '全模块混抽 6 题')),
+      h('div', { class: 'small muted', style: 'margin-top:8px' },
+        '按基础题 / 进阶题分组，点题型卡「练这道题」做变式；「不会 · 看详解」展开原卷错因、分步解法与考点。做题记录只存本机。')));
+    app.appendChild(navScoreCard());
+    app.appendChild(h('div', { class: 'card', style: 'margin-top:12px' },
+      h('div', { class: 'row' }, h('h2', { style: 'margin:0;font-size:16px' }, '这次小测的诊断'), h('span', { class: 'pill' }, '错因归类')),
+      (function () {
+        var ul = h('ul', { class: 'small', style: 'margin:8px 0 0;padding-left:20px' });
+        (m.diag || []).forEach(function (line) { ul.appendChild(h('li', null, line)); });
+        return ul;
+      })()));
+    var groups = [], byGroup = {};
+    m.kinds.forEach(function (k) {
+      if (!byGroup[k.group]) { byGroup[k.group] = []; groups.push(k.group); }
+      byGroup[k.group].push(k);
+    });
+    groups.forEach(function (g) {
+      app.appendChild(h('div', { class: 'gsec' }, h('b', null, g),
+        h('span', null, byGroup[g].length + ' 个考点 · 每个考点 1 题起'),
+        h('button', { class: 'btn btn-sm', onclick: function () { navQueueStart(byGroup[g], g); } }, '本板块练一遍')));
+      var grid = h('div', { class: 'grid' });
+      byGroup[g].forEach(function (k) {
+        var st = kindStat('nav', k.id);
+        grid.appendChild(h('div', { class: 'module' },
+          h('div', { class: 'mh' }, h('b', null, k.name), h('span', { class: 'grow' }),
+            h('button', { class: 'btn btn-ghost btn-sm', onclick: function () { startExample('nav', k.id); } }, '例题')),
+          k.learn && k.learn.kp ? h('div', { class: 'small muted kp' }, '考点：' + k.learn.kp) : null,
+          h('div', { class: 'desc small muted' },
+            '卷面：' + (k.refLabel || '') + ' · 答题卡 ' + (k.ref || '') + ' · ' +
+            (st.n ? '练过 ' + st.n + ' 题 · 正确率 ' + pct(st.ok, st.n) + '%' : '还没练过')),
+          h('div', { class: 'row', style: 'margin-top:auto' },
+            h('button', { class: 'btn btn-primary btn-sm', onclick: function () { startSession('nav', k.id, 1); } }, '练这道题'),
+            h('button', { class: 'btn btn-sm', onclick: function () { navQueueStart([k], k.name); } }, '连练 1 题 · 看详解'))));
+      });
+      app.appendChild(grid);
+    });
+    app.appendChild(navRecordsCard());
+  }
   function renderModule() {
     var m = PT.moduleById(S.view);
     if (!m) { go('today'); return; }
@@ -512,7 +661,7 @@
       recordQuestion(s.round, S.q, kindId);
     }
     S.res = null; S.answered = false; S.choice = {}; S.draw = {}; S.hint = false;
-    S.draft = null; S.lastVals = null; S.t0 = Date.now(); S.fix = null;
+    S.draft = null; S.lastVals = null; S.t0 = Date.now(); S.fix = null; S.learnShown = false;
     render();
   }
 
@@ -802,6 +951,14 @@
         if (box) card.appendChild(box);
       } else if (f.type === 'drawline') {
         card.appendChild(drawArmPad(q, i));
+      } else if (f.type === 'text') {
+        card.appendChild(h('div', { class: 'field' },
+          h('span', { class: 'lbl full' }, f.label),
+          h('input', {
+            class: 'input', id: 'in' + i + '_n', value: draftAt(i), inputmode: 'text',
+            autocomplete: 'off', spellcheck: 'false', placeholder: f.hint || '填文字',
+            style: S.answered ? ('border-color:' + (S.res.res[i].ok ? 'var(--ok)' : 'var(--bad)')) : ''
+          })));
       } else {
         card.appendChild(h('div', { class: 'field' },
           h('span', { class: 'lbl full' }, f.label),
@@ -827,6 +984,31 @@
       if (S.scratch) card.appendChild(scratchPad());
     }
     if (q.tip && !S.answered && S.hint) card.appendChild(h('div', { class: 'tipbox' }, '提示：' + q.tip));
+
+    /* 导航快速练习：卷面出处 + 「不会 · 看详解」（等同看提示，不算有效答对）
+       错题回炉时 q.mod 仍是 nav，所以一并放行，否则回炉页拿不到卷面对照 */
+    if (s && (s.mod === 'nav' || q.mod === 'nav') && q.refLabel) {
+      var learn = PT.navLearn(q.kind);
+      card.appendChild(h('div', { class: 'row', style: 'margin-top:10px' },
+        h('span', { class: 'small muted' }, '卷面：' + q.refLabel + ' · 答题卡作答：' + (q.mine || '—') + ' · 正确：' + (q.right || '—')),
+        h('span', { class: 'grow' }),
+        h('button', {
+          class: 'btn btn-sm', onclick: function () {
+            S.learnShown = !S.learnShown; S.hint = S.hint || S.learnShown; render();
+          }
+        }, S.learnShown ? '收起详解' : '不会 · 看详解')));
+      if (S.learnShown && learn) {
+        var lb = h('div', { class: 'learnbox' },
+          h('div', null, h('b', null, '这次为什么错'), learn.why),
+          h('b', null, '分步解法'),
+          h('ol', null, learn.steps.map(function (x) { return h('li', null, x); })),
+          h('b', null, '易错步骤'),
+          h('ul', null, (learn.traps || []).map(function (x) { return h('li', null, x); })),
+          h('b', null, '公式 / 模型'), h('div', null, learn.model),
+          h('b', null, '配套练习'), h('div', null, learn.tryIt || '—'));
+        card.appendChild(lb);
+      }
+    }
 
     if (!S.answered) {
       card.appendChild(h('div', { class: 'row', style: 'margin-top:16px' },
@@ -895,7 +1077,8 @@
           var f = q.fields[i];
           fxb.appendChild(h('div', { class: 'field' },
             h('span', { class: 'lbl full' }, f.label),
-            h('input', { class: 'fone', id: 'fx' + i, value: (S.fix.draft && S.fix.draft[i]) || '', placeholder: '数字' }),
+            h('input', { class: f.type === 'text' ? 'input' : 'fone', id: 'fx' + i,
+              value: (S.fix.draft && S.fix.draft[i]) || '', placeholder: f.type === 'text' ? (f.hint || '填文字') : '数字' }),
             f.unit ? h('span', { class: 'unit' }, f.unit) : null
           ));
         });
@@ -943,6 +1126,7 @@
     var vals = q.fields.map(function (f, i) {
       if (f.type === 'choice') return S.choice[i] == null ? null : S.choice[i];
       if (f.type === 'drawline') return S.draw[i] || null;
+      if (f.type === 'text') return draft[i];   /* 文字填空按白名单判，不走数字解析 */
       return PT.parseNum(draft[i]);
     });
     var res = PT.judge(q, vals);
@@ -967,6 +1151,16 @@
     /* 记住这个模块最近练的题型：模块页「先看例题」用它，别随机抽到别的题型 */
     if (q.kind) { DB.meta.lastKind = DB.meta.lastKind || {}; DB.meta.lastKind[recMod] = q.kind; }
     reviewAnswer(q, res.ok, sec, qid);   /* 统一错题回炉（ADR-0010）：连对2次+行为约束才算掌握 */
+    /* 导航快速练习：额外的正式做题记录，字段预留给后续复盘（分组、出处、答题卡作答、详解） */
+    if (recMod === 'nav') {
+      var mNav = PT.moduleById('nav'), kNav = null;
+      (mNav.kinds || []).forEach(function (k) { if (k.id === q.kind) kNav = k; });
+      navLogAdd({ quiz: PT.navQuiz.id, kind: q.kind, title: q.title,
+        group: (kNav && kNav.group) || '', ref: q.ref || '', refLabel: q.refLabel || '',
+        mine: q.mine || '', right: q.right || '', mode: S.mode,
+        got: res.got, total: res.total, ok: res.ok, sec: sec,
+        hint: S.hint, learnShown: S.learnShown, sig: PT.sigOf(q) });
+    }
     save();
     render();
   }
@@ -977,7 +1171,7 @@
       var f = q.fields[i];
       fields.push(f);
       var el = document.getElementById('fx' + i);
-      vals.push(PT.parseNum(el ? el.value : ''));
+      vals.push(f.type === 'text' ? (el ? el.value : '') : PT.parseNum(el ? el.value : ''));
     });
     var r = PT.judge({ fields: fields }, vals);
     if (r.ok) {
@@ -1008,6 +1202,7 @@
   function wrongKey(q) { return q.id + '|' + String(q.prompt).slice(0, 60) + '|' + figSig(q); }
   /* 物理最短有效用时：算到底/作图判断 10 秒，认模型/认量/读数 3 秒 */
   function minSecOf(q) {
+    if (q.minSec) return q.minSec;   /* 题目自带档位（导航快速练习的计算题按 10 秒） */
     var mod = q.mod || '', kind = q.kind || '';
     return (mod === 'calc' || mod === 'draw' || kind === 'armdraw') ? 10 : 3;
   }
@@ -1019,6 +1214,8 @@
         w = {
           id: q.id, qid: qid, mod: q.mod || S.sess.mod, kind: q.kind, title: q.title, prompt: q.prompt,
           fields: q.fields, explain: q.explain, tip: q.tip, kp: q.kp, fig: q.fig, figBefore: q.figBefore,
+          /* 卷面出处随题存下来：从错题本回炉时才能继续显示「卷面／答题卡作答／正确」并进详解 */
+          ref: q.ref, refLabel: q.refLabel, mine: q.mine, right: q.right, minSec: q.minSec,
           /* 手绘题回炉要重建画板与正确画法图，否则 drawArmPad 拿不到 fig 会渲染空 */
           drawFig: q.drawFig, answerFig: q.answerFig
         };
@@ -1092,6 +1289,7 @@
   /* ---------- 报告 ---------- */
   function renderReport() {
     var recs = DB.recs;
+    var allMods = PT.modules.concat([PT.navModule]);   /* 导航快速练习也进报告，但不进今日任务 */
     var ok = recs.filter(function (r) { return r.ok; }).length;
     var secs = recs.reduce(function (a, r) { return a + (r.sec || 0); }, 0);
     app.appendChild(h('div', { class: 'grid' },
@@ -1104,7 +1302,7 @@
 
     /* 知识覆盖面：分母 = 每个题型的「不同情境数」（core 的 SKELS），按模块汇总 */
     var covDone = 0, covPool = 0, covLegacy = 0, covRows = h('div');
-    PT.modules.forEach(function (m) {
+    allMods.forEach(function (m) {
       var c = coverOfMod(m);
       covLegacy += c.legacy || 0;
       if (c.pool) { covDone += c.done; covPool += c.pool; }
@@ -1126,7 +1324,7 @@
     /* 主视图：5 类断点命中率 */
     var t = h('table', { class: 'tb' },
       h('tr', null, h('th', null, '断点'), h('th', { class: 'n' }, '题数'), h('th', { class: 'n' }, '正确率'), h('th', { class: 'n' }, '平均用时')));
-    PT.modules.forEach(function (m) {
+    allMods.forEach(function (m) {
       var rs = recs.filter(function (r) { return r.mod === m.id; });
       var o = rs.filter(function (r) { return r.ok; }).length;
       t.appendChild(h('tr', null,
@@ -1136,7 +1334,7 @@
         h('td', { class: 'n' }, rs.length ? fmtSec(rs.reduce(function (a, r) { return a + r.sec; }, 0) / rs.length) : '—')
       ));
     });
-    app.appendChild(h('div', { class: 'card', style: 'margin-top:16px' }, h('h3', { style: 'margin-top:0' }, '5 类断点命中率'), t));
+    app.appendChild(h('div', { class: 'card', style: 'margin-top:16px' }, h('h3', { style: 'margin-top:0' }, allMods.length + ' 类断点命中率'), t));
 
     /* 按题型（≥5 题才显示） */
     var byKind = {};
@@ -1314,7 +1512,7 @@
   (function boot() {
     var m = (location.hash || '').match(/view=([a-z]+)/);
     var v = m && m[1];
-    var allowed = { today: 1, model: 1, amount: 1, calc: 1, draw: 1, read: 1, wrong: 1, report: 1 };
+    var allowed = { today: 1, model: 1, amount: 1, calc: 1, draw: 1, read: 1, nav: 1, wrong: 1, report: 1 };
     go(allowed[v] ? v : 'today');
   })();
 
