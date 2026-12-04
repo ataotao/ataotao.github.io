@@ -268,17 +268,19 @@ ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基�
   ok(M.S.sess.groupLabel === label && qs.length >= n && qs.length <= 2 * n, '「再来一轮」没重放板块随机规则');
 
   const dm = ctx.MT.moduleById('drill');
-  /* 圆拆成四个板块（概念与角 / 圆周角与张角 / 弦与垂径 / 弧长面积与应用），每组 ≤ 9 题：
+  /* 圆拆成四个板块（概念与角 / 圆周角与张角 / 弦与垂径 / 弧长面积与应用），每组 ≤ 10 题：
      板块随机一次能覆盖全组，避免单组题太多导致练不到。
      2026-11-27 按 11.25 小测补了 5 类（两解、直径+角平分线、网格定圆、射门角、等弦等弧），
-     圆周角相关的 5 类从「概念与角」拆出成「圆周角与张角」。 */
+     圆周角相关的 5 类从「概念与角」拆出成「圆周角与张角」。
+     2026-12-04 按 12.02 周三练习又补了 4 类（最长弦、圆心角求弦、旋转路径长、隐圆轨迹），
+     四组总数 24 → 28，弦与垂径 8 → 10；板块随机仍逐类覆盖，所以上限放宽到 10。 */
   const circleGroups = [...new Set(dm.kinds.map((k) => k.group))].filter((g) => g.indexOf('圆·') === 0);
   ok(circleGroups.length === 4, '圆板块数不是 4，是 ' + circleGroups.length);
   let circleTotal = 0;
   circleGroups.forEach((g) => {
     const grp = dm.kinds.filter((k) => k.group === g);
     circleTotal += grp.length;
-    ok(grp.length <= 9, '圆板块「' + g + '」题型 ' + grp.length + ' 个，超过 9 会覆盖不到');
+    ok(grp.length <= 10, '圆板块「' + g + '」题型 ' + grp.length + ' 个，超过 10 会覆盖不到');
     M.startGroupRandom('drill', grp);
     const qs2 = M.S.sess.queue;
     const gc = {};
@@ -286,14 +288,26 @@ ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基�
     ok(qs2.length >= grp.length && qs2.length <= 2 * grp.length, g + ' 板块随机题数超范围：' + qs2.length);
     ok(Object.keys(gc).length === grp.length && Object.values(gc).every((c) => c === 1 || c === 2), g + ' 板块随机覆盖不全或次数超限');
   });
-  ok(circleTotal === 24, '圆四个板块题型总数不是 24，是 ' + circleTotal);
+  ok(circleTotal === 28, '圆四个板块题型总数不是 28，是 ' + circleTotal);
   /* 11.25 小测补的 5 类必须在基础快练里（换数字也练得会），不能只留在「小测错题」 */
   ['twoans', 'diam45', 'gridcircle', 'shoot', 'eqarc'].forEach((id) => {
     ok(dm.kinds.some((k) => k.id === id), '11.25 的考点没补进基础快练：' + id);
   });
+  /* 12.02 周三练习补的 8 类必须都在，且都带「不会」详解 */
+  ['longchord', 'tanchord', 'chordfac', 'rotpath', 'linepoint', 'hiddenarc', 'radroot', 'leadfactor'].forEach((id) => {
+    const k = dm.kinds.find((x) => x.id === id);
+    ok(!!k, '12.02 的考点没补进基础快练：' + id);
+    ok(!!(k && k.learn && k.learn.kp), '12.02 题型缺 learn 考点详解：' + id);
+  });
+  ok(Array.isArray(dm.newKp) && dm.newKp.length >= 8, '基础快练导航卡片缺本次新增考点清单');
   const em = ctx.MT.moduleById('entry');
+  ok(Array.isArray(em.newKp) && em.newKp.length >= 7, '大题前两步导航卡片缺本次新增考点清单');
   ['entry.w13q16', 'entry.w13q17', 'entry.w13q18'].forEach((id) => {
     ok(em.items.some((it) => it.id === id), '11.25 的大题第一步没进「大题前两步」：' + id);
+  });
+  ['entry.m1202q13', 'entry.m1202q15', 'entry.m1202q16a', 'entry.m1202q16b',
+    'entry.m1202q17', 'entry.m1202q18a', 'entry.m1202q18b'].forEach((id) => {
+    ok(em.items.some((it) => it.id === id), '12.02 的大题第一步没进「大题前两步」：' + id);
   });
 }
 

@@ -213,6 +213,9 @@
         h('div', { class: 'mh' }, h('span', null, m.icon), h('b', null, m.name)),
         h('div', { class: 'desc' }, m.desc),
         h('div', { class: 'kinds' }, (m.kinds || m.items.map(function (x) { return { name: x.title }; })).slice(0, 5).map(function (k) { return h('span', { class: 'kind' }, k.name); })),
+        /* 本次新增考点单独一行：不然 slice(0,5) 会把新题型挡在导航卡片外面 */
+        m.newKp ? h('div', { class: 'kinds' }, [h('span', { class: 'small muted' }, '本次新增考点：')].concat(
+          m.newKp.map(function (n) { return h('span', { class: 'kind' }, n); }))) : null,
         (cm.pool ? covLine(cm) : null),
         h('div', { class: 'row', style: 'margin-top:auto' },
           h('button', { class: 'btn btn-primary btn-sm', onclick: function () { startSession(m.id, null, m.id === 'entry' ? 3 : 8); } }, '开始'),
