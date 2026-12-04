@@ -24,7 +24,7 @@ export default {
   brand: { main: '#1f7a56', hover: '#196547', soft: '#e7f5ee' },
 
   contract: {
-    VERSION: 'EW.VERSION', MODULES: 'EW.MODULES', gen: 'EW.gen', judge: 'EW.judge',
+    VERSION: 'EW.VERSION', MODULES: 'EW.modules', gen: 'EW.gen', judge: 'EW.judge',
     selfTest: 'EW.selfTest', wrongKey: 'mod.unit.en|kind'
   },
 

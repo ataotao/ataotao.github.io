@@ -20,7 +20,7 @@ export default {
 
   // 出题引擎 API 登记（真身在 coreFile；build.mjs 仅把 MODULES/gen/judge 写进构建日志，其余供人阅读）
   contract: {
-    VERSION: 'PT.VERSION', MODULES: 'PT.MODULES', gen: 'PT.gen', judge: 'PT.judge',
+    VERSION: 'PT.VERSION', MODULES: 'PT.modules', gen: 'PT.gen', judge: 'PT.judge',
     selfTest: 'PT.selfTest', svgFor: 'PT.svgFor', armProbe: 'PT.armProbe',
     wrongKey: '示意：q.id + 题目前60字 + figSig(q)'
   },

@@ -5,7 +5,7 @@
 //   node 物理/题库工具/check-nav.mjs         每类 40 个 seed（约 880 道）
 //   node 物理/题库工具/check-nav.mjs 120     每类 120 个 seed
 //
-// 为什么单独一个脚本：nav 故意不进 PT.MODULES（今日任务 / 覆盖面 / check-training 只认 5 个动作模块），
+// 为什么单独一个脚本：nav 故意不进 PT.modules（今日任务 / 覆盖面 / check-training 只认 5 个动作模块），
 // 所以 check-training 与 selfcheck 都不会碰这 22 道题。2026-12-02 就是这么漏掉了
 // 「q16c 抽到 R=U=10 时答案 10 就写在题干里」这种退化。这个脚本只守 nav，不进 MODULES。
 //
