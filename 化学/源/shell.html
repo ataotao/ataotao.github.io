@@ -258,7 +258,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
   <header class="top">
     <div>
       <h1>化学 · 思维脚手架</h1>
-      <div class="sub">九上 · 期中诊断 + 知识框架 + 题型模板 + 错题回炉 + 原卷重做</div>
+      <div class="sub">九上 · 两份卷的诊断与批改 + 知识框架 + 题型模板 + 错题回炉 + 原卷重做</div>
     </div>
     <div class="pill" id="pill">—</div>
   </header>
@@ -352,16 +352,17 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
 
   // ---------- 视图切换 ----------
   var TABS = [
-    { k: 'diag', n: '① 期中诊断' },
+    { k: 'diag', n: '① 试卷诊断' },
     { k: 'map', n: '② 知识框架' },
     { k: 'method', n: '③ 题型模板' },
     { k: 'drill', n: '④ 错题回炉' },
-    { k: 'doc', n: '⑤ 使用说明' },
-    { k: 'paper', n: '⑥ 原卷重做' }
+    { k: 'paper', n: '⑤ 原卷重做' },
+    { k: 'doc', n: '⑥ 使用说明' }
   ];
   var cur = 'diag';
 
   function go(k, opts) {
+    if (k === 'grade') k = 'diag';   // 旧深链 #view=grade 兼容到诊断页
     if (!TABS.some(function (t) { return t.k === k; })) k = 'diag';
     cur = k;
     TABS.forEach(function (t) {
@@ -389,14 +390,43 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
     var v = p.get('view');
     if (v) go(v);
     if (p.get('list') === 'wrong') drillList = 'wrong';
+    if (p.get('p')) {
+      var want = PAPERS.filter(function (x) { return x.id === p.get('p'); })[0];
+      if (want) { curPaper = want; diagPaper = want.id; renderDiag(); renderPaper(); }
+    }
     if (p.get('no')) {
       curNo = parseInt(p.get('no'), 10) || 1;
       if (curPaper) { PS[curPaper.id] = PS[curPaper.id] || { cur: 1, ans: {} }; renderPractice(); }
     }
   }
 
-  // ---------- ① 诊断 ----------
+  // ---------- ① 试卷诊断（两份卷共用同一导航，下拉切换） ----------
+  var MIDTERM_ID = (PAPERS[0] && PAPERS[0].id) || '2026-2027期中卷';
+  var diagPaper = MIDTERM_ID;
+  function diagBar() {
+    var opts = PAPERS.filter(function (p) { return p.bank && BANKS[p.bank]; }).map(function (p) {
+      return '<option value="' + esc(p.id) + '"' + (p.id === diagPaper ? ' selected' : '') + '>' + esc(p.title) + '</option>';
+    }).join('');
+    return '<div class="practice-bar"><b>试卷诊断</b>' +
+      '<select id="diag-sel" style="padding:6px 10px;border:1px solid var(--line);border-radius:8px">' + opts + '</select>' +
+      '<span class="grow"></span><button class="btn ghost" id="diag-prac">去这套卷的原卷重做</button></div>';
+  }
+  function bindDiagSelect() {
+    var el = document.getElementById('v-diag');
+    var sel = el.querySelector('#diag-sel');
+    if (sel) sel.onchange = function () {
+      diagPaper = this.value; renderDiag(); window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    var btn = el.querySelector('#diag-prac');
+    if (btn) btn.onclick = function () {
+      curPaper = PAPERS.filter(function (p) { return p.id === diagPaper; })[0] || curPaper;
+      curNo = 1; practiceMode = 'practice'; go('paper'); renderPractice();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+  }
   function renderDiag() {
+    // 新卷走通用批改表；期中卷保留原有定制诊断（成绩单口径 + 失分归因 + 逐题讲评）
+    if (diagPaper !== MIDTERM_ID) { renderDiagTable(); return; }
     var s = score();
     var o = officialView(s);
     var el = document.getElementById('v-diag');
@@ -517,7 +547,8 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
     });
     html += '</div>';
 
-    el.innerHTML = html;
+    el.innerHTML = diagBar() + html;
+    bindDiagSelect();
   }
 
   // ---------- ② 知识框架 ----------
@@ -1110,7 +1141,11 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
     }
     body += '<div class="verdict self">已练 ' + doneN + ' / ' + qs.length + ' 题。作答自动存在本机，刷新可续。</div></div>';
 
-    el.innerHTML = '<div class="practice-bar"><b>' + esc(curPaper.title) + '</b>' +
+    var paperOpts = PAPERS.map(function (p) {
+      return '<option value="' + esc(p.id) + '"' + (p.id === curPaper.id ? ' selected' : '') + '>' + esc(p.title) + '</option>';
+    }).join('');
+    el.innerHTML = '<div class="practice-bar"><b>原卷重做</b>' +
+      '<select id="paper-sel" style="padding:6px 10px;border:1px solid var(--line);border-radius:8px">' + paperOpts + '</select>' +
       '<span class="grow"></span><button class="btn ghost" id="pm-gallery">看整卷原图</button>' +
       '<button class="btn ghost" id="pm-print">打印空白卷</button></div>' +
       '<div class="qnav">' + nav + '</div>' + body +
@@ -1118,6 +1153,10 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
       '<button class="btn" id="pq-next">下一题 →</button></div>';
 
     // 事件绑定
+    el.querySelector('#paper-sel').onchange = function () {
+      curPaper = PAPERS.filter(function (p) { return p.id === this.value; }, this)[0] || curPaper;
+      curNo = 1; renderPractice(); window.scrollTo({ top: 0, behavior: 'auto' });
+    };
     Array.prototype.forEach.call(el.querySelectorAll('[data-goto]'), function (b) {
       b.onclick = function () { curNo = parseInt(b.dataset.goto, 10); renderPractice(); window.scrollTo({ top: 0, behavior: 'auto' }); };
     });
@@ -1218,6 +1257,69 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
     if (e.key === 'ArrowRight') { lbAt = (lbAt + 1) % lbList.length; showLightbox(); }
   });
 
+  // ---------- 新卷诊断表（与期中诊断共用「① 试卷诊断」页签） ----------
+  function renderDiagTable() {
+    var el = document.getElementById('v-diag');
+    var paper = PAPERS.filter(function (p) { return p.id === diagPaper; })[0];
+    var bank = paper && BANKS[paper.bank];
+    if (!bank) {
+      el.innerHTML = diagBar() + '<div class="card"><h3>还没有这套卷的批改数据</h3><p class="mut">先在题库里补录题目与批改结果。</p></div>';
+      bindDiagSelect();
+      return;
+    }
+    var qs = (bank.questions) || [];
+    var choices = qs.filter(function (q) { return q.type === 'choice'; });
+    var fills = qs.filter(function (q) { return q.type === 'fill'; });
+    var cRight = choices.filter(function (q) { return q.ok; }).length;
+    var blankN = 0, blankOk = 0, tagMiss = {};
+    fills.forEach(function (q) {
+      (q.blanks || []).forEach(function (b) {
+        blankN++;
+        if (b.ok) blankOk++;
+        else tagMiss[q.tag || '其他'] = (tagMiss[q.tag || '其他'] || 0) + 1;
+      });
+    });
+    var missTop = Object.keys(tagMiss).sort(function (a, b) { return tagMiss[b] - tagMiss[a]; }).slice(0, 4)
+      .map(function (t) { return t + ' ' + tagMiss[t] + ' 空'; }).join('　·　') || '暂无';
+    var cPts = choices.reduce(function (n, q) { return n + (q.pts || 0); }, 0);
+    var fPts = fills.reduce(function (n, q) { return n + (q.pts || 0); }, 0);
+
+    var h = '';
+    h += '<div class="card"><h3>' + esc(paper.title) + '</h3>' +
+      '<p class="mut small">' + esc(bank.meta.paper || '') + '　·　来源：' + esc(bank.meta.source || '') + '</p>' +
+      '<div class="row" style="gap:18px;flex-wrap:wrap">' +
+      '<div><b>选择题</b>　' + cRight + ' / ' + choices.length + ' 题（' + cPts + ' 分）</div>' +
+      '<div><b>填空逐空</b>　' + blankOk + ' / ' + blankN + ' 空（卷面核对，' + fPts + ' 分）</div>' +
+      '<div><b>失分集中</b>　' + esc(missTop) + '</div></div>' +
+      '<p class="mut small">' + esc(bank.meta.note || '本页按卷面作答逐题核对，计算结果为教辅估算，不作为正式考试成绩。') + '</p></div>';
+
+    h += '<div class="card"><h3>选择题对表</h3><table><thead><tr>' +
+      '<th>题号</th><th>考点</th><th>题目</th><th>正确</th><th>你的</th><th>判定</th><th>为什么</th></tr></thead><tbody>';
+    choices.forEach(function (q) {
+      h += '<tr><td class="no">' + q.no + '</td><td>' + esc(q.tag || '') + '</td><td class="small">' + esc(q.stem || '') + '</td>' +
+        '<td>' + esc(q.ans) + '</td><td>' + esc(q.mine || '（未填）') + '</td>' +
+        '<td class="' + (q.ok ? 'tag-ok' : 'tag-bad') + '">' + (q.ok ? '✓' : '✗') + '</td>' +
+        '<td class="small">' + esc(q.why || '') + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+
+    h += '<div class="card"><h3>非选择题逐空讲评</h3><table><thead><tr>' +
+      '<th>题号</th><th>考点</th><th>问什么</th><th>参考答案</th><th>你的作答</th><th>判定</th><th>采分点与理由</th></tr></thead><tbody>';
+    fills.forEach(function (q) {
+      (q.blanks || []).forEach(function (b) {
+        var pts = (b.pts || []).map(function (t, i) { return (i + 1) + '. ' + esc(t); }).join('<br>');
+        h += '<tr><td class="no">' + q.no + '</td><td>' + esc(q.tag || '') + '</td><td>' + esc(b.ask) + '</td>' +
+          '<td>' + esc(b.ans) + '</td><td>' + esc(b.mine || '（空白）') + '</td>' +
+          '<td class="' + (b.ok ? 'tag-ok' : (/待核|无法判/.test(String(b.mine)) ? 'tag-pend' : 'tag-bad')) + '">' +
+          (b.ok ? '✓' : (/待核|无法判/.test(String(b.mine)) ? '△' : '✗')) + '</td>' +
+          '<td class="small">' + (pts ? '<b>采分点</b>：<br>' + pts + '<br>' : '') + esc(b.why || '') + '</td></tr>';
+      });
+    });
+    h += '</tbody></table></div>';
+    el.innerHTML = diagBar() + h;
+    bindDiagSelect();
+  }
+
   // ---------- ⑤ 说明 ----------
   function renderDoc() {
     var el = document.getElementById('v-doc');
@@ -1225,10 +1327,10 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
     var o = officialView(s);
     el.innerHTML =
       '<div class="card"><h3>这份脚手架是什么</h3>' +
-      '<p>它由一张真实卷子长出来：<b>2026—2027 学年第一学期 初三级化学科期中考试</b>（8 页 / 60 分）。' +
-      '前四个页签分别对应四件事，第五个是本说明：</p>' +
+      '<p>它由真实卷子长出来：第一份是 <b>2026—2027 学年第一学期 初三级化学科期中考试</b>（8 页 / 60 分），' +
+      '第二份是 <b>2026—2027 学年第一学期 第14周周练</b>（7 页 / 60 分）。两份卷子都已在「原卷重做」里可切换：</p>' +
       '<ul class="tight">' +
-      '<li><b>期中诊断</b>：逐题对答案、逐空说明为什么，以及失分归因。</li>' +
+      '<li><b>试卷诊断</b>：一个页签管两份卷——下拉切到期中卷看分数构成、失分归因与逐题讲评；切到第14周周练看选择题/逐空的正确答案、你的作答、判定与采分点。</li>' +
       '<li><b>知识框架</b>：九上六个板块的判据清单，做题卡住时回来查。</li>' +
       '<li><b>题型模板</b>：五类题型的固定步骤，认题型比背知识更快提分。</li>' +
       '<li><b>错题回炉</b>：' + (DRILL.items || []).length + ' 道点选即判的题，全部由本次失分点衍生；答错自动进错题库。</li>' +
@@ -1237,7 +1339,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
 
       '<div class="card"><h3>口径与约定</h3>' +
       '<p class="small">① <b>成绩以批改系统为准</b>：总分 ' + o.total + '/' + o.full + '（等级 ' + o.grade + '），客观分 ' + o.objective + '/' + s.cPts +
-      '，解答题 ' + o.subjective + '/' + s.fPts + '，明细见「期中诊断」页。逐空 ✓/✗ 是卷面核对用的教辅标注，' +
+      '，解答题 ' + o.subjective + '/' + s.fPts + '，明细见「试卷诊断」页（选中期中卷）。逐空 ✓/✗ 是卷面核对用的教辅标注，' +
       '「每空均分」估算 ≈' + Math.round(s.fGet) + ' 只用来定位失分点，<b>不作为成绩</b>。</p>' +
       '<p class="small">② 有几处参考答案本身存在合理歧义（第 13⑤ 质量比、第 14(5) 选 A 还是 D），已在题目里标注「以老师讲评为准」。</p>' +
       '<p class="small">③ 手写无法辨认的空仍标「待核」（' + s.fPend + ' 空），只影响卷面核对，不影响上面的官方成绩。</p>' +
@@ -1245,8 +1347,11 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
       '「开始.html」的「今天做什么」会读它，也可以在开始页一键备份。</p></div>' +
 
       '<div class="card"><h3>原始材料</h3>' +
-      '<p class="small">卷子与答题卡照片（6 张 JPG）保存在：<br><span class="mut">C:/Users/tzvuf/OneDrive/陶宸欣/学习资料/题库/化学/2026-2027学年第一学期期中考试/</span></p>' +
-      '<p class="small">题目与批改数据（可复用、可改）在 <b>化学/题库/2026-2027期中卷.json</b>；闪练题在 <b>化学/源/data/drill.json</b>。</p>' +
+      '<p class="small">卷子照片（原 JPG 只在本机留档）保存在：<br>' +
+      '<span class="mut">…/学习资料/题库/化学/2026-2027学年第一学期期中考试/（6 张）<br>' +
+      '…/学习资料/题库/化学/2026学年第一学期14周周练/（7 张）</span></p>' +
+      '<p class="small">题目与批改数据在 <b>化学/题库/2026-2027期中卷.json</b>、<b>化学/题库/2026-2027第14周周练.json</b>；' +
+      '补录清单在 <b>化学/题库/试卷库.json</b>；闪练题在 <b>化学/源/data/drill.json</b>。</p>' +
       '<p class="small mut">本页是产物，不要手改：改源之后在 <b>化学/</b> 下跑 <kbd>node 工具/build.mjs</kbd> 重建。</p></div>' +
 
       '<div class="card"><h3>接下来的三次练习（建议）</h3>' +

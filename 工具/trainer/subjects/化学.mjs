@@ -25,6 +25,27 @@ const texts = {
   downloadName: '化学闪练卡记录.json',
   resetConfirm: '确定清空所有做题记录和错题库？此操作不可撤销。'
 };
+/* 复盘专项卡（2026-12）：把思维脚手架两份卷子的题型直接搬进闪练卡。
+   basic = 期中卷 / 第14周周练里的基础单点题；advanced = 两卷失分集中的综合题。
+   格式必须是 "单元id/题型id"，内核 nextQuestion 按此解析出题队列。 */
+const quickSets = [
+  {
+    id: 'basic', icon: '📗', name: '基础题复盘',
+    desc: '两份卷子的基础单点：化学史、物质分类、劳动中的化学、安全常识、原子结构、微观解释。',
+    kinds: [
+      'intro/history', 'intro/classify', 'intro/labor',
+      'air/safety', 'struct/atomfig', 'water/microexplain'
+    ]
+  },
+  {
+    id: 'advanced', icon: '📘', name: '进阶题复盘',
+    desc: '两份卷子的失分重灾区：微观反应图、实验方案评价、四图实验、扩散与白烟、控制变量、CO₂ 综合、电解探究、变质探究。',
+    kinds: [
+      'eq/reactionmicro', 'ab/plan', 'intro/experfig', 'air/diffusion',
+      'eq/table', 'carbon/co2setup', 'water/electrodesign', 'life/deterioration'
+    ]
+  }
+];
 const key = 'chemflash_v1';
 const sessionSuffix = '_sess';
 const coreGlobal = 'CH';
@@ -50,7 +71,7 @@ const SUBJECT = {
     norm: 'CH.normChem'
   },
 
-  plan, views, texts,
+  plan, views, texts, quickSets,
 
   head: {
     icon: '⚗', name: '化学闪练卡', title: '化学闪练卡 · 人教版初三全考点',
@@ -62,7 +83,7 @@ const SUBJECT = {
   wrongKeyExpr: 'CH.normChem(q.mod + "." + q.kind + "|" + q.prompt).slice(0, 90)',
 
   // 注入 UI 的运行时配置（从上面单一来源派生，避免两处漂移）
-  ui_cfg: { key, sessionSuffix, coreGlobal, inputPrefix, global: globalHook, plan, views, texts }
+  ui_cfg: { key, sessionSuffix, coreGlobal, inputPrefix, global: globalHook, plan, views, texts, quickSets }
 };
 
 export default SUBJECT;

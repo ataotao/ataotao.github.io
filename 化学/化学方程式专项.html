@@ -84,6 +84,8 @@ input.txt.ok{border-color:var(--ok);background:var(--ok-soft)}input.txt.bad{bord
 .modcard h4{margin:0 0 4px;font-size:15px}
 .modcard .d{font-size:12px;color:var(--muted);line-height:1.5}
 .modcard .m{margin-top:8px;font-size:11px;color:var(--brand);font-weight:700}
+/* 复盘专项卡（基础 / 进阶）：科目在 ui_cfg.quickSets 里登记即可出现 */
+.quickcard{border-left:4px solid var(--brand)}
 .kindchip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:5px 12px;margin:4px 5px 0 0;font-size:13px;cursor:pointer;background:#fff}
 .kindchip:hover{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
 /* 题型 chip 右侧的「练未覆盖」小按钮（覆盖 a/b 由 core 的 POOLS 分母算） */
@@ -1850,6 +1852,7 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
   function startRound(mod, kind, total, mode) {
     total = total || 10;
     var queue = [];
+    var setId = (typeof mode === 'string' && mode.indexOf('set:') === 0) ? mode.slice(4) : null;
     if (mode === 'wrong' || mode === 'wrongall') {
       var ws = Object.keys(DB.wrong).map(function (k) { return DB.wrong[k]; })
         .sort(function (a, b) { return a.due - b.due; });
@@ -1862,9 +1865,16 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     } else if (mode === 'nocover') {
       queue = nocoverQueue(mod, kind);
       if (!queue.length) { S.mod = mod; S.view = 'mod'; render(); return; }
+    } else if (setId) {
+      /* 复盘专项：队列是科目登记的题型清单，按轮转抽题；kind 留空让 nextQuestion 从 slot 解析。 */
+      var qs = (CFG.quickSets || []).filter(function (s) { return s.id === setId; })[0];
+      queue = qs ? qs.kinds.slice() : [];
+      if (!queue.length) { S.view = 'today'; render(); return; }
+      /* 队列是题型轮转，10 题会在这些题型间循环，不按题型数截断（卡片写的是 10 题复盘）。 */
+      kind = null;
     }
     S.sess = { mod: mod || null, kind: kind || null, total: total, done: 0, right: 0,
-      mode: mode || 'normal', queue: queue, sigs: [], skels: [], seed: newSeed() };
+      mode: setId ? 'set:' + setId : (mode || 'normal'), queue: queue, sigs: [], skels: [], seed: newSeed() };
     S.view = 'quiz'; S.q = null; S.res = null; S.answered = false; S.hint = false;
     nextQuestion();
   }
@@ -2079,6 +2089,22 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     });
     return { pool: pool, done: done, pct: pool ? Math.min(100, Math.round(done / pool * 100)) : null };
   }
+  /* 复盘专项卡：基础 / 进阶。题型清单由科目配置给出，内核只负责渲染与出题队列。 */
+  function quickCards() {
+    var sets = CFG.quickSets || [];
+    if (!sets.length) return '';
+    var cards = sets.map(function (s) {
+      var recs = DB.recs.filter(function (r) { return s.kinds.indexOf(r.mod + '/' + r.kind) >= 0; });
+      var ok = recs.filter(function (r) { return r.ok; }).length;
+      return '<div class="modcard quickcard" data-act="quick:' + esc(s.id) + '">' +
+        '<h4>' + esc(s.icon || '📌') + ' ' + esc(s.name) + '</h4>' +
+        '<div class="d">' + esc(s.desc || '') + '</div>' +
+        '<div class="m">' + s.kinds.length + ' 类题型' +
+        (recs.length ? ' · 已练 ' + recs.length + ' 题 · 正确率 ' + Math.round(ok / recs.length * 100) + '%' : ' · 未练') +
+        '　点击开始 10 题复盘 →</div></div>';
+    }).join('');
+    return '<h2>复盘练习（按试卷题型）</h2><div class="modgrid">' + cards + '</div>';
+  }
   function viewToday() {
     var st = stats(), resume = '';
     try {
@@ -2110,6 +2136,7 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
       '<button class="btn" data-act="all20">混合 20 题</button>' +
       (st.due ? '<button class="btn" data-act="wrongdue">复习到期错题（' + st.due + '）</button>' : '') +
       resume + '</div></div>' +
+      quickCards() +
       '<h2>' + esc(T.unitTitle) + '</h2><div class="modgrid">' + mods + '</div>';
   }
   /* 配平方法细则卡：题型带 guide 字段时，在题型 chip 下方渲染可展开的「细则 + 例题」 */
@@ -2437,6 +2464,7 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
   function action(a) {
     if (a === 'all') { startRound(null, null, 10); }
     else if (a === 'all20') { startRound(null, null, 20); }
+    else if (a.indexOf('quick:') === 0) { startRound(null, null, 10, 'set:' + a.slice(6)); saveSess(); }
     else if (a === 'modround') { startRound(S.mod, null, 10); }
     else if (a === 'modexample') {
       var m = CH.moduleById(S.mod);

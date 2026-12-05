@@ -84,6 +84,8 @@ input.txt.ok{border-color:var(--ok);background:var(--ok-soft)}input.txt.bad{bord
 .modcard h4{margin:0 0 4px;font-size:15px}
 .modcard .d{font-size:12px;color:var(--muted);line-height:1.5}
 .modcard .m{margin-top:8px;font-size:11px;color:var(--brand);font-weight:700}
+/* 复盘专项卡（基础 / 进阶）：科目在 ui_cfg.quickSets 里登记即可出现 */
+.quickcard{border-left:4px solid var(--brand)}
 .kindchip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:5px 12px;margin:4px 5px 0 0;font-size:13px;cursor:pointer;background:#fff}
 .kindchip:hover{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
 /* 题型 chip 右侧的「练未覆盖」小按钮（覆盖 a/b 由 core 的 POOLS 分母算） */
@@ -1825,6 +1827,184 @@ var CH = (function () {
     '化学式四问：元素种类、原子个数比、相对分子质量、元素质量分数。比较质量分数大小时，用"相对原子质量×个数"比大小最快。',
     ['化学式意义', '第十一单元', '质量分数']);
 
+  /* ---- 两份试卷题型补入（2026-12-05）：14 类，均用 mkBank 单点题 ---- */
+  var BANK_HISTORY = [
+    { q: '为测定相对原子质量做出卓越贡献的中国科学家是', a: '张青莲', w: ['拉瓦锡', '道尔顿', '门捷列夫'], n: '张青莲主持测定了多种元素相对原子质量的新值并被国际采用；拉瓦锡研究空气成分，道尔顿提出原子论。' },
+    { q: '通过实验测定空气成分并阐述质量守恒定律的科学家是', a: '拉瓦锡', w: ['张青莲', '阿伏加德罗', '屠呦呦'], n: '拉瓦锡用定量实验研究空气，得出空气由氧气和氮气等组成，并用天平验证反应前后质量守恒。' },
+    { q: '提出近代原子论、认为物质由原子构成的科学家是', a: '道尔顿', w: ['阿伏加德罗', '门捷列夫', '拉瓦锡'], n: '道尔顿提出原子论；阿伏加德罗在原子论基础上提出分子学说，二者要分清。' },
+    { q: '发现元素周期律并编制出第一张元素周期表的是', a: '门捷列夫', w: ['道尔顿', '拉瓦锡', '张青莲'], n: '门捷列夫按相对原子质量排列元素发现周期律，并据此编制周期表，还预言了未知元素。' },
+    { q: '提出分子学说、指出分子是保持物质化学性质的最小粒子的是', a: '阿伏加德罗', w: ['道尔顿', '门捷列夫', '拉瓦锡'], n: '阿伏加德罗提出分子学说，弥补了原子论不能解释气体反应体积关系的不足。' },
+    { q: '因发现青蒿素、显著降低疟疾患者死亡率而获诺贝尔奖的中国科学家是', a: '屠呦呦', w: ['张青莲', '门捷列夫', '道尔顿'], n: '屠呦呦从青蒿中提取青蒿素，是首位获得诺贝尔科学奖的中国本土科学家。' },
+    { q: '发明联合制碱法（侯氏制碱法）的科学家是', a: '侯德榜', w: ['张青莲', '屠呦呦', '门捷列夫'], n: '侯德榜改进制碱工艺，把合成氨与制碱联合，提高了食盐利用率，被称为侯氏制碱法。' }
+  ];
+  var genHistory = mkBank('intro.history', '化学史与科学家', BANK_HISTORY,
+    '科学史按「人物—贡献」配对记忆：张青莲测相对原子质量，拉瓦锡测空气成分与质量守恒，道尔顿原子论，阿伏加德罗分子学说，门捷列夫周期表，屠呦呦青蒿素，侯德榜制碱。',
+    ['化学史', '第一单元', '科学家与贡献']);
+
+  var BANK_CLASSIFY = [
+    { q: '厨房里常用的食盐水属于', a: '混合物', w: ['纯净物', '单质', '氧化物'], n: '食盐水由氯化钠和水两种物质组成，没有固定组成，属于混合物；判断标准是看由几种物质组成。' },
+    { q: '煤、空气和食盐水这三种物质都属于', a: '混合物', w: ['纯净物', '化合物', '单质'], n: '煤含碳和多种杂质，空气含氮气氧气等，食盐水含氯化钠和水，都是由多种物质混合而成。' },
+    { q: '液态的氮气（液氮）属于', a: '纯净物', w: ['混合物', '化合物', '氧化物'], n: '液氮只是氮气的状态改变，仍只含 N₂ 一种物质，既是纯净物，又是只含一种元素的单质。' },
+    { q: '干冰即固态二氧化碳，它属于', a: '氧化物', w: ['混合物', '单质', '酸'], n: '二氧化碳由碳、氧两种元素组成，其中一种是氧元素，是纯净物中的氧化物，不是酸。' },
+    { q: '高锰酸钾（KMnO₄）从组成上看属于', a: '化合物', w: ['氧化物', '单质', '混合物'], n: '高锰酸钾由钾、锰、氧三种元素组成，是纯净物中的化合物；氧化物必须只含两种元素，故它不是氧化物。' },
+    { q: '红磷这种物质属于', a: '单质', w: ['氧化物', '化合物', '混合物'], n: '红磷只由磷元素组成，是纯净物中的单质；单质与化合物的区别在于元素种类是否只有一种。' },
+    { q: '氧化汞（HgO）属于', a: '氧化物', w: ['单质', '混合物', '酸'], n: '氧化汞由汞和氧两种元素组成，其中一种是氧元素，符合氧化物的定义。' },
+    { q: '下列物质中，既属于纯净物又属于单质的是', a: '红磷', w: ['食盐水', '干冰', '高锰酸钾'], n: '红磷只含磷元素，是纯净物也是单质；食盐水是混合物，干冰和高锰酸钾都含多种元素，是化合物。' }
+  ];
+  var genIntroClassify = mkBank('intro.classify', '物质分类判断', BANK_CLASSIFY,
+    '分类先问「几种物质」：一种→纯净物，多种→混合物；纯净物再问「几种元素」：一种→单质，多种→化合物；氧化物还必须恰好两种元素且含氧。',
+    ['物质分类', '第一单元', '纯净物与混合物']);
+
+  var BANK_LABOR = [
+    { q: '厨余堆肥时有机物逐渐腐熟，其中主要发生的变化是', a: '缓慢氧化', w: ['物理变化', '剧烈燃烧', '中和反应'], n: '有机物与氧气发生缓慢、不易察觉的氧化反应并放出热量，有新物质生成，属于化学变化中的缓慢氧化。' },
+    { q: '农村常用明矾净化浑浊的河水，其主要原理是', a: '吸附悬浮杂质并加速沉降', w: ['杀菌消毒', '降低水的硬度', '把水蒸馏提纯'], n: '明矾溶于水形成胶状物，吸附悬浮杂质使其沉降；它不能杀菌，也不能除去可溶性的钙、镁化合物。' },
+    { q: '木炭烧烤时，木炭燃烧过程中的能量转化主要是', a: '化学能转化为热能', w: ['热能转化为化学能', '光能转化为化学能', '没有能量变化'], n: '木炭燃烧放出热量，储存的化学能转化为内能（热能），所以烧烤、取暖都利用放热反应。' },
+    { q: '节日气球常用氦气而不用氢气填充，主要因为氦气', a: '密度小且化学性质稳定', w: ['密度比空气大', '容易燃烧放热', '能与空气剧烈反应'], n: '氦气密度小能使气球升空，且是稀有气体、性质稳定不燃烧；氢气虽更轻但易燃易爆，不安全。' },
+    { q: '炒菜时油锅着火，下列处理方法正确的是', a: '立即盖上锅盖', w: ['用水浇灭', '用扇子扇灭', '把油锅端出厨房'], n: '盖锅盖隔绝空气使火熄灭；油的密度比水小，浇水会使油浮在水面继续燃烧并扩大火势。' },
+    { q: '用稀盐酸除去铁钉表面的铁锈，主要利用了盐酸的', a: '能与金属氧化物反应', w: ['挥发性', '吸水性', '强氧化性'], n: '铁锈主要成分是氧化铁，属于金属氧化物，与盐酸反应生成可溶的氯化铁和水；但不能长时间浸泡，否则盐酸会继续腐蚀铁。' },
+    { q: '用洗洁精清洗餐具上的油污，利用的是洗洁精的', a: '乳化作用', w: ['溶解作用', '中和作用', '催化作用'], n: '洗洁精把油污分散成细小液滴，随水冲走，这是乳化；油不溶于水，并不是被溶解，也不是酸碱中和。' }
+  ];
+  var genLabor = mkBank('intro.labor', '劳动项目中的化学', BANK_LABOR,
+    '劳动场景要对准原理：堆肥=缓慢氧化，明矾=吸附沉降（不杀菌），燃烧=放热，氦气=轻且稳定，油锅着火=隔绝空气，除铁锈=酸与金属氧化物，洗洁精=乳化。',
+    ['化学与生活', '第一单元', '劳动中的化学']);
+
+  var BANK_SAFETY = [
+    { q: '发现家中燃气泄漏，首先应该', a: '关闭阀门并开窗通风', w: ['立即开灯检查', '点火查看泄漏位置', '在室内打电话报警'], n: '泄漏的燃气与空气混合可能达到爆炸极限，开关电器或点火产生的火花会引燃；应先关阀通风，再到室外打电话。' },
+    { q: '在煤炉上放一壶水来防止煤气中毒，这种做法', a: '无效，因为一氧化碳难溶于水', w: ['有效，因为一氧化碳极易溶于水', '有效，因为水能吸收所有气体', '有效，因为水能降低室温'], n: '煤气中毒的元凶是一氧化碳，它难溶于水，放水不能吸收；正确做法是保持通风并安装报警器。' },
+    { q: '点燃氢气等可燃性气体之前，必须先', a: '检验气体的纯度', w: ['直接点燃观察火焰', '闻一闻气味即可', '把气体加热到高温'], n: '不纯的可燃性气体与空气混合遇火可能爆炸，验纯是安全操作的第一步；听到尖锐爆鸣声说明不纯。' },
+    { q: '电器着火时，正确的处理顺序是', a: '先切断电源，再灭火', w: ['直接用水浇灭', '用湿手去拔插头', '打开门窗等火自行熄灭'], n: '普通水能导电，带电灭火有触电危险；必须先断电，再用干粉等灭火器扑救。' },
+    { q: '少量酒精洒在桌面上燃烧起来，应立即', a: '用湿抹布盖灭', w: ['用水冲浇', '用嘴吹灭', '置之不理等它自熄'], n: '湿抹布既能隔绝空气又能降温；用水冲会使酒精随水流扩散，用嘴吹会带入更多氧气。' },
+    { q: '进入久未开启的菜窖或深井之前，应先', a: '做灯火试验', w: ['直接下去看看', '开灯照明后直接进入', '深吸一口气再进入'], n: '二氧化碳密度比空气大，易在低处聚集且不能供给呼吸；灯火熄灭说明氧气不足，不能进入。' },
+    { q: '室内发生火灾逃生时，正确做法是', a: '用湿毛巾捂口鼻、弯腰低姿撤离', w: ['直立快速奔跑', '乘坐电梯下楼', '躲进衣柜等待救援'], n: '有毒热烟上升，近地面空气相对清洁；火灾时电梯可能断电或成为烟囱，不能乘坐。' }
+  ];
+  var genSafety = mkBank('air.safety', '安全常识与事故处理', BANK_SAFETY,
+    '安全题抓三个词：防爆（验纯、禁火花）、隔绝（盖锅盖、湿抹布）、先断电。CO 难溶于水，CO₂ 不能供给呼吸且密度比空气大。',
+    ['安全常识', '第二单元', '事故处理']);
+
+  var BANK_ATOMFIG = [
+    { q: '某原子结构示意图标为「+35 2 X 18 7」，其中 X 应为', a: '8', w: ['2', '18', '7'], n: '原子中质子数等于核外电子总数：35 = 2 + X + 18 + 7，解得 X = 8。' },
+    { q: '某原子的结构示意图为「+17 2 8 7」，它最外层的电子数是', a: '7', w: ['2', '8', '17'], n: '弧线上的数字依次为各层电子数，最外面一层的数字是 7；最外层电子数大于 4，反应中易得到 1 个电子。' },
+    { q: '结构示意图为「+12 2 8 2」的原子，在化学变化中容易', a: '失去最外层的 2 个电子', w: ['得到 2 个电子', '得到 6 个电子', '既不得到也不失去电子'], n: '最外层只有 2 个电子，小于 4，易失去形成带 2 个单位正电荷的镁离子 Mg²⁺。' },
+    { q: '圆圈内数字为 17 的原子结构示意图，表示的元素是', a: '氯元素', w: ['硫元素', '氩元素', '氟元素'], n: '圆圈内的数字是核电荷数即质子数，质子数 17 对应氯元素；18 才是氩。' },
+    { q: '数一数结构示意图「+12 2 8 2」中的电子层，该原子共有', a: '3 个电子层', w: ['2 个电子层', '4 个电子层', '12 个电子层'], n: '弧线上的数字组数就是电子层数，2、8、2 共三组，说明该原子有 3 个电子层。' },
+    { q: '某原子结构示意图为「+35 2 8 18 7」，其原子核内质子数等于', a: '35', w: ['8', '18', '7'], n: '圆圈内「+35」表示核电荷数为 35，核电荷数 = 质子数 = 核外电子总数（2+8+18+7）。' },
+    { q: '质子数为 17、核外电子排布为 2 8 7 的原子，其结构示意图可写成', a: '+17 2 8 7', w: ['+17 2 8 8', '+18 2 8 7', '+17 2 7 8'], n: '圆圈内写质子数 17，核外电子总数也必须是 17，按 2、8、7 分层排布。' }
+  ];
+  var genAtomFig = mkBank('struct.atomfig', '原子结构示意图判读', BANK_ATOMFIG,
+    '读图三看：圈内正数=质子数=电子总数；每层弧线上的数字=该层电子数；数字组数=电子层数。最外层少于 4 易失电子，多于 4 易得电子。',
+    ['原子结构示意图', '第三单元', '核外电子排布']);
+
+  var BANK_MICROEXPLAIN = [
+    { q: '水结冰时体积会变大，从微观角度解释正确的是', a: '水分子间隔变大，分子仍在运动', w: ['水分子停止了运动', '水分子本身体积变大', '水分子变成了冰分子'], n: '状态改变只是分子间隔和排列方式改变，分子本身不变、运动永不停止；水结冰后分子间隔增大所以体积膨胀。' },
+    { q: '金刚石和石墨的物理性质差别很大，微观原因是', a: '碳原子的排列方式不同', w: ['碳原子的结构不同', '碳原子的质子数不同', '所含元素的种类不同'], n: '两者都由碳原子构成，碳原子本身相同，差别在于碳原子的排列方式不同，这属于结构决定性质。' },
+    { q: '氧气和液氧的化学性质相同，根本原因是', a: '都由氧分子构成，同种分子化学性质相同', w: ['都由氧原子直接构成', '液氧中分子已经停止运动', '两者所含元素种类不同'], n: '氧气与液氧只是状态不同，构成粒子都是 O₂；分子是保持物质化学性质的最小粒子，同种分子性质相同。' },
+    { q: '瘪掉的乒乓球放进热水中又鼓起来，微观解释是', a: '球内气体分子间的间隔变大', w: ['气体分子的体积变大', '气体分子的数目变多', '气体分子的质量变小'], n: '温度升高，分子间隔变大而不是分子变大，球内气体受热膨胀把球撑起；分子数目和质量都不变。' },
+    { q: '在花园里能闻到花香，这个现象说明', a: '分子在不断运动', w: ['分子之间有间隔', '分子可以再分成原子', '分子的质量很小'], n: '花香分子运动到空气中并扩散到人的鼻孔，才被闻到；扩散现象是分子不断运动的直接证据。' },
+    { q: '一滴水中大约有 1.67×10²¹ 个水分子，这一事实说明', a: '分子的体积和质量都很小', w: ['分子在不断运动', '分子之间有间隔', '水分子可分成氢原子和氧原子'], n: '极小体积的一滴水中分子数目巨大，说明单个分子的体积和质量都非常小。' }
+  ];
+  var genMicroExplain = mkBank('water.microexplain', '宏观现象的微观解释', BANK_MICROEXPLAIN,
+    '微观解释的万能三句：分子不断运动、分子间有间隔、分子本身不变（化学变化中原子重新组合）。状态变化不改变分子种类。',
+    ['分子基本性质', '第四单元', '宏观现象微观解释']);
+
+  var BANK_REACTIONMICRO = [
+    { q: '反应「2H₂O₂ —MnO₂→ 2H₂O + O₂↑」中，二氧化锰所起的作用是', a: '催化剂，加快反应速率', w: ['反应物', '生成物', '溶剂'], n: '二氧化锰改变化学反应速率而本身的质量和化学性质反应前后不变，是催化剂，不写入方程式的反应物一侧。' },
+    { q: '在反应 2H₂O₂ —MnO₂→ 2H₂O + O₂↑ 中，反应前后一定不变的是', a: '原子的种类和数目', w: ['分子的种类', '分子的数目', '物质的种类'], n: '化学变化的实质是分子分成原子、原子重新组合，原子种类和数目都不变，这是质量守恒的微观原因。' },
+    { q: '文字示意：黑球代表 N、白球代表 H，反应为 2NH₃ → N₂H₄ + H₂。该反应中分子种类', a: '发生了改变', w: ['完全没有改变', '只是数目改变', '无法判断'], n: '反应物是 NH₃ 分子，生成物是 N₂H₄ 与 H₂ 分子，分子种类变了；原子种类和数目仍不变。' },
+    { q: '文字示意：3H₂ + N₂ → 2NH₃ 中，参加反应的氢分子与氮分子个数比为', a: '3∶1', w: ['1∶3', '2∶1', '1∶1'], n: '化学方程式中化学式前面的系数之比就是粒子个数比，氢气前是 3、氮气前是 1，故为 3∶1。' },
+    { q: '对反应「2H₂O₂ → 2H₂O + O₂↑」的判断正确的是', a: '属于分解反应', w: ['属于化合反应', '属于置换反应', '属于复分解反应'], n: '一种反应物生成两种生成物，符合「一变多」，是分解反应；催化剂不改变反应类型。' },
+    { q: '关于催化剂，下列说法正确的是', a: '反应前后质量和化学性质不变', w: ['反应前后物理性质也一定不变', '反应后质量一定减小', '只加快反应，不能减慢反应'], n: '催化剂只要求质量和化学性质反应前后不变；颗粒大小等物理性质可能改变，且催化剂也可以减慢反应。' }
+  ];
+  var genReactionMicro = mkBank('eq.reactionmicro', '微观反应示意图与催化剂', BANK_REACTIONMICRO,
+    '微观示意题只数三样：分子种类看物质种类是否变，原子种类与数目永远不变，系数比就是粒子个数比；催化剂只改速率，质量和化学性质不变。',
+    ['微观反应示意图', '第五单元', '催化剂与质量守恒']);
+
+  var BANK_PLAN = [
+    { q: '鉴别水和酒精，不能达到目的的方法是', a: '观察颜色', w: ['闻气味', '分别点燃', '测密度'], n: '水和酒精都是无色液体，看颜色无法区分；酒精有特殊气味、能燃烧且密度比水小，其余方法都可行。' },
+    { q: '鉴别一氧化碳和甲烷，点燃后各罩一个干冷烧杯，能区分的依据是', a: '甲烷燃烧生成水，烧杯内壁出现水雾', w: ['一氧化碳燃烧生成水', '甲烷燃烧不生成水', '两种火焰颜色完全不同'], n: '甲烷含氢元素，燃烧生成水；一氧化碳燃烧只生成二氧化碳，干冷烧杯内壁无水雾，现象不同可鉴别。' },
+    { q: '除去氧化铜粉末中混有的少量木炭粉，可采用的方法是', a: '在空气中充分灼烧', w: ['隔绝空气加强热', '加稀盐酸后过滤', '加水溶解后过滤'], n: '木炭在空气中燃烧生成二氧化碳逸出，氧化铜不反应；隔绝空气加强热会使碳还原氧化铜，盐酸会把氧化铜一起溶掉。' },
+    { q: '用加热高锰酸钾的方法除去二氧化锰中混有的高锰酸钾，结果是', a: '不可行，会生成锰酸钾引入新杂质', w: ['可行，高锰酸钾受热只剩二氧化锰', '可行，高锰酸钾受热会挥发', '可行，高锰酸钾不参加反应'], n: '2KMnO₄ 加热生成 K₂MnO₄、MnO₂ 和 O₂，新生成的锰酸钾仍是固体杂质，除杂原则是不能引入新杂质。' },
+    { q: '鉴别硬水和软水，可行的方法是', a: '加肥皂水振荡，观察泡沫和浮渣', w: ['观察颜色', '闻气味', '测量温度'], n: '泡沫多、浮渣少的是软水，泡沫少、浮渣多的是硬水；硬软水都是无色无味，颜色气味无法区分。' },
+    { q: '检验一瓶气体是不是二氧化碳，正确的操作是', a: '通入澄清石灰水，观察是否变浑浊', w: ['伸入燃着的木条', '观察气体颜色', '闻气味'], n: '使燃着木条熄灭的气体也可能是氮气，只有使澄清石灰水变浑浊才是二氧化碳的特征反应。' },
+    { q: '除去二氧化碳中混有的少量一氧化碳，正确方法是', a: '通过灼热的氧化铜', w: ['点燃混合气体', '通过澄清石灰水', '通过氢氧化钠溶液'], n: '一氧化碳还原灼热氧化铜生成二氧化碳；二氧化碳不支持燃烧无法点燃，石灰水和氢氧化钠都会把二氧化碳一并除掉。' }
+  ];
+  var genPlan = mkBank('ab.plan', '实验方案能否达到目的', BANK_PLAN,
+    '判断方案只看两条：现象是否不同（鉴别）、是否只除掉杂质且不引入新杂质（除杂）；除杂时主要物质不能被消耗。',
+    ['实验方案评价', '第十单元', '鉴别与除杂']);
+
+  var BANK_EXPERFIG = [
+    { q: '蜡烛熄灭后产生的白烟能被点燃并使蜡烛复燃，这说明', a: '白烟是石蜡蒸气凝结成的石蜡小颗粒，具有可燃性', w: ['燃烧生成了可燃的新气体', '白烟是二氧化碳', '白烟是水蒸气'], n: '白烟是石蜡蒸气遇冷凝结的石蜡固体小颗粒，仍是石蜡，所以能被点燃；它不是燃烧产物二氧化碳或水。' },
+    { q: '在敞口天平上用稀盐酸和碳酸钠反应，反应后指针右偏，正确解释是', a: '生成的二氧化碳逸散到空气中，反应仍遵守质量守恒定律', w: ['该反应不遵守质量守恒定律', '反应后原子总数减少了', '只是天平出现了故障'], n: '质量守恒指参加反应的各物质质量总和等于生成物质量总和；敞口装置中气体逸出，称到的剩余质量减小，并不违背定律。' },
+    { q: '简易净水器过滤后得到澄清透明的水，这说明', a: '只能除去不溶性杂质，不能说明已除去可溶性杂质', w: ['得到的水是纯净物', '所有杂质都被除去了', '水已经消毒可以直接饮用'], n: '过滤、吸附只能除去不溶性杂质和部分色素异味，可溶性杂质及微生物仍在，澄清不等于纯净，也不能直接饮用。' },
+    { q: '铜片上的白磷燃烧而热水中的白磷不燃烧，对比说明燃烧需要', a: '与氧气（或空气）接触', w: ['温度达到着火点', '有可燃物', '产生白烟'], n: '两处白磷都是可燃物、温度都达到着火点，唯一差别是热水中的白磷被水隔绝了氧气，说明燃烧需要接触氧气。' },
+    { q: '测定空气中氧气含量时，红磷熄灭后未冷却到室温就打开弹簧夹，测量结果会', a: '偏小', w: ['偏大', '不受影响', '无法判断'], n: '瓶内气体温度高、压强较大，进入集气瓶的水偏少，测得的氧气体积分数偏小；必须冷却到室温再打开。' },
+    { q: '过滤后发现滤液仍然浑浊，可能的原因是', a: '液面高于滤纸边缘', w: ['漏斗下端紧靠烧杯内壁', '玻璃棒下端靠在三层滤纸处', '滤纸边缘低于漏斗边缘'], n: '液面高于滤纸边缘会使液体从滤纸与漏斗的缝隙流下，未经滤纸过滤；其余三项都是规范操作。' }
+  ];
+  var genExperFig = mkBank('intro.experfig', '四图实验说法判断', BANK_EXPERFIG,
+    '四个经典实验的判据：白烟是石蜡小颗粒；敞口装置逸气不等于不守恒；净水澄清不等于纯净；白磷对比说明燃烧需要氧气。',
+    ['经典实验判断', '第一单元', '实验现象与结论']);
+
+  var BANK_DIFFUSION = [
+    { q: '长玻璃管两端同时塞入蘸浓氨水和浓盐酸的棉花，白烟出现的位置靠近', a: '浓盐酸一端', w: ['浓氨水一端', '玻璃管正中间', '无法判断'], n: '氨气的相对分子质量 17 小于氯化氢的 36.5，氨分子运动更快、扩散得更远，相遇处靠近浓盐酸一端，生成氯化铵白烟。' },
+    { q: '浓氨水与浓盐酸靠近时产生的白烟，主要成分是', a: '氯化铵', w: ['氯化钠', '氨水小液滴', '盐酸小液滴'], n: '氨气与氯化氢气体相遇反应生成氯化铵固体小颗粒：NH₃ + HCl = NH₄Cl，固体小颗粒形成白烟。' },
+    { q: '试管中滴入浓氨水后，管口附近的酚酞溶液变红，原因是', a: '氨分子运动到酚酞中，氨水显碱性', w: ['酚酞溶液本身会变红', '氨分子停止不动', '空气使酚酞变红'], n: '氨分子不断运动扩散到酚酞溶液中，与水形成氨水显碱性，使酚酞变红，这是分子运动的证据。' },
+    { q: '向试管中加入浓氨水，不考虑水时，液面上方的气体微粒主要有', a: '氮气分子、氧气分子和氨分子', w: ['只有氨分子', '氢气分子和氧气分子', '二氧化碳分子和水分子'], n: '试管液面上方原有空气（主要是氮气和氧气），又混入挥发出的氨分子；题目已说明不考虑水，故选氮气、氧气、氨分子。' },
+    { q: '把一滴红墨水滴入清水中，整杯水逐渐变红，这说明', a: '分子在不断运动', w: ['分子之间有间隔', '分子可以再分', '分子的质量很小'], n: '红墨水分子自主扩散到水中，是分子不断运动的宏观表现；该现象不能说明分子可再分。' },
+    { q: '湿衣服在阳光下比在阴凉处干得快，从微观角度说明', a: '温度越高，分子运动速率越快', w: ['温度越高，分子体积越小', '阳光把水分解了', '水分子停止运动后蒸发'], n: '温度升高使水分子运动加快，逸出液面的分子更多，蒸发加快；分子大小和种类都没有改变。' }
+  ];
+  var genDiffusion = mkBank('air.diffusion', '分子运动与白烟位置', BANK_DIFFUSION,
+    '扩散快慢看相对分子质量：Mr 小的运动快，NH₃（17）比 HCl（36.5）快，白烟偏向 HCl 一侧；酚酞遇碱性氨水变红。',
+    ['分子运动', '第二单元', '扩散现象']);
+
+  var BANK_EQTABLE = [
+    { q: '电解水探究记录：甲 0.4% NaOH、10V，收集 10mL 氢气和 5mL 氧气用 3.0min；乙 0.8%、10V 用 2.6min；丙 1.6%、10V 用 2.0min。比较甲乙丙可得结论', a: '其他条件相同时，NaOH 浓度越大电解速率越快', w: ['电压越大电解速率越快', '浓度越高速率越慢', '浓度对速率没有影响'], n: '甲乙丙的电压、收集气体体积都相同，只有 NaOH 浓度不同，用时依次缩短，说明浓度越大反应越快。' },
+    { q: '要探究电压对电解速率的影响，丁实验应与哪一组只改变电压', a: '与乙组对比，用 0.8% NaOH、12V，收集 10mL 氢气和 5mL 氧气', w: ['与甲组对比，用 0.4% NaOH、10V', '与丙组对比，用 1.6% NaOH、10V', '与乙组对比，仍用 0.8% NaOH、10V'], n: '控制变量法只允许改变要研究的电压，浓度和收集气体体积必须与乙组相同，所以取 0.8%、12V。' },
+    { q: '电解水实验中，正极气体与负极气体的体积比约为', a: '1∶2', w: ['2∶1', '1∶1', '1∶8'], n: '正极产生氧气、负极产生氢气，方程式 2H₂O 通电 2H₂↑+O₂↑ 表明氢气与氧气体积比为 2∶1，故正极∶负极 = 1∶2。' },
+    { q: '电解水的化学方程式，书写完全正确的是', a: '2H₂O 通电 2H₂↑+O₂↑', w: ['H₂O → H₂ + O₂', '2H₂O → 2H₂ + O₂（无通电条件和气体符号）', '2H₂ + O₂ 点燃 2H₂O'], n: '方程式要配平、注明「通电」条件并给气体标 ↑；最后一个选项是氢气燃烧，方向相反。' },
+    { q: '电解水时向水中加入少量氢氧化钠，其目的是', a: '增强水的导电性', w: ['作催化剂', '增加生成氢气的质量', '使水分解出氮气'], n: '纯水导电性很弱，加入氢氧化钠提供自由移动的离子以加快电解；它不是催化剂，也不改变生成气体的种类。' },
+    { q: '乙组与甲组电压相同而收集相同体积气体用时更短，这说明', a: '0.8% 组的电解速率比 0.4% 组快', w: ['乙组电压一定更高', '乙组温度一定更高', '乙组生成的气体种类不同'], n: '甲乙唯一差别是 NaOH 浓度（0.8% 对 0.4%），2.6min 小于 3.0min，说明浓度较大的一组电解更快。' }
+  ];
+  var genEqTable = mkBank('eq.table', '控制变量实验表格补全', BANK_EQTABLE,
+    '控制变量法：研究谁就只改谁，其余条件照抄对照组。电解水结论是「浓度越高速率越快」，气体体积比永远是氢二氧一。',
+    ['控制变量法', '第五单元', '电解水表格分析']);
+
+  var BANK_CO2SETUP = [
+    { q: '加热碳酸氢钠制二氧化碳（方案Ⅰ）与加热碳酸氢铵（方案Ⅱ）相比，方案Ⅰ的优点是', a: '只放出二氧化碳和水蒸气，气体更纯', w: ['完全不需要加热', '反应速率一定更快', '能生成更多种类的气体'], n: '碳酸氢铵受热还会放出氨气，使二氧化碳不纯；碳酸氢钠受热只生成碳酸钠、水和二氧化碳，气体更纯。' },
+    { q: '把二氧化碳通入紫色石蕊溶液，溶液变红，加热后又变紫，说明', a: '二氧化碳与水生成碳酸，碳酸不稳定易分解', w: ['二氧化碳本身具有酸性', '石蕊遇二氧化碳直接变色且不可逆', '反应生成了盐酸'], n: 'CO₂ + H₂O = H₂CO₃，碳酸显酸性使石蕊变红；碳酸不稳定，受热分解，溶液又恢复紫色。' },
+    { q: '把干燥的二氧化碳通入干燥的紫色石蕊试纸，试纸不变色，这说明', a: '干燥的二氧化碳不能使石蕊变色，变色需要水参与', w: ['二氧化碳不是酸性氧化物', '石蕊试纸已经失效', '二氧化碳与水不发生反应'], n: '二氧化碳本身不显酸性，必须与水反应生成碳酸后才使石蕊变红；该对比实验说明水是变色条件之一。' },
+    { q: '向放有阶梯蜡烛的烧杯中倾倒二氧化碳，下层蜡烛先熄灭，说明二氧化碳', a: '密度比空气大且不能燃烧、不支持燃烧', w: ['密度比空气小', '能燃烧但不能支持燃烧', '密度大且能支持燃烧'], n: '下层先熄灭说明二氧化碳沉到下方，即密度比空气大；蜡烛熄灭说明它本身不燃烧也不支持燃烧。' },
+    { q: '用排水量气装置测二氧化碳体积时，量筒的 c 端接集气瓶的 b 端，目的是', a: '让水从长管排出，排出水的体积即气体体积', w: ['让气体直接排入量筒', '加快二氧化碳在水中的溶解', '防止空气进入集气瓶'], n: '气体从短管进入集气瓶，把水从长管压入量筒，排出水的体积等于通入气体的体积；连接方向接反会把气体直接排走。' },
+    { q: '实验室制取二氧化碳最常用的药品是', a: '大理石（或石灰石）与稀盐酸', w: ['碳酸钠粉末与稀盐酸', '大理石与稀硫酸', '碳酸钙与浓盐酸'], n: '碳酸钠反应太快不便收集；稀硫酸生成微溶硫酸钙覆盖在大理石表面使反应停止；浓盐酸挥发出的氯化氢会混入气体。' },
+    { q: '检验集气瓶中二氧化碳是否已经收集满的方法是', a: '把燃着的木条放在瓶口，木条熄灭说明已满', w: ['把燃着的木条伸入瓶底', '向瓶内倒入澄清石灰水', '用手扇闻气体气味'], n: '验满必须在瓶口操作；伸入瓶内是检验气体性质，石灰水变浑浊是检验二氧化碳而不是验满。' }
+  ];
+  var genCo2Setup = mkBank('carbon.co2setup', '二氧化碳制取与性质综合', BANK_CO2SETUP,
+    '制 CO₂ 用大理石加稀盐酸；NH₄HCO₃ 受热会混氨气；CO₂ 要遇水成碳酸才使石蕊变红；下层蜡烛先灭说明密度大且不燃烧不支持燃烧。',
+    ['二氧化碳制取与性质', '第六单元', '实验综合']);
+
+  var BANK_ELECTRODESIGN = [
+    { q: '下列事实中，能证明水是由氢、氧两种元素组成的是', a: '电解水生成氢气和氧气', w: ['蒸馏得到蒸馏水', '把水煮沸', '过滤河水除去泥沙'], n: '化学反应前后元素种类不变，电解水生成含氢元素的氢气和含氧元素的氧气，说明水由氢、氧元素组成；蒸馏煮沸都是物理变化。' },
+    { q: '氢气在氧气中燃烧只生成水，这一事实说明', a: '水由氢元素和氧元素组成', w: ['水由氢气和氧气组成', '水中含有氢分子和氧分子', '氢气中含有氧元素'], n: '水是纯净物，由氢、氧两种元素组成，不再含有氢气或氧气分子；反应物氢气提供氢元素，氧气提供氧元素。' },
+    { q: '电解水时，与电源负极相连的电极产生的气体是', a: '氢气', w: ['氧气', '二氧化碳', '氮气'], n: '口诀「正氧负氢」：负极产生能燃烧的氢气，正极产生能使带火星木条复燃的氧气。' },
+    { q: '电解水实验中，正极气体与负极气体的体积比（正极在前）为', a: '1∶2', w: ['2∶1', '1∶1', '8∶1'], n: '由方程式 2H₂O 通电 2H₂↑+O₂↑ 可知氢气与氧气体积比为 2∶1；正极是氧气、负极是氢气，故正极∶负极 = 1∶2。' },
+    { q: '电解水实验中常向水中加入少量硫酸钠或氢氧化钠，目的是', a: '增强水的导电性', w: ['作催化剂', '增加水的质量', '改变生成气体的种类'], n: '纯水几乎不导电，加入少量可溶性电解质可提供自由移动的离子，加快电解；生成气体仍是氢气和氧气。' },
+    { q: '电解水这一变化属于', a: '分解反应', w: ['化合反应', '置换反应', '物理变化'], n: '水一种物质生成氢气、氧气两种新物质，是「一变多」的分解反应，同时是化学变化而不是物理变化。' },
+    { q: '蒸馏和煮沸都不能用来证明水的组成，主要原因是', a: '它们都是物理变化，没有生成新物质', w: ['水中不含氢元素', '必须加入催化剂才能证明', '蒸馏会生成氧气'], n: '要通过生成物推断反应物的元素组成，必须依靠化学变化；蒸馏、煮沸只改变状态，没有新物质生成。' }
+  ];
+  var genElectroDesign = mkBank('water.electrodesign', '电解水实验与组成探究', BANK_ELECTRODESIGN,
+    '证明水的组成靠化学变化：电解水或氢气燃烧。正极氧气、负极氢气，氢二氧一；加 NaOH 只为增强导电性。',
+    ['水的组成', '第四单元', '电解水实验']);
+
+  var BANK_DETERIORATION = [
+    { q: '过氧化钙（CaO₂）与水反应生成氢氧化钙和氧气，方程式书写正确的是', a: '2CaO₂+2H₂O=2Ca(OH)₂+O₂↑', w: ['CaO₂+H₂O=Ca(OH)₂+O₂↑', 'CaO₂+2H₂O=Ca(OH)₂+H₂↑', '2CaO₂+H₂O=2CaO+O₂↑'], n: '按氧原子守恒配平：2CaO₂+2H₂O=2Ca(OH)₂+O₂↑；生成的是氧气而不是氢气，也不能留下氧化钙。' },
+    { q: '探究过氧化钙变质产物时，假设「氧气和氧化钙」不成立，理由是', a: '氧化钙会继续与水反应生成氢氧化钙', w: ['氧气会立即消失在空气中', '氧化钙不溶于水', '氧化钙不能与水反应'], n: 'CaO₂ 遇水先生成氢氧化钙和氧气，即使有氧化钙生成，它也会立即与水反应生成氢氧化钙，故不可能以氧化钙留在样品中。' },
+    { q: '向过氧化钙样品中加水，伸入带火星的木条后木条复燃，说明', a: '样品与水反应能产生氧气', w: ['样品中含有二氧化碳', '生成的气体是氢气', '样品已经完全变质'], n: '氧气能使带火星木条复燃，这是氧气的特征检验；若完全变成碳酸钙，加水就不会再放出氧气。' },
+    { q: '向加水后的上层清液中滴加酚酞，溶液变红，说明清液中含有', a: '氢氧化钙', w: ['碳酸钙', '稀盐酸', '氧气'], n: '酚酞遇碱变红，反应生成的氢氧化钙微溶于水且显碱性；碳酸钙难溶，不能使酚酞变红。' },
+    { q: '过氧化钙敞口放置在空气中完全变质后，最终主要成分是', a: '碳酸钙', w: ['氢氧化钙', '氧化钙', '氯化钙'], n: 'CaO₂ 先与水生成 Ca(OH)₂，Ca(OH)₂ 再吸收空气中的 CO₂ 生成难溶的 CaCO₃，完全变质后主要是碳酸钙。' },
+    { q: '向变质样品中加酸，传感器测得二氧化碳体积分数先升高后保持不变，说明', a: '样品中含碳酸盐，反应结束后不再产生气体', w: ['样品中只有氢氧化钙', '反应始终没有结束', '生成的气体一定是氧气'], n: '二氧化碳体积分数上升说明碳酸盐与酸反应放出 CO₂，之后出现平台说明反应物已耗尽、反应停止。' }
+  ];
+  var genDeterioration = mkBank('life.deterioration', '变质探究与图像判断', BANK_DETERIORATION,
+    '变质链：CaO₂ 遇水生成 Ca(OH)₂ 和 O₂，Ca(OH)₂ 再吸收 CO₂ 变成 CaCO₃；平台说明反应结束，酚酞变红说明有碱。',
+    ['变质探究', '第十一单元', '图像与检验']);
+
   var MODULES = [
     { id: 'intro', name: '① 走进化学世界', icon: '🔬', desc: '物质的变化与性质、实验基本操作、科学探究、事故处理。', kinds: [
       { id: 'change', name: '化学变化判断', gen: genChange },
@@ -1832,7 +2012,11 @@ var CH = (function () {
       { id: 'labbasic', name: '基本实验操作', gen: genLabBasic },
       { id: 'opfig', name: '操作正误（看图）', gen: genOpFig },
       { id: 'inquiry', name: '科学探究环节', gen: genInquiry },
-      { id: 'accident', name: '实验事故处理', gen: genLabAccident }
+      { id: 'accident', name: '实验事故处理', gen: genLabAccident },
+      { id: 'history', name: '化学史与科学家', gen: genHistory },
+      { id: 'classify', name: '物质分类判断', gen: genIntroClassify },
+      { id: 'labor', name: '劳动项目中的化学', gen: genLabor },
+      { id: 'experfig', name: '四图实验说法判断', gen: genExperFig }
     ] },
     { id: 'air', name: '② 空气和氧气', icon: '💨', desc: '空气成分、氧气含量测定、氧气性质与制取、空气质量。', kinds: [
       { id: 'comp', name: '空气的成分', gen: genAirComp },
@@ -1841,7 +2025,9 @@ var CH = (function () {
       { id: 'o2prep', name: '氧气的制取', gen: genO2Prep },
       { id: 'breath', name: '吸入与呼出气体', gen: genBreath },
       { id: 'pollution', name: '空气污染', gen: genAirPollution },
-      { id: 'aqi', name: '空气质量与环保', gen: genAqi }
+      { id: 'aqi', name: '空气质量与环保', gen: genAqi },
+      { id: 'safety', name: '安全常识与事故处理', gen: genSafety },
+      { id: 'diffusion', name: '分子运动与白烟位置', gen: genDiffusion }
     ] },
     { id: 'struct', name: '③ 物质构成的奥秘', icon: '⚛', desc: '分子原子、原子结构、元素符号、离子符号、周期表、微观图。', kinds: [
       { id: 'molatom', name: '分子与原子', gen: genMoleculeAtom },
@@ -1851,7 +2037,8 @@ var CH = (function () {
       { id: 'cons', name: '物质的微观构成', gen: genConstituent },
       { id: 'diagram', name: '微粒结构示意图', gen: genStructDiagram },
       { id: 'micsvg', name: '微观粒子示意图', gen: genMicSvg },
-      { id: 'ptable', name: '元素周期表单元格', gen: genPtable }
+      { id: 'ptable', name: '元素周期表单元格', gen: genPtable },
+      { id: 'atomfig', name: '原子结构示意图判读', gen: genAtomFig }
     ] },
     { id: 'water', name: '④ 自然界的水', icon: '💧', desc: '水的净化、硬水软水、电解水、化学式、化合价、相对分子质量。', kinds: [
       { id: 'purify', name: '水的净化', gen: genWaterPurify },
@@ -1860,7 +2047,9 @@ var CH = (function () {
       { id: 'formula', name: '化学式的书写', gen: genFormulaWrite },
       { id: 'valence', name: '化合价计算', gen: genValenceCalc },
       { id: 'mr', name: '相对分子质量', gen: genRelMass },
-      { id: 'mf', name: '元素质量分数', gen: genMassFraction }
+      { id: 'mf', name: '元素质量分数', gen: genMassFraction },
+      { id: 'microexplain', name: '宏观现象的微观解释', gen: genMicroExplain },
+      { id: 'electrodesign', name: '电解水实验与组成探究', gen: genElectroDesign }
     ] },
     { id: 'eq', name: '⑤ 化学反应的定量关系', icon: '⚖', desc: '质量守恒、方程式书写配平、反应类型、根据方程式的计算。', kinds: [
       { id: 'conservation', name: '质量守恒定律', gen: genConservation },
@@ -1869,7 +2058,9 @@ var CH = (function () {
       { id: 'rtype', name: '四种基本反应类型', gen: genRtype },
       { id: 'unknown', name: '推未知化学式', gen: genUnknown },
       { id: 'eqcalc', name: '根据方程式计算', gen: genEquationCalc },
-      { id: 'impure', name: '含杂质计算', gen: genImpure }
+      { id: 'impure', name: '含杂质计算', gen: genImpure },
+      { id: 'reactionmicro', name: '微观反应示意图与催化剂', gen: genReactionMicro },
+      { id: 'table', name: '控制变量实验表格补全', gen: genEqTable }
     ] },
     { id: 'carbon', name: '⑥ 碳和碳的氧化物', icon: '⬛', desc: '碳单质、二氧化碳制取与性质、一氧化碳、碳循环与低碳。', kinds: [
       { id: 'allotrope', name: '碳的单质', gen: genCarbonAllotrope },
@@ -1878,7 +2069,8 @@ var CH = (function () {
       { id: 'co2dev', name: '制取与收集装置', gen: genCO2Dev },
       { id: 'co', name: '一氧化碳', gen: genCO },
       { id: 'gasdiff', name: '气体的鉴别与除杂', gen: genGasDiff },
-      { id: 'lowcarbon', name: '碳循环与低碳', gen: genLowCarbon }
+      { id: 'lowcarbon', name: '碳循环与低碳', gen: genLowCarbon },
+      { id: 'co2setup', name: '二氧化碳制取与性质综合', gen: genCo2Setup }
     ] },
     { id: 'fuel', name: '⑦ 能源的合理利用与开发', icon: '🔥', desc: '燃烧条件与灭火、着火点辨析、爆炸与安全、能源与能量变化。', kinds: [
       { id: 'combustion', name: '燃烧与灭火', gen: genCombustion },
@@ -1930,7 +2122,8 @@ var CH = (function () {
       { id: 'crudesalt', name: '粗盐提纯', gen: genCrudeSalt },
       { id: 'fert', name: '化学肥料', gen: genFertilizer },
       { id: 'nh4', name: '铵态氮肥检验', gen: genNH4Test },
-      { id: 'classify', name: '物质分类（填汉字）', gen: genClassify }
+      { id: 'classify', name: '物质分类（填汉字）', gen: genClassify },
+      { id: 'plan', name: '实验方案能否达到目的', gen: genPlan }
     ] },
     { id: 'life', name: '⑪ 化学与社会', icon: '🍎', desc: '营养素、元素与健康、有机物判断、材料与纤维、食品安全。', kinds: [
       { id: 'nutrient', name: '营养物质', gen: genNutrient },
@@ -1939,7 +2132,8 @@ var CH = (function () {
       { id: 'fiber', name: '纤维与材料鉴别', gen: genFiber },
       { id: 'material', name: '有机合成材料', gen: genMaterial },
       { id: 'harmful', name: '食品安全', gen: genHarmful },
-      { id: 'fmean', name: '化学式意义/质量分数', gen: genFMean }
+      { id: 'fmean', name: '化学式意义/质量分数', gen: genFMean },
+      { id: 'deterioration', name: '变质探究与图像判断', gen: genDeterioration }
     ] }
   ];
   /* ---------- 题库容量（2026-11-23）----------
@@ -1954,19 +2148,23 @@ var CH = (function () {
   var POOLS = {
     /* ① 走进化学世界 */
     'intro.change': 2, 'intro.property': 2, 'intro.labbasic': 1, 'intro.opfig': -1, 'intro.inquiry': 6, 'intro.accident': 1,
+    'intro.history': 7, 'intro.classify': 8, 'intro.labor': 7, 'intro.experfig': 6,
     /* ② 空气和氧气 */
     'air.comp': 3, 'air.measure': 1, 'air.o2prop': 4, 'air.o2prep': 4, 'air.breath': 5, 'air.pollution': 1, 'air.aqi': 5,
+    'air.safety': 7, 'air.diffusion': 6,
     /* ③ 物质构成的奥秘 */
     'struct.molatom': 4, 'struct.atom': 33, 'struct.symbol': 8, 'struct.ion': 10, 'struct.cons': 4,
-    'struct.diagram': -1, 'struct.micsvg': 3, 'struct.ptable': 5,
+    'struct.diagram': -1, 'struct.micsvg': 3, 'struct.ptable': 5, 'struct.atomfig': 7,
     /* ④ 自然界的水 */
     'water.purify': 4, 'water.hardsoft': 6, 'water.electro': 3, 'water.formula': 8,
     'water.valence': 8, 'water.mr': 11, 'water.mf': 6,
+    'water.microexplain': 6, 'water.electrodesign': 7,
     /* ⑤ 化学反应的定量关系 */
     'eq.conservation': 1, 'eq.balance': 6, 'eq.judge': 1, 'eq.rtype': 6, 'eq.unknown': 5, 'eq.eqcalc': 4, 'eq.impure': 16,
+    'eq.reactionmicro': 6, 'eq.table': 6,
     /* ⑥ 碳和碳的氧化物 */
     'carbon.allotrope': 4, 'carbon.creduce': 6, 'carbon.co2': 4, 'carbon.co2dev': 5,
-    'carbon.co': 3, 'carbon.gasdiff': 5, 'carbon.lowcarbon': 5,
+    'carbon.co': 3, 'carbon.gasdiff': 5, 'carbon.lowcarbon': 5, 'carbon.co2setup': 7,
     /* ⑦ 能源的合理利用与开发 */
     'fuel.combustion': 4, 'fuel.ignite': 6, 'fuel.explode': 5, 'fuel.slowox': 5, 'fuel.fuel': 4, 'fuel.heat': 3,
     /* ⑧ 金属和金属材料 */
@@ -1979,9 +2177,10 @@ var CH = (function () {
     'ab.indicator': 4, 'ab.acidelec': 5, 'ab.ph': 3, 'ab.acid': 4, 'ab.concacid': 6, 'ab.base': 4,
     'ab.deteriorate': 5, 'ab.neutral': 3, 'ab.soil': 6, 'ab.identify': 6, 'ab.common': 4,
     'ab.decomp': 3, 'ab.precip': 5, 'ab.carbonate': 5, 'ab.crudesalt': 6, 'ab.fert': 4, 'ab.nh4': 3, 'ab.classify': 9,
+    'ab.plan': 7,
     /* ⑪ 化学与社会 */
     'life.nutrient': 4, 'life.healthelem': 4, 'life.organic': 5, 'life.fiber': 5,
-    'life.material': 4, 'life.harmful': 5, 'life.fmean': 5
+    'life.material': 4, 'life.harmful': 5, 'life.fmean': 5, 'life.deterioration': 6
   };
 
   /* ---------- 题目情境数（2026-11-23）----------
@@ -1993,16 +2192,21 @@ var CH = (function () {
   var SKELS = {
     /* ① 走进化学世界 */
     'intro.change': 2, 'intro.property': 2, 'intro.labbasic': 1, 'intro.opfig': -1, 'intro.inquiry': 6, 'intro.accident': 1,
+    'intro.history': 7, 'intro.classify': 8, 'intro.labor': 7, 'intro.experfig': 6,
     /* ② 空气和氧气 */
     'air.comp': 2, 'air.measure': 1, 'air.o2prop': 4, 'air.o2prep': 4, 'air.breath': 5, 'air.pollution': 1, 'air.aqi': 5,
+    'air.safety': 7, 'air.diffusion': 6,
     /* ③ 物质构成的奥秘 */
     'struct.molatom': 4, 'struct.atom': 33, 'struct.symbol': 8, 'struct.ion': 10, 'struct.cons': 4, 'struct.diagram': -1, 'struct.micsvg': 3, 'struct.ptable': 5,
+    'struct.atomfig': 7,
     /* ④ 自然界的水 */
     'water.purify': 4, 'water.hardsoft': 6, 'water.electro': 3, 'water.formula': 8, 'water.valence': 8, 'water.mr': 11, 'water.mf': 6,
+    'water.microexplain': 6, 'water.electrodesign': 7,
     /* ⑤ 化学反应的定量关系 */
     'eq.conservation': 1, 'eq.balance': 6, 'eq.judge': 1, 'eq.rtype': 6, 'eq.unknown': 5, 'eq.eqcalc': 4, 'eq.impure': 2,
+    'eq.reactionmicro': 6, 'eq.table': 6,
     /* ⑥ 碳和碳的氧化物 */
-    'carbon.allotrope': 4, 'carbon.creduce': 6, 'carbon.co2': 4, 'carbon.co2dev': 5, 'carbon.co': 3, 'carbon.gasdiff': 5, 'carbon.lowcarbon': 5,
+    'carbon.allotrope': 4, 'carbon.creduce': 6, 'carbon.co2': 4, 'carbon.co2dev': 5, 'carbon.co': 3, 'carbon.gasdiff': 5, 'carbon.lowcarbon': 5, 'carbon.co2setup': 7,
     /* ⑦ 能源的合理利用与开发 */
     'fuel.combustion': 4, 'fuel.ignite': 6, 'fuel.explode': 5, 'fuel.slowox': 5, 'fuel.fuel': 4, 'fuel.heat': 3,
     /* ⑧ 金属和金属材料 */
@@ -2011,8 +2215,9 @@ var CH = (function () {
     'sol.form': 4, 'sol.emulsify': 5, 'sol.sat': 3, 'sol.solub': 4, 'sol.curvediss': 6, 'sol.crystal': 5, 'sol.heatdiss': 6, 'sol.smf': -1, 'sol.config': 1, 'sol.dilute': -1,
     /* ⑩ 常见的酸、碱、盐 */
     'ab.indicator': 4, 'ab.acidelec': 5, 'ab.ph': 3, 'ab.acid': 4, 'ab.concacid': 6, 'ab.base': 4, 'ab.deteriorate': 5, 'ab.neutral': 3, 'ab.soil': 6, 'ab.identify': 6, 'ab.common': 4, 'ab.decomp': 3, 'ab.precip': 5, 'ab.carbonate': 5, 'ab.crudesalt': 6, 'ab.fert': 4, 'ab.nh4': 3, 'ab.classify': 9,
+    'ab.plan': 7,
     /* ⑪ 化学与社会 */
-    'life.nutrient': 4, 'life.healthelem': 4, 'life.organic': 5, 'life.fiber': 5, 'life.material': 4, 'life.harmful': 5, 'life.fmean': 5
+    'life.nutrient': 4, 'life.healthelem': 4, 'life.organic': 5, 'life.fiber': 5, 'life.material': 4, 'life.harmful': 5, 'life.fmean': 5, 'life.deterioration': 6
   };
   MODULES.forEach(function (m) {
     m.kinds.forEach(function (k) {
@@ -2693,7 +2898,7 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
 <script id="ui">
 (function () {
   'use strict';
-  var CFG = {"key":"chemflash_v1","sessionSuffix":"_sess","coreGlobal":"CH","inputPrefix":"chemIn","global":"__chemflash","plan":[1,3,7,14],"views":[{"k":"today","n":"今日"},{"k":"wrong","n":"错题回炉"},{"k":"report","n":"训练报告"}],"texts":{"scopePill":"全 {units} 单元 · {kinds} 类考点","intro":"每题随机生成，选择点选即判、数值 / 符号填空输入后提交；答案解析讲清考点与难点。答错自动进错题库，按 {plan} 天回炉。","unitTitle":"按单元练（人教版初三全考点）","allScope":"全考点","inputPlaceholder":"输入答案","summaryGood":"不错！错的题已进错题库，按 {plan} 天再练一遍就稳了。","summaryLow":"别急，错题已收进错题库。点「错题回炉」优先清到期题，配合每题的考点难点解析效果最好。","dueUnit":"天后复习","wrongTimes":"错","wrongIntro":"答错的题自动进本，按 {plan} 天档位回炉；到期后连续 2 次答对才算掌握（看提示/秒答不算）。","downloadName":"化学闪练卡记录.json","resetConfirm":"确定清空所有做题记录和错题库？此操作不可撤销。"}};
+  var CFG = {"key":"chemflash_v1","sessionSuffix":"_sess","coreGlobal":"CH","inputPrefix":"chemIn","global":"__chemflash","plan":[1,3,7,14],"views":[{"k":"today","n":"今日"},{"k":"wrong","n":"错题回炉"},{"k":"report","n":"训练报告"}],"texts":{"scopePill":"全 {units} 单元 · {kinds} 类考点","intro":"每题随机生成，选择点选即判、数值 / 符号填空输入后提交；答案解析讲清考点与难点。答错自动进错题库，按 {plan} 天回炉。","unitTitle":"按单元练（人教版初三全考点）","allScope":"全考点","inputPlaceholder":"输入答案","summaryGood":"不错！错的题已进错题库，按 {plan} 天再练一遍就稳了。","summaryLow":"别急，错题已收进错题库。点「错题回炉」优先清到期题，配合每题的考点难点解析效果最好。","dueUnit":"天后复习","wrongTimes":"错","wrongIntro":"答错的题自动进本，按 {plan} 天档位回炉；到期后连续 2 次答对才算掌握（看提示/秒答不算）。","downloadName":"化学闪练卡记录.json","resetConfirm":"确定清空所有做题记录和错题库？此操作不可撤销。"},"quickSets":[{"id":"basic","icon":"📗","name":"基础题复盘","desc":"两份卷子的基础单点：化学史、物质分类、劳动中的化学、安全常识、原子结构、微观解释。","kinds":["intro/history","intro/classify","intro/labor","air/safety","struct/atomfig","water/microexplain"]},{"id":"advanced","icon":"📘","name":"进阶题复盘","desc":"两份卷子的失分重灾区：微观反应图、实验方案评价、四图实验、扩散与白烟、控制变量、CO₂ 综合、电解探究、变质探究。","kinds":["eq/reactionmicro","ab/plan","intro/experfig","air/diffusion","eq/table","carbon/co2setup","water/electrodesign","life/deterioration"]}]};
   var CH = window[CFG.coreGlobal];
   var KEY = CFG.key, SKEY = KEY + CFG.sessionSuffix, IP = CFG.inputPrefix;
   var T = CFG.texts, PLAN = CFG.plan, VIEWS = CFG.views;
@@ -3210,6 +3415,7 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
   function startRound(mod, kind, total, mode) {
     total = total || 10;
     var queue = [];
+    var setId = (typeof mode === 'string' && mode.indexOf('set:') === 0) ? mode.slice(4) : null;
     if (mode === 'wrong' || mode === 'wrongall') {
       var ws = Object.keys(DB.wrong).map(function (k) { return DB.wrong[k]; })
         .sort(function (a, b) { return a.due - b.due; });
@@ -3222,9 +3428,16 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     } else if (mode === 'nocover') {
       queue = nocoverQueue(mod, kind);
       if (!queue.length) { S.mod = mod; S.view = 'mod'; render(); return; }
+    } else if (setId) {
+      /* 复盘专项：队列是科目登记的题型清单，按轮转抽题；kind 留空让 nextQuestion 从 slot 解析。 */
+      var qs = (CFG.quickSets || []).filter(function (s) { return s.id === setId; })[0];
+      queue = qs ? qs.kinds.slice() : [];
+      if (!queue.length) { S.view = 'today'; render(); return; }
+      /* 队列是题型轮转，10 题会在这些题型间循环，不按题型数截断（卡片写的是 10 题复盘）。 */
+      kind = null;
     }
     S.sess = { mod: mod || null, kind: kind || null, total: total, done: 0, right: 0,
-      mode: mode || 'normal', queue: queue, sigs: [], skels: [], seed: newSeed() };
+      mode: setId ? 'set:' + setId : (mode || 'normal'), queue: queue, sigs: [], skels: [], seed: newSeed() };
     S.view = 'quiz'; S.q = null; S.res = null; S.answered = false; S.hint = false;
     nextQuestion();
   }
@@ -3439,6 +3652,22 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     });
     return { pool: pool, done: done, pct: pool ? Math.min(100, Math.round(done / pool * 100)) : null };
   }
+  /* 复盘专项卡：基础 / 进阶。题型清单由科目配置给出，内核只负责渲染与出题队列。 */
+  function quickCards() {
+    var sets = CFG.quickSets || [];
+    if (!sets.length) return '';
+    var cards = sets.map(function (s) {
+      var recs = DB.recs.filter(function (r) { return s.kinds.indexOf(r.mod + '/' + r.kind) >= 0; });
+      var ok = recs.filter(function (r) { return r.ok; }).length;
+      return '<div class="modcard quickcard" data-act="quick:' + esc(s.id) + '">' +
+        '<h4>' + esc(s.icon || '📌') + ' ' + esc(s.name) + '</h4>' +
+        '<div class="d">' + esc(s.desc || '') + '</div>' +
+        '<div class="m">' + s.kinds.length + ' 类题型' +
+        (recs.length ? ' · 已练 ' + recs.length + ' 题 · 正确率 ' + Math.round(ok / recs.length * 100) + '%' : ' · 未练') +
+        '　点击开始 10 题复盘 →</div></div>';
+    }).join('');
+    return '<h2>复盘练习（按试卷题型）</h2><div class="modgrid">' + cards + '</div>';
+  }
   function viewToday() {
     var st = stats(), resume = '';
     try {
@@ -3470,6 +3699,7 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
       '<button class="btn" data-act="all20">混合 20 题</button>' +
       (st.due ? '<button class="btn" data-act="wrongdue">复习到期错题（' + st.due + '）</button>' : '') +
       resume + '</div></div>' +
+      quickCards() +
       '<h2>' + esc(T.unitTitle) + '</h2><div class="modgrid">' + mods + '</div>';
   }
   /* 配平方法细则卡：题型带 guide 字段时，在题型 chip 下方渲染可展开的「细则 + 例题」 */
@@ -3797,6 +4027,7 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
   function action(a) {
     if (a === 'all') { startRound(null, null, 10); }
     else if (a === 'all20') { startRound(null, null, 20); }
+    else if (a.indexOf('quick:') === 0) { startRound(null, null, 10, 'set:' + a.slice(6)); saveSess(); }
     else if (a === 'modround') { startRound(S.mod, null, 10); }
     else if (a === 'modexample') {
       var m = CH.moduleById(S.mod);
