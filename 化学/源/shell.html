@@ -63,6 +63,16 @@ th{font-size:12.5px;color:var(--mut);font-weight:600;background:#faf8f4;letter-s
 tr:last-child td{border-bottom:0}
 td.no{width:44px;color:var(--mut);font-variant-numeric:tabular-nums}
 td.ans{width:64px;font-weight:700;letter-spacing:1px}
+table.diag{table-layout:fixed}
+table.diag th:first-child{width:52px}
+table.diag-choice th:nth-child(2){width:86px}
+table.diag-choice th:nth-child(3){width:26%}
+table.diag-choice th:nth-child(4),table.diag-choice th:nth-child(5),table.diag-choice th:nth-child(6){width:48px}
+table.diag-fill th:nth-child(2){width:86px}
+table.diag-fill th:nth-child(3){width:16%}
+table.diag-fill th:nth-child(4){width:14%}
+table.diag-fill th:nth-child(5){width:12%}
+table.diag-fill th:nth-child(6){width:48px}
 .tag-ok{color:var(--ok);font-weight:700}
 .tag-bad{color:var(--bad);font-weight:700}
 .tag-pend{color:var(--warn);font-weight:700}
@@ -928,6 +938,11 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  // 长解析按句断行：先转义，再把换行与句末标点换成 <br>，避免整段挤成一行
+  function brWhy(s) {
+    return esc(s).replace(/\n+/g, '<br>').replace(/([。；])/g, '$1<br>')
+      .replace(/(<br>){2,}/g, '<br>').replace(/<br>$/, '');
+  }
   var lbList = [], lbAt = 0;
   function openLightbox(list, i) {
     lbList = list; lbAt = i;
@@ -1293,17 +1308,17 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
       '<div><b>失分集中</b>　' + esc(missTop) + '</div></div>' +
       '<p class="mut small">' + esc(bank.meta.note || '本页按卷面作答逐题核对，计算结果为教辅估算，不作为正式考试成绩。') + '</p></div>';
 
-    h += '<div class="card"><h3>选择题对表</h3><table><thead><tr>' +
+    h += '<div class="card"><h3>选择题对表</h3><table class="diag diag-choice"><thead><tr>' +
       '<th>题号</th><th>考点</th><th>题目</th><th>正确</th><th>你的</th><th>判定</th><th>为什么</th></tr></thead><tbody>';
     choices.forEach(function (q) {
       h += '<tr><td class="no">' + q.no + '</td><td>' + esc(q.tag || '') + '</td><td class="small">' + esc(q.stem || '') + '</td>' +
         '<td>' + esc(q.ans) + '</td><td>' + esc(q.mine || '（未填）') + '</td>' +
         '<td class="' + (q.ok ? 'tag-ok' : 'tag-bad') + '">' + (q.ok ? '✓' : '✗') + '</td>' +
-        '<td class="small">' + esc(q.why || '') + '</td></tr>';
+        '<td class="small">' + brWhy(q.why) + '</td></tr>';
     });
     h += '</tbody></table></div>';
 
-    h += '<div class="card"><h3>非选择题逐空讲评</h3><table><thead><tr>' +
+    h += '<div class="card"><h3>非选择题逐空讲评</h3><table class="diag diag-fill"><thead><tr>' +
       '<th>题号</th><th>考点</th><th>问什么</th><th>参考答案</th><th>你的作答</th><th>判定</th><th>采分点与理由</th></tr></thead><tbody>';
     fills.forEach(function (q) {
       (q.blanks || []).forEach(function (b) {
@@ -1312,7 +1327,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
           '<td>' + esc(b.ans) + '</td><td>' + esc(b.mine || '（空白）') + '</td>' +
           '<td class="' + (b.ok ? 'tag-ok' : (/待核|无法判/.test(String(b.mine)) ? 'tag-pend' : 'tag-bad')) + '">' +
           (b.ok ? '✓' : (/待核|无法判/.test(String(b.mine)) ? '△' : '✗')) + '</td>' +
-          '<td class="small">' + (pts ? '<b>采分点</b>：<br>' + pts + '<br>' : '') + esc(b.why || '') + '</td></tr>';
+          '<td class="small">' + (pts ? '<b>采分点</b>：<br>' + pts + '<br>' : '') + brWhy(b.why) + '</td></tr>';
       });
     });
     h += '</tbody></table></div>';
