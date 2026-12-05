@@ -293,8 +293,9 @@
     var now = Date.now();
     var due = window.__ltReview.dueList(DB.wrong, now);
     if (!due.length) { alert(Object.keys(DB.wrong).length ? '错题还没到期（1/3/7/14 天回炉）。今天先练新的。' : '错题本是空的，先练一组词吧。'); return; }
+    /* 全部到期词一轮过完（2026-12-05）：不再截前 8 题，按 due 升序排队 */
     setSession('wrong', {
-      mode: 'wrong', mod: 'wrong', kind: null, total: Math.min(due.length, 8), done: 0, right: 0, t0: now, queue: due.slice(0, 8),
+      mode: 'wrong', mod: 'wrong', kind: null, total: due.length, done: 0, right: 0, t0: now, queue: due,
       builder: { type: 'wrong' }
     });
   }
@@ -470,12 +471,14 @@
     save(); render();
   }
   function renderWrong() {
+    var now = Date.now();
+    var dueN = window.__ltReview.dueList(DB.wrong, now).length;
     var ws = Object.keys(DB.wrong).map(function (k) { return DB.wrong[k]; }).sort(function (a, b) { return a.due - b.due; });
     app.appendChild(h('div', { class: 'card' },
       h('div', { class: 'row' }, h('h2', { style: 'margin:0;font-size:19px' }, '错题本'), h('span', { class: 'pill' }, ws.length + ' 道')),
-      h('p', { class: 'muted small', style: 'margin:6px 0 0' }, '答错的词自动进本，按 1 / 3 / 7 / 14 天档位回炉。到期后要连续 2 次答对才算掌握（秒答不算），答错清零；没到期时答对不算数。急用可「跳过本次」推到明天，但仍要连对 2 次才移出。'),
+      h('p', { class: 'muted small', style: 'margin:6px 0 0' }, '答错的词自动进本，按 1 / 3 / 7 / 14 天档位回炉。点「回炉到期的」会把所有到期词一轮过完；到期后要连续 2 次答对才算掌握（秒答不算），答错清零；没到期时答对不算数。急用可「跳过本次」推到明天，但仍要连对 2 次才移出。'),
       h('div', { class: 'row', style: 'margin-top:12px' },
-        h('button', { class: 'btn btn-primary', onclick: startWrong }, '回炉到期的'),
+        h('button', { class: 'btn btn-primary', onclick: startWrong }, '回炉到期的' + (dueN ? '（' + dueN + ' 题）' : '')),
         h('button', { class: 'btn', onclick: function () { go('report'); } }, '看报告'))
     ));
     var card = h('div', { class: 'card' });

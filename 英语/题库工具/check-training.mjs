@@ -401,6 +401,21 @@ function runUI() {
   ok('跳过本次不删除只推到期', Object.keys(T.db().wrong).length === 1
     && wrongObj().due - Date.now() > 20 * 3600 * 1000);
 
+  // 到期词全量入队：不再只排前 8 题（2026-12-05）
+  const wrongBackup = JSON.parse(JSON.stringify(T.db().wrong));
+  const tpl = JSON.parse(JSON.stringify(Object.values(wrongBackup)[0]));
+  for (let i = 0; i < 12; i++) {
+    const w = JSON.parse(JSON.stringify(tpl));
+    w.id = 'bulk-' + i; w.qid = 'bulk-' + i; w.prompt = 'bulk ' + i; w.tip = 'bulk ' + i;
+    w.due = Date.now() - 1000 - i;
+    T.db().wrong['bulk-' + i] = w;
+  }
+  T.startWrong();
+  const bulkIds = T.S.sess.queue.map((w) => w.id);
+  ok('回炉到期词全量入队（12 题）', T.S.sess.total === 12 && bulkIds.length === 12
+    && bulkIds.indexOf('bulk-11') >= 0 && bulkIds.indexOf('bulk-0') >= 0);
+  T.db().wrong = wrongBackup;
+
   // 双击下一题不应连跳：第二下发生在 answered=false 之后
   T.startSession('primary.ox3a.unit1', 'e2c', 3);
   T.S.choice[0] = T.S.q.fields[0].ans;
