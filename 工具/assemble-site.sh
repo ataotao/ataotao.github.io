@@ -53,6 +53,7 @@ copydir() {  # copydir <源目录> <目标相对1/的路径> <扩展名>
 }
 copydir 道德与法治/images        道德与法治/images        .webp
 copydir 历史/images/试卷          历史/images/试卷          .webp
+copydir 化学/images/试卷          化学/images/试卷          .webp
 copydir 数学/题库/packs           数学/题库/packs           .js
 copydir 物理/图片                 物理/图片                .png
 
