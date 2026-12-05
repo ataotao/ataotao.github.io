@@ -45,6 +45,10 @@ _verify/
 物理/_recon/crop/
 物理/_recon/probe/
 物理/_recon/_*.json
+# raw/geom：逐题素材与裁图边界，只在录题阶段用；新卷的一律本机留档，不进版本库。
+# 注：历史周已经跟踪的 raw/geom 文件不受忽略规则影响，照旧保留。
+物理/_recon/raw/
+物理/_recon/geom/
 物理/_dev*.html
 
 # ── 源卷留档：本机保留，不进版本库 ──────────────────────
