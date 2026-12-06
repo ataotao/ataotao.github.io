@@ -146,13 +146,25 @@ kinds.forEach((k) => {
 
     /* 题图：题干说「如图」就必须有图且答前显示 */
     if (/如图|题图|图中|图电路/.test(q.prompt)) {
-      if (!q.fig) fail(k.id + '：题干说「如图」却没有题图');
-      else if (!q.figBefore) fail(k.id + '：题设图没设 figBefore，答题前看不见');
+      var hasOptFig = q.fields.some(function (f) { return f.figs && f.figs.length; });
+      if (!q.fig && !hasOptFig) fail(k.id + '：题干说「如图」却没有题图（选项图也算）');
+      else if (q.fig && !q.figBefore) fail(k.id + '：题设图没设 figBefore，答题前看不见');
     }
     if (q.fig) {
+      if (!q.figBefore) fail(k.id + '：题图没设 figBefore，答题前看不见');
       const svg = PT.svgFor(q);
       if (!svg || svg.length < 100) fail(k.id + '：题图 SVG 为空');
       else if (/NaN|undefined/.test(svg)) fail(k.id + '：题图 SVG 里出现 NaN/undefined');
+    }
+    /* 第 10 题（试卷-02.jpg）：原卷是四张电路图选一张，不能退化成文字选项 */
+    if (k.id === 'q10') {
+      const f0 = q.fields[0];
+      if (!f0.figs || f0.figs.length !== 4) fail('q10：四个选项必须都是电路图');
+      else f0.figs.forEach((fg, fi) => {
+        const svg = PT.svgFor({ fig: fg });
+        if (!svg || svg.length < 100 || /NaN|undefined/.test(svg)) fail('q10：第 ' + (fi + 1) + ' 个选项图无效');
+      });
+      if (f0.ans !== 0) fail('q10：正确答案应是 A 图（串联测 L₁），实际下标 ' + f0.ans);
     }
 
     /* minSec 档位 */

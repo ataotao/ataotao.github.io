@@ -689,6 +689,13 @@ var PT = (function () {
       s.push(circle(x, y, 14, '#fff', '#1b2333', 2.4));
       s.push(txt(x, y + 5, 'V', 14, '#1b2333', 'middle', 700));
     }
+    function resistor(x, y, label) {
+      gapRect(x, y, 52, 22);
+      s.push(ln(x - 26, y, x - 22, y, '#1b2333', 2.4));
+      s.push('<rect x="' + r1(x - 22) + '" y="' + r1(y - 9) + '" width="44" height="18" rx="3" fill="#fff" stroke="#1b2333" stroke-width="2.2"/>');
+      s.push(ln(x + 22, y, x + 26, y, '#1b2333', 2.4));
+      if (label) s.push(txt(x, y - 16, label, 11, '#1b2333', 'middle', 600));
+    }
     function battery(x, y) {
       gapRect(x, y, 44, 28);
       s.push(ln(x - 26, y, x - 14, y, '#1b2333', 2.4));
@@ -774,6 +781,31 @@ var PT = (function () {
         /* 电压表并在 L₂ 两端（测错对象）；表心下沉到 y=102，避免压住灯泡 */
         wire(205, 70, 205, 102); wire(205, 102, 255, 102); wire(255, 102, 255, 70); voltmeter(230, 102);
       }
+    } else if (kind === 'nav10A') {
+      /* 11.27 第 10 题选项 A：两灯串联，电流表串在回路里，测的就是 L₁ 的电流（原卷答案） */
+      wire(55, 62, 285, 62); wire(285, 62, 285, 168); wire(285, 168, 55, 168); wire(55, 168, 55, 62);
+      lamp(130, 62, 'L₁'); lamp(208, 62, 'L₂'); ammeter(285, 115, 'A'); battery(100, 168); sw(195, 168);
+    } else if (kind === 'nav10B') {
+      /* B：电流表并在 L₁ 两端，把 L₁ 短路，不是测 L₁ 电流 */
+      wire(55, 62, 285, 62); wire(285, 62, 285, 168); wire(285, 168, 55, 168); wire(55, 168, 55, 62);
+      lamp(130, 62, 'L₁'); lamp(208, 62, 'L₂'); battery(100, 168); sw(195, 168);
+      wire(105, 62, 105, 28); wire(105, 28, 155, 28); wire(155, 28, 155, 62); ammeter(130, 28, 'A');
+    } else if (kind === 'nav10C') {
+      /* C：两灯并联，电流表在干路，测的是总电流（孩子原答案选的这个） */
+      wire(55, 68, 285, 68); wire(55, 128, 285, 128); wire(55, 188, 285, 188);
+      wire(55, 68, 55, 188); wire(285, 68, 285, 188);
+      lamp(170, 68, 'L₁'); lamp(170, 128, 'L₂'); battery(115, 188); sw(215, 188); ammeter(55, 158, 'A');
+    } else if (kind === 'nav10D') {
+      /* D：两灯并联，电流表串在 L₂ 支路，测的是 L₂ */
+      wire(55, 68, 285, 68); wire(55, 128, 285, 128); wire(55, 188, 285, 188);
+      wire(55, 68, 55, 188); wire(285, 68, 285, 188);
+      lamp(170, 68, 'L₁'); lamp(170, 128, 'L₂'); battery(115, 188); sw(215, 188); ammeter(238, 128, 'A');
+    } else if (kind === 'nav24') {
+      /* 第 24 题原卷图：R₁ / R₂ 并联，干路表 A、R₁ 支路表 A₁ */
+      wire(55, 68, 285, 68); wire(55, 128, 285, 128); wire(55, 188, 285, 188);
+      wire(55, 68, 55, 188); wire(285, 68, 285, 188);
+      resistor(150, 68, 'R₁'); resistor(150, 128, 'R₂'); ammeter(230, 68, 'A₁');
+      ammeter(285, 128, 'A'); battery(115, 188); sw(215, 188);
     } else {
       wire(50, 70, 290, 70); wire(50, 120, 290, 120); wire(50, 190, 290, 190);
       wire(50, 70, 50, 190); wire(290, 70, 290, 190);
@@ -1043,6 +1075,85 @@ var PT = (function () {
     return s.join('');
   }
 
+  /* 11.27 电路小测卷面图：电阻箱 / 油量表 / 电位器 / 电阻概念图。
+     试卷照片只用来核对拓扑与读数，页面里一律重画成内联 SVG（零图片）。 */
+  function svgNavFig(f) {
+    var W = 360, H = 240, s = [svgHead(W, H, '卷面题图')], kind = f.kind, i;
+    if (kind === 'rbox') {
+      var vals = f.vals || [0, 2, 2, 7], labels = ['×1000', '×100', '×10', '×1'];
+      var pos = [[105, 82], [255, 82], [105, 168], [255, 168]];
+      s.push('<rect x="32" y="26" width="296" height="190" rx="14" fill="#fff" stroke="#8aa2bd" stroke-width="2"/>');
+      for (i = 0; i < 4; i++) {
+        var cx = pos[i][0], cy = pos[i][1], a = (-90 + (vals[i] % 10) * 36) * Math.PI / 180;
+        s.push(circle(cx, cy, 29, '#f8fbff', '#6b7280', 2));
+        s.push(ln(cx, cy, cx + 20 * Math.cos(a), cy + 20 * Math.sin(a), '#d93025', 3));
+        s.push(circle(cx, cy, 4, '#1b2333'));
+        s.push(txt(cx, cy + 48, labels[i] + ' = ' + vals[i], 11, '#1b2333', 'middle', 600));
+      }
+    } else if (kind === 'fuel') {
+      s.push('<path d="M28 92 L104 92 L96 182 L36 182 Z" fill="#e6f6f4" stroke="#6b7280" stroke-width="2"/>');
+      s.push(ln(36, 132, 100, 132, '#4aa3df', 2));
+      s.push(circle(92, 122, 8, '#fff', '#1b2333', 2));
+      s.push(txt(66, 206, '浮标', 11, '#0f9b8e', 'middle'));
+      s.push(ln(92, 122, 146, 76, '#1b2333', 2.6));
+      s.push(circle(146, 76, 4, '#1b2333'));
+      s.push(txt(148, 64, 'P', 12, '#d93025', 'start', 700));
+      s.push('<rect x="164" y="60" width="58" height="20" rx="4" fill="#fff" stroke="#1b2333" stroke-width="2"/>');
+      s.push(arrow(184, 44, 184, 58, '#d93025', 2));
+      s.push(txt(193, 54, 'R′', 11, '#1b2333', 'start'));
+      s.push('<rect x="146" y="104" width="56" height="20" rx="4" fill="#fff" stroke="#1b2333" stroke-width="2"/>');
+      s.push(arrow(174, 88, 174, 102, '#d93025', 2));
+      s.push(txt(208, 118, 'R', 11, '#1b2333', 'start'));
+      s.push(circle(296, 116, 20, '#fff', '#1b2333', 2.4));
+      s.push(txt(296, 121, 'A', 14, '#1b2333', 'middle', 700));
+      s.push(txt(296, 88, '油量表', 11, '#0f9b8e', 'middle', 600));
+      s.push(ln(202, 60, 296, 60)); s.push(ln(296, 60, 296, 96));
+      s.push(ln(202, 114, 202, 60)); s.push(ln(174, 124, 174, 188));
+      s.push(ln(174, 188, 296, 188)); s.push(ln(296, 188, 296, 136));
+      s.push(ln(232, 188, 232, 176)); s.push(ln(252, 188, 252, 176));
+      s.push(txt(242, 206, '电源', 10, '#6b7280', 'middle'));
+    } else if (kind === 'pot') {
+      var cx2 = 180, cy2 = 128, R = 82;
+      s.push(circle(cx2, cy2, R, '#fff', '#6b7280', 2));
+      for (i = 0; i <= 24; i++) {
+        var a2 = (-30 - i * 10) * Math.PI / 180;
+        s.push(circle(cx2 + R * Math.cos(a2), cy2 - R * Math.sin(a2), 2.2, '#8aa2bd'));
+      }
+      s.push(ln(cx2, cy2, cx2 + 66, cy2 - 26, '#d93025', 3));
+      s.push(circle(cx2, cy2, 6, '#1b2333'));
+      s.push(txt(cx2 + 78, cy2 - 34, 'D', 12, '#d93025', 'start', 700));
+      s.push(txt(cx2 - 10, cy2 + 16, 'E', 12, '#d93025', 'end', 700));
+      s.push(txt(96, 198, 'A', 12, '#1b2333', 'middle', 700));
+      s.push(txt(180, 224, 'B', 12, '#1b2333', 'middle', 700));
+      s.push(txt(264, 198, 'C', 12, '#1b2333', 'middle', 700));
+      s.push(txt(180, 30, '旋钮（电位器）', 12, '#0f9b8e', 'middle', 600));
+    } else if (kind === 'map') {
+      function box(x, y, w, h, text, color) {
+        s.push('<rect x="' + r1(x) + '" y="' + r1(y) + '" width="' + w + '" height="' + h + '" rx="6" fill="#fff" stroke="' + (color || '#8aa2bd') + '" stroke-width="1.8"/>');
+        s.push(txt(x + w / 2, y + h / 2 + 4, text, 11, '#1b2333', 'middle'));
+      }
+      box(22, 26, 150, 40, '① 导体对电流的阻碍作用', '#0f9b8e');
+      box(22, 88, 150, 40, '电阻', '#0f9b8e');
+      box(22, 150, 150, 40, '电阻是导体本身性质', '#0f9b8e');
+      box(210, 60, 128, 32, '② 单位', '#6b7280');
+      box(210, 104, 128, 32, '③ 影响因素', '#6b7280');
+      s.push(ln(172, 46, 210, 76, '#6b7280', 1.6));
+      s.push(ln(172, 108, 210, 120, '#6b7280', 1.6));
+      s.push(ln(172, 170, 210, 120, '#6b7280', 1.6));
+      s.push(txt(274, 106, '欧姆（Ω）', 11, '#0f9b8e', 'middle', 600));
+      s.push(txt(274, 150, '材料 · 长度 · 粗细', 10, '#0f9b8e', 'middle', 600));
+    } else if (kind === 'dial2') {
+      s.push(ln(40, 120, 130, 120, '#1b2333', 2.4));
+      s.push(circle(160, 120, 14, '#fff', '#1b2333', 2.4));
+      s.push(txt(160, 125, 'A', 13, '#1b2333', 'middle', 700));
+      s.push(ln(190, 120, 320, 120, '#1b2333', 2.4));
+      s.push(txt(160, 72, '两表指针位置相同（量程不同）', 11, '#0f9b8e', 'middle', 600));
+      s.push(txt(160, 186, '0～3 A 档读数 = 0～0.6 A 档 × 5', 12, '#d93025', 'middle', 700));
+    }
+    s.push(svgTail());
+    return s.join('');
+  }
+
   function svgFor(q) {
     var f = q && q.fig;
     if (!f) return '';
@@ -1065,6 +1176,7 @@ var PT = (function () {
     else if (f.type === 'voltmeter') body = svgVoltmeter(f);
     else if (f.type === 'thermometer') body = svgThermometer(f);
     else if (f.type === 'spring') body = svgSpring(f);
+    else if (f.type === 'nav') body = svgNavFig(f);
     return body;
   }
 
@@ -2996,11 +3108,23 @@ var PT = (function () {
         why: '电压表测 L2 判断对了，但把「两灯在同一条路径上」看成了并联。',
         steps: ['从电源正极出发沿导线走：若所有元件在同一条路径上，就是串联。', '电压表的两个接线柱搭在哪个元件两端，就测哪个元件的电压。', '并联会出现分支点，电流在分支处分开。'],
         traps: ['图中有电压表不等于并联：电压表电阻极大，按「测谁」判断。'],
-        model: '电压表并联、电流表串联；串并联看电流路径是否分叉。' } },
+        model: '电压表并联、电流表串联；串并联看电流路径是否分叉。' },
+      fig: { type: 'circuit', kind: 'connect-voltmeterSL2' }, figBefore: true },
     { id: 'q10', group: '基础题 · 该拿的分', name: '第 10 题 · 电流表测哪条支路', ref: '10', refLabel: '11.27 第 10 题（错，选 C）', mine: 'C', right: 'A',
-      prompt: 'L1 与 L2 规格不同。要测量通过 L1 的电流，电流表应该（　）',
-      correct: '与 L1 串联在同一支路上（A 图）',
-      wrongs: ['接在干路上，测两条支路的总电流（C 图）', '与 L2 串联，测 L2 的电流', '与 L1 并联，测 L1 两端的电流'],
+      /* 原卷是「四张电路图选一张」，不能再退化成文字选项：
+         A 串联测 L₁；B 电流表并在 L₁ 两端；C 电流表在干路；D 电流表在 L₂ 支路。 */
+      custom: function (r) {
+        return {
+          prompt: '下列电路图中，L₁ 与 L₂ 规格不同，电流表测灯泡 L₁ 电流的正确电路图是（　）',
+          fields: [{ type: 'choice', label: '看电路图选择', options: ['A', 'B', 'C', 'D'], ans: 0,
+            figs: [
+              { type: 'circuit', kind: 'nav10A' },
+              { type: 'circuit', kind: 'nav10B' },
+              { type: 'circuit', kind: 'nav10C' },
+              { type: 'circuit', kind: 'nav10D' }
+            ] }]
+        };
+      },
       explain: ['电流表必须串联在被测支路中。', '干路电流 = 各支路电流之和，规格不同的灯支路电流也不同，不能代替 L1 电流。'],
       kp: ['电流表使用', '并联电路电流规律'],
       tip: '电流表「串进被测支路」，干路表测的是总量。',
@@ -3015,6 +3139,7 @@ var PT = (function () {
         var d = Math.round(v * 10);
         return { prompt: '电压表接 0～3 V 量程，每小格 0.1 V，指针指在第 ' + d + ' 小格处。读数是（　）V',
           fields: [nvNum('读数 =', v, 'V')],
+          fig: { type: 'voltmeter', range: 3, reading: v },
           explain: ['0～3 V 量程对应表盘下排刻度，每小格 0.1 V。', '第 ' + d + ' 小格 → ' + d + ' × 0.1 = ' + v + ' V。', '原卷指针在第 24 小格，应读 2.4 V，不是 14 V。'] };
       },
       kp: ['电压表读数', '量程与分度值'],
@@ -3030,6 +3155,7 @@ var PT = (function () {
         var val = a * 1000 + b * 100 + c * 10 + d;
         return { prompt: '电阻箱四个旋钮依次为 ×1000 = ' + a + '、×100 = ' + b + '、×10 = ' + c + '、×1 = ' + d + '。接入电路的阻值是（　）Ω',
           fields: [nvNum('阻值 =', val, 'Ω')],
+          fig: { type: 'nav', kind: 'rbox', vals: [a, b, c, d] },
           explain: ['每个旋钮读数 × 对应倍率后相加。', '0×1000 + ' + b + '×100 + ' + c + '×10 + ' + d + '×1 = ' + val + ' Ω。', '原卷 622 Ω，数值写对了，但 622 后面的单位看不清，要写清 Ω。'] };
       },
       kp: ['电阻箱读数', '单位书写'],
@@ -3127,7 +3253,8 @@ var PT = (function () {
         why: '把浮标上升误判成接入电阻变长；把串联的油量表当成电压表。',
         steps: ['找出接入电路的是滑片到哪一端的电阻丝。', '浮标上升 → 滑片移动 → 接入长度变短 → R 变小。', '串联在电路中的表测电流 → 电流表改装。'],
         traps: ['判断阻值变化要看「接入的那一段」，不是整根电阻丝。'],
-        model: 'R = ρL/S：接入长度 L 变短 → R 变小。' } },
+        model: 'R = ρL/S：接入长度 L 变短 → R 变小。' },
+      fig: { type: 'nav', kind: 'fuel' }, figBefore: true },
     { id: 'q19', group: '基础题 · 该拿的分', name: '第 19 题 · 电位器与音量变化', ref: '19', refLabel: '11.27 第 19 题（两空都错）', mine: '电流表 / 大', right: '滑动变阻器 / 小',
       prompt: '收音机调节音量的旋钮实际是一个________，它靠改变接入电路中电阻丝 D 的长度来改变电阻。接 B、C 接线柱时，顺时针转动旋钮触片 E，接入电阻丝变长，音量变________。',
       fields: [nvText('第一空 =', '滑动变阻器', ['滑动变阻器', '电位器', '变阻器'], '填元件名称'), nvText('第二空 =', '小', ['小', '变小'], '填大/小')],
@@ -3138,7 +3265,8 @@ var PT = (function () {
         why: '把电位器写成了「电流表」；把电阻变大误判成音量变大。',
         steps: ['看功能：改变接入电路电阻丝长度 → 滑动变阻器。', '接 B、C 顺时针 → 接入长度变长 → R 变大。', 'I = U/R 变小 → 音量变小。'],
         traps: ['电阻变大不等于音量变大，音量跟电流相关。'],
-        model: 'R 变大 → I 变小（U 一定）。' } },
+        model: 'R 变大 → I 变小（U 一定）。' },
+      fig: { type: 'nav', kind: 'pot' }, figBefore: true },
     { id: 'q20', group: '基础题 · 该拿的分', name: '第 20 题 · 电阻概念图', ref: '20', refLabel: '11.27 第 20 题（②③错）', mine: '电流 / 电压 / 方向', right: '电流 / 欧姆 / 长度',
       prompt: '电阻一节的概念图：①导体对______的阻碍作用；②单位是______；③影响因素除材料、粗细外还有______。',
       fields: [nvText('① =', '电流', ['电流'], '填物理量'), nvText('② =', '欧姆', ['欧姆', 'Ω', '欧'], '填单位'), nvText('③ =', '长度', ['长度'], '填影响因素')],
@@ -3149,13 +3277,15 @@ var PT = (function () {
         why: '把单位写成「电压」、把影响因素写成「方向」，概念图没有真正记住。',
         steps: ['电阻描述导体对电流的阻碍作用。', '单位为欧姆，符号 Ω。', '影响因素：材料、长度、横截面积、温度。'],
         traps: ['电压是 U，不是电阻单位；电流方向与电阻大小无关。'],
-        model: 'R = ρL/S（ρ 由材料和温度决定）。' } },
+        model: 'R = ρL/S（ρ 由材料和温度决定）。' },
+      fig: { type: 'nav', kind: 'map' }, figBefore: true },
     { id: 'q21b', group: '基础题 · 该拿的分', name: '第 21②题 · I-U 图像读电流', ref: '21②', refLabel: '11.27 第 21 题第 2 空（错，填 4）', mine: '4', right: '2',
       minSec: 10,
       custom: function (r) {
         var R = pick(r, [2.5, 5, 10]), U = pick(r, [5, 10]);
         return { prompt: '某电阻的 I-U 图像是一条过原点的直线，阻值 R = ' + R + ' Ω。当电压 U = ' + U + ' V 时，通过它的电流是（　）A',
           fields: [nvNum('电流 =', U / R, 'A')],
+          fig: { type: 'iugraph', uMax: 10, iMax: 2, lines: [{ R: R, label: 'R = ' + R + ' Ω', color: '#0f9b8e' }] },
           explain: ['I-U 图像中，同一电压下纵坐标就是电流。', '由 I = U/R = ' + U + ' / ' + R + ' = ' + (U / R) + ' A。', '原卷乙线在 U = 10 V 时 I = 2 A，不是 4 A。'] };
       },
       kp: ['I-U 图像', '欧姆定律'],
@@ -3189,7 +3319,8 @@ var PT = (function () {
         why: '把 A1 当成 0～0.6 A 量程读成 3，又没做减法，直接把 1.5 当成 R1 电流。',
         steps: ['先按接线柱判断 A1 用 3 A 档、A2 用 0.6 A 档。', '同一指针位置：A1 = A2 × 5。', 'A1 在干路测总电流，A2 测 R2 支路，I1 = I − I2。'],
         traps: ['3 A 档与 0.6 A 档的读数差 5 倍，不是差 0.5 A。'],
-        model: 'I = I1 + I2（并联）；双量程读数比 = 量程比。' } },
+        model: 'I = I1 + I2（并联）；双量程读数比 = 量程比。' },
+      fig: { type: 'circuit', kind: 'parallel' }, figBefore: true },
     { id: 'q24a', group: '进阶题 · 拉分', name: '第 24(1)题 · 并联求支路电流', ref: '24(1)', refLabel: '11.27 第 24 题第 1 问（数值对，漏单位）', mine: '1.5−0.9=0.6（漏单位）', right: '0.6 A',
       minSec: 10,
       custom: function (r) {
@@ -3199,6 +3330,7 @@ var PT = (function () {
         if (Math.abs(tot - 2 * i1) < 1e-9) i1 = i1 - 0.2;
         return { prompt: '并联电路中电源电压恒定，干路电流表 A 的示数为 ' + tot.toFixed(1) + ' A，R1 支路电流表 A1 的示数为 ' + i1.toFixed(1) + ' A。通过 R2 的电流是（　）A',
           fields: [nvNum('I2 =', tot - i1, 'A')],
+          fig: { type: 'circuit', kind: 'nav24' },
           explain: ['并联电路干路电流等于各支路电流之和：I = I1 + I2。', 'I2 = ' + tot.toFixed(1) + ' A − ' + i1.toFixed(1) + ' A = ' + (tot - i1).toFixed(1) + ' A。', '原卷数值算对了，但代入时要写成「1.5 A − 0.9 A」。'] };
       },
       kp: ['并联电路电流规律', '单位书写'],
@@ -3214,6 +3346,7 @@ var PT = (function () {
         var i2 = pick(r, [0.4, 0.6, 0.8]), R2 = pick(r, [5, 10]);
         return { prompt: '在并联电路中，R2 = ' + R2 + ' Ω，通过 R2 的电流为 ' + i2.toFixed(1) + ' A。电源电压是（　）V',
           fields: [nvNum('电源电压 =', i2 * R2, 'V')],
+          fig: { type: 'circuit', kind: 'nav24' },
           explain: ['并联各支路电压等于电源电压：U = U2 = I2 R2。', 'U = ' + i2.toFixed(1) + ' A × ' + R2 + ' Ω = ' + (i2 * R2).toFixed(1) + ' V。', '原卷数值算对了，但代入数字没有带单位。'] };
       },
       kp: ['并联电路电压规律', '欧姆定律', '单位书写'],
@@ -3234,12 +3367,12 @@ var PT = (function () {
       };
       return {
         id: 'nav.' + s.id, kind: s.id, title: s.name,
-        prompt: body.prompt, fields: body.fields, explain: body.explain || [],
+        prompt: body.prompt, fields: body.fields, explain: body.explain || s.explain || [],
         kp: s.kp || [], tip: s.tip || '',
         /* 计算题按 calc 口径判「有效用时」；不写就落回模块默认档 */
         minSec: s.minSec,
         /* 需要看图的复盘题（第 15、17 题）把题图带出来：题干里说「如图」就必须真的给图 */
-        fig: s.fig, figBefore: s.figBefore,
+        fig: body.fig || s.fig, figBefore: body.fig ? true : s.figBefore,
         ref: s.ref, refLabel: s.refLabel, mine: s.mine, right: s.right
       };
     };
