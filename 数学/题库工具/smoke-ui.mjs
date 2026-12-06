@@ -931,6 +931,60 @@ ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基�
   ok(repTxt.includes('知识覆盖面'), '报告页没有「知识覆盖面」');
   ok(/全科 \d+ \/ \d+/.test(repTxt), '报告页没有全科合计');
 
+  /* 报告页错题本「重做本题」：点哪条做哪条（1 题一轮），判分仍走回炉规则。
+     未到期的只记练习、不偷跑连对；到期的连对满 2 次照常移出错题本。 */
+  {
+    const db = M.db(), savedWrong = db.wrong, now = Date.now();
+    db.wrong = {};
+    const put = (seed, due, streak) => {
+      const q = ctx.MT.gen('write', 'vertex', seed);
+      const k = q.id + '|' + String(q.prompt).slice(0, 60);
+      db.wrong[k] = { id: q.id, qid: 'redo.' + seed, mod: q.mod, kind: q.kind, title: q.title, prompt: q.prompt,
+        fields: q.fields, explain: q.explain, tip: q.tip, ts: now - 2000 + seed, due: due,
+        n: 1, lvl: 1, okStreak: streak, lastOkAt: 0, lastAt: now - 2000 };
+      return { k: k, q: q };
+    };
+    const older = put(101, now - 1000, 1);    /* 已到期，已连对 1 次 */
+    const newer = put(102, now + 3 * 86400e3, 0);  /* 未到期 */
+    const btns = () => {
+      const out = [];
+      (function walk(e) { if (!e || !e.children) return; if (e.tagName === 'button' && textOf(e).trim() === '重做本题') out.push(e); e.children.forEach(walk); })(app);
+      return out;
+    };
+    const answer = () => {
+      const f = M.S.q.fields;
+      f[0].ans.forEach((v, j) => { byId['in0_' + j + '_n'].value = String(v); });
+      byId.in1_n.value = String(f[1].ans);
+      M.S.t0 = Date.now() - 20000;   /* 写解析式最短有效用时 10 秒 */
+      M.submit();
+    };
+    M.go('report');
+    ok(btns().length === 2, '两条错题应各有 1 个「重做本题」，实际 ' + btns().length);
+    /* 报告按 ts 倒序：newer（ts 大）在前 */
+    const r0 = btns()[0];
+    (r0._ls.click || []).forEach((fn) => fn.call(r0));
+    ok(M.S.view === 'practice' && M.S.mode === 'wrong' && M.S.sess.single === true, '「重做本题」没进单题重做');
+    ok(M.S.sess.queue.length === 1 && M.S.sess.total === 1, '单题重做不是 1 题一轮');
+    ok(M.S.q === db.wrong[newer.k], '「重做本题」打开的不是点中的那道题');
+    ok(M.S.early === true, '未到期的单题重做没标 early');
+    answer();
+    ok(M.S.res.ok, '单题重做填对却判错');
+    ok(db.wrong[newer.k] && db.wrong[newer.k].okStreak === 0, '未到期重做答对偷加了连对');
+    M.next();
+    ok(M.S.view === 'summary' && textOf(app).includes('回报告'), '单题重做答完没有「回报告」总结');
+    const replay = findBtn('再来一轮');
+    (replay._ls.click || []).forEach((fn) => fn.call(replay));
+    ok(M.S.q === db.wrong[newer.k] && M.S.sess.queue.length === 1, '总结「再来一轮」没重放同一道题');
+
+    M.go('report');
+    const r1 = btns()[1];
+    (r1._ls.click || []).forEach((fn) => fn.call(r1));
+    ok(M.S.q === db.wrong[older.k] && M.S.early === false, '到期题的单题重做没取到那道题 / 被误标 early');
+    answer();
+    ok(!db.wrong[older.k], '到期题连对第 2 次答对后没移出错题本');
+    db.wrong = savedWrong;
+  }
+
   /* 模块头「练没练过的题型」按题型口径（2026-11-23）：
      复现截图场景——写解析式只有顶点式 8 条无 skel 老记录，应报 7 个未练题型；
      情境口径的题型卡按钮仍只在拱桥建模出现，顶点式卡要把 legacy 显示出来。 */
@@ -957,6 +1011,6 @@ if (fails.length) {
   fails.forEach((f) => console.error('  - ' + f));
   process.exit(1);
 }
-console.log('✓ UI 冒烟通过（今日渲染 / 题单一致 / expr 判分 / 系数位「−」= −1 / 回炉跳过顺补 / 报告 / 专项 3 题 / 大题前两步分组、配图与专项 / 板块随机覆盖与重来 / 小测错题（两周合并、基础/进阶分组、17 题型、learn 详解、11.25 与 11.18 两套裁切图、「不会」按钮展开考点与解法、错题本只存 cropKey）/ 回归：expr 顺序、例题提交、空提交、依据漏选拦截、选择草稿不丢、当天题单、配比文案、题干转义、坏记录自愈、选项打散、手绘题图几何自洽）');
+console.log('✓ UI 冒烟通过（今日渲染 / 题单一致 / expr 判分 / 系数位「−」= −1 / 回炉跳过顺补 / 报告错题单题重做 / 专项 3 题 / 大题前两步分组、配图与专项 / 板块随机覆盖与重来 / 小测错题（两周合并、基础/进阶分组、17 题型、learn 详解、11.25 与 11.18 两套裁切图、「不会」按钮展开考点与解法、错题本只存 cropKey）/ 回归：expr 顺序、例题提交、空提交、依据漏选拦截、选择草稿不丢、当天题单、配比文案、题干转义、坏记录自愈、选项打散、手绘题图几何自洽）');
 
 

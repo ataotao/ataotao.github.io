@@ -609,6 +609,24 @@
     S.view = 'practice';
     nextQuestion();
   }
+  /* 报告页错题本「重做本题」：绕开到期队列，只把这一条排进来。
+     作答/判分/调度仍走回炉链路——到期的答对才算有效连对，没到期的答对只记练习（S.early）。 */
+  function startOneWrong(w) {
+    if (!w || !Array.isArray(w.fields) || !w.fields.length) {
+      alert('这条错题记录已损坏，无法重做。');
+      return;
+    }
+    if (window.__ltReview.migrate(w, Date.now())) save();
+    S.example = false;
+    S.back = null;
+    S.mode = 'wrong';
+    var sess = { mod: 'wrong', kind: null, total: 1, done: 0, right: 0, skipped: 0, supplemented: 0,
+      t0: Date.now(), queue: [w], single: true };
+    sess.replay = function () { startOneWrong(w); };
+    S.sess = sess;
+    S.view = 'practice';
+    nextQuestion();
+  }
   /* 回炉轮跳过：难题不硬扛——把这道推到明天（连对进度保留），再从错题本里顺补一道
      本轮还没排过的（最近到期的先补），做题量不缩水。补位题按「练习」判（见 reviewAnswer）。 */
   function skipWrong() {
@@ -758,7 +776,7 @@
     var q = S.q, s = S.sess;
     if (!q) { go('today'); return; }
     var head = h('div', { class: 'row', style: 'margin-bottom:8px' },
-      h('span', { class: 'pill' }, S.mode === 'wrong' ? '错题回炉' : (MT.moduleById(s.mod).name + (s.groupLabel ? ' · ' + s.groupLabel : ''))),
+      h('span', { class: 'pill' }, s.single ? '单题重做' : (S.mode === 'wrong' ? '错题回炉' : (MT.moduleById(s.mod).name + (s.groupLabel ? ' · ' + s.groupLabel : '')))),
       h('span', { class: 'small muted' }, (q.title || '')),
       h('span', { class: 'grow' }),
       h('span', { class: 'small muted' }, Math.min(s.done + (S.answered ? 0 : 1), s.total) + ' / ' + s.total)
@@ -845,7 +863,8 @@
           S.back = { q: S.q, sess: S.sess, draft: readDraft(), choice: S.choice, hint: S.hint };
           startExample(mod, kind);
         } }, '例题'),
-        S.mode === 'wrong' ? h('button', { class: 'btn btn-ghost btn-sm', onclick: skipWrong }, '跳过本题（换一道）') : null
+        s.single ? h('button', { class: 'btn btn-ghost btn-sm', onclick: function () { go('report'); } }, '回报告页') :
+          (S.mode === 'wrong' ? h('button', { class: 'btn btn-ghost btn-sm', onclick: skipWrong }, '跳过本题（换一道）') : null)
       ));
       card.appendChild(h('div', { class: 'small muted' }, '负号写哪儿都算对；系数位只写一个「−」也算 −1；回车提交。'));
       if (S.scratch) card.appendChild(scratchPad());
@@ -1224,7 +1243,7 @@
           else if (s.daily) startDaily(s.mod);
           else startSession(s.mod, s.kind, s.total);
         } }, '再来一轮'),
-        h('button', { class: 'btn', onclick: function () { go('today'); } }, '回今日')
+        h('button', { class: 'btn', onclick: function () { go(s.single ? 'report' : 'today'); } }, s.single ? '回报告' : '回今日')
       )
     ));
     var tips = [];
@@ -1319,7 +1338,8 @@
       var brief = String(w.prompt == null ? '' : w.prompt).replace(/<[^<>]*>/g, ' ').replace(/\s+/g, ' ').trim();
       wc.appendChild(h('div', { class: 'wrongitem' },
         h('div', { class: 'wt', html: escLt(brief.slice(0, 80)) + (brief.length > 80 ? '…' : '') }),
-        h('div', { class: 'small muted' }, dueTxt)
+        h('div', { class: 'small muted' }, dueTxt),
+        h('button', { class: 'btn btn-sm', title: '不按到期日，单独重做这一题（答对仍按回炉规则计）', onclick: function () { startOneWrong(w); } }, '重做本题')
       ));
     });
     wc.appendChild(h('div', { class: 'row', style: 'margin-top:10px' },
@@ -1497,7 +1517,7 @@
   window.__mt = {
     S: S, db: function () { return DB; },
     fracify: fracify, escLt: escLt, normalizeDB: normalizeDB,
-    startSession: startSession, startWrong: startWrong, startDaily: startDaily, startExample: startExample,
+    startSession: startSession, startWrong: startWrong, startOneWrong: startOneWrong, startDaily: startDaily, startExample: startExample,
     startGroupRandom: startGroupRandom, startNocover: startNocover, startFreshKinds: startFreshKinds,
     cover: coverOf, coverMod: coverOfMod,
     plan: function () { return dayPlan(); },
