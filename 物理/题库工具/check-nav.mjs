@@ -151,10 +151,17 @@ kinds.forEach((k) => {
       else if (q.fig && !q.figBefore) fail(k.id + '：题设图没设 figBefore，答题前看不见');
     }
     if (q.fig) {
-      if (!q.figBefore) fail(k.id + '：题图没设 figBefore，答题前看不见');
       const svg = PT.svgFor(q);
       if (!svg || svg.length < 100) fail(k.id + '：题图 SVG 为空');
       else if (/NaN|undefined/.test(svg)) fail(k.id + '：题图 SVG 里出现 NaN/undefined');
+    }
+    /* 题干已写全条件的补图是答后验证图，不占答题屏（题图显示规范） */
+    if (['q07', 'q12b', 'q12c', 'q20', 'q21b', 'q23', 'q24a', 'q24b'].includes(k.id) && q.figBefore) {
+      fail(k.id + '：题干已写全条件，图应是答后验证图，不该 figBefore');
+    }
+    /* q23 题干说 A1 干路、A2 测 R2 支路；parallel 图的 A₁/A₂ 正好相反，不能复用 */
+    if (k.id === 'q23' && q.fig.kind !== 'nav23') {
+      fail('q23：必须用 nav23 图（A₁ 干路、A₂ 在 R₂ 支路），不能用 parallel');
     }
     /* 第 10 题（试卷-02.jpg）：原卷是四张电路图选一张，不能退化成文字选项 */
     if (k.id === 'q10') {

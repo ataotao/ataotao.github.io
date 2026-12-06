@@ -806,6 +806,14 @@ var PT = (function () {
       wire(55, 68, 55, 188); wire(285, 68, 285, 188);
       resistor(150, 68, 'R₁'); resistor(150, 128, 'R₂'); ammeter(230, 68, 'A₁');
       ammeter(285, 128, 'A'); battery(115, 188); sw(215, 188);
+    } else if (kind === 'nav23') {
+      /* 第 23 题原卷图：R₁ / R₂ 并联，A₁ 在干路（3 A 档），A₂ 串在 R₂ 支路（0.6 A 档）。
+         不能复用 parallel：那张图 A₁ 在 L₁ 支路、A₂ 在干路，与本题题干正好相反。 */
+      wire(55, 68, 285, 68); wire(55, 128, 285, 128); wire(55, 188, 285, 188);
+      wire(55, 68, 55, 188); wire(285, 68, 285, 188);
+      resistor(150, 68, 'R₁'); resistor(150, 128, 'R₂');
+      ammeter(285, 128, 'A₁'); ammeter(230, 128, 'A₂');
+      battery(115, 188); sw(215, 188);
     } else {
       wire(50, 70, 290, 70); wire(50, 120, 290, 120); wire(50, 190, 290, 190);
       wire(50, 70, 50, 190); wire(290, 70, 290, 190);
@@ -1142,13 +1150,6 @@ var PT = (function () {
       s.push(ln(172, 170, 210, 120, '#6b7280', 1.6));
       s.push(txt(274, 106, '欧姆（Ω）', 11, '#0f9b8e', 'middle', 600));
       s.push(txt(274, 150, '材料 · 长度 · 粗细', 10, '#0f9b8e', 'middle', 600));
-    } else if (kind === 'dial2') {
-      s.push(ln(40, 120, 130, 120, '#1b2333', 2.4));
-      s.push(circle(160, 120, 14, '#fff', '#1b2333', 2.4));
-      s.push(txt(160, 125, 'A', 13, '#1b2333', 'middle', 700));
-      s.push(ln(190, 120, 320, 120, '#1b2333', 2.4));
-      s.push(txt(160, 72, '两表指针位置相同（量程不同）', 11, '#0f9b8e', 'middle', 600));
-      s.push(txt(160, 186, '0～3 A 档读数 = 0～0.6 A 档 × 5', 12, '#d93025', 'middle', 700));
     }
     s.push(svgTail());
     return s.join('');
@@ -3109,7 +3110,7 @@ var PT = (function () {
         steps: ['从电源正极出发沿导线走：若所有元件在同一条路径上，就是串联。', '电压表的两个接线柱搭在哪个元件两端，就测哪个元件的电压。', '并联会出现分支点，电流在分支处分开。'],
         traps: ['图中有电压表不等于并联：电压表电阻极大，按「测谁」判断。'],
         model: '电压表并联、电流表串联；串并联看电流路径是否分叉。' },
-      fig: { type: 'circuit', kind: 'connect-voltmeterSL2' }, figBefore: true },
+      fig: { type: 'circuit', kind: 'connect-voltmeterSL2' } },
     { id: 'q10', group: '基础题 · 该拿的分', name: '第 10 题 · 电流表测哪条支路', ref: '10', refLabel: '11.27 第 10 题（错，选 C）', mine: 'C', right: 'A',
       /* 原卷是「四张电路图选一张」，不能再退化成文字选项：
          A 串联测 L₁；B 电流表并在 L₁ 两端；C 电流表在干路；D 电流表在 L₂ 支路。 */
@@ -3278,7 +3279,7 @@ var PT = (function () {
         steps: ['电阻描述导体对电流的阻碍作用。', '单位为欧姆，符号 Ω。', '影响因素：材料、长度、横截面积、温度。'],
         traps: ['电压是 U，不是电阻单位；电流方向与电阻大小无关。'],
         model: 'R = ρL/S（ρ 由材料和温度决定）。' },
-      fig: { type: 'nav', kind: 'map' }, figBefore: true },
+      fig: { type: 'nav', kind: 'map' } },
     { id: 'q21b', group: '基础题 · 该拿的分', name: '第 21②题 · I-U 图像读电流', ref: '21②', refLabel: '11.27 第 21 题第 2 空（错，填 4）', mine: '4', right: '2',
       minSec: 10,
       custom: function (r) {
@@ -3320,7 +3321,7 @@ var PT = (function () {
         steps: ['先按接线柱判断 A1 用 3 A 档、A2 用 0.6 A 档。', '同一指针位置：A1 = A2 × 5。', 'A1 在干路测总电流，A2 测 R2 支路，I1 = I − I2。'],
         traps: ['3 A 档与 0.6 A 档的读数差 5 倍，不是差 0.5 A。'],
         model: 'I = I1 + I2（并联）；双量程读数比 = 量程比。' },
-      fig: { type: 'circuit', kind: 'parallel' }, figBefore: true },
+      fig: { type: 'circuit', kind: 'nav23' } },
     { id: 'q24a', group: '进阶题 · 拉分', name: '第 24(1)题 · 并联求支路电流', ref: '24(1)', refLabel: '11.27 第 24 题第 1 问（数值对，漏单位）', mine: '1.5−0.9=0.6（漏单位）', right: '0.6 A',
       minSec: 10,
       custom: function (r) {
@@ -3372,7 +3373,10 @@ var PT = (function () {
         /* 计算题按 calc 口径判「有效用时」；不写就落回模块默认档 */
         minSec: s.minSec,
         /* 需要看图的复盘题（第 15、17 题）把题图带出来：题干里说「如图」就必须真的给图 */
-        fig: body.fig || s.fig, figBefore: body.fig ? true : s.figBefore,
+        fig: body.fig || s.fig,
+        /* 题干已写全条件的补图（12②表盘 / 12③旋钮 / 21②图像 / 24 拓扑）是验证图，答后再显示；
+           只有题设图（15、17a 等题干说「如图」的题）才 figBefore: true。 */
+        figBefore: body.figBefore !== undefined ? body.figBefore : s.figBefore,
         ref: s.ref, refLabel: s.refLabel, mine: s.mine, right: s.right
       };
     };
