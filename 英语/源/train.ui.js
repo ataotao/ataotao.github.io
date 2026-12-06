@@ -78,6 +78,34 @@
     if (!q) return '';
     return q.word || q.speak || (q.kind === 'e2c' ? q.prompt : '') || '';
   }
+  /* 课文原句取数：
+     - 新错题快照存 tsText，避免与共享回炉内核的「入库时间戳 w.ts」同名；
+     - 老错题的 ts 已被内核 migrate 成数字，按词回词库找原句；找不到就不显示，
+       绝不把时间戳当句子念/高亮。 */
+  function isTimestamp(s) { return /^\d{10,17}$/.test(String(s || '')); }
+  function vocabSentence(q) {
+    var word = String((q && q.word) || '').trim();
+    if (!word) return null;
+    var mods = EW.modules || [];
+    var pool = (q && q.mod) ? mods.filter(function (m) { return m.id === q.mod; }) : mods;
+    if (!pool.length) pool = mods;
+    var hits = [];
+    pool.forEach(function (m) {
+      (m.words || []).forEach(function (w) { if (w.en === word && w.ts) hits.push(w); });
+    });
+    return hits.length === 1 ? hits[0] : null;
+  }
+  function textbookInfo(q) {
+    if (!q) return null;
+    var ts = q.tsText;
+    var src = q.tsSrc;
+    if ((!ts || isTimestamp(ts)) && typeof q.ts === 'string' && !isTimestamp(q.ts)) ts = q.ts;
+    if (!ts || isTimestamp(ts)) {
+      var v = vocabSentence(q);
+      if (v && v.ts) { ts = v.ts; src = src || v.tsSrc; }
+    }
+    return (ts && !isTimestamp(ts)) ? { ts: ts, tsSrc: src || '' } : null;
+  }
 
   /* ---------- 状态 ----------
      两区各自持有会话与配置：unit=按单元练习，random=全库随机练习，wrong=错题回炉。
@@ -378,15 +406,16 @@
       ));
       fb.appendChild(h('div', { class: 'small', style: 'margin-top:4px' }, q.tip || ''));
       // 课文原句：提交后才显示（中→英/音→中提前显示英文句子等于泄题）；来自教材课文，标出处。
-      if (q.ts) {
+      var tb = textbookInfo(q);
+      if (tb) {
         var tsBox = h('div', { class: 'exbox tsbox' },
-          h('div', { class: 'exlabel' }, '课文原句 · ' + (q.tsSrc || '课文') + '（‹' + esc(q.word || q.prompt) + '› 已标出）',
+          h('div', { class: 'exlabel' }, '课文原句 · ' + (tb.tsSrc || '课文') + '（‹' + esc(q.word || q.prompt) + '› 已标出）',
             h('button', {
               class: 'speakbtn',
               style: 'margin:0 0 0 8px;padding:1px 9px;font-size:12px',
-              onclick: (function (text) { return function () { speak(text, 0.95); }; })(q.ts)
+              onclick: (function (text) { return function () { speak(text, 0.95); }; })(tb.ts)
             }, '🔊 读原句')),
-          h('div', { class: 'exen', html: EW.highlightExample(q.ts, q.word || q.prompt) })
+          h('div', { class: 'exen', html: EW.highlightExample(tb.ts, q.word || q.prompt) })
         );
         fb.appendChild(tsBox);
       }
@@ -449,7 +478,7 @@
         w = {
           id: q.id, qid: qid, mod: q.mod, kind: q.kind, prompt: q.prompt, speak: q.speak, ipa: q.ipa,
           fields: q.fields, tip: q.tip, answerText: q.answerText, kp: q.kp,
-          word: q.word, ex: q.ex, exZh: q.exZh, ts: q.ts, tsSrc: q.tsSrc, kn: q.tip || q.prompt
+          word: q.word, ex: q.ex, exZh: q.exZh, tsText: q.ts, tsSrc: q.tsSrc, kn: q.tip || q.prompt
         };
         DB.wrong[k] = w;
       }

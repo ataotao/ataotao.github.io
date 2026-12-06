@@ -281,6 +281,52 @@ function runUI() {
   ok('有「读原句」按钮', !!tbHit && textOf(app).indexOf('读原句') >= 0);
   ok('没有课文原句的词不显示空框', !!(T.EW.moduleById('hb.hb9a.unit1') && !T.EW.moduleById('hb.hb9a.unit1').words.some((w) => w.ts && !w.tsSrc)));
 
+  // 错题快照：课文原句不能塞进共享回炉内核的入库时间戳 ts，否则回炉只显示一串数字
+  const wrongBackupTs = JSON.parse(JSON.stringify(T.db().wrong));
+  T.startUnitAll('hb.hb9a.unit4', 'e2c');
+  let snapQ = null;
+  for (let i = 0; i < (T.S.sess.total || 0); i++) {
+    const q = T.S.q;
+    if (q.ts) {
+      snapQ = q;
+      T.S.choice[0] = (q.fields[0].ans + 1) % q.fields[0].options.length;
+      T.submit();
+      break;
+    }
+    T.S.choice[0] = q.fields[0].ans;
+    T.submit();
+    T.next();
+  }
+  ok('有原句的词答错可生成错题快照', !!snapQ && Object.keys(T.db().wrong).length === 1);
+  const snapKey = Object.keys(T.db().wrong).find((k) => T.db().wrong[k].word === snapQ.word);
+  const snapObj = T.db().wrong[snapKey];
+  ok('原句存 tsText，ts 留给回炉内核当时间戳', !!snapObj && snapObj.tsText === snapQ.ts && typeof snapObj.ts === 'number',
+    snapObj && JSON.stringify({ ts: snapObj.ts, tsText: snapObj.tsText }));
+  T.startOneWrong(snapObj);
+  T.S.choice[0] = T.S.q.fields[0].ans;
+  T.submit();
+  ok('回炉解析仍显示课文原句', textOf(app).indexOf('课文原句 · ') >= 0 && textOf(app).indexOf(String(snapObj.ts)) < 0);
+
+  // 老错题：ts 已被内核 migrate 成数字，词库里还有原句时按词找回，不再显示数字
+  const legacyObj = JSON.parse(JSON.stringify(snapObj));
+  delete legacyObj.tsText;
+  T.startOneWrong(legacyObj);
+  T.S.choice[0] = T.S.q.fields[0].ans;
+  T.submit();
+  ok('旧错题从词库找回原句而非数字', textOf(app).indexOf('课文原句 · ') >= 0 && textOf(app).indexOf(String(legacyObj.ts)) < 0);
+
+  // 词库已无原句（用户截图里的 struggle for）：宁可不显示，也不把时间戳当原句
+  const lostObj = JSON.parse(JSON.stringify(snapObj));
+  delete lostObj.tsText;
+  lostObj.word = 'struggle for';
+  lostObj.ts = 1795315549245;
+  T.startOneWrong(lostObj);
+  T.S.choice[0] = T.S.q.fields[0].ans;
+  T.submit();
+  ok('词库无原句时不显示数字框', textOf(app).indexOf('课文原句') < 0 && textOf(app).indexOf(String(lostObj.ts)) < 0,
+    textOf(app).slice(-200));
+  T.db().wrong = wrongBackupTs;
+
   // 双向混合：只轮换 e2c/c2e，不出现 p2c
   T.startSession('primary.ox3a.unit1', ['e2c', 'c2e'], 6);
   const mixKinds = [];
