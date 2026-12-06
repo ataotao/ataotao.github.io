@@ -134,18 +134,25 @@ function runCore() {
   console.log('快练：' + sessTotal + ' 个「单元×方向」队列 10 题，按词不重复（单元词不足才循环）');
 
   // ADR-0009 补充：干扰项类型必须与题干一致（短语不混单词，防结构泄题）
-  let typeLeak = 0, phraseSeen = 0;
+  let typeLeak = 0, phraseSeen = 0, phraseTipBad = 0, phraseTipSeen = 0;
   for (const m of EW.modules) {
     for (const qs of [EW.genUnitAll(m.id, ['e2c'], 9), EW.genUnitAll(m.id, ['c2e'], 9)]) {
       for (const q of qs) {
         const isPhrase = q.word.includes(' ');
         if (isPhrase) phraseSeen++;
         if ((q.disWords || []).some((d) => d.includes(' ') !== isPhrase)) typeLeak++;
+        if (q.tip.indexOf(q.word + ' phrase · ') === 0) phraseTipBad++;
+        if (q.tip.indexOf(q.word + '（phrase）') === 0) phraseTipSeen++;
       }
     }
   }
   if (typeLeak) { console.error(`✗ 有 ${typeLeak} 道题的干扰项与题干类型不一致（短语混单词会泄题）`); process.exit(1); }
   console.log('干扰项：短语题只混短语、单词题只混单词，0 泄露（覆盖 ' + phraseSeen + ' 道短语题）');
+  if (phraseTipBad || !phraseTipSeen) {
+    console.error(`✗ phrase 标签未与短语本体隔开：旧式 ${phraseTipBad} 题，新式 ${phraseTipSeen} 题`);
+    process.exit(1);
+  }
+  console.log('短语标签：phrase 用括号隔开（覆盖 ' + phraseTipSeen + ' 题）');
   console.log('✓ 全部通过');
 }
 
@@ -392,6 +399,20 @@ function runUI() {
   const wkey = Object.keys(T.db().wrong)[0];
   ok('错题间隔 1 天', T.db().wrong[wkey].due - Date.now() > 20 * 3600 * 1000);
   ok('新错题带确认计数', T.db().wrong[wkey].okStreak === 0);
+
+  // 旧错题的 phrase 标签显示成括号，避免读成短语里的一个词
+  const phraseTipBackup = JSON.parse(JSON.stringify(T.db().wrong));
+  const legacyPhraseKey = 'legacy-phrase-tip';
+  const legacyPhrase = JSON.parse(JSON.stringify(T.db().wrong[wkey]));
+  legacyPhrase.word = 'hang out';
+  legacyPhrase.tip = 'hang out phrase · 常去某处';
+  T.db().wrong[legacyPhraseKey] = legacyPhrase;
+  T.go('wrong');
+  const wrongListText = textOf(app);
+  ok('旧错题 phrase 标签用括号隔开',
+    wrongListText.indexOf('hang out（phrase） · 常去某处') >= 0 && wrongListText.indexOf('hang out phrase · 常去某处') < 0,
+    wrongListText.slice(0, 300));
+  T.db().wrong = phraseTipBackup;
 
   // 错题「真正掌握」：未到期答对不算；到期后连对两次（隔天）才移出
   const wrongObj = () => Object.values(T.db().wrong)[0];

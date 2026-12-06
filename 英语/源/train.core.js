@@ -159,7 +159,8 @@ var EW = (function () {
       modName: m.name, kindName: nameOf(kind),
       prompt: correct.prompt, speak: correct.speak, ipa: correct.ipa,
       fields: [field],
-      tip: w.en + (w.ipa ? ' ' + w.ipa : '') + (w.pos ? ' ' + w.pos : '') + ' · ' + w.zh,
+      // phrase 是词性标签，不是短语里的一个词；用括号隔开，免得读成「hang out phrase」
+      tip: w.en + (w.ipa ? ' ' + w.ipa : '') + (w.pos === 'phrase' ? '（phrase）' : (w.pos ? ' ' + w.pos : '')) + ' · ' + w.zh,
       kp: [m.gradeName, m.unitName, nameOf(kind)],
       answerText: correct.answer,
       word: w.en, ex: w.ex, exZh: w.exZh, ts: w.ts, tsSrc: w.tsSrc,

@@ -56,6 +56,14 @@
   function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
   function statCard(label, val) { return h('div', { class: 'stat' }, h('span', null, label), h('b', null, String(val))); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* 旧错题/旧记录里的 tip 是「hang out phrase · 常去某处」，phrase 看着像短语里的词。
+     新题已改存「hang out（phrase） · 常去某处」，这里只做显示层归一，不改历史记录。 */
+  function tipText(x) {
+    var s = String((x && (x.tip || x.kn || x.prompt)) || '');
+    var w = String((x && x.word) || '').trim();
+    if (w && s.indexOf(w + ' phrase · ') === 0) return w + '（phrase）' + s.slice(w.length + ' phrase'.length);
+    return s.replace(/^(.+?) phrase( · )/, '$1（phrase）$2');
+  }
 
   /* ---------- 发音（浏览器 TTS，无音频文件） ---------- */
   /* quiet=true 用于提交后自动朗读：不支持 TTS 时静默跳过，别弹窗打断做题 */
@@ -404,7 +412,7 @@
           onclick: (function (text) { return function () { speak(text); }; })(spokenWord(q))
         }, '🔊 再听') : null
       ));
-      fb.appendChild(h('div', { class: 'small', style: 'margin-top:4px' }, q.tip || ''));
+      fb.appendChild(h('div', { class: 'small', style: 'margin-top:4px' }, tipText(q)));
       // 课文原句：提交后才显示（中→英/音→中提前显示英文句子等于泄题）；来自教材课文，标出处。
       var tb = textbookInfo(q);
       if (tb) {
@@ -448,7 +456,7 @@
     var recMod = s.mod === 'wrong' ? (q.mod || 'primary') : s.mod;
     var qid = recMod + '.' + q.kind + '.' + String(q.prompt).slice(0, 40);
     DB.recs.push({
-      ts: Date.now(), mod: recMod, kind: q.kind, kn: q.tip || q.prompt,
+      ts: Date.now(), mod: recMod, kind: q.kind, kn: tipText(q) || q.prompt,
       ok: res.ok, got: res.got, total: res.total, sec: Math.max(1, Math.round((Date.now() - S.t0) / 1000)),
       hint: false, mode: S.mode, qid: qid
     });
@@ -477,8 +485,8 @@
       if (!w) {
         w = {
           id: q.id, qid: qid, mod: q.mod, kind: q.kind, prompt: q.prompt, speak: q.speak, ipa: q.ipa,
-          fields: q.fields, tip: q.tip, answerText: q.answerText, kp: q.kp,
-          word: q.word, ex: q.ex, exZh: q.exZh, tsText: q.ts, tsSrc: q.tsSrc, kn: q.tip || q.prompt
+          fields: q.fields, tip: tipText(q), answerText: q.answerText, kp: q.kp,
+          word: q.word, ex: q.ex, exZh: q.exZh, tsText: q.ts, tsSrc: q.tsSrc, kn: tipText(q) || q.prompt
         };
         DB.wrong[k] = w;
       }
@@ -516,7 +524,7 @@
       var dueTxt = window.__ltReview.statusText(w);
       var passTxt = w.okStreak ? ' · 已确认 ' + w.okStreak + '/2' : '';
       card.appendChild(h('div', { class: 'wrongitem' },
-        h('div', { class: 'wt' }, String(w.tip || w.prompt).slice(0, 90)),
+        h('div', { class: 'wt' }, tipText(w).slice(0, 90)),
         h('div', { class: 'small muted' }, dueTxt + passTxt + ' · 错过 ' + (w.n || 1) + ' 次'),
         h('button', { class: 'btn btn-sm', onclick: (function (ww) { return function () { startOneWrong(ww); }; })(w) }, '重做'),
         h('button', { class: 'btn btn-sm btn-ghost', onclick: (function (ww) { return function () { skipWrong(ww); }; })(w) }, '跳过本次')
