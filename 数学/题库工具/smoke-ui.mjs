@@ -299,6 +299,15 @@ ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基�
     ok(!!k, '12.02 的考点没补进基础快练：' + id);
     ok(!!(k && k.learn && k.learn.kp), '12.02 题型缺 learn 考点详解：' + id);
   });
+  /* 配方根号解的 h 必须是 (x − h)² 里的 h（与顶点式同口径），题面要写清，
+     不能只给 (x − 5)² 和「5 ± √K」却问 h 是谁（2026-12-06 用户报错）。 */
+  const rq = ctx.MT.enumerateKind('drill', 'radroot').map((x) => x.q).find((q) => q.prompt.includes('x² − 10x + 11'));
+  ok(!!rq, '找不到 12.02 第 14(1) 题同款配方根号解');
+  if (rq) {
+    ok(rq.prompt.includes('(x − h)² = K') && rq.prompt.includes('h ± √K'), '配方根号解题面没写清 h 是谁');
+    ok(rq.fields[0].ans === 5 && rq.fields[1].ans === 14, '配方根号解 h 用了旧口径：(x−5)² 应 h=5，不是 −5');
+    ok(ctx.MT.judge(rq, [5, 14]).ok, '按新口径填 h=5、K=14 被判错');
+  }
   ok(Array.isArray(dm.newKp) && dm.newKp.length >= 8, '基础快练导航卡片缺本次新增考点清单');
   const em = ctx.MT.moduleById('entry');
   ok(Array.isArray(em.newKp) && em.newKp.length >= 7, '大题前两步导航卡片缺本次新增考点清单');
