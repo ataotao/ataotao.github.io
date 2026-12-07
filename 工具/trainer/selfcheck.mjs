@@ -145,7 +145,8 @@ if (SUB.family === 'scaffold') {
   if (refs.some((x) => x !== dataRef)) fail('产物有非词库的外部依赖：' + refs.filter((x) => x !== dataRef).join(', '));
   if (dataRef && refs.filter((x) => x === dataRef).length !== 1) fail('外置词库 <script src> 应恰好一次');
   console.log(`✓ ${name} 脚手架族内核自检通过`);
-  console.log('  css/core/ui 三源逐字节一致 · merge 段同源 · core 暴露 ' + SUB.coreGlobal + ' · 记录键 ' + SUB.key + (SUB.geoFile ? ' · geo 段同源且已执行' : '') + (dataRef ? ` · 外置词库 ${dataRef}` : ' · 单文件'));
+  const srcCount = SUB.geoFile ? 'css/core/ui/geo 四源' : 'css/core/ui 三源';
+  console.log('  ' + srcCount + '逐字节一致 · merge 段同源 · core 暴露 ' + SUB.coreGlobal + ' · 记录键 ' + SUB.key + (SUB.geoFile ? ' · geo 段已执行' : '') + (dataRef ? ` · 外置词库 ${dataRef}` : ' · 单文件'));
   process.exit(0);
 }
 

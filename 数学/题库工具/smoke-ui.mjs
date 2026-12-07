@@ -1067,6 +1067,20 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
   ok(new Set(M.S.sess.queue.map((q) => q.kind)).size === 7, '未练题型应每个题型各 1 题');
 }
 
+/* need:1 的题设图（《题图显示规范》：题干文字没写全的，答题前就见图）。
+   2026-12-07 新增两个 need:1 题型（twoans 两解、diam45），按规范「新增题设图时把
+   该断言的覆盖范围一起扩掉」把冒烟扩到这里 —— 否则「图被拖到答后才出现」只在 entry 几何题上被抓到。 */
+for (const [nmod, nkind] of [['drill', 'twoans'], ['drill', 'diam45']]) {
+  M.startSession(nmod, nkind, 1);
+  const nq = M.S.q;
+  ok(nq.kind === nkind, nmod + '.' + nkind + ' 专项没出这道题，是 ' + nq.kind);
+  ok(!!(nq.fig && nq.fig.need === 1), nkind + ' 的题设图没写 need:1（题干文字不足，答题前应见图）');
+  ok(!!(nq.fig && nq.fig.layers && nq.fig.layers.length > 1), nkind + ' 没挂 fig.layers，走不了 C 档');
+  ok(textOf(app).includes(nq.fig.cap || '题图（答题时看这张）'),
+    nkind + ' 答题前没显示题图（图被拖到答后才出现）');
+  ok(!/NaN|undefined/.test(String(ctx.MT.svgFor({ fig: nq.fig }))), nkind + ' 的题设图含 NaN/undefined');
+}
+
 /* ---------- 讲题：答错后一步一停（2026-12-07 第 1 期） ----------
    底线是「任何题答错都不再一次全倒」；bowarea 是 C 档样板（图跟着步骤走）。 */
 {
@@ -1206,6 +1220,17 @@ const fracifyLike = (s) => String(s).replace(/([−-]?)(\d+)\s*\/\s*([−-]?)(\d
   ok(bRec.walk === 1 && bRec.walkStep === 3 && bRec.walkTotal === 3,
     'bowarea 走完后记录不是 walk=1/walkStep=3/walkTotal=3，实际 ' + bRec.walk + '/' + bRec.walkStep + '/' + bRec.walkTotal);
   ok(bRec.hint === true, 'bowarea 走过讲题没把 hint 置 true');
+}
+
+/* 报告页「讲题效果」：规范 5.5 的 3 天后回炉要「走 vs 没走」两组对照，
+   只报走过的那组就把指标退化成绝对答对率（看不出讲题有没有用）。 */
+{
+  M.go('report');
+  const rtxt = textOf(app);
+  ok(/讲题效果/.test(rtxt), '报告页没有「讲题效果」这一块');
+  ok(/3 天后回炉答对（走 \/ 没走）/.test(rtxt), '讲题效果表头没分「走 / 没走」两组');
+  ok(/走 (\d+\/\d+|—)/.test(rtxt) && /没走 (\d+\/\d+|—)/.test(rtxt),
+    '3 天后回炉那列没有按「走 / 没走」两组给数（无样本时该显示「—」）');
 }
 
 /* ---------- 第 2 期 6 个 C 档样板：与 bowarea 同一套底线断言，逐个题型跑 ----------

@@ -4080,6 +4080,13 @@ var MT = (function () {
     for (var i = 0; i < m.kinds.length; i++) if (m.kinds[i].id === kindId) return m.kinds[i];
     return null;
   }
+  /* 「这题实际走不走 C 档」的唯一判定：注册了 teach:'C' **且** 本题真挂了 fig.layers ≥ 2 层。
+     讲题（teachOf）与题图标识（figBadge）都调它 —— 两处各抄一份必然一处漏改。 */
+  function isTeachC(q) {
+    if (!q || !q.mod || !q.kind) return false;
+    var k = kindOf(q.mod, q.kind);
+    return !!(k && k.teach === 'C' && q.fig && q.fig.layers && q.fig.layers.length > 1);
+  }
   /* ---------- 讲题脚本：UI 只认这一个返回值，三种来源收口在此 ----------
      C  → 题型声明 teach:'C' 且题目带 fig.layers：steps = layers.slice(1)（第 i 步对应第 i+1 层）
      B  → 题型带 walk(q) 函数：文字分步判断
@@ -4088,7 +4095,7 @@ var MT = (function () {
   function teachOf(q) {
     if (!q) return null;
     var k = kindOf(q.mod, q.kind);
-    if (k && k.teach === 'C' && q.fig && q.fig.layers && q.fig.layers.length > 1) {
+    if (isTeachC(q)) {
       return { kind: 'C', steps: q.fig.layers.slice(1) };
     }
     if (k && typeof k.walk === 'function') {
@@ -4558,7 +4565,7 @@ var MT = (function () {
     modules: MODULES, moduleById: moduleById,
     planForDay: planForDay, dailyQueue: dailyQueue, daySeed: daySeed, kindName: kindName,
     gen: gen, judge: judge, ansText: ansText, svgFor: svgFor, cropFig: cropFig, learnOf: learnOf,
-    kindOf: kindOf, teachOf: teachOf,
+    kindOf: kindOf, teachOf: teachOf, isTeachC: isTeachC,
     kindPool: kindPool, kindSkel: kindSkel, sigOf: sigOf, skelOf: skelOf, enumerateKind: enumerateKind,
     parseNum: parseNum, near: near, frac: frac, nice: nice,
     fieldVals: fieldVals, slotVal: slotVal, isCoefSlot: isCoefSlot,

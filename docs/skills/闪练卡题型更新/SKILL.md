@@ -15,7 +15,7 @@ description: 补考点 / 加题型 / 扩池 / 录小测或周练错题到数学�
 | --- | --- | --- | --- | --- |
 | 化学 | `flash` | `化学/源/flash.core.js` | `化学/化学闪练卡.html` | `chemflash_v1` |
 | 化学专项 | `flash` | `化学/源/focus.core.js` | `化学/化学方程式专项.html` | `chemfocus_v1` |
-| 数学 | `scaffold` | `数学/源/train.core.js` + `train.ui.js` + `train.css` | `数学/数学闪练卡.html` | `mathtrain_v1` |
+| 数学 | `scaffold` | `数学/源/train.core.js` + `train.ui.js` + `train.css` + `train.geo.js`（构图工厂，独立段） | `数学/数学闪练卡.html` | `mathtrain_v1` |
 | 物理 | `scaffold` | `物理/源/train.core.js` + `train.ui.js` + `train.css` | `物理/物理闪练卡.html` | `physTrain_v1` |
 | 英语单词 | `scaffold` | `英语/源/train.core.js` + `train.ui.js` + `train.css`；词库 `英语/源/train.data.js` | `英语/英语单词闪练卡.html` + `英语/词库.js` | `enwordflash_v1` |
 

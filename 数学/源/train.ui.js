@@ -795,7 +795,68 @@
      steps 一律来自 MT.teachOf(q)。两种步：
        判断步（有 opts）：图上/文字里问一句，孩子选一个，答后给针对性 why
        阅读步（无 opts，只有 say）：B1 兜底与「不需要作答的推理」，按钮是「懂了，下一段」
-     C 档的图跟着步骤走：第 i 步对应第 i+1 层（steps = layers.slice(1)），传 step: i + 1。 */
+     C 档的图跟着步骤走：第 i 步对应第 i+1 层（steps = layers.slice(1)），传 step: i + 1。
+     一步的内容块由 stepBody 统一渲染 —— 讲题面板与讲题回顾只差交互（可点 / 只读），
+     文案口径（档位名、判断/阅读）由 walkKindText / stepTag 单点提供。 */
+  function walkKindText(kind) {
+    return kind === 'C' ? '看着图走' : (kind === 'B' ? '一步一步判断' : '分段读解析');
+  }
+  function stepTag(st) {
+    return st.tag || ((st.opts && st.opts.length) ? '判断' : '阅读');
+  }
+  function walkFig(q, i) {
+    return h('div', { class: 'figbox', html: MT.svgFor({ fig: q.fig, step: i + 1 }) });
+  }
+  /* 一步的内容：问句 / 提示 / 选项 / why。
+     mode 'live'  = 讲题面板：选项打散、可点、答后标绿红，错项给其 why + 正确答案
+     mode 'recap' = 讲题回顾：固定顺序、只读，只标正确项与它的 why */
+  function stepBody(st, mode, w) {
+    var box = h('div');
+    var isAsk = !!(st.opts && st.opts.length);
+    box.appendChild(h('div', { class: 'qbody', style: 'margin-top:10px', html: fracify(st.ask || st.say || '') }));
+    if (st.hint) box.appendChild(h('div', { class: 'tipbox', html: '提示：' + fracify(st.hint) }));
+
+    if (!isAsk) {
+      if (st.why) box.appendChild(h('div', { class: 'small muted', style: 'margin-top:6px', html: fracify(st.why) }));
+      return box;
+    }
+    if (mode === 'recap') {
+      st.opts.forEach(function (o, k) {
+        box.appendChild(h('div', { class: 'opt' + (o.ok ? ' ok' : ''), style: 'cursor:default' },
+          String.fromCharCode(65 + k) + '. ' + o.t + (o.ok ? ' ✓' : '')));
+      });
+      var rightR = st.opts.filter(function (o) { return o.ok; })[0];
+      if (rightR && rightR.why) box.appendChild(h('div', { class: 'small', style: 'margin-top:4px', html: '为什么：' + fracify(rightR.why) }));
+      return box;
+    }
+
+    /* 选项在渲染期打散（fig 里只存固定顺序）；同一屏内顺序要稳定，所以按步号缓存 */
+    if (w.orderFor !== w.i) { w.order = shuffle(st.opts.map(function (_, k) { return k; })); w.orderFor = w.i; }
+    w.order.forEach(function (k, pos) {
+      var o = st.opts[k], cls = 'opt';
+      if (w.revealed) { if (o.ok) cls += ' ok'; else if (w.picked === k) cls += ' bad'; }
+      else if (w.picked === k) cls += ' sel';
+      box.appendChild(h('button', {
+        class: cls, onclick: function () {
+          if (w.revealed) return;
+          w.picked = k; w.revealed = true; render();
+        }
+      }, String.fromCharCode(65 + pos) + '. ' + o.t));
+    });
+    if (w.revealed) {
+      var picked = st.opts[w.picked];
+      var fbk = h('div', { class: 'fb ' + (picked && picked.ok ? 'good' : 'bad'), style: 'margin-top:10px' });
+      fbk.appendChild(h('div', { class: 'ftitle' }, picked && picked.ok ? '✓ 对了' : '✗ 再看一眼'));
+      if (picked && picked.why) fbk.appendChild(h('div', { class: 'small', html: fracify(picked.why) }));
+      if (!(picked && picked.ok)) {
+        var right = st.opts.filter(function (o) { return o.ok; })[0];
+        if (right) fbk.appendChild(h('div', { class: 'small', style: 'margin-top:4px', html: '正确答案是 ' + fracify(right.t) + (right.why ? '：' + fracify(right.why) : '') }));
+      }
+      box.appendChild(fbk);
+    }
+    return box;
+  }
+
   function renderWalk() {
     var q = S.q, w = S.walk;
     var st = w.steps[w.i];
@@ -806,50 +867,18 @@
     w.steps.forEach(function (_, i) {
       rail.appendChild(h('div', { class: 'n' + (i < w.i ? ' done' : (i === w.i ? ' now' : '')) },
         h('b', null, i < w.i ? '✓' : String(i + 1)),
-        h('span', null, (w.steps[i].tag || (w.steps[i].opts && w.steps[i].opts.length ? '判断' : '阅读')))));
+        h('span', null, stepTag(w.steps[i]))));
     });
     box.appendChild(rail);
     box.appendChild(h('div', { class: 'small muted', style: 'margin-top:4px' },
-      '第 ' + (w.i + 1) + ' / ' + w.steps.length + ' 步 · ' + (w.kind === 'C' ? '看着图走' : (w.kind === 'B' ? '一步一步判断' : '分段读解析'))));
+      '第 ' + (w.i + 1) + ' / ' + w.steps.length + ' 步 · ' + walkKindText(w.kind)));
 
     /* 图：C 档才画，图层跟着步骤推进 */
-    if (w.kind === 'C' && q.fig && q.fig.layers) {
-      box.appendChild(h('div', { class: 'figbox', html: MT.svgFor({ fig: q.fig, step: w.i + 1 }) }));
-    }
+    if (w.kind === 'C' && q.fig && q.fig.layers) box.appendChild(walkFig(q, w.i));
+
+    box.appendChild(stepBody(st, 'live', w));
 
     var isAsk = !!(st.opts && st.opts.length);
-    box.appendChild(h('div', { class: 'qbody', style: 'margin-top:10px', html: fracify(st.ask || st.say || '') }));
-    if (st.hint) box.appendChild(h('div', { class: 'tipbox', html: '提示：' + fracify(st.hint) }));
-
-    if (isAsk) {
-      /* 选项在渲染期打散（fig 里只存固定顺序）；同一屏内顺序要稳定，所以按 w.i 缓存 */
-      if (w.orderFor !== w.i) { w.order = shuffle(st.opts.map(function (_, k) { return k; })); w.orderFor = w.i; }
-      w.order.forEach(function (k, pos) {
-        var o = st.opts[k], cls = 'opt';
-        if (w.revealed) { if (o.ok) cls += ' ok'; else if (w.picked === k) cls += ' bad'; }
-        else if (w.picked === k) cls += ' sel';
-        box.appendChild(h('button', {
-          class: cls, onclick: function () {
-            if (w.revealed) return;
-            w.picked = k; w.revealed = true; render();
-          }
-        }, String.fromCharCode(65 + pos) + '. ' + o.t));
-      });
-      if (w.revealed) {
-        var picked = st.opts[w.picked];
-        var fb = h('div', { class: 'fb ' + (picked && picked.ok ? 'good' : 'bad'), style: 'margin-top:10px' });
-        fb.appendChild(h('div', { class: 'ftitle' }, picked && picked.ok ? '✓ 对了' : '✗ 再看一眼'));
-        if (picked && picked.why) fb.appendChild(h('div', { class: 'small', html: fracify(picked.why) }));
-        if (!(picked && picked.ok)) {
-          var right = st.opts.filter(function (o) { return o.ok; })[0];
-          if (right) fb.appendChild(h('div', { class: 'small', style: 'margin-top:4px', html: '正确答案是 ' + fracify(right.t) + (right.why ? '：' + fracify(right.why) : '') }));
-        }
-        box.appendChild(fb);
-      }
-    } else if (st.why) {
-      box.appendChild(h('div', { class: 'small muted', style: 'margin-top:6px', html: fracify(st.why) }));
-    }
-
     var last = w.i >= w.steps.length - 1;
     box.appendChild(h('div', { class: 'row', style: 'margin-top:12px' },
       h('button', {
@@ -891,8 +920,7 @@
     var open = !!S.recapOpen;
     var box = h('div', { class: 'fb', style: 'margin-top:10px' });
     box.appendChild(h('div', { class: 'row' },
-      h('div', { class: 'ftitle' }, '讲题回顾（' + w.steps.length + ' 步 · ' +
-        (w.kind === 'C' ? '看着图走' : (w.kind === 'B' ? '一步一步判断' : '分段读解析')) + '）'),
+      h('div', { class: 'ftitle' }, '讲题回顾（' + w.steps.length + ' 步 · ' + walkKindText(w.kind) + '）'),
       h('span', { class: 'grow' }),
       h('button', {
         class: 'btn btn-ghost btn-sm', onclick: function () { S.recapOpen = !S.recapOpen; render(); }
@@ -900,42 +928,21 @@
     ));
     if (!open) return box;
     w.steps.forEach(function (st, i) {
-      var isAsk = !!(st.opts && st.opts.length);
       var sec = h('div', { class: 'recap-step' });
-      sec.appendChild(h('div', { class: 'small muted' },
-        '第 ' + (i + 1) + ' 步 · ' + (st.tag || (isAsk ? '判断' : '阅读'))));
-      if (w.kind === 'C' && q.fig && q.fig.layers) {
-        sec.appendChild(h('div', { class: 'figbox', html: MT.svgFor({ fig: q.fig, step: i + 1 }) }));
-      }
-      sec.appendChild(h('div', { class: 'qbody', html: fracify(st.ask || st.say || '') }));
-      if (st.hint) sec.appendChild(h('div', { class: 'tipbox', html: '提示：' + fracify(st.hint) }));
-      if (isAsk) {
-        /* 回顾按 fig 里的固定顺序列（讲题时才打散）；正确项打勾，why 只给正确项 */
-        st.opts.forEach(function (o, k) {
-          sec.appendChild(h('div', { class: 'opt' + (o.ok ? ' ok' : ''), style: 'cursor:default' },
-            String.fromCharCode(65 + k) + '. ' + o.t + (o.ok ? ' ✓' : '')));
-        });
-        var right = st.opts.filter(function (o) { return o.ok; })[0];
-        if (right && right.why) {
-          sec.appendChild(h('div', { class: 'small', style: 'margin-top:4px', html: '为什么：' + fracify(right.why) }));
-        }
-      } else if (st.why) {
-        sec.appendChild(h('div', { class: 'small muted', style: 'margin-top:4px', html: fracify(st.why) }));
-      }
+      sec.appendChild(h('div', { class: 'small muted' }, '第 ' + (i + 1) + ' 步 · ' + stepTag(st)));
+      if (w.kind === 'C' && q.fig && q.fig.layers) sec.appendChild(walkFig(q, i));
+      sec.appendChild(stepBody(st, 'recap', w));
       box.appendChild(sec);
     });
     return box;
   }
 
   /* 图形/讲题档位标识：只标元信息（这题有没有图、讲题走不走图），不含任何答案线索。
-     判定与 MT.teachOf 的 C 分支同一把尺子 —— 注册了 teach:'C' 且实际挂上 fig.layers 才算，
+     判定直接问 MT.isTeachC（与 MT.teachOf 的 C 分支同一把尺子），不在这里另抄一份 C 判定：
      所以 sector / arclen 的「反求」变式（主动不挂图）会老实显示成「有图」或无标识。 */
   function figBadge(q) {
     if (!q) return null;
-    var k = q.mod && q.kind ? MT.kindOf(q.mod, q.kind) : null;
-    if (k && k.teach === 'C' && q.fig && q.fig.layers && q.fig.layers.length > 1) {
-      return h('span', { class: 'pill figbadge c', title: '图解讲题（C 档）' }, '图');
-    }
+    if (MT.isTeachC(q)) return h('span', { class: 'pill figbadge c', title: '图解讲题（C 档）' }, '图');
     if (figOf(q)) return h('span', { class: 'pill figbadge', title: '有题设图（讲题不走图解）' }, '图');
     return null;
   }
@@ -1284,9 +1291,9 @@
   }
 
   function submit() {
-    /* 讲题期间 S.answered 已是 true，这里必须继续拦住：放行会重新判分、
+    /* 讲题期间 S.answered 已是 true，这条守卫必须继续拦住：放行会重新判分、
        再 push 一条 DB.recs、s.done 多加一次（重复入库）。
-       所以这条守卫不加 !walking —— 与 kickoff 硬规则 5 的行号清单冲突，见交付【待裁决 1】。 */
+       它拦的是「再提交一次」，不是「露出答案」，所以归 S.answered 管、不归 walking 管。 */
     if (S.answered || S.example) return;
     var q = S.q;
     var draft = readDraft();
@@ -1448,16 +1455,23 @@
 
   /* ---------- 报告 ---------- */
   /* 讲题效果里的「3 天后回炉答对」：按 qid 找 3 天后的回炉记录，统计答对数。
+     分两组：走过讲题的（rs）与同模块没走讲题的（peers）——规范 5.5 要的是「走 vs 没走」，
+     只报走的那组等于把指标退化成绝对答对率，看不出讲题有没有用。
+     两组各自建 qid → 首次时间（同一道题可能走过也跳过，各算各的）。
      没有样本时 n = 0，表格里显示「—」，不虚报 0%。 */
-  function laterOkOf(rs) {
-    var qids = {}, n = 0, ok = 0, DAY3 = 3 * MT.DAY;
-    rs.forEach(function (r) { if (r.qid) qids[r.qid] = Math.min(qids[r.qid] || Infinity, r.ts); });
-    DB.recs.forEach(function (r) {
-      if (r.mode !== 'wrong' || !r.qid || qids[r.qid] == null) return;
-      if (r.ts - qids[r.qid] < DAY3) return;
-      n++; if (r.ok) ok++;
-    });
-    return { n: n, ok: ok };
+  function laterOkOf(rs, peers) {
+    var DAY3 = 3 * MT.DAY;
+    function count(list) {
+      var qids = {}, n = 0, ok = 0;
+      list.forEach(function (r) { if (r.qid) qids[r.qid] = Math.min(qids[r.qid] || Infinity, r.ts); });
+      DB.recs.forEach(function (r) {
+        if (r.mode !== 'wrong' || !r.qid || qids[r.qid] == null) return;
+        if (r.ts - qids[r.qid] < DAY3) return;
+        n++; if (r.ok) ok++;
+      });
+      return { n: n, ok: ok };
+    }
+    return { walk: count(rs), noWalk: count(peers || []) };
   }
 
   function renderReport() {
@@ -1506,24 +1520,30 @@
       walked.forEach(function (r) { (byModW[r.mod] = byModW[r.mod] || []).push(r); });
       var t3 = h('table', { class: 'tb' }, h('tr', null,
         h('th', null, '模块'), h('th', { class: 'n' }, '走过讲题'), h('th', { class: 'n' }, '走完率'),
-        h('th', { class: 'n' }, '讲完就懂'), h('th', { class: 'n' }, '3 天后回炉答对')));
+        h('th', { class: 'n' }, '讲完就懂'), h('th', { class: 'n' }, '3 天后回炉答对（走 / 没走）')));
       Object.keys(byModW).forEach(function (k) {
         var rs = byModW[k];
         var fin = rs.filter(function (r) { return r.walkStep === r.walkTotal; });
         var firstTry = fin.filter(function (r) { return r.fixTries === 0; });
-        var later = laterOkOf(rs);
+        /* 对照组：同模块答错但没走讲题的（含当时点「不会」看详解的），只取答错的记录 */
+        var peers = recs.filter(function (r) { return r.mod === k && !r.ok && r.walk !== 1; });
+        var later = laterOkOf(rs, peers), lw = later.walk, ln = later.noWalk;
+        /* 没样本也把两组摆出来（显示「—」）：让「等数据」和「这列坏了」看得出来是两回事 */
+        var laterCell = (lw.n ? '走 ' + lw.ok + '/' + lw.n + '（' + pct(lw.ok, lw.n) + '%）' : '走 —') +
+          ' · ' + (ln.n ? '没走 ' + ln.ok + '/' + ln.n + '（' + pct(ln.ok, ln.n) + '%）' : '没走 —');
         t3.appendChild(h('tr', null,
           h('td', null, (MT.moduleById(k) || {}).name || k),
           h('td', { class: 'n' }, rs.length),
           h('td', { class: 'n' }, fin.length + ' / ' + rs.length + '（' + pct(fin.length, rs.length) + '%）'),
           h('td', { class: 'n' }, fin.length ? firstTry.length + ' / ' + fin.length + '（' + pct(firstTry.length, fin.length) + '%）' : '—'),
-          h('td', { class: 'n' }, later.n ? later.ok + ' / ' + later.n + '（' + pct(later.ok, later.n) + '%）' : '—')));
+          h('td', { class: 'n' }, laterCell)));
       });
       wc2.appendChild(t3);
       wc2.appendChild(h('p', { class: 'small muted', style: 'margin:8px 0 0' },
         '走完率 = 走完全部步骤的条数 ÷ 走过讲题的条数（点「跳过」也算走过，但不计入走完）。' +
         '讲完就懂 = 走完后第一次订正就填对的条数 ÷ 走完的条数。' +
-        '3 天后回炉答对 = 同一道题（按 qid）在 3 天后的回炉记录里答对的比例。' +
+        '3 天后回炉答对 = 同一道题（按 qid）在 3 天后的回炉记录里答对的比例，' +
+        '分「走过讲题」与「同模块答错但没走讲题」两组对照——只报走过的那组看不出讲题有没有用。' +
         '一个孩子一周几十题，长期指标要攒一个月才准，先看前两个。'));
     }
     app.appendChild(wc2);

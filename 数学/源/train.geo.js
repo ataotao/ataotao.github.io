@@ -14,7 +14,14 @@
    工厂不返回 need（题图显示时机归题型按《题图显示规范》自己判）。
 
    画布约定：全部 320×240，圆心略偏上，半径固定 86 ——
-   图的大小不随题目数字变，只有标注与选项变（否则比例本身就在漏答案）。 */
+   图的大小不随题目数字变，只有标注与选项变（否则比例本身就在漏答案）。
+
+   签名（参数名就是真名，写错立刻抛错，不会静默画 NaN 图）：
+     sectorBow({r, angle}) / sectorArea({r, angle}) / arcLen({r, angle})
+     circleChord({rad, dist, half, unknown})        // half = 半弦长（长度）
+     circleAngle({kind: 'twoans' | 'tanchord', r, half, bcTxt})   // half = 角度
+     diamBisector({a, b, c})                        // diam45 单独构图
+   注意 half 在两个工厂里含义不同；rad 只给 circleChord，别和 r 混。 */
 MT.geo = (function () {
   'use strict';
 
@@ -23,21 +30,22 @@ MT.geo = (function () {
     if (!isFinite(x)) return '?';
     return Number.isInteger(x) ? String(x) : n(x);
   }
-  /* 分数化：kS = r²/4 这类值要写成 64 而不是 64.0；与 core 的 frac 同口径（分母 ≤ 12） */
-  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
-  function frac(x) {
-    if (!isFinite(x)) return '?';
-    if (Number.isInteger(x)) return String(x);
-    for (var den = 2; den <= 12; den++) {
-      var v = x * den;
-      if (Math.abs(v - Math.round(v)) < 1e-9) {
-        var nu = Math.round(v), g = gcd(nu, den);
-        return (nu / g) + '/' + (den / g);
+  /* 分数化直接沿用 core 的 MT.frac（分母 ≤ 12、负号写成 −）：两边各写一份，口径迟早分叉。
+     geo 段在 core 之后执行，取得到；check-figs 的「标注串逐字等于题干」会盯住这里的输出。 */
+  function frac(x) { return MT.frac(x); }
+  function piText(k) { return k === 1 ? 'π' : frac(k) + 'π'; }
+
+  /* 必需参数守卫：参数名写错（拿 rad 当 r 之类）时不画错图、直接抛错。
+     静默画出 NaN 图的代价是一轮「图为什么不显示」的调试；抛错的代价是零。
+     check-figs 的 NaN 断言能兜住已上线的题型，兜不住下一行还没写的调用。 */
+  function needNums(o, names) {
+    for (var i = 0; i < names.length; i++) {
+      var v = o && o[names[i]];
+      if (typeof v !== 'number' || !isFinite(v)) {
+        throw new Error('MT.geo: 参数 ' + names[i] + ' 缺失或非数值（收到 ' + JSON.stringify(v) + '）；签名见门头注释');
       }
     }
-    return n(x);
   }
-  function piText(k) { return k === 1 ? 'π' : frac(k) + 'π'; }
 
   /* ---------- 小部件 ---------- */
   function dot(x, y, col) {
@@ -74,6 +82,8 @@ MT.geo = (function () {
   /* 扇形 + 三角形 + 弓形。r 是题目半径（只进标注与算式），angle 是圆心角（度）。
      画布半径 R 固定 86 —— 图的大小不随题目数字变，只有标注与选项变。 */
   function sectorBow(o) {
+    needNums(o, ['r']);
+    if (o.angle != null) needNums(o, ['angle']);
     var rad = o.r, angle = o.angle == null ? 90 : o.angle;
     var W = 320, H = 240, cx = 160, cy = 118, R = 86;
     var half = angle / 2 * Math.PI / 180;
@@ -239,6 +249,7 @@ MT.geo = (function () {
      的底图必须画出圆心角，而圆心角正是 v1 要问的答案，v2 画出来等于送一条完整的另一解法。
      这两种变式由题型自己决定不挂 fig，teachOf 自动退回 B1。 */
   function sectorArea(o) {
+    needNums(o, ['r', 'angle']);
     var B = sectorBase(o), rad = o.r, angle = o.angle;
     var share = angle / 360, r2 = rad * rad;
     var k = angle * rad * rad / 360;              /* 扇形面积 = kπ */
@@ -292,6 +303,7 @@ MT.geo = (function () {
 
   /* 弧长。askN（给弧长反求圆心角）不挂图 —— 底图必须画出圆心角，那正是要问的答案。 */
   function arcLen(o) {
+    needNums(o, ['r', 'angle']);
     var B = sectorBase(o), rad = o.r, angle = o.angle;
     var share = angle / 360, k = angle * rad / 180;   /* 弧长 = kπ */
     var t1 = [B.cx + 18, B.cy - 26], t2 = [B.cx + 16, B.cy - 8], t3 = [B.cx, B.cy + B.R * B.c + 16];
@@ -345,6 +357,7 @@ MT.geo = (function () {
   /* 垂径定理：圆 + 弦 AB + 弦心距 OM。unknown 决定底图画什么、标什么 ——
      底图只画题设：unknown 是「要问的量」，底图里既不画它、也不标它。 */
   function circleChord(o) {
+    needNums(o, ['rad', 'dist', 'half']);
     var half = o.half, dist = o.dist, rad = o.rad, unknown = o.unknown || 'rad';
     var W = 320, H = 240, cx = 160, cy = 108, R = 86;
     var sc = R / rad;                       /* 题目单位 → 画布单位；比例真实，标注才是题设 */
@@ -388,7 +401,7 @@ MT.geo = (function () {
     base.push(txt(tB, 'B'));
     base.push(txt(tM, 'M'));
 
-    var layers = [{ svg: B0(base), ask: '', opts: [] }];
+    var layers = [{ svg: base.join(''), ask: '', opts: [] }];
     /* 第 1 步：垂径定理 —— 符号表述，任何变式都不漏数 */
     layers.push({
       svg: line(ax, ay, mx, my, '#e8a33d', 4) + line(mx, my, bx, by, '#d9534f', 4) +
@@ -477,14 +490,19 @@ MT.geo = (function () {
       }
     };
   }
-  function B0(a) { return a.join(''); }
 
   /* 圆周角类。
      kind:'twoans'   —— 弦 BC + 优弧上的 A + 劣弧上的 A′（两解）
      kind:'tanchord' —— 切线 AT + 弦 AB（mode 1 另画优弧上的 C）
-     kind 是规范 4.4 签名里的参数（区分画法），不是把「需单独构图」的题型硬塞进来的开关。 */
+     kind 是规范 4.4 签名里的参数（换画法不换骨架），不是把「需单独构图」的题型硬塞进来的开关：
+     换骨架（如 diam45 要直径 + 角平分线）就单独写工厂。未知 kind 直接抛错。 */
   function circleAngle(o) {
-    if (o.kind === 'tanchord') return tanChord(o);
+    if (o.kind === 'tanchord') { needNums(o, ['r', 'half']); return tanChord(o); }
+    if (o.kind !== 'twoans') {
+      throw new Error("MT.geo.circleAngle: kind 只接受 'twoans' | 'tanchord'，收到 " + JSON.stringify(o.kind) +
+        '（要换骨架就单独写工厂，别往这里塞新 kind）');
+    }
+    needNums(o, ['r', 'half']);
     return twoAns(o);
   }
 
@@ -690,6 +708,7 @@ MT.geo = (function () {
      AB 直径水平，C 在上弧，∠ACB = 90°；CD 平分 ∠ACB 交圆于 D。
      由「同弧 BD ⟹ ∠DAB = ∠DCB = 45°」得 D 在正下方（∠ADB = 90° 且两锐角 45°）。 */
   function diamBisector(o) {
+    needNums(o, ['a', 'b', 'c']);
     var a = o.a, b = o.b, c = o.c;
     var W = 320, H = 240, cx = 160, cy = 116, R = 86;
     var u = a / c, v = b / c;                       /* u² + v² = 1 */

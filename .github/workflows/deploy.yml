@@ -32,6 +32,7 @@ jobs:
           node 物理/题库工具/check-nav.mjs
           node 数学/题库工具/check-training.mjs
           node 数学/题库工具/check-teach.mjs
+          node 数学/题库工具/check-figs.mjs
           node 化学/题库工具/check-flash.mjs
           node 化学/题库工具/check-focus.mjs
           node 化学/题库工具/check-periodic.mjs

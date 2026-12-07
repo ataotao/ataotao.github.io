@@ -11,6 +11,10 @@
   figs.py                原卷插图生成器（只需标准库；--preview 需要 Pillow）
   hand.py                答卷手写附图生成器（裁图 + 嵌进题包的 hand 字段；需要 PyMuPDF + Pillow）
   check-pack.mjs         读 题库/packs/*.js 分片产物做结构自检（node，无依赖）
+  check-training.mjs     闪练卡出题/判分自检；带 pools 参数校验容量表（node）
+  smoke-ui.mjs           闪练卡 UI 冒烟（题干转义、坏记录自愈、题图、讲题面板断言）
+  check-teach.mjs        讲题档位覆盖表，恒 exit 0、只把缺口贴在日志里（node）
+  check-figs.mjs         C 档讲题图几何自检（probe 自洽 ≤1e-6、标注串逐字、元素在 viewBox 内）
   sync.ps1               受限环境下的落盘脚本（qb.py 暂存到 %TEMP%\qb_stage 后运行）
   answers/               每套卷一份"答卷答案"文本（唯一需要手填的东西）
     反比例函数单元测-第8周.txt
