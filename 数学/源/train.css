@@ -182,8 +182,9 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-bottom-width
 .rail .n.done b{background:#34a06a;color:#fff}
 
 /* 图形/讲题档位标识（2026-12-07）：题型卡与练习页题头各挂一个，只标元信息、不含答案。
-   c = 图解讲题（C 档，实际挂上 fig.layers）；plain = 有题设图但讲题不走图。 */
-.figbadge{background:#eef1f7;color:var(--muted);font-weight:600}
+   只留一个字「图」，颜色分档：c = 图解讲题（C 档，实际挂上 fig.layers）；plain = 有题设图但讲题不走图。
+   原来四字「图解讲题」在题型卡里会换行（2026-12-07 用户反馈），完整说明改放 title。 */
+.figbadge{background:#eef1f7;color:var(--muted);font-weight:600;padding:2px 6px;min-width:20px;text-align:center}
 .figbadge.c{background:var(--brand-soft);color:var(--brand)}
 /* 讲题回顾（走完/跳过后留在页面上，默认折叠）：订正时能回看刚才那几步 */
 .recap-step{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}

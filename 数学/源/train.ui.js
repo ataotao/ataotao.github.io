@@ -336,7 +336,7 @@
         grid.appendChild(h('div', { class: 'module' },
           h('div', { class: 'mh' }, h('b', null, k.name),
             /* 档位标识：C 档（图解讲题）与「有题图」在题型卡上就能看出覆盖量 */
-            (!isItems && k.teach === 'C' ? h('span', { class: 'pill figbadge c', style: 'margin-left:6px' }, '图解讲题') : null),
+            (!isItems && k.teach === 'C' ? h('span', { class: 'pill figbadge c', style: 'margin-left:6px', title: '图解讲题（C 档）' }, '图') : null),
             h('span', { class: 'grow' }),
             h('button', { class: 'btn btn-ghost btn-sm', onclick: function () { startExample(m.id, k.id); } }, '例题')),
           /* 每题都标考点：卡片上截两行，完整版在「不会」面板里 */
@@ -934,9 +934,9 @@
     if (!q) return null;
     var k = q.mod && q.kind ? MT.kindOf(q.mod, q.kind) : null;
     if (k && k.teach === 'C' && q.fig && q.fig.layers && q.fig.layers.length > 1) {
-      return h('span', { class: 'pill figbadge c' }, '图解讲题');
+      return h('span', { class: 'pill figbadge c', title: '图解讲题（C 档）' }, '图');
     }
-    if (figOf(q)) return h('span', { class: 'pill figbadge' }, '有图');
+    if (figOf(q)) return h('span', { class: 'pill figbadge', title: '有题设图（讲题不走图解）' }, '图');
     return null;
   }
 

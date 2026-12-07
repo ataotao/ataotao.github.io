@@ -245,8 +245,9 @@ ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基�
 /* 讲题档位覆盖量（2026-12-07）：模块页头部报 C 档数，题型卡标「图解讲题」 */
 ok(/讲题档位：图解讲题（C 档）7 \/ 60 个题型/.test(textOf(app)),
   '基础快练页没报「C 档 7 / 60」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
-ok((textOf(app).match(/图解讲题/g) || []).length === 7 + 1,
-  '题型卡上的「图解讲题」标识不是 7 个（另有头部统计 1 处），实际 ' + (textOf(app).match(/图解讲题/g) || []).length);
+const cBadges = badges(app, 'figbadge c');
+ok(cBadges.length === 7, '题型卡上的 C 档「图」标识不是 7 个，实际 ' + cBadges.length);
+ok(cBadges.every((e) => textOf(e) === '图'), 'C 档标识不是一个字「图」（四字会在题型卡里换行）');
 M.go('write');
 ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没铺 C 档」');
 
@@ -1219,6 +1220,16 @@ function liveIds(e, out) {
   for (const c of e.children || []) liveIds(c, out);
   return out;
 }
+/* 档位标识（2026-12-07）：一个字的「图」，颜色分档。byId 是全局累积的，必须查当前树。 */
+function badges(root, cls) {
+  const out = [];
+  (function w(e) {
+    if (!e) return;
+    if (String(e._cls || '').includes(cls)) out.push(e);
+    (e.children || []).forEach(w);
+  })(root);
+  return out;
+}
 function fillWrong(q) {
   q.fields.forEach((f, i) => {
     if (f.type === 'choice') { M.S.choice[i] = (f.ans + 1) % f.options.length; return; }
@@ -1288,7 +1299,7 @@ function fillWrong(q) {
   ok(/讲题回顾/.test(after), kind + ' 走完后没有「讲题回顾」面板');
   ok(/展开回看/.test(after), kind + ' 讲题回顾默认没折叠（应显示「展开回看」）');
   ok(!/第 1 步 · /.test(after), kind + ' 讲题回顾默认就把步骤摊开了');
-  ok(/图解讲题/.test(after), kind + ' C 档题的题头没有「图解讲题」标识');
+  ok(badges(app, 'figbadge c').length >= 1, kind + ' C 档题的题头没有「图」标识');
   const rb = findBtn('展开回看');
   ok(!!rb, kind + ' 找不到「展开回看」按钮');
   if (rb) {
