@@ -100,6 +100,41 @@ function findBtn(frag) {
   };
   return walk(app);
 }
+/* 断言用：DOM 桩的 textOf 只拼 children，取不到 innerHTML 里的文字
+  （「正确答案：…」是 html: 属性写进去的），所以两样都拼上。 */
+function allText(e) {
+  if (!e) return '';
+  if (e.nodeValue != null) return String(e.nodeValue);
+  return String(e.innerHTML || '') + ' ' + (e.children || []).map(allText).join(' ');
+}
+/* 讲题里点「跳过讲题，直接订正」：走完/跳过都要回写 walk 字段并回到订正区 */
+function skipWalk() {
+  const b = findBtn('跳过讲题');
+  if (!b) return false;
+  (b._ls.click || []).forEach((fn) => fn.call(b));
+  return true;
+}
+/* 讲题里点主按钮（「下一步」/「懂了，下一段」/「看完整解法」）；判断步要先选一个 */
+function walkNext() {
+  const b = findBtn('下一步') || findBtn('懂了，下一段') || findBtn('看完整解法');
+  if (!b) return false;
+  (b._ls.click || []).forEach((fn) => fn.call(b));
+  return true;
+}
+/* 讲题里选第 n 个选项（按渲染后的顺序，0 起） */
+function walkPick(n) {
+  const opts = [];
+  const walk = (e) => {
+    if (!e) return;
+    if (e.tagName === 'button' && /^([A-D])\. /.test(textOf(e))) opts.push(e);
+    for (const c of e.children || []) walk(c);
+  };
+  walk(app);
+  const b = opts[n];
+  if (!b) return false;
+  (b._ls.click || []).forEach((fn) => fn.call(b));
+  return true;
+}
 
 const M = ctx.__mt;
 ok(!!M, '没拿到 window.__mt 调试钩子');
@@ -154,10 +189,13 @@ ok(M.S.res && M.S.res.ok === true, 'expr 正确答案被判错');
   M.startSession('write', 'vertex', 1);
   M.S.q = vq; M.S.answered = false; M.S.res = null; M.S.fix = null;
   M.S.draft = null; M.S.choice = {}; M.S.lastVals = null; M.S.hint = false; M.S.t0 = Date.now();
+  M.S.walk = null;
   M.render();
   fill('in0_0_n', '2'); fill('in0_1_n', va[1]); fill('in0_2_n', va[2]); fill('in1_n', vq.fields[1].ans);
   M.submit();
   ok(M.S.res.ok === false && M.S.fix && M.S.fix.fields.join(',') === '0', '系数填错后没进订正流程');
+  /* 答错先进讲题（B1 底线）：点「跳过讲题，直接订正」才出订正区 */
+  skipWalk();
   fill('fx0_0', '−'); fill('fx0_1', va[1]); fill('fx0_2', va[2]);
   M.submitFix();
   ok(M.S.fix.ok === true, '订正时系数位只写「−」被判错');
@@ -335,7 +373,10 @@ ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基�
       : axis.indexOf('x 轴') >= 0 ? [x, -y] : [-x, y];
     ok(a[0] === want[0] && a[1] === want[1],
       '对称点坐标错：' + axis + ' P(' + x + ',' + y + ') → (' + a + ') 应为 (' + want + ')');
-    ok(q.explain[0].indexOf('→') >= 0 && q.kp.length === 2, '对称点解析/知识点缺失');
+    /* 2026-12-07 讲题第 1 期：sym 的 explain 按附录 A 拆成两行——
+       ① 讲「凭什么」（纯文字，不含 →），② 讲「所以结果」（含 →）。
+       断言跟着改成「两行都在 + ② 行有箭头」。 */
+    ok(q.explain.length === 2 && q.explain[1].indexOf('→') >= 0 && q.kp.length === 2, '对称点解析/知识点缺失');
     seen[axis] = true;
   }
   ok(Object.keys(seen).length === 3, '对称点没覆盖三种对称，只见到：' + Object.keys(seen).join('/'));
@@ -1013,6 +1054,62 @@ ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基�
   ok(M.S.view === 'practice' && M.S.sess.queue.length === 7, '未练题型按钮应出 7 题');
   ok(M.S.sess.queue.every((q) => q.kind !== 'vertex'), '未练题型按钮混进了练过的 vertex');
   ok(new Set(M.S.sess.queue.map((q) => q.kind)).size === 7, '未练题型应每个题型各 1 题');
+}
+
+/* ---------- 讲题：答错后一步一停（2026-12-07 第 1 期） ----------
+   底线是「任何题答错都不再一次全倒」；bowarea 是 C 档样板（图跟着步骤走）。 */
+{
+  /* 底线：drill.eqdef 答错后进 B1（阅读步，出现「懂了，下一段」） */
+  M.startSession('drill', 'eqdef', 1);
+  const eq = M.S.q;
+  ok(eq.kind === 'eqdef', '专项没出 eqdef，是 ' + eq.kind);
+  M.S.choice[0] = (eq.fields[0].ans + 1) % eq.fields[0].options.length;   // 故意选错
+  M.submit();
+  ok(M.S.res.ok === false, 'eqdef 故意选错竟然判对');
+  ok(!!M.S.walk && M.S.walk.kind === 'B1', 'eqdef 答错没进 B1 讲题，实际 ' + (M.S.walk ? M.S.walk.kind : 'null'));
+  ok(M.S.walk && M.S.walk.steps.length >= 2, 'eqdef 的 B1 步骤不足 2 段（explain 只有 1 行？）');
+  let wtxt = textOf(app);
+  ok(/懂了，下一段/.test(wtxt), 'eqdef 讲题里没有「懂了，下一段」按钮');
+  ok(!/正确答案/.test(wtxt), 'eqdef 讲题首屏漏出了「正确答案」');
+  ok(!textOf(app).includes(eq.explain[0]), 'eqdef 讲题首屏漏出了 explain 第一行');
+  ok(!byId.fx0, '讲题期间订正区没被藏住（fx0 还在）');
+  /* 走完两段 */
+  walkNext(); walkNext();
+  ok(M.S.walk && M.S.walk.done === true, 'eqdef 走完两步后 S.walk.done 不是 true');
+  wtxt = allText(app);
+  ok(/正确答案/.test(wtxt), 'eqdef 走完后没出现「正确答案」');
+  const lastRec = M.db().recs[M.db().recs.length - 1];
+  ok(lastRec.walk === 1 && lastRec.walkStep === 2 && lastRec.walkTotal === 2,
+    'eqdef 走完后记录不是 walk=1/walkStep=2/walkTotal=2，实际 ' + lastRec.walk + '/' + lastRec.walkStep + '/' + lastRec.walkTotal);
+  ok(lastRec.hint === true, '走过讲题没把 hint 置 true');
+}
+
+/* C 档样板（bowarea 的 fig.layers + train.geo.js + svgFor 的 step 参数）属第 1 期切片 2，
+   本次暂停时尚未落地：它的断言等切片 2 一起加，避免在红基线上提交。
+   验收要求见 docs/plans/闪练卡讲题-第1期-交接.md 第 3 节。 */
+
+/* 跳过也算走过：先点跳过再抄答案，不能被当成干净作答 */
+{
+  M.startSession('drill', 'eqdef', 1);
+  const eq2 = M.S.q;
+  M.S.choice[0] = (eq2.fields[0].ans + 1) % eq2.fields[0].options.length;
+  M.submit();
+  ok(!!M.S.walk, 'eqdef 第二次答错没进讲题');
+  ok(skipWalk(), '讲题里没有「跳过讲题，直接订正」按钮');
+  const r2 = M.db().recs[M.db().recs.length - 1];
+  ok(r2.walk === 1 && r2.hint === true, '点跳过没回写 walk=1 / hint=true');
+  ok(r2.walkStep === 1, '点跳过时 walkStep 应为 1（停在第 1 步），实际 ' + r2.walkStep);
+  ok(/正确答案/.test(allText(app)), '点跳过后没回到订正区（没有「正确答案」）');
+}
+
+/* 答对不进讲题 */
+{
+  M.startSession('drill', 'eqdef', 1);
+  const gq = M.S.q;
+  M.S.choice[0] = gq.fields[0].ans;
+  M.submit();
+  ok(M.S.res.ok === true, 'eqdef 选对被判错');
+  ok(M.S.walk === null, '答对也进了讲题');
 }
 
 if (fails.length) {

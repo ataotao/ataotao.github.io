@@ -100,7 +100,10 @@
   function todayRecs() { var t = today(); return DB.recs.filter(function (r) { return dayKey(r.ts) === t; }); }
 
   /* ---------- 状态 ---------- */
-  var S = { view: 'today', sess: null, q: null, res: null, answered: false, choice: {}, hint: false, t0: 0, mode: 'new', draft: null, lastVals: null, scratch: false, fix: null, example: false, dontKnow: false };
+  var S = { view: 'today', sess: null, q: null, res: null, answered: false, choice: {}, hint: false, t0: 0, mode: 'new', draft: null, lastVals: null, scratch: false, fix: null, example: false, dontKnow: false,
+    /* 讲题（答错后一步一停）：steps 一律来自 MT.teachOf(q)，UI 不自己判断该用哪种。
+       只有这一个「走完」标志 S.walk.done —— 不要再加 S.walkDone，两处状态必然不同步。 */
+    walk: null };
 
   /* ---------- 路由 ---------- */
   var VIEWS = { today: renderToday, write: renderModule, entry: renderModule, drill: renderModule, quiz: renderModule, report: renderReport, practice: renderPractice, summary: renderSummary };
@@ -670,6 +673,7 @@
     S.dontKnow = false;
     S.scratch = false;
     S.fix = null;
+    S.walk = null;
     render();
   }
 
@@ -682,6 +686,7 @@
     S.q = MT.gen(mod, kind, (Math.random() * 1e9) | 0);
     S.res = null; S.answered = false; S.choice = {}; S.hint = false;
     S.fix = null; S.draft = null; S.lastVals = null; S.t0 = Date.now();
+    S.walk = null;
     S.view = 'practice';
     render();
   }
@@ -729,6 +734,7 @@
           var b = S.back; S.back = null;
           S.q = b.q; S.sess = b.sess; S.draft = b.draft; S.choice = b.choice || {}; S.hint = !!b.hint;
           S.res = null; S.answered = false; S.fix = null; S.example = false;
+          S.walk = null;
           S.t0 = Date.now();   /* 看例题的时间不算进这题的用时，否则报告里的「平均用时」全被撑大 */
           S.view = 'practice'; render();
           return;
@@ -771,15 +777,110 @@
     return box;
   }
 
+  /* ---------- 讲题：答错后一步一停 ----------
+     steps 一律来自 MT.teachOf(q)。两种步：
+       判断步（有 opts）：图上/文字里问一句，孩子选一个，答后给针对性 why
+       阅读步（无 opts，只有 say）：B1 兜底与「不需要作答的推理」，按钮是「懂了，下一段」
+     C 档的图跟着步骤走：第 i 步对应第 i+1 层（steps = layers.slice(1)），传 step: i + 1。 */
+  function renderWalk() {
+    var q = S.q, w = S.walk;
+    var st = w.steps[w.i];
+    var box = h('div', { class: 'fb', style: 'margin-top:12px' });
+
+    /* 导轨：按整题步数；走过的打勾、当前高亮 */
+    var rail = h('div', { class: 'rail' });
+    w.steps.forEach(function (_, i) {
+      rail.appendChild(h('div', { class: 'n' + (i < w.i ? ' done' : (i === w.i ? ' now' : '')) },
+        h('b', null, i < w.i ? '✓' : String(i + 1)),
+        h('span', null, (w.steps[i].tag || (w.steps[i].opts && w.steps[i].opts.length ? '判断' : '阅读')))));
+    });
+    box.appendChild(rail);
+    box.appendChild(h('div', { class: 'small muted', style: 'margin-top:4px' },
+      '第 ' + (w.i + 1) + ' / ' + w.steps.length + ' 步 · ' + (w.kind === 'C' ? '看着图走' : (w.kind === 'B' ? '一步一步判断' : '分段读解析'))));
+
+    /* 图：C 档才画，图层跟着步骤推进 */
+    if (w.kind === 'C' && q.fig && q.fig.layers) {
+      box.appendChild(h('div', { class: 'figbox', html: MT.svgFor({ fig: q.fig, step: w.i + 1 }) }));
+    }
+
+    var isAsk = !!(st.opts && st.opts.length);
+    box.appendChild(h('div', { class: 'qbody', style: 'margin-top:10px', html: fracify(st.ask || st.say || '') }));
+    if (st.hint) box.appendChild(h('div', { class: 'tipbox', html: '提示：' + fracify(st.hint) }));
+
+    if (isAsk) {
+      /* 选项在渲染期打散（fig 里只存固定顺序）；同一屏内顺序要稳定，所以按 w.i 缓存 */
+      if (w.orderFor !== w.i) { w.order = shuffle(st.opts.map(function (_, k) { return k; })); w.orderFor = w.i; }
+      w.order.forEach(function (k, pos) {
+        var o = st.opts[k], cls = 'opt';
+        if (w.revealed) { if (o.ok) cls += ' ok'; else if (w.picked === k) cls += ' bad'; }
+        else if (w.picked === k) cls += ' sel';
+        box.appendChild(h('button', {
+          class: cls, onclick: function () {
+            if (w.revealed) return;
+            w.picked = k; w.revealed = true; render();
+          }
+        }, String.fromCharCode(65 + pos) + '. ' + o.t));
+      });
+      if (w.revealed) {
+        var picked = st.opts[w.picked];
+        var fb = h('div', { class: 'fb ' + (picked && picked.ok ? 'good' : 'bad'), style: 'margin-top:10px' });
+        fb.appendChild(h('div', { class: 'ftitle' }, picked && picked.ok ? '✓ 对了' : '✗ 再看一眼'));
+        if (picked && picked.why) fb.appendChild(h('div', { class: 'small', html: fracify(picked.why) }));
+        if (!(picked && picked.ok)) {
+          var right = st.opts.filter(function (o) { return o.ok; })[0];
+          if (right) fb.appendChild(h('div', { class: 'small', style: 'margin-top:4px', html: '正确答案是 ' + fracify(right.t) + (right.why ? '：' + fracify(right.why) : '') }));
+        }
+        box.appendChild(fb);
+      }
+    } else if (st.why) {
+      box.appendChild(h('div', { class: 'small muted', style: 'margin-top:6px', html: fracify(st.why) }));
+    }
+
+    var last = w.i >= w.steps.length - 1;
+    box.appendChild(h('div', { class: 'row', style: 'margin-top:12px' },
+      h('button', {
+        class: 'btn btn-primary', onclick: function () {
+          if (isAsk && !w.revealed) { alert('先选一个，再往下走。'); return; }
+          if (last) { walkDone(); return; }
+          w.i++; w.picked = -1; w.revealed = false; render();
+        }
+      }, last ? '看完整解法' : (isAsk ? '下一步' : '懂了，下一段')),
+      h('span', { class: 'grow' }),
+      h('button', { class: 'btn btn-ghost btn-sm', onclick: walkDone }, '跳过讲题，直接订正')
+    ));
+    return box;
+  }
+  /* 走完或点跳过：回写最后一条记录（照 fixed = true 的写法）。
+     点跳过也算 walk = 1 —— 防止「先点跳过再抄答案」被当成干净作答。 */
+  function walkDone() {
+    var w = S.walk;
+    if (!w || w.done) return;
+    w.done = true;
+    var last = DB.recs[DB.recs.length - 1];
+    if (last) {
+      last.hint = true;
+      last.walk = 1;
+      last.walkStep = w.i + 1;
+      last.walkTotal = w.steps.length;
+      save();
+    }
+    render();
+  }
+
   function renderPractice() {
     if (S.example) { renderExample(); return; }
     var q = S.q, s = S.sess;
     if (!q) { go('today'); return; }
+    /* 讲题期间：答错后一步一停，此时不能露出正确答案、✓/✗、fb、订正区与「下一题」。
+       只认这一个变量 —— 各处单独判 S.answered 必然漏改。
+       「还没答」时讲题不可能有效：S.answered 为假一律不算 walking，
+       兜住「手动换题/回炉快照重渲染」绕过 nextQuestion() 导致 S.walk 残留的情况。 */
+    var walking = !!(S.answered && S.walk && !S.walk.done);
     var head = h('div', { class: 'row', style: 'margin-bottom:8px' },
       h('span', { class: 'pill' }, s.single ? '单题重做' : (S.mode === 'wrong' ? '错题回炉' : (MT.moduleById(s.mod).name + (s.groupLabel ? ' · ' + s.groupLabel : '')))),
       h('span', { class: 'small muted' }, (q.title || '')),
       h('span', { class: 'grow' }),
-      h('span', { class: 'small muted' }, Math.min(s.done + (S.answered ? 0 : 1), s.total) + ' / ' + s.total)
+      h('span', { class: 'small muted' }, Math.min(s.done + (S.answered && !walking ? 0 : 1), s.total) + ' / ' + s.total)
     );
     app.appendChild(head);
     var prog = h('div', { class: 'progress' }, h('i', { style: 'width:' + (s.done / s.total * 100) + '%' }));
@@ -813,11 +914,11 @@
         if (f.label) card.appendChild(h('div', { class: 'small muted', style: 'margin-top:6px' }, f.label));
         f.options.forEach(function (opt, oi) {
           var cls = 'opt';
-          if (S.answered) { if (oi === f.ans) cls += ' ok'; else if (S.choice[i] === oi) cls += ' bad'; }
+          if (S.answered && !walking) { if (oi === f.ans) cls += ' ok'; else if (S.choice[i] === oi) cls += ' bad'; }
           else if (S.choice[i] === oi) cls += ' sel';
           card.appendChild(h('button', {
             class: cls, onclick: function () {
-              if (S.answered) return;
+              if (S.answered && !walking) return;
               S.choice[i] = oi;
               S.draft = readDraft();   /* 重渲染前先存草稿，已填数字不丢 */
               render();
@@ -836,24 +937,24 @@
           if (seg) erow.appendChild(h('span', { class: 'exprtxt' }, seg));
         });
         ewrap.appendChild(erow);
-        if (S.answered) ewrap.appendChild(h('span', { class: 'unit', style: 'color:' + (S.res.res[i].ok ? 'var(--ok)' : 'var(--bad)') }, S.res.res[i].ok ? '✓' : '✗'));
+        if (S.answered && !walking) ewrap.appendChild(h('span', { class: 'unit', style: 'color:' + (S.res.res[i].ok ? 'var(--ok)' : 'var(--bad)') }, S.res.res[i].ok ? '✓' : '✗'));
         card.appendChild(ewrap);
       } else if (f.type === 'set') {
         var wrap = h('div', { class: 'field' }, h('span', { class: 'lbl' }, f.label + '：'));
         for (var j = 0; j < nSlots(f); j++) {
-          wrap.appendChild(numInput('in' + i + '_' + j, draftAt(i, j), S.answered ? (S.res.res[i].ok ? 'ok' : 'bad') : ''));
+          wrap.appendChild(numInput('in' + i + '_' + j, draftAt(i, j), S.answered && !walking ? (S.res.res[i].ok ? 'ok' : 'bad') : ''));
         }
         card.appendChild(wrap);
       } else {
         card.appendChild(h('div', { class: 'field' },
           h('span', { class: 'lbl' }, f.label),
-          numInput('in' + i, draftAt(i), S.answered ? (S.res.res[i].ok ? 'ok' : 'bad') : ''),
+          numInput('in' + i, draftAt(i), S.answered && !walking ? (S.res.res[i].ok ? 'ok' : 'bad') : ''),
           f.unit ? h('span', { class: 'unit' }, f.unit) : null
         ));
       }
     });
 
-    if (!S.answered) {
+    if (!S.answered && !walking) {
       card.appendChild(h('div', { class: 'row', style: 'margin-top:8px' },
         h('button', { class: 'btn btn-ghost btn-sm', onclick: function () { S.draft = readDraft(); S.scratch = !S.scratch; render(); } }, S.scratch ? '收起草稿' : '草稿纸'),
         h('button', { class: 'btn btn-sm', onclick: function () {
@@ -870,10 +971,12 @@
       if (S.scratch) card.appendChild(scratchPad());
     }
 
-    if (q.tip && !S.answered && S.hint && !S.dontKnow) card.appendChild(h('div', { class: 'tipbox', html: '提示：' + fracify(q.tip) }));
-    if (!S.answered && S.dontKnow) card.appendChild(learnPanel(q, false));
+    if (q.tip && !S.answered && !walking && S.hint && !S.dontKnow) card.appendChild(h('div', { class: 'tipbox', html: '提示：' + fracify(q.tip) }));
+    if (!S.answered && !walking && S.dontKnow) card.appendChild(learnPanel(q, false));
 
-    if (!S.answered) {
+    if (walking) {
+      card.appendChild(renderWalk());
+    } else if (!S.answered) {
       card.appendChild(h('div', { class: 'row', style: 'margin-top:16px' },
         h('button', { class: 'btn btn-primary', onclick: submit }, '提交'),
         h('button', { class: 'btn btn-ghost', onclick: function () {
@@ -952,7 +1055,7 @@
     app.appendChild(card);
 
     /* 自动聚焦第一个空：打开题就能直接打字 */
-    if (!S.answered) {
+    if (!S.answered && !walking) {
       setTimeout(function () {
         var el = document.querySelector ? document.querySelector('.fone') : null;
         if (el && el.focus) { try { el.focus(); } catch (e) { } }
@@ -1102,6 +1205,9 @@
   }
 
   function submit() {
+    /* 讲题期间 S.answered 已是 true，这里必须继续拦住：放行会重新判分、
+       再 push 一条 DB.recs、s.done 多加一次（重复入库）。
+       所以这条守卫不加 !walking —— 与 kickoff 硬规则 5 的行号清单冲突，见交付【待裁决 1】。 */
     if (S.answered || S.example) return;
     var q = S.q;
     var draft = readDraft();
@@ -1150,6 +1256,12 @@
     snapAdd(s.mod === 'wrong' ? (S.q.mod || 'drill') : s.mod, q, res, sec);
     reviewAnswer(q, res.ok, sec, qid);   /* 统一错题回炉（ADR-0010）：连对2次+行为约束才算掌握 */
     save();
+    /* 讲题插在最后：记录、回炉、订正全部照旧跑完再进。
+       不在 res.ok === false 处提前 return —— 那会跳过 DB.recs.push 与 reviewAnswer，答错不进错题本。 */
+    if (!res.ok) {
+      var t = MT.teachOf(q);
+      S.walk = t ? { i: 0, picked: -1, revealed: false, done: false, kind: t.kind, steps: t.steps, order: null, orderFor: -1 } : null;
+    }
     render();
   }
   function submitFix() {
@@ -1175,7 +1287,9 @@
     if (r.ok) {
       S.fix.ok = true;
       var last = DB.recs[DB.recs.length - 1];
-      if (last) last.fixed = true;
+      /* fixTries：0 = 讲完一次就填对（报告页「讲完就懂」用它）；
+         现在只写 fixed=true，分不出第几次订正对的。 */
+      if (last) { last.fixed = true; last.fixTries = S.fix.tries; }
       save();
     } else {
       S.fix.tries++;
@@ -1254,6 +1368,19 @@
   }
 
   /* ---------- 报告 ---------- */
+  /* 讲题效果里的「3 天后回炉答对」：按 qid 找 3 天后的回炉记录，统计答对数。
+     没有样本时 n = 0，表格里显示「—」，不虚报 0%。 */
+  function laterOkOf(rs) {
+    var qids = {}, n = 0, ok = 0, DAY3 = 3 * MT.DAY;
+    rs.forEach(function (r) { if (r.qid) qids[r.qid] = Math.min(qids[r.qid] || Infinity, r.ts); });
+    DB.recs.forEach(function (r) {
+      if (r.mode !== 'wrong' || !r.qid || qids[r.qid] == null) return;
+      if (r.ts - qids[r.qid] < DAY3) return;
+      n++; if (r.ok) ok++;
+    });
+    return { n: n, ok: ok };
+  }
+
   function renderReport() {
     var recs = DB.recs;
     var ok = recs.filter(function (r) { return r.ok; }).length;
@@ -1285,6 +1412,42 @@
         '纯数字随机的题型（判别式、写解析式各题型）不计百分比。' +
         (covLegacy ? '另有 ' + covLegacy + ' 条早期记录没有情境指纹，不知道属于哪个情境，未计入分子。' : '')),
       covRows));
+
+    /* 讲题效果：答错后走过讲题的题，按模块分开列（quiz 单独一行，不和基础快练混）。
+       走完率 = walkStep === walkTotal 的条数 ÷ walk === 1 的条数
+       讲完就懂 = fixTries === 0 的条数 ÷ 走完的条数
+       3 天后回炉答对率 = 按 qid 关联后续记录，走过 vs 没走过 */
+    var walked = recs.filter(function (r) { return r.walk === 1; });
+    var wc2 = h('div', { class: 'card', style: 'margin-top:16px' },
+      h('h3', { style: 'margin-top:0' }, '讲题效果（答错后一步一停）'));
+    if (!walked.length) {
+      wc2.appendChild(h('div', { class: 'empty' }, '还没有走过讲题的题——答错一道就会自动进入'));
+    } else {
+      var byModW = {};
+      walked.forEach(function (r) { (byModW[r.mod] = byModW[r.mod] || []).push(r); });
+      var t3 = h('table', { class: 'tb' }, h('tr', null,
+        h('th', null, '模块'), h('th', { class: 'n' }, '走过讲题'), h('th', { class: 'n' }, '走完率'),
+        h('th', { class: 'n' }, '讲完就懂'), h('th', { class: 'n' }, '3 天后回炉答对')));
+      Object.keys(byModW).forEach(function (k) {
+        var rs = byModW[k];
+        var fin = rs.filter(function (r) { return r.walkStep === r.walkTotal; });
+        var firstTry = fin.filter(function (r) { return r.fixTries === 0; });
+        var later = laterOkOf(rs);
+        t3.appendChild(h('tr', null,
+          h('td', null, (MT.moduleById(k) || {}).name || k),
+          h('td', { class: 'n' }, rs.length),
+          h('td', { class: 'n' }, fin.length + ' / ' + rs.length + '（' + pct(fin.length, rs.length) + '%）'),
+          h('td', { class: 'n' }, fin.length ? firstTry.length + ' / ' + fin.length + '（' + pct(firstTry.length, fin.length) + '%）' : '—'),
+          h('td', { class: 'n' }, later.n ? later.ok + ' / ' + later.n + '（' + pct(later.ok, later.n) + '%）' : '—')));
+      });
+      wc2.appendChild(t3);
+      wc2.appendChild(h('p', { class: 'small muted', style: 'margin:8px 0 0' },
+        '走完率 = 走完全部步骤的条数 ÷ 走过讲题的条数（点「跳过」也算走过，但不计入走完）。' +
+        '讲完就懂 = 走完后第一次订正就填对的条数 ÷ 走完的条数。' +
+        '3 天后回炉答对 = 同一道题（按 qid）在 3 天后的回炉记录里答对的比例。' +
+        '一个孩子一周几十题，长期指标要攒一个月才准，先看前两个。'));
+    }
+    app.appendChild(wc2);
 
     /* 按模块 */
     var byMod = {};
@@ -1495,6 +1658,9 @@
        出现「点了 B、填空也对，却按 2/3 判错」（回炉三字段题最容易踩，2026-11-26 修）。 */
     if (e.target && String(e.target.tagName || '').toUpperCase() === 'BUTTON') return;
     e.preventDefault();
+    /* 讲题期间回车不提交、不订正、不跳题：讲题有自己的「下一步」按钮，
+       放行会让 S.fix.tries 白涨、或直接 next() 把整段讲题跳过去（回写丢失）。 */
+    if (S.walk && !S.walk.done) return;
     if (!S.answered) { submit(); return; }
     if (S.fix && !S.fix.ok) { submitFix(); return; }
     next();

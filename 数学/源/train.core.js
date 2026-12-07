@@ -589,7 +589,8 @@ var MT = (function () {
         { type: 'num', label: 'P′ 的纵坐标 =', ans: py }
       ],
       tip: '关于原点对称：横纵坐标都变号；关于 x 轴对称：x 不变、y 变号；关于 y 轴对称：y 不变、x 变号。',
-      explain: [t.name + '：' + t.rule + '，所以 P′(' + d(px) + ', ' + d(py) + ')。'],
+      explain: [t.name + '：' + t.rule.replace(/^[^：]*：/, '') + '。',
+        '(' + d(x) + ', ' + d(y) + ') → (' + d(px) + ', ' + d(py) + ')。'],
       fig: { type: 'points', dots: [[x, y, 'P'], [px, py, 'P′']] },
       kp: ['图形的变换', t.kp]
     };
@@ -672,7 +673,8 @@ var MT = (function () {
       prompt: '点 P(' + d(x) + ', ' + d(y) + ') 绕原点 O ' + dir + ' 后得到 P′。求 P′ 的坐标。',
       fields: [{ type: 'num', label: 'P′ 的横坐标 =', ans: x2 }, { type: 'num', label: 'P′ 的纵坐标 =', ans: y2 }],
       tip: '逆时针 90°：(x, y) → (−y, x)；顺时针 90°：(x, y) → (y, −x)；180°：(x, y) → (−x, −y)。',
-      explain: ['按旋转规律：' + dir + '，(' + d(x) + ', ' + d(y) + ') → (' + d(x2) + ', ' + d(y2) + ')。'],
+      explain: ['绕原点转 ' + dir + '：' + (ang === 180 ? '(x, y) → (−x, −y)，就是关于原点对称。' : (ccw ? '(x, y) → (−y, x)。' : '(x, y) → (y, −x)。')),
+        '(' + d(x) + ', ' + d(y) + ') → (' + d(x2) + ', ' + d(y2) + ')。'],
       fig: { type: 'points', rays: true, dots: [[x, y, 'P'], [x2, y2, 'P′']] },
       kp: ['图形的变换', '旋转']
     };
@@ -728,7 +730,8 @@ var MT = (function () {
       prompt: prompt,
       fields: [{ type: 'choice', label: '', ans: opts.indexOf(ans), options: opts }],
       tip: '轴对称：能沿一条直线对折重合；中心对称：绕一点旋转 180° 能重合。',
-      explain: [ans + '：' + (SHAPE_FACT[ans] || '')],
+      explain: ['轴对称 = 能沿一条直线折过去重合；中心对称 = 转 180° 能重合。',
+        ans + '：' + (SHAPE_FACT[ans] || '')],
       kp: ['图形的变换', '轴对称与中心对称']
     };
   }
@@ -745,17 +748,20 @@ var MT = (function () {
       var side = b === 0 ? 2 : (h < 0 ? 0 : 1);
       prompt = '抛物线 y = ' + poly2(a, b, c) + ' 的对称轴在 y 轴的（　）';
       fields = [{ type: 'choice', label: '', ans: side, options: ['左侧', '右侧', '就是 y 轴'] }];
-      explain = ['对称轴 x = −b/(2a) = ' + frac(h) + '，' + (side === 2 ? '所以对称轴就是 y 轴。' : side === 0 ? '是负数，所以在 y 轴左侧。' : '是正数，所以在 y 轴右侧。')];
+      explain = ['对称轴 x = −b/(2a)：a、b 同号在左，异号在右，b = 0 时就是 y 轴。',
+        '对称轴 x = −b/(2a) = ' + frac(h) + '，' + (side === 2 ? '所以对称轴就是 y 轴。' : side === 0 ? '是负数，所以在 y 轴左侧。' : '是正数，所以在 y 轴右侧。')];
     } else if (v === 1) {
       var pos = c > 0 ? 0 : (c < 0 ? 1 : 2);
       prompt = '抛物线 y = ' + poly2(a, b, c) + ' 与 y 轴的交点在（　）';
       fields = [{ type: 'choice', label: '', ans: pos, options: ['正半轴', '负半轴', '原点'] }];
-      explain = ['令 x = 0，得 y = ' + d(c) + '，' + (pos === 0 ? '所以交点在 y 轴正半轴。' : pos === 1 ? '所以交点在 y 轴负半轴。' : '所以交点就是原点。')];
+      explain = ['与 y 轴交点：令 x = 0，y 就等于常数项 c。',
+        '令 x = 0，得 y = ' + d(c) + '，' + (pos === 0 ? '所以交点在 y 轴正半轴。' : pos === 1 ? '所以交点在 y 轴负半轴。' : '所以交点就是原点。')];
     } else {
       var up = a > 0;
       prompt = '抛物线 y = ' + poly2(a, b, c) + ' 的开口方向是（　）';
       fields = [{ type: 'choice', label: '', ans: up ? 0 : 1, options: ['向上', '向下'] }];
-      explain = ['a = ' + d(a) + (up ? ' > 0，所以开口向上。' : ' < 0，所以开口向下。')];
+      explain = ['a 是二次项系数，正负决定开口方向（a > 0 向上，a < 0 向下）。',
+        'a = ' + d(a) + (up ? ' > 0，所以开口向上。' : ' < 0，所以开口向下。')];
     }
     return {
       id: 'drill.coef', kind: 'coef', title: '二次函数系数',
@@ -779,7 +785,8 @@ var MT = (function () {
       prompt: '二次函数 y = ' + poly2(a, b, c) + ' 的图象经过点 (' + d(x0) + ', t)，求 t。',
       fields: [{ type: 'num', label: 't =', ans: y0 }],
       tip: '点在图象上 → 把点的坐标代进解析式。',
-      explain: ['把 x = ' + d(x0) + ' 代入 y = ' + poly2(a, b, c) + '：t = ' + d(y0) + '。'],
+      explain: ['点在图象上，就把它的横坐标代进解析式求纵坐标。',
+        'x = ' + d(x0) + ' 时 y = ' + poly2(a, b, c) + ' = ' + d(y0) + '，所以 t = ' + d(y0) + '。'],
       fig: { type: 'parabola', a: a, h: -b / (2 * a), k: c - b * b / (4 * a), dots: [[x0, y0, '该点']] },
       kp: ['二次函数', '代入求值']
     };
@@ -802,7 +809,8 @@ var MT = (function () {
       prompt: '下列方程中，是关于 x 的一元二次方程的是（　）',
       fields: [{ type: 'choice', label: '', ans: opts.indexOf(correct), options: opts }],
       tip: '一元二次方程：只含一个未知数、整式方程、未知数最高次是 2（a ≠ 0）。',
-      explain: [correct + '：只含 x、是整式、最高次 2，符合定义。其他选项分别是一次、分式、三次或含两个未知数。'],
+      explain: ['一元二次方程要同时满足三条：只含一个未知数、整式方程、最高次是 2。',
+        correct + ' 三条都满足；另外三个选项分别是一次、分式、三次或含两个未知数。'],
       kp: ['一元二次方程', '定义']
     };
   }
@@ -2451,7 +2459,7 @@ var MT = (function () {
       prompt: '团扇日盈利 W = (60 − x)(30 + 1.5x)，其中 x 是降价元数。要 W = 2250，解得 x₁ = 10，x₂ = 30。<br>要让顾客得实惠，应降价多少元？',
       fields: [{ type: 'choice', label: '', ans: 1, options: ['10 元', '30 元'] }],
       tip: '“让顾客实惠”= 降得更多。',
-      explain: ['两个解都在 0 ≤ x ≤ 60 且为偶数，所以取降得多的 x = 30 元。'],
+      explain: ['解方程得 x₁ = 10、x₂ = 30，两个都落在 0 ≤ x ≤ 60 内。', '「让顾客得实惠」= 降得多，所以取 x = 30 元。'],
       kp: ['二次函数', '建模']
     },
     {
@@ -2467,7 +2475,7 @@ var MT = (function () {
       prompt: '注意力指标的下降段是反比例函数 y = k/x，过点 (20, 45)。',
       fields: [{ type: 'num', label: 'k =', ans: 900 }],
       tip: '反比例段：k = x·y。',
-      explain: ['k = 20 × 45 = 900，所以 y = 900/x（20 ≤ x ≤ 45）。'],
+      explain: ['反比例 y = k/x 过点 (x₀, y₀)，则 k = x₀·y₀。', 'k = 20 × 45 = 900，所以 y = 900/x（20 ≤ x ≤ 45）。'],
       kp: ['反比例函数', '分段函数']
     },
     {
@@ -2493,7 +2501,7 @@ var MT = (function () {
       prompt: '已知 a = −1 时抛物线为 y = x² − 2x − 7。点 (2, −6) 在图象上吗？',
       fields: [{ type: 'choice', label: '', ans: 1, options: ['在', '不在'] }],
       tip: '把 x = 2 代进去，看 y 等不等于 −6。',
-      explain: ['x = 2 时 y = −7 ≠ −6，所以点 (2, −6) 不在图象上。'],
+      explain: ['判断点在不在图象上：把横坐标代入算 y，再和点的纵坐标比。', 'x = 2 时 y = 4 − 4 − 7 = −7 ≠ −6，所以不在。'],
       kp: ['二次函数', '含参']
     },
     /* ---- 第 11 周周练卷（11.11）的解答题前两步 ---- */
@@ -3972,6 +3980,38 @@ var MT = (function () {
     for (var i = 0; i < m.kinds.length; i++) if (m.kinds[i].id === kindId) return m.kinds[i].learn || null;
     return null;
   }
+  /* 按「模块 + 注册 id」取题型登记项：讲题档位（teach）与 B2 脚本（walk）都挂在它上面。
+     items 模块（大题前两步）没有 kinds，返回 null —— 走 B1 兜底。 */
+  function kindOf(modId, kindId) {
+    var m = moduleById(modId);
+    if (!m || !m.kinds) return null;
+    for (var i = 0; i < m.kinds.length; i++) if (m.kinds[i].id === kindId) return m.kinds[i];
+    return null;
+  }
+  /* ---------- 讲题脚本：UI 只认这一个返回值，三种来源收口在此 ----------
+     C  → 题型声明 teach:'C' 且题目带 fig.layers：steps = layers.slice(1)（第 i 步对应第 i+1 层）
+     B  → 题型带 walk(q) 函数：文字分步判断
+     B1 → explain / learn.steps 自动拆段（阅读步，只有 say）：任何题型一行不写就有它
+     null → 连 B1 都不可用，UI 保持现状（一次全倒），不报错、不空白 */
+  function teachOf(q) {
+    if (!q) return null;
+    var k = kindOf(q.mod, q.kind);
+    if (k && k.teach === 'C' && q.fig && q.fig.layers && q.fig.layers.length > 1) {
+      return { kind: 'C', steps: q.fig.layers.slice(1) };
+    }
+    if (k && typeof k.walk === 'function') {
+      var ws = k.walk(q);
+      if (ws && ws.length) return { kind: 'B', steps: ws };
+    }
+    if (q.explain && q.explain.length > 1) {
+      return { kind: 'B1', steps: q.explain.map(function (s) { return { say: s }; }) };
+    }
+    var L = learnOf(q.mod, q.kind);
+    if (L && L.steps && L.steps.length > 1) {
+      return { kind: 'B1', steps: L.steps.map(function (s) { return { say: s }; }) };
+    }
+    return null;
+  }
 
   /* ---------- 出题 ---------- */
   function gen(modId, kindId, seed) {
@@ -4407,6 +4447,7 @@ var MT = (function () {
     modules: MODULES, moduleById: moduleById,
     planForDay: planForDay, dailyQueue: dailyQueue, daySeed: daySeed, kindName: kindName,
     gen: gen, judge: judge, ansText: ansText, svgFor: svgFor, cropFig: cropFig, learnOf: learnOf,
+    kindOf: kindOf, teachOf: teachOf,
     kindPool: kindPool, kindSkel: kindSkel, sigOf: sigOf, skelOf: skelOf, enumerateKind: enumerateKind,
     parseNum: parseNum, near: near, frac: frac, nice: nice,
     fieldVals: fieldVals, slotVal: slotVal, isCoefSlot: isCoefSlot,

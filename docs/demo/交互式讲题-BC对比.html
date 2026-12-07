@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互式讲题 · B / C 对比</title>
+<style>
+  :root{
+    --brand:#3b6fe0; --brand-dark:#2a55b8; --soft:#eaf0fe;
+    --bg:#f4f6fb; --card:#fff; --line:#e3e8f2;
+    --text:#1f2430; --muted:#6b7280; --ok:#1a7f4b; --ok-bg:#e8f6ee;
+    --bad:#c0392b; --bad-bg:#fdecea; --amber:#b8791a; --amber-bg:#fdf6e8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;padding:20px 14px 60px;background:var(--bg);color:var(--text);
+    font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+  h1{font-size:19px;font-weight:600;margin:0 0 6px}
+  .sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .tabs button{
+    flex:1;min-width:150px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;
+    background:var(--card);color:var(--text);font:inherit;font-size:14px;cursor:pointer;transition:.15s;
+  }
+  .tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+  .qhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .pill{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--brand-dark)}
+  .kp{font-size:12px;color:var(--muted)}
+  .prompt{font-size:15px;line-height:1.8}
+  .prompt b{color:var(--brand-dark)}
+  .figwrap{margin:14px 0 4px;display:flex;justify-content:center}
+  .figwrap svg{width:100%;max-width:360px;height:auto}
+  .figcap{font-size:12px;color:var(--muted);text-align:center;margin-top:2px}
+  .note{
+    font-size:12.5px;color:var(--amber);background:var(--amber-bg);
+    border:1px solid #f0dfba;border-radius:10px;padding:9px 12px;margin-top:12px;
+  }
+  .rail{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .rail .n{
+    display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);
+    padding:5px 11px;border-radius:999px;background:#f0f2f8;border:1px solid transparent;
+  }
+  .rail .n b{
+    width:18px;height:18px;border-radius:50%;background:#d9dfec;color:#5b6478;
+    display:grid;place-items:center;font-size:11px;font-weight:600;
+  }
+  .rail .n.now{background:var(--soft);border-color:#c8d8fb;color:var(--brand-dark);font-weight:600}
+  .rail .n.now b{background:var(--brand);color:#fff}
+  .rail .n.done{color:var(--ok)}
+  .rail .n.done b{background:var(--ok);color:#fff}
+  .stepq{font-size:15.5px;font-weight:600;margin:0 0 4px}
+  .stephint{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .opts{display:grid;gap:9px}
+  .opt{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+    background:#fff;font:inherit;font-size:15px;color:var(--text);cursor:pointer;transition:.12s;
+  }
+  .opt:hover:not(:disabled){border-color:#b9c9ee;background:#fafbff}
+  .opt .k{
+    width:22px;height:22px;border-radius:50%;background:#eef1f8;color:#5b6478;
+    display:grid;place-items:center;font-size:12px;font-weight:600;flex:none;
+  }
+  .opt.ok{border-color:#7fc9a0;background:var(--ok-bg)}
+  .opt.ok .k{background:var(--ok);color:#fff}
+  .opt.bad{border-color:#e8a79e;background:var(--bad-bg)}
+  .opt.bad .k{background:var(--bad);color:#fff}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:12px;padding:12px 14px;border-radius:11px;font-size:14px;line-height:1.7}
+  .fb.ok{background:var(--ok-bg);border:1px solid #bfe3cf;color:#14532d}
+  .fb.bad{background:var(--bad-bg);border:1px solid #f0c4bd;color:#7f1d1d}
+  .fb .t{font-weight:600;margin-bottom:3px}
+  .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btn{
+    padding:11px 20px;border-radius:11px;border:1px solid var(--line);background:#fff;
+    font:inherit;font-size:14px;cursor:pointer;color:var(--text);
+  }
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .btn.primary:hover{background:var(--brand-dark)}
+  .btn.ghost{color:var(--muted)}
+  .grow{flex:1}
+  .sol{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .sol .line{font-size:14.5px;line-height:1.9;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .sol .why{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .sol .trap{font-size:13px;color:var(--bad);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .mini{font-size:12px;color:var(--muted);margin-top:10px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .cmp div{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:12.5px;line-height:1.6}
+  .cmp b{display:block;font-size:13px;margin-bottom:3px}
+  @media(max-width:520px){ .cmp{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>交互式讲题 · 同一道题，两种走法</h1>
+  <p class="sub">弓形面积（半径 16，∠AOB = 90°）· 同一套三步、同一套判断，差别只在有没有图</p>
+
+  <div class="cmp">
+    <div><b>B 档 · 纯文字分步</b>现在 45 个几何题型的真实状态：没有图，只能靠文字一句句往下走。</div>
+    <div><b>C 档 · 图上分步标注</b>先补题设图，讲题时图上跟着高亮：扇形填色 → 三角形填色 → 弓形。</div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button data-m="B">B 档 · 纯文字</button>
+    <button data-m="C">C 档 · 图上标注</button>
+  </div>
+
+  <div id="app"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var RAD = 16;
+  var kS = RAD * RAD / 4;          /* 64 */
+  var TRI = RAD * RAD / 2;         /* 128 */
+
+  /* 三步：每步一个判断，选项本身就是诊断——选错哪个，就知道错在哪 */
+  var STEPS = [
+    {
+      tag: '扇形面积',
+      ask: '第 1 步：先算扇形 OAB 的面积。k 等于多少？',
+      hint: '扇形面积 = n/360 × πr²，这里 n = 90、r = 16。',
+      opts: [
+        { t: '64', ok: true, why: '90/360 × π × 16² = ¼ × 256π = 64π，所以 k = 64。' },
+        { t: '128', ok: false, why: '128 = ½ × 16²，那是三角形面积。扇形要乘 n/360 = ¼，不是 ½。' },
+        { t: '256', ok: false, why: '256 是 r²。别忘了还要乘 n/360。' }
+      ]
+    },
+    {
+      tag: '三角形面积',
+      ask: '第 2 步：再算 △OAB 的面积。',
+      hint: 'OA、OB 都是半径，∠AOB = 90°，所以它是直角三角形，两条直角边就是半径。',
+      opts: [
+        { t: '128', ok: true, why: '½ × OA × OB = ½ × 16 × 16 = 128。' },
+        { t: '64', ok: false, why: '64 是 ¼ × 16²——那是扇形的系数，不是三角形。三角形是 ½ × 底 × 高。' },
+        { t: '256', ok: false, why: '256 是 16²，忘了乘 ½。' }
+      ]
+    },
+    {
+      tag: '弓形面积',
+      ask: '第 3 步：弓形 = 扇形 − 三角形。结果是多少？',
+      hint: '把前两步的结果相减，π 留在式子里。',
+      opts: [
+        { t: '64π − 128', ok: true, why: '弓形 = 扇形 64π 减去三角形 128，就是 64π − 128。' },
+        { t: '64π', ok: false, why: '这是扇形面积，漏减了三角形。弓形是扇形里挖掉三角形之后剩下的那块。' },
+        { t: '64π + 128', ok: false, why: '方向反了。弓形比扇形小，要减不要加。' }
+      ]
+    }
+  ];
+
+  var S = { mode: 'B', step: 0, picked: -1, revealed: false, finished: false, tried: [] };
+
+  /* ---------- 图：base 层 + 三层填色，step 决定画到第几层 ---------- */
+  function bowSVG(step) {
+    var cx = 160, cy = 118, R = 86, q = Math.SQRT1_2;
+    var ax = (cx + R * q).toFixed(1), ay = (cy + R * q).toFixed(1);
+    var bx = (cx - R * q).toFixed(1), by = (cy + R * q).toFixed(1);
+
+    var pSector = 'M 160 118 L ' + ax + ' ' + ay + ' A 86 86 0 0 1 ' + bx + ' ' + by + ' Z';
+    var pTri    = 'M 160 118 L ' + ax + ' ' + ay + ' L ' + bx + ' ' + by + ' Z';
+    var pBow    = 'M ' + bx + ' ' + by + ' A 86 86 0 0 0 ' + ax + ' ' + ay + ' Z';
+
+    function fill(idx, color, d) {
+      if (step < idx) return '';
+      var op = step > idx ? 0.16 : 1;
+      return '<path d="' + d + '" fill="' + color + '" opacity="' + op + '"/>';
+    }
+
+    var s = [];
+    s.push('<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="弓形面积图">');
+    s.push('<rect width="320" height="240" rx="12" fill="#fbfcff"/>');
+
+    s.push(fill(0, '#3b6fe0', pSector));
+    s.push(fill(1, '#e8a33d', pTri));
+    s.push(fill(2, '#d9534f', pBow));
+
+    s.push('<circle cx="160" cy="118" r="86" fill="none" stroke="#3b6fe0" stroke-width="2"/>');
+    s.push('<line x1="160" y1="118" x2="' + ax + '" y2="' + ay + '" stroke="#3b6fe0" stroke-width="2"/>');
+    s.push('<line x1="160" y1="118" x2="' + bx + '" y2="' + by + '" stroke="#3b6fe0" stroke-width="2"/>');
+    s.push('<line x1="' + bx + '" y1="' + by + '" x2="' + ax + '" y2="' + ay + '" stroke="#1f3f8f" stroke-width="2.4"/>');
+    s.push('<path d="M 168.5 126.5 L 160 135 L 151.5 126.5" fill="none" stroke="#1f3f8f" stroke-width="1.6"/>');
+    s.push('<circle cx="160" cy="118" r="3.2" fill="#1f3f8f"/>');
+    s.push('<circle cx="' + ax + '" cy="' + ay + '" r="3.2" fill="#1f3f8f"/>');
+    s.push('<circle cx="' + bx + '" cy="' + by + '" r="3.2" fill="#1f3f8f"/>');
+
+    s.push('<text x="147" y="112" font-size="13" fill="#1f3f8f" text-anchor="end">O</text>');
+    s.push('<text x="228" y="186" font-size="13" fill="#1f3f8f">A</text>');
+    s.push('<text x="86" y="186" font-size="13" fill="#1f3f8f" text-anchor="end">B</text>');
+    s.push('<text x="197" y="141" font-size="12" fill="#5b6478">r = 16</text>');
+    s.push('<text x="142" y="147" font-size="10" fill="#5b6478">90°</text>');
+
+    if (step === 0) s.push('<text x="176" y="96" font-size="11.5" fill="#2a55b8">扇形</text>');
+    if (step === 1) s.push('<text x="160" y="152" font-size="11.5" fill="#b8791a" text-anchor="middle">△OAB</text>');
+    if (step === 2) s.push('<text x="160" y="196" font-size="11.5" fill="#a5342f" text-anchor="middle">弓形</text>');
+
+    s.push('</svg>');
+    return s.join('');
+  }
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === 'html') n.innerHTML = attrs[k];
+      else if (k === 'text') n.textContent = attrs[k];
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    }
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+
+  function render() {
+    var app = document.getElementById('app');
+    app.innerHTML = '';
+
+    /* 题干卡 */
+    var card = el('div', { class: 'card' });
+    var head = el('div', { class: 'qhead' }, [
+      el('span', { class: 'pill', text: '新题' }),
+      el('span', { class: 'kp', text: '圆的基本性质 · 扇形面积 · 弓形面积' })
+    ]);
+    card.appendChild(head);
+    card.appendChild(el('div', {
+      class: 'prompt',
+      html: '在半径为 <b>16</b> 的 ⊙O 中，圆心角 ∠AOB = <b>90°</b>，弦 AB 与弧 AB 围成弓形。求弓形面积。'
+    }));
+
+    if (S.mode === 'C') {
+      var stepShown = S.finished ? 2 : S.step;
+      card.appendChild(el('div', { class: 'figwrap', html: bowSVG(stepShown) }));
+      card.appendChild(el('div', { class: 'figcap', text: '图上跟着讲题走：这一步在算哪一块，就高亮哪一块' }));
+    } else {
+      card.appendChild(el('div', {
+        class: 'note',
+        text: 'B 档没有图——这正是现在 45 个几何题型的状态。孩子得先在脑子里把扇形和三角形叠出来。'
+      }));
+    }
+    app.appendChild(card);
+
+    /* 走步卡 */
+    var w = el('div', { class: 'card' });
+
+    if (S.finished) {
+      w.appendChild(el('div', { class: 'stepq', text: '三步走完了，完整解法在这儿' }));
+      w.appendChild(el('div', { class: 'stephint', text: '你自己走过一遍，现在再看这四行，应该对得上。' }));
+
+      var sol = el('div', { class: 'sol' });
+      sol.appendChild(el('div', { class: 'line', html: 'S<sub>扇形</sub> = 90/360 × π × 16² = 64π' }));
+      sol.appendChild(el('div', { class: 'why', text: 'n = 90、r = 16，¼ × 256π' }));
+      sol.appendChild(el('div', { class: 'line', style: 'margin-top:8px', html: 'S<sub>△OAB</sub> = ½ × 16 × 16 = 128' }));
+      sol.appendChild(el('div', { class: 'why', text: '两条直角边就是两条半径' }));
+      sol.appendChild(el('div', { class: 'line', style: 'margin-top:8px', html: 'S<sub>弓形</sub> = 64π − 128' }));
+      sol.appendChild(el('div', { class: 'trap', text: '坑：把弓形当成扇形（漏减三角形）；或者拿斜边 AB 去算三角形面积。' }));
+      w.appendChild(sol);
+
+      w.appendChild(el('div', { class: 'row' }, [
+        el('button', { class: 'btn primary', text: '重走一遍', onclick: function () { reset(true); } }),
+        el('span', { class: 'grow' }),
+        el('button', {
+          class: 'btn ghost', text: '切到 ' + (S.mode === 'B' ? 'C 档看同一题' : 'B 档看同一题'),
+          onclick: function () { S.mode = S.mode === 'B' ? 'C' : 'B'; reset(true); }
+        })
+      ]));
+      app.appendChild(w);
+      syncTabs();
+      return;
+    }
+
+    /* 导轨 */
+    var rail = el('div', { class: 'rail' });
+    STEPS.forEach(function (st, i) {
+      var cls = 'n' + (i < S.step ? ' done' : (i === S.step ? ' now' : ''));
+      rail.appendChild(el('div', { class: cls }, [
+        el('b', { text: String(i + 1) }), el('span', { text: st.tag })
+      ]));
+    });
+    w.appendChild(rail);
+
+    var cur = STEPS[S.step];
+    w.appendChild(el('div', { class: 'stepq', text: cur.ask }));
+    w.appendChild(el('div', { class: 'stephint', text: cur.hint }));
+
+    var box = el('div', { class: 'opts' });
+    cur.opts.forEach(function (o, i) {
+      var cls = 'opt';
+      if (S.revealed) {
+        if (o.ok) cls += ' ok';
+        else if (S.picked === i) cls += ' bad';
+      }
+      var battrs = { class: cls, onclick: function () { pick(i); } };
+      if (S.revealed) battrs.disabled = 'disabled';
+      box.appendChild(el('button', battrs, [
+        el('span', { class: 'k', text: 'ABC'[i] }),
+        el('span', { text: o.t })
+      ]));
+    });
+    w.appendChild(box);
+
+    if (S.revealed) {
+      var picked = cur.opts[S.picked];
+      var right = cur.opts.filter(function (o) { return o.ok; })[0];
+      var good = picked && picked.ok;
+      var fb = el('div', { class: 'fb ' + (good ? 'ok' : 'bad') });
+      fb.appendChild(el('div', { class: 't', text: good ? '对了' : '差一点' }));
+      fb.appendChild(el('div', { text: good ? picked.why : (picked ? picked.why : '') }));
+      if (!good && right) fb.appendChild(el('div', { style: 'margin-top:6px', text: '正确是 ' + right.t + '：' + right.why }));
+      w.appendChild(fb);
+
+      var last = S.step === STEPS.length - 1;
+      w.appendChild(el('div', { class: 'row' }, [
+        el('button', {
+          class: 'btn primary',
+          text: last ? '看完整解法' : '下一步',
+          onclick: function () { advance(); }
+        })
+      ]));
+    }
+
+    w.appendChild(el('div', {
+      class: 'mini',
+      text: S.mode === 'C'
+        ? 'C 档：图上的填色跟着步骤走，孩子看到的是「扇形挖掉三角形」这个动作。'
+        : 'B 档：只有文字。孩子要自己在脑子里完成「扇形挖掉三角形」这个动作。'
+    }));
+
+    app.appendChild(w);
+    syncTabs();
+  }
+
+  function pick(i) {
+    if (S.revealed) return;
+    S.picked = i;
+    S.revealed = true;
+    S.tried.push({ step: S.step, i: i, ok: STEPS[S.step].opts[i].ok });
+    render();
+  }
+
+  function advance() {
+    if (S.step < STEPS.length - 1) { S.step++; S.picked = -1; S.revealed = false; }
+    else S.finished = true;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function reset(keepMode) {
+    S.step = 0; S.picked = -1; S.revealed = false; S.finished = false; S.tried = [];
+    if (!keepMode) S.mode = 'B';
+    render();
+  }
+
+  function syncTabs() {
+    var btns = document.querySelectorAll('#tabs button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = btns[i].getAttribute('data-m') === S.mode ? 'on' : '';
+    }
+  }
+
+  document.getElementById('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    S.mode = b.getAttribute('data-m');
+    reset(true);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

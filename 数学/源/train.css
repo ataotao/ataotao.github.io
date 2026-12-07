@@ -169,3 +169,14 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-bottom-width
   .field .lbl{min-width:100%}
   .input{max-width:none;flex-basis:100%}
 }
+
+/* 讲题导轨（答错后一步一停）：走过的打勾、当前高亮、没到的灰着 */
+.rail{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rail .n{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;font-size:12px;color:var(--muted)}
+.rail .n b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+  border-radius:50%;background:#eef1f7;color:var(--muted);font-size:11px;font-weight:600}
+.rail .n.now{border-color:#3b6fe0;background:#eaf0fe;color:#1f3f8f}
+.rail .n.now b{background:#3b6fe0;color:#fff}
+.rail .n.done{border-color:#bfe3cf;background:#eefaf3;color:#1d7a4c}
+.rail .n.done b{background:#34a06a;color:#fff}
