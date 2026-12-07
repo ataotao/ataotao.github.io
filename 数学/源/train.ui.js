@@ -265,6 +265,14 @@
         h('span', null, cm.pct + '%'),
         (cm.legacy ? h('span', { class: 'muted' }, '· 另有 ' + cm.legacy + ' 条早期记录无情境指纹，未计入覆盖（往后新做的都会算）') : null)));
     }
+    /* 讲题档位覆盖量：C 档（图解讲题）有几个题型，一眼看出铺了多少。
+       只读注册表的 teach 字段，不扫题库 —— 扫 3000 个 seed 会卡住模块页。 */
+    if (m.kinds) {
+      var cN = m.kinds.filter(function (k) { return k.teach === 'C'; }).length;
+      head.appendChild(h('div', { class: 'small muted', style: 'margin-top:6px' },
+        '讲题档位：图解讲题（C 档）' + cN + ' / ' + m.kinds.length + ' 个题型' +
+        (cN ? '' : '（这一科还没铺 C 档）')));
+    }
     app.appendChild(head);
     /* 小测错题：把「这次丢在哪」摊在模块页顶部——错因归类比多做几道题更有用 */
     if (m.diag && m.diag.length) {
@@ -326,7 +334,10 @@
         var redoOnly = (m.daily === false) && MT.kindPool(m.id, k.id) === 1;
         var runN = isItems ? 1 : (redoOnly ? 1 : 3);
         grid.appendChild(h('div', { class: 'module' },
-          h('div', { class: 'mh' }, h('b', null, k.name), h('span', { class: 'grow' }),
+          h('div', { class: 'mh' }, h('b', null, k.name),
+            /* 档位标识：C 档（图解讲题）与「有题图」在题型卡上就能看出覆盖量 */
+            (!isItems && k.teach === 'C' ? h('span', { class: 'pill figbadge c', style: 'margin-left:6px' }, '图解讲题') : null),
+            h('span', { class: 'grow' }),
             h('button', { class: 'btn btn-ghost btn-sm', onclick: function () { startExample(m.id, k.id); } }, '例题')),
           /* 每题都标考点：卡片上截两行，完整版在「不会」面板里 */
           (k.learn && k.learn.kp ? h('div', { class: 'small muted kp' }, '考点：' + k.learn.kp) : null),
@@ -674,6 +685,7 @@
     S.scratch = false;
     S.fix = null;
     S.walk = null;
+    S.recapOpen = false;   /* 讲题回顾默认折叠，别把上一题的展开状态带到下一题 */
     render();
   }
 
@@ -869,6 +881,65 @@
     render();
   }
 
+  /* 讲题回顾：走完/跳过后把刚才那几步原样留在页面上（默认折叠）。
+     订正时要对着解析回看「第 2 步我选了什么、为什么错」——讲题面板一关就没了。
+     默认折叠：不占订正区的位置，也不让 B1 的解析被重复摊开一遍。
+     C 档每步重画那一层的图（讲题图，不是 fb 里那张「图象验证」）。 */
+  function renderRecap() {
+    var q = S.q, w = S.walk;
+    if (!w || !w.done || !w.steps || !w.steps.length) return null;
+    var open = !!S.recapOpen;
+    var box = h('div', { class: 'fb', style: 'margin-top:10px' });
+    box.appendChild(h('div', { class: 'row' },
+      h('div', { class: 'ftitle' }, '讲题回顾（' + w.steps.length + ' 步 · ' +
+        (w.kind === 'C' ? '看着图走' : (w.kind === 'B' ? '一步一步判断' : '分段读解析')) + '）'),
+      h('span', { class: 'grow' }),
+      h('button', {
+        class: 'btn btn-ghost btn-sm', onclick: function () { S.recapOpen = !S.recapOpen; render(); }
+      }, open ? '收起' : '展开回看')
+    ));
+    if (!open) return box;
+    w.steps.forEach(function (st, i) {
+      var isAsk = !!(st.opts && st.opts.length);
+      var sec = h('div', { class: 'recap-step' });
+      sec.appendChild(h('div', { class: 'small muted' },
+        '第 ' + (i + 1) + ' 步 · ' + (st.tag || (isAsk ? '判断' : '阅读'))));
+      if (w.kind === 'C' && q.fig && q.fig.layers) {
+        sec.appendChild(h('div', { class: 'figbox', html: MT.svgFor({ fig: q.fig, step: i + 1 }) }));
+      }
+      sec.appendChild(h('div', { class: 'qbody', html: fracify(st.ask || st.say || '') }));
+      if (st.hint) sec.appendChild(h('div', { class: 'tipbox', html: '提示：' + fracify(st.hint) }));
+      if (isAsk) {
+        /* 回顾按 fig 里的固定顺序列（讲题时才打散）；正确项打勾，why 只给正确项 */
+        st.opts.forEach(function (o, k) {
+          sec.appendChild(h('div', { class: 'opt' + (o.ok ? ' ok' : ''), style: 'cursor:default' },
+            String.fromCharCode(65 + k) + '. ' + o.t + (o.ok ? ' ✓' : '')));
+        });
+        var right = st.opts.filter(function (o) { return o.ok; })[0];
+        if (right && right.why) {
+          sec.appendChild(h('div', { class: 'small', style: 'margin-top:4px', html: '为什么：' + fracify(right.why) }));
+        }
+      } else if (st.why) {
+        sec.appendChild(h('div', { class: 'small muted', style: 'margin-top:4px', html: fracify(st.why) }));
+      }
+      box.appendChild(sec);
+    });
+    return box;
+  }
+
+  /* 图形/讲题档位标识：只标元信息（这题有没有图、讲题走不走图），不含任何答案线索。
+     判定与 MT.teachOf 的 C 分支同一把尺子 —— 注册了 teach:'C' 且实际挂上 fig.layers 才算，
+     所以 sector / arclen 的「反求」变式（主动不挂图）会老实显示成「有图」或无标识。 */
+  function figBadge(q) {
+    if (!q) return null;
+    var k = q.mod && q.kind ? MT.kindOf(q.mod, q.kind) : null;
+    if (k && k.teach === 'C' && q.fig && q.fig.layers && q.fig.layers.length > 1) {
+      return h('span', { class: 'pill figbadge c' }, '图解讲题');
+    }
+    if (figOf(q)) return h('span', { class: 'pill figbadge' }, '有图');
+    return null;
+  }
+
   function renderPractice() {
     if (S.example) { renderExample(); return; }
     var q = S.q, s = S.sess;
@@ -881,6 +952,7 @@
     var head = h('div', { class: 'row', style: 'margin-bottom:8px' },
       h('span', { class: 'pill' }, s.single ? '单题重做' : (S.mode === 'wrong' ? '错题回炉' : (MT.moduleById(s.mod).name + (s.groupLabel ? ' · ' + s.groupLabel : '')))),
       h('span', { class: 'small muted' }, (q.title || '')),
+      figBadge(q),
       h('span', { class: 'grow' }),
       h('span', { class: 'small muted' }, Math.min(s.done + (S.answered && !walking ? 0 : 1), s.total) + ' / ' + s.total)
     );
@@ -1010,6 +1082,9 @@
         fb.appendChild(h('div', { class: 'figbox' + (q.cropKey ? ' wide' : ''), html: MT.svgFor({ fig: figP }) }));
       }
       card.appendChild(fb);
+      /* 讲题回顾：走过/跳过讲题才画。放在 fb 之后、订正区之前 —— 订正时要对着它回看。 */
+      var recap = renderRecap();
+      if (recap) card.appendChild(recap);
       /* 错题（带 learn 的题型）：答完把「考点/错因/分步/易错/模型」再摊开一遍，订正前先看懂 */
       if (!S.res.ok && (q.learn || MT.learnOf(q.mod, q.kind))) card.appendChild(learnPanel(q, true));
 

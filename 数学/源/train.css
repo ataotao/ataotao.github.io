@@ -180,3 +180,12 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-bottom-width
 .rail .n.now b{background:#3b6fe0;color:#fff}
 .rail .n.done{border-color:#bfe3cf;background:#eefaf3;color:#1d7a4c}
 .rail .n.done b{background:#34a06a;color:#fff}
+
+/* 图形/讲题档位标识（2026-12-07）：题型卡与练习页题头各挂一个，只标元信息、不含答案。
+   c = 图解讲题（C 档，实际挂上 fig.layers）；plain = 有题设图但讲题不走图。 */
+.figbadge{background:#eef1f7;color:var(--muted);font-weight:600}
+.figbadge.c{background:var(--brand-soft);color:var(--brand)}
+/* 讲题回顾（走完/跳过后留在页面上，默认折叠）：订正时能回看刚才那几步 */
+.recap-step{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.recap-step:first-of-type{border-top:0;padding-top:2px}
+.recap-step .opt{cursor:default}

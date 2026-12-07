@@ -242,6 +242,13 @@ ok(textOf(app).includes('当前板块随机题练习'), '写解析式页没有�
 ok(textOf(app).includes('按题型混抽'), '模块页没有混抽说明');
 M.go('drill');
 ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基础快练不是每个分组都有随机按钮');
+/* 讲题档位覆盖量（2026-12-07）：模块页头部报 C 档数，题型卡标「图解讲题」 */
+ok(/讲题档位：图解讲题（C 档）7 \/ 60 个题型/.test(textOf(app)),
+  '基础快练页没报「C 档 7 / 60」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
+ok((textOf(app).match(/图解讲题/g) || []).length === 7 + 1,
+  '题型卡上的「图解讲题」标识不是 7 个（另有头部统计 1 处），实际 ' + (textOf(app).match(/图解讲题/g) || []).length);
+M.go('write');
+ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没铺 C 档」');
 
 /* 6a. 大题前两步：按板块显示全部得分点，每个可单独练，板块可随机 */
 {
@@ -1200,6 +1207,109 @@ const fracifyLike = (s) => String(s).replace(/([−-]?)(\d+)\s*\/\s*([−-]?)(\d
   ok(bRec.hint === true, 'bowarea 走过讲题没把 hint 置 true');
 }
 
+/* ---------- 第 2 期 6 个 C 档样板：与 bowarea 同一套底线断言，逐个题型跑 ----------
+   sector / arclen 有「反求」变式主动不挂图（底图必须画出被问的那个角 = 提前给答案），
+   所以先重开几次直到抽到挂图的题。 */
+/* byId 是全局累积、从不清空的 map：上一个题型走完订正区留下的 fx0 会一直在。
+   断言「订正区被藏住」必须查**当前这棵树**里有没有 fx 前缀的 id。 */
+function liveIds(e, out) {
+  out = out || {};
+  if (!e) return out;
+  if (e.id) out[e.id] = 1;
+  for (const c of e.children || []) liveIds(c, out);
+  return out;
+}
+function fillWrong(q) {
+  q.fields.forEach((f, i) => {
+    if (f.type === 'choice') { M.S.choice[i] = (f.ans + 1) % f.options.length; return; }
+    if (f.type === 'set') {
+      for (let j = 0; j < f.n; j++) fill('in' + i + '_' + j + '_n', Number(f.ans[j]) + 1);
+      return;
+    }
+    if (f.type === 'expr') return;
+    fill('in' + i + '_n', Number(f.ans) + 1);
+  });
+}
+['perpchord', 'diam45', 'twoans', 'arclen', 'sector', 'tanchord'].forEach((kind) => {
+  let q = null;
+  for (let t = 0; t < 40; t++) {
+    M.startSession('drill', kind, 1);
+    q = M.S.q;
+    if (q && q.fig && q.fig.layers) break;
+  }
+  ok(q && q.kind === kind, kind + ' 专项没出该题型，是 ' + (q && q.kind));
+  ok(!!(q && q.fig && q.fig.layers && q.fig.layers.length >= 2), kind + ' 抽 40 次都没抽到带 fig.layers 的题');
+  if (!q || !q.fig || !q.fig.layers) return;
+  ok(!!q.probe, kind + ' 的题目没有 probe');
+  ok(!(q.fig && q.fig.probe), kind + ' 的 probe 不该挂进 fig（错题快照会把整份 fig 写进 localStorage）');
+  const total = q.fig.layers.length - 1;
+  const ex0 = fracifyLike(q.explain[0]);
+
+  fillWrong(q);
+  M.submit();
+  ok(M.S.res.ok === false, kind + ' 故意填错竟然判对');
+  ok(!!M.S.walk && M.S.walk.kind === 'C', kind + ' 答错没进 C 档讲题，实际 ' + (M.S.walk ? M.S.walk.kind : 'null'));
+  ok(M.S.walk && M.S.walk.steps.length === total, kind + ' 讲题应是 ' + total + ' 步，实际 ' + (M.S.walk && M.S.walk.steps.length));
+
+  /* 首屏：不能露出正确答案与 explain 第一行；订正区要藏住；必须带图 */
+  const first = allText(app);
+  ok(!/正确答案/.test(first), kind + ' 讲题首屏漏出了「正确答案」');
+  ok(!first.includes(ex0), kind + ' 讲题首屏漏出了 explain 第一行');
+  ok(!liveIds(app).fx0, kind + ' 讲题期间订正区没被藏住（当前树里还有 fx0）');
+  const svg1 = walkFigSvg();
+  ok(/<svg/.test(svg1), kind + ' 讲题首屏没有画图（C 档必须带图）');
+
+  /* 逐层走完：每一步都要有选项，图要跟着长出一层并压暗之前的层（底图不参与压暗） */
+  let prev = svg1;
+  for (let i = 0; i < total; i++) {
+    ok(pickWalkOpt(0), kind + ' 第 ' + (i + 1) + ' 步没有可选的选项');
+    /* 选项点击只是「揭示」（w.picked + w.revealed），前进要靠主按钮 */
+    ok(walkNext(), kind + ' 第 ' + (i + 1) + ' 步没有「下一步」/「看完整解法」按钮');
+    if (i < total - 1) {
+      const sv = walkFigSvg();
+      ok(sv.length > prev.length, kind + ' 第 ' + (i + 2) + ' 步的图没有长出新的一层');
+      const dimN = (sv.match(/<g opacity="0\.16">/g) || []).length;
+      ok(dimN === i + 1, kind + ' 第 ' + (i + 2) + ' 步压暗层数是 ' + dimN + '，应为 ' + (i + 1) + '（底图不该被压暗）');
+      prev = sv;
+    }
+  }
+  ok(M.S.walk && M.S.walk.done === true, kind + ' 走完 ' + total + ' 步后 S.walk.done 不是 true');
+
+  const after = allText(app);
+  ok(/正确答案/.test(after), kind + ' 走完后没出现「正确答案」');
+  ok(after.includes(ex0), kind + ' 走完后没出现 explain 第一行');
+  const rec = M.db().recs[M.db().recs.length - 1];
+  ok(rec.walk === 1 && rec.walkStep === total && rec.walkTotal === total,
+    kind + ' 走完后记录不是 walk=1/walkStep=' + total + '/walkTotal=' + total
+    + '，实际 ' + rec.walk + '/' + rec.walkStep + '/' + rec.walkTotal);
+  ok(rec.hint === true, kind + ' 走过讲题没把 hint 置 true');
+
+  /* 讲题回顾（2026-12-07）：走完后留在页面上、默认折叠，展开才列步骤 */
+  ok(/讲题回顾/.test(after), kind + ' 走完后没有「讲题回顾」面板');
+  ok(/展开回看/.test(after), kind + ' 讲题回顾默认没折叠（应显示「展开回看」）');
+  ok(!/第 1 步 · /.test(after), kind + ' 讲题回顾默认就把步骤摊开了');
+  ok(/图解讲题/.test(after), kind + ' C 档题的题头没有「图解讲题」标识');
+  const rb = findBtn('展开回看');
+  ok(!!rb, kind + ' 找不到「展开回看」按钮');
+  if (rb) {
+    (rb._ls.click || []).forEach((fn) => fn.call(rb));
+    const opened = allText(app);
+    ok(/第 1 步 · /.test(opened), kind + ' 展开讲题回顾后没有步骤');
+    ok(opened.includes('第 ' + total + ' 步 · '), kind + ' 展开讲题回顾后缺最后一步');
+    /* 回顾里的图是讲题图：展开后每步都有 figbox，且最后一步的图含全部层 */
+    let figs = 0;
+    const cnt = (e) => { if (!e) return; if (String(e.className || '').indexOf('figbox') >= 0) figs++; for (const c of e.children || []) cnt(c); };
+    cnt(app);
+    ok(figs >= total, kind + ' 讲题回顾里每步的图不全：' + figs + ' 个 figbox，应 ≥ ' + total);
+    ok(/收起/.test(opened), kind + ' 展开后没有「收起」按钮');
+    const cb = findBtn('收起');
+    if (cb) {
+      (cb._ls.click || []).forEach((fn) => fn.call(cb));
+      ok(!/第 1 步 · /.test(allText(app)), kind + ' 收起后步骤还在');
+    }
+  }
+});
+
 /* 跳过也算走过：先点跳过再抄答案，不能被当成干净作答 */
 {
   M.startSession('drill', 'eqdef', 1);
@@ -1212,6 +1322,23 @@ const fracifyLike = (s) => String(s).replace(/([−-]?)(\d+)\s*\/\s*([−-]?)(\d
   ok(r2.walk === 1 && r2.hint === true, '点跳过没回写 walk=1 / hint=true');
   ok(r2.walkStep === 1, '点跳过时 walkStep 应为 1（停在第 1 步），实际 ' + r2.walkStep);
   ok(/正确答案/.test(allText(app)), '点跳过后没回到订正区（没有「正确答案」）');
+  /* 跳过也留回顾：B1 档的回顾默认折叠，展开后是 explain 拆出来的分段 */
+  ok(/讲题回顾/.test(allText(app)), '点跳过后没有「讲题回顾」面板');
+  const rb2 = findBtn('展开回看');
+  ok(!!rb2, 'B1 档找不到「展开回看」按钮');
+  if (rb2) {
+    (rb2._ls.click || []).forEach((fn) => fn.call(rb2));
+    ok(/第 1 步 · /.test(allText(app)), 'B1 档展开回顾后没有步骤');
+  }
+}
+
+/* 换题后回顾状态要重置：上一题展开着，下一题不该跟着展开 */
+{
+  M.startSession('drill', 'eqdef', 1);
+  const nq = M.S.q;
+  M.S.choice[0] = (nq.fields[0].ans + 1) % nq.fields[0].options.length;
+  M.submit();
+  ok(M.S.recapOpen === false, '换题后 S.recapOpen 没重置为 false');
 }
 
 /* 答对不进讲题 */

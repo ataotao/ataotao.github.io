@@ -35,7 +35,7 @@ description: 补考点 / 加题型 / 扩池 / 录小测或周练错题到数学�
 
 1. **先查重**：枚举该科现有题型——化学 `CH.modules` 与 `CH.allKinds`、数学 `MT.modules[].kinds`、物理 `PT.modules`、英语 `EW.modules` 与 `EW.KINDS`（e2c / c2e / p2c）——确认要补的考点确实未覆盖。注册表一律小写 `modules`，只有 `KINDS` / `allKinds` 是大写。数学圆板块有数量快照（`smoke-ui.mjs` 的 `circleTotal` 断言），增删题型要同步改断言，否则冒烟必红。
 2. **题型契约**：化学 / 数学 / 物理 的生成器返回 `{id, kind, title, prompt, fields[], tip, explain[], kp[]}`；化学专项的 `mk()` 不带 `id`，由 `gen()` 补 `mod` / `kind` / `kindName` / `modName`；英语单词走 `buildQ`，用 `mod` / `kindName` 顶 `kind` / `title`、无 `explain`，另带 `answerText` / `word` / `ex` / `ts`。改题后 `POOLS` / `SKELS` 实测回填，覆盖率分母按**情境**算、不按题干数——**这两张表只有化学 / 化学专项 / 数学 / 物理有，英语单词没有**。
-3. **两条强制规范**：涉答错 → 复习 → 掌握，走 `工具/trainer/review.js`（`docs/规范/错题回炉统一规范.md`）；新题带 `fig` 先判题设图/验证图（`docs/规范/题图显示规范.md`，物理用 `figBefore`）。
+3. **三条强制规范**：涉答错 → 复习 → 掌握，走 `工具/trainer/review.js`（`docs/规范/错题回炉统一规范.md`）；新题带 `fig` 先判题设图/验证图（`docs/规范/题图显示规范.md`，物理用 `figBefore`）；**讲题档位**（仅数学）——新题型在注册表里声明 `teach`（`'C'` / `'B'` / 不写）。判 C 走 `docs/plans/闪练卡交互式讲题-开发规范-2026-12-07.md` 第三节三条规则；判 C 优先用构图工厂（`数学/源/train.geo.js` 的 `MT.geo.*`）生成 `fig.layers`，工厂签名画不出的（如 `chordfac` `diam45` `circnum`）单独写，**不许给工厂加 `kind` 开关**。不写就接受 B1 兜底（不是错）。改完跑 `node 数学/题库工具/check-teach.mjs`，覆盖表不能比上次少（它恒 `exit 0`，只把缺口贴在日志里）。
 
 **完成判据**：任务卡列出确切命令与期望输出；查重贴出该科现有题型 id 清单并写明缺口；记录键与题型 id 均未改（或已留别名）；题图判定写明是题设图还是验证图、落在哪个字段。
 
@@ -47,7 +47,7 @@ description: 补考点 / 加题型 / 扩池 / 录小测或周练错题到数学�
 
 | 科目 | 验收命令 |
 | --- | --- |
-| 数学 | `node 数学/题库工具/check-training.mjs pools` → `node 数学/题库工具/check-training.mjs` → `node 数学/题库工具/smoke-ui.mjs` → `node 工具/trainer/selfcheck.mjs 数学` → `node 工具/parity.mjs` |
+| 数学 | `node 数学/题库工具/check-training.mjs pools` → `node 数学/题库工具/check-training.mjs` → `node 数学/题库工具/smoke-ui.mjs` → `node 工具/trainer/selfcheck.mjs 数学` → `node 工具/parity.mjs` →（改了讲题档位/`fig.layers`/`walk` 时加 `node 数学/题库工具/check-figs.mjs` 与 `node 数学/题库工具/check-teach.mjs`） |
 | 物理 | `node 物理/题库工具/check-training.mjs pools` → `node 物理/题库工具/check-training.mjs` → `node 物理/题库工具/check-training.mjs --ui` → `node 工具/trainer/selfcheck.mjs 物理` →（改 nav 时加 `node 物理/题库工具/check-nav.mjs`）→ `node 工具/parity.mjs` |
 | 化学 | `node 化学/题库工具/check-flash.mjs pools` → `node 化学/题库工具/check-flash.mjs` → `node 工具/trainer/selfcheck.mjs 化学` → `node 工具/parity.mjs` |
 | 化学专项 | `node 化学/题库工具/check-focus.mjs pools` → `node 化学/题库工具/check-focus.mjs` → `node 工具/trainer/selfcheck.mjs 化学专项` → `node 工具/parity.mjs` |

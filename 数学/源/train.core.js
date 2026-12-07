@@ -624,7 +624,8 @@ var MT = (function () {
         prompt: '点 A(' + d(x1) + ', y₁)、B(' + d(x2) + ', y₂) 都在反比例函数 y = k/x（k = ' + d(k) + '）的图象上，且在同一支上。比较 y₁ 和 y₂。',
         fields: [{ type: 'choice', label: '', ans: k > 0 ? 0 : 1, options: ['y₁ > y₂', 'y₁ < y₂', 'y₁ = y₂', '不能确定'] }],
         tip: '同一支上：k > 0 时 y 随 x 增大而减小；k < 0 时 y 随 x 增大而增大。',
-        explain: ['x₁ = ' + d(x1) + ' < x₂ = ' + d(x2) + '，' + (k > 0 ? 'k > 0，同一支上 y 随 x 增大而减小，所以 y₁ > y₂。' : 'k < 0，同一支上 y 随 x 增大而增大，所以 y₁ < y₂。')],
+        explain: ['反比例函数在同一支上：k > 0 时 y 随 x 增大而减小，k < 0 时 y 随 x 增大而增大。',
+          'x₁ = ' + d(x1) + ' < x₂ = ' + d(x2) + '，k = ' + d(k) + (k > 0 ? ' > 0，所以 y₁ > y₂。' : ' < 0，所以 y₁ < y₂。')],
         fig: { type: 'hyperbola', k: k, xr: [-6, 6], dots: [[x1, y1, 'A'], [x2, y2, 'B']] },
         kp: ['反比例函数', '增减性']
       };
@@ -635,7 +636,8 @@ var MT = (function () {
       prompt: '若反比例函数 y = k/x 的图象在第二、四象限，则 k 的取值是？',
       fields: [{ type: 'choice', label: '', ans: 1, options: ['k > 0', 'k < 0', 'k = 0'] }],
       tip: '图象在二、四象限 ⟺ k < 0。',
-      explain: ['图象在第二、四象限，说明 k < 0。'],
+      explain: ['反比例函数 y = k/x：k > 0 时图象在第一、三象限，k < 0 时在第二、四象限。',
+        '图象在第二、四象限，所以 k < 0。'],
       fig: { type: 'hyperbola', k: kn, xr: [-6, 6], dots: [] },
       kp: ['反比例函数']
     };
@@ -1053,7 +1055,7 @@ var MT = (function () {
       label = 'OM ='; ans = dist;
       chain = 'AM = ½AB = ' + half + '，OM = √(' + rad + '² − ' + half + '²) = √' + (dist * dist) + ' = ' + dist + '。';
     }
-    return {
+    var q = {
       id: 'drill.perpchord', kind: 'perpchord', title: '垂径定理',
       prompt: prompt,
       fields: [basisField(r, 'perp', '依据'), { type: 'num', label: label, ans: ans }],
@@ -1063,6 +1065,15 @@ var MT = (function () {
         '套路：弦长、弦心距、半径三个量，知二求一；漏了「连半径」就没有直角三角形，漏了「弦心距」就没有直角。'],
       kp: ['圆的基本性质', '垂径定理']
     };
+    /* 讲题图：unknown 决定底图画什么 —— 要问的那个量底图里既不画也不标。 */
+    var unknown = ask === 0 ? 'rad' : (ask === 1 ? 'chord' : 'dist');
+    var capOf = ask === 0 ? '题图：弦 AB = ' + (2 * half) + '，OM = ' + dist
+      : (ask === 1 ? '题图：半径 ' + rad + '，OM = ' + dist : '题图：半径 ' + rad + '，弦 AB = ' + (2 * half));
+    var expOf = ask === 0 ? ['中点：AM = MB', '斜边（对着直角 M）', String(rad)]
+      : (ask === 1 ? ['中点：AM = MB', '斜边（对着直角 M）', String(half), String(2 * half)]
+        : ['中点：AM = MB', '斜边（对着直角 M）', String(dist)]);
+    attachTeachFig(q, 'circleChord', { half: half, dist: dist, rad: rad, unknown: unknown }, capOf, expOf);
+    return q;
   }
 
   /* ③ 见直径得 90° 圆周角：AB 是直径 ⟹ ∠ACB = 90°，再算另一个锐角 */
@@ -1118,7 +1129,7 @@ var MT = (function () {
     var p = pick(r, ARC_PAIRS), n = p[0], rad = p[1];
     var k = n * rad / 180;
     var askN = r() < 0.4;                 /* 四成反过来：给弧长求圆心角 */
-    return {
+    var q = {
       id: 'drill.arclen', kind: 'arclen', title: '弧长',
       prompt: askN
         ? '一条弧的长为 ' + piText(k) + '，所在圆的半径为 ' + rad + '。这条弧所对的圆心角是多少度？'
@@ -1134,6 +1145,13 @@ var MT = (function () {
           '核对：n = ' + n + '° 是周角的 ' + frac(n / 360) + '，圆周长 2πr = ' + 2 * rad + 'π，乘起来就是 ' + piText(k) + '。'],
       kp: ['圆的基本性质', '弧长']
     };
+    /* askN（给弧长反求圆心角）不挂讲题图：底图必须画出圆心角，那正是要问的答案。 */
+    if (!askN) {
+      attachTeachFig(q, 'arcLen', { r: rad, angle: n },
+        '题图：半径 ' + rad + '，圆心角 ' + n + '°',
+        [frac(n / 360), piText(2 * rad), frac(k)]);
+    }
+    return q;
   }
 
   /* 扇形面积：S = n/360 × πr² = nπr²/360；已知弧长时 S = ½lr（两个公式互推）。 */
@@ -1164,7 +1182,7 @@ var MT = (function () {
       chain = 'S = ½ × 弧长 × 半径 = ½ × ' + piText(lk) + ' × ' + rad + ' = ' + piText(k) + '。';
       check = '也可以先求圆心角：n = ' + frac(lk) + ' × 180 ÷ ' + rad + ' = ' + n + '°，再代 S = nπr²/360，结果相同。';
     }
-    return {
+    var q = {
       id: 'drill.sector', kind: 'sector', title: '扇形面积',
       prompt: prompt,
       fields: [{ type: 'num', label: label, ans: ans, unit: unit }],
@@ -1172,6 +1190,14 @@ var MT = (function () {
       explain: ['公式：S = n/360 × πr² = nπr²/360；由 l = nπr/180 可得 S = ½lr。', chain, check],
       kp: ['圆的基本性质', '扇形面积']
     };
+    /* 只有 variant 0（给 n、r 求 k）挂讲题图：v1 要问的正是圆心角，v2 的圆心角不是题设，
+       底图把它画出来等于提前给答案 —— 这两种变式不挂 fig，teachOf 自动退回 B1。 */
+    if (variant === 0) {
+      attachTeachFig(q, 'sectorArea', { r: rad, angle: n },
+        '题图：半径 ' + rad + '，圆心角 ' + n + '°',
+        [frac(n / 360), piText(rad * rad), frac(k)]);
+    }
+    return q;
   }
 
   /* 圆锥：侧面展开图是扇形——扇形半径 = 母线 l，扇形弧长 = 底面周长 2πr。
@@ -2068,6 +2094,24 @@ var MT = (function () {
 
   /* ④ 弓形面积 = 扇形 − 三角形（90° 的情形，数字好算）：S弓 = ¼πr² − ½r²。 */
   var BOW_R = [4, 6, 8, 10, 12, 16, 20];
+  /* C 档讲题图挂载（第 2 期 6 个题型复用）。与 genBowArea 同一套「安全取 geo」：
+     check-training.mjs 只抽 core 段在 vm 里跑，那里没有 MT.geo —— 直接调用会让 gen 抛错，
+     pools 的 catch 会把整类跳过、POOLS 实测变 0、验收第 2 条红。取不到就不挂 fig，
+     teachOf 已有 fig.layers 判空，自动退回 B1。
+     expect 由 core 用自己的数算，geo 的 opts 用 geo 自己的数算 —— 两处漂移由 check-figs 抓。
+     fig 里只放固定顺序（选项打散在 renderWalk 渲染期做）：sigOf 会哈希整份 fig。
+     probe 不挂进 fig：错题快照会把整份 fig 写进 localStorage。 */
+  function attachTeachFig(q, fname, args, cap, expect, need) {
+    var G = (typeof MT !== 'undefined' && MT.geo) ? MT.geo : null;
+    if (!G || typeof G[fname] !== 'function') return q;
+    var g = G[fname](args);
+    if (!g || !g.layers || g.layers.length < 2) return q;
+    q.fig = { w: g.w, h: g.h, cap: cap, layers: g.layers };
+    if (need) q.fig.need = need;
+    q.probe = g.probe;
+    if (expect) q.probe.expect = expect;
+    return q;
+  }
   function genBowArea(r) {
     var rad = pick(r, BOW_R);
     var kS = rad * rad / 4, tri = rad * rad / 2;
@@ -2109,6 +2153,9 @@ var MT = (function () {
           layers: g.layers
         };
         q.probe = g.probe;
+        /* expect：core 用自己的数算每一步的正确项，geo 的 opts 用 geo 自己的数算。
+           两处算术一旦漂移，讲题会「讲对、判错」—— 由 check-figs 逐字比对。 */
+        if (q.probe) q.probe.expect = [frac(kS), frac(tri), right];
       }
     }
     return q;
@@ -2230,7 +2277,7 @@ var MT = (function () {
       label = '∠AOB ='; ans = theta;
       chain = '弦切角 = ½∠AOB，所以 ∠AOB = 2 × ' + half + '° = ' + theta + '°。';
     }
-    return {
+    var q = {
       id: 'drill.tanchord', kind: 'tanchord', title: '弦切角（切线与弦的夹角）',
       prompt: prompt,
       fields: [basisField(r, 'chordtan', '依据'), { type: 'num', label: label, ans: ans, unit: '°' }],
@@ -2240,6 +2287,10 @@ var MT = (function () {
         '坑：把弦切角当成 90°——90° 是「切线与过切点的半径」的夹角，不是与任意弦的夹角。'],
       kp: ['直线与圆', '弦切角', '圆周角定理']
     };
+    var expTan = mode === 2 ? ['弧 AB', '圆周角', theta + '°'] : ['弧 AB', '圆周角', half + '°'];
+    attachTeachFig(q, 'circleAngle', { kind: 'tanchord', r: 1, half: half, mode: mode },
+      '题图：切线 AT 与弦 AB', expTan);
+    return q;
   }
 
   /* 3 圆心角求弦：弦 = √k·R（60°→R，90°→√2R，120°→√3R），引擎问 k */
@@ -3217,7 +3268,7 @@ var MT = (function () {
   var QUIZ_DIAM_TRI = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20]];
   function genQuizDiamBisector(r) {
     var t = pick(r, QUIZ_DIAM_TRI), a = t[0], b = t[1], c = t[2];
-    return {
+    var q = {
       id: 'quiz.b12', kind: 'b12', title: '直径 + 角平分线求弦长',
       prompt: 'AB 是 ⊙O 的直径，弦 AC = ' + a + '，弦 BC = ' + b + '，∠ACB 的平分线 CD 交 ⊙O 于点 D。' +
         '<br><span class="muted small">求 ∠DCB，以及 BD、CD 的长（都写成 k√2 的形式）。</span>',
@@ -3234,6 +3285,10 @@ var MT = (function () {
         'CD：由「AC + BC = √2 CD」（第 18(2) 的结论，可用延长 CB 构造全等证明）得 CD = (' + a + ' + ' + b + ')/√2 = ' + frac((a + b) / 2) + '√2。'],
       kp: ['直径所对的圆周角', '同弧所对的圆周角', '等腰直角三角形']
     };
+    /* 把勾股三元组留给 genDiam45 画讲题图用。**不可枚举**：不进 JSON.stringify、
+       不进 Object.keys、也不进 sigOf（它只哈希 prompt / cropKey / fig）。 */
+    Object.defineProperty(q, '_tri', { value: [a, b, c], enumerable: false });
+    return q;
   }
   QZ.b12 = {
     tryIt: '「基础快练」→ 直径所对圆周角 + 弦、弧、圆心角（各 3 题）',
@@ -3462,7 +3517,7 @@ var MT = (function () {
   function genTwoAns(r) {
     var t = pick(r, TWO_SOL), R = pick(r, [2, 3, 4, 5, 6, 8]);
     var bcTxt = t.txt ? R + t.txt : String(R);
-    return {
+    var q = {
       id: 'drill.twoans', kind: 'twoans', title: '弦与半径求圆周角（两解）',
       prompt: '已知 △ABC 的边 BC = ' + bcTxt + '，△ABC 内接于半径为 ' + R + ' 的 ⊙O。∠A 的度数是多少？' +
         '<br><span class="muted small">点 A 可能在优弧上，也可能在劣弧上——两个答案都写。</span>',
@@ -3478,11 +3533,24 @@ var MT = (function () {
         'A 在劣弧 BC 上：∠A = 180° − ' + t.a + '° = ' + t.b + '°。'],
       kp: ['圆周角定理', '分类讨论']
     };
+    /* 题干没把位置关系写全（两解靠图才看得清）→ 按《题图显示规范》写 need:1，答题前就见图。 */
+    attachTeachFig(q, 'circleAngle', { kind: 'twoans', r: R, half: t.a, bcTxt: bcTxt },
+      '题图：BC = ' + bcTxt + '，半径 ' + R,
+      ['½BC', (2 * t.a) + '°', t.a + '°', t.b + '°'], 1);
+    return q;
   }
   /* ② 直径 + 角平分线：45° 等腰直角，BD = AB/√2，CD = (AC+BC)/√2 */
   function genDiam45(r) {
     var q = genQuizDiamBisector(r);
     q.id = 'drill.diam45'; q.kind = 'diam45'; q.title = '直径 + 角平分线求弦';
+    /* 讲题图只加在 drill.diam45 上；quiz.b12 共用同一个生成器，不能被顺带改成 C 档。 */
+    var tri = q._tri;
+    if (tri) {
+      var da = tri[0], db = tri[1], dc = tri[2];
+      attachTeachFig(q, 'diamBisector', { a: da, b: db, c: dc },
+        '题图：AB 是直径，AC = ' + da + '，BC = ' + db,
+        ['90°', '45°', '等腰直角三角形', frac(dc / 2), frac((da + db) / 2)], 1);
+    }
     return q;
   }
   /* ③ 网格三点定圆：给三个格点坐标，求 √k 里的 k（圆的半径平方） */
@@ -3680,13 +3748,13 @@ var MT = (function () {
         { id: 'ptcirc', name: '点与圆的位置关系', group: '圆·概念与角', gen: genPtCirc },
         { id: 'circum', name: '直角三角形外接圆', group: '圆·概念与角', gen: genCircum },
         { id: 'radiusiso', name: '连半径得等腰', group: '圆·弦与垂径', gen: genRadiusIso },
-        { id: 'perpchord', name: '垂径定理', group: '圆·弦与垂径', gen: genPerpChord },
+        { id: 'perpchord', name: '垂径定理', group: '圆·弦与垂径', gen: genPerpChord, teach: 'C' },
         { id: 'gridcircle', name: '网格里三点定圆', group: '圆·弦与垂径', gen: genGridCircle },
         { id: 'diam90', name: '直径所对圆周角', group: '圆·圆周角与张角', gen: genDiam90 },
-        { id: 'diam45', name: '直径 + 角平分线求弦', group: '圆·圆周角与张角', gen: genDiam45 },
+        { id: 'diam45', name: '直径 + 角平分线求弦', group: '圆·圆周角与张角', gen: genDiam45, teach: 'C' },
         { id: 'cycquad', name: '圆内接四边形', group: '圆·概念与角', gen: genCycQuad },
         { id: 'circangle', name: '圆周角定理', group: '圆·圆周角与张角', gen: genCircAngle },
-        { id: 'twoans', name: '弦与半径求圆周角（两解）', group: '圆·圆周角与张角', gen: genTwoAns },
+        { id: 'twoans', name: '弦与半径求圆周角（两解）', group: '圆·圆周角与张角', gen: genTwoAns, teach: 'C' },
         { id: 'shoot', name: '射门角度比较', group: '圆·圆周角与张角', gen: genShoot },
         { id: 'arcchord', name: '弧、弦、圆心角', group: '圆·弦与垂径', gen: genArcChord },
         { id: 'chordfac', name: '圆心角求弦长', group: '圆·弦与垂径', gen: genChordFac,
@@ -3699,7 +3767,7 @@ var MT = (function () {
             tryIt: '基础快练 → 垂径定理 / 弧、弦、圆心角'
           } },
         { id: 'eqarc', name: '等弦→等弧→等弦', group: '圆·弦与垂径', gen: genEqArc },
-        { id: 'arclen', name: '弧长', group: '圆·弧长面积与应用', gen: genArcLen },
+        { id: 'arclen', name: '弧长', group: '圆·弧长面积与应用', gen: genArcLen, teach: 'C' },
         { id: 'rotpath', name: '旋转路径长', group: '圆·弧长面积与应用', gen: genRotPath,
           learn: {
             kp: '旋转时点的路径是圆弧：半径 = 到旋转中心的距离，弧长 = θπR/180',
@@ -3709,7 +3777,7 @@ var MT = (function () {
             model: '弧长 l = nπr/180 = (n/360)·2πr；n 是圆心角度数（这里是旋转角）。（12.02 第 11 题：旋转 60°、AC = 3√3。）',
             tryIt: '基础快练 → 弧长'
           } },
-        { id: 'sector', name: '扇形面积', group: '圆·弧长面积与应用', gen: genSector },
+        { id: 'sector', name: '扇形面积', group: '圆·弧长面积与应用', gen: genSector, teach: 'C' },
         { id: 'cone', name: '圆锥的侧面积', group: '圆·弧长面积与应用', gen: genCone },
         /* —— 直线与圆（第 30 章） —— */
         { id: 'linecircle', name: '直线与圆的位置关系', group: '直线与圆', gen: genLineCircle },
@@ -3724,7 +3792,7 @@ var MT = (function () {
           } },
         { id: 'tanprop', name: '切线的性质', group: '直线与圆', gen: genTanProp },
         { id: 'tanjudge', name: '切线的判定', group: '直线与圆', gen: genTanJudge },
-        { id: 'tanchord', name: '弦切角（切线与弦）', group: '直线与圆', gen: genTanChord,
+        { id: 'tanchord', name: '弦切角（切线与弦）', group: '直线与圆', gen: genTanChord, teach: 'C',
           learn: {
             kp: '弦切角 = 所夹弧所对的圆周角 = 圆心角的一半（不同于「切线⊥半径」的 90°）',
             why: '把切线与弦的夹角当成 90°；或把弦切角与圆心角相等。',
