@@ -20,6 +20,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FILE = join(ROOT, '数学', '数学闪练卡.html');
 const html = readFileSync(FILE, 'utf8');
 const core = html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
+/* geo 段（C 档讲题图）：core 之后、ui 之前跑；不跑它 bowarea 就拿不到 fig，会退回 B1 */
+const geo = (html.match(/<script id="geo">([\s\S]*?)<\/script>/) || [])[1];
 /* 数据段（第 12 周原题裁切图）：core 启动时读 W12_IMG，不先跑这一段就拿不到裁切图 */
 const dataSeg = (html.match(/<script id="data">([\s\S]*?)<\/script>/) || [])[1];
 const ui = html.match(/<script id="ui">([\s\S]*?)<\/script>/)[1];
@@ -77,6 +79,7 @@ vm.createContext(ctx);
 ctx.window = ctx;
 if (dataSeg) vm.runInContext(dataSeg, ctx);
 vm.runInContext(core, ctx);
+if (geo) vm.runInContext(geo, ctx);
 vm.runInContext(review, ctx);
 vm.runInContext(merge, ctx);
 vm.runInContext(sync, ctx);
@@ -1084,9 +1087,118 @@ ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基�
   ok(lastRec.hint === true, '走过讲题没把 hint 置 true');
 }
 
-/* C 档样板（bowarea 的 fig.layers + train.geo.js + svgFor 的 step 参数）属第 1 期切片 2，
-   本次暂停时尚未落地：它的断言等切片 2 一起加，避免在红基线上提交。
-   验收要求见 docs/plans/闪练卡讲题-第1期-交接.md 第 3 节。 */
+/* C 档样板（bowarea）：fig.layers + train.geo.js + svgFor 的 step 参数（第 1 期切片 2）。
+   验收要求见 docs/plans/闪练卡交互式讲题-开发规范-2026-12-07.md 第七节 smoke-ui 断言。
+
+   注意：讲题面板与题目本身都在 app 里，题目自己的选择空也是 A–D 按钮，
+   所以断言必须先定位讲题面板（含 .rail 的那个 box），不能全树找按钮。 */
+function walkBox() {
+  let found = null;
+  const walk = (e, parent) => {
+    if (!e || found) return;
+    if (String(e.className || '').indexOf('rail') >= 0) { found = parent; return; }
+    for (const c of e.children || []) walk(c, e);
+  };
+  walk(app, null);
+  return found;
+}
+/* 讲题面板里那张图的 SVG（figbox 的 innerHTML） */
+function walkFigSvg() {
+  const box = walkBox();
+  if (!box) return '';
+  let svg = '';
+  const walk = (e) => {
+    if (!e) return;
+    if (String(e.className || '').indexOf('figbox') >= 0) svg += String(e.innerHTML || '');
+    for (const c of e.children || []) walk(c);
+  };
+  walk(box);
+  return svg;
+}
+/* 在讲题面板内选第 n 个选项（0 起） */
+function pickWalkOpt(n) {
+  const box = walkBox();
+  if (!box) return false;
+  const opts = [];
+  const walk = (e) => {
+    if (!e) return;
+    if (e.tagName === 'button' && /^([A-D])\. /.test(textOf(e))) opts.push(e);
+    for (const c of e.children || []) walk(c);
+  };
+  walk(box);
+  const b = opts[n];
+  if (!b) return false;
+  (b._ls.click || []).forEach((fn) => fn.call(b));
+  return true;
+}
+/* explain 行走 fracify()：90/360 会被改写成 <span class="frac"><i>90</i><i>360</i></span>，
+   原文串在 DOM 里根本不存在。所以断言要比对「渲染后的样子」，否则要么永远红、
+   要么（比对前缀）被讲题提示里的同形文字骗过 —— 讲题第 1 步的 hint 就有「扇形面积 = n/360 × πr²」。 */
+const fracifyLike = (s) => String(s).replace(/([−-]?)(\d+)\s*\/\s*([−-]?)(\d+)/g,
+  (m, sa, a, sb, b) => '<span class="frac"><i>' + ((sa === '-' || sa === '−') !== (sb === '-' || sb === '−') ? '−' : '') + a + '</i><i>' + b + '</i></span>');
+{
+  M.startSession('drill', 'bowarea', 1);
+  const bq = M.S.q;
+  ok(bq.kind === 'bowarea', '专项没出 bowarea，是 ' + bq.kind);
+  ok(!!(bq.fig && bq.fig.layers && bq.fig.layers.length === 4), 'bowarea 没有 4 层 fig.layers（底图 + 3 步）');
+  ok(!!bq.probe, 'bowarea 的题目没有 probe');
+  ok(!(bq.fig && bq.fig.probe), 'probe 不该挂进 fig（错题快照会把整份 fig 写进 localStorage）');
+  ok(!(bq.fig && bq.fig.need), 'bowarea 的 fig 不该写 need（题干已写全，图只在讲题里出现）');
+  const ex0 = fracifyLike(bq.explain[0]);   /* explain 第一行渲染后的样子 */
+  /* 三个空全填错：两个 num + 一个 choice */
+  fill('in0_n', Number(bq.fields[0].ans) + 1);
+  fill('in1_n', Number(bq.fields[1].ans) + 1);
+  M.S.choice[2] = (bq.fields[2].ans + 1) % bq.fields[2].options.length;
+  M.submit();
+  ok(M.S.res.ok === false, 'bowarea 故意填错竟然判对');
+  ok(!!M.S.walk && M.S.walk.kind === 'C', 'bowarea 答错没进 C 档讲题，实际 ' + (M.S.walk ? M.S.walk.kind : 'null'));
+  ok(M.S.walk && M.S.walk.steps.length === 3, 'bowarea 的 C 档应是 3 步，实际 ' + (M.S.walk ? M.S.walk.steps.length : 'null'));
+
+  /* 首屏：不能露出正确答案，也不能露出 explain 第一行；订正区要藏住 */
+  const first = allText(app);
+  ok(!/正确答案/.test(first), 'bowarea 讲题首屏漏出了「正确答案」');
+  ok(!first.includes(ex0), 'bowarea 讲题首屏漏出了 explain 第一行');
+  ok(!byId.fx0, 'bowarea 讲题期间订正区没被藏住（fx0 还在）');
+  /* 讲题时图总显示；图上只画到当前步，不能提前画出后面的层（只看 SVG，不看导轨文字） */
+  const svg1 = walkFigSvg();
+  ok(/<svg/.test(svg1), 'bowarea 讲题首屏没有画图（C 档必须带图）');
+  ok(/扇形/.test(svg1), 'bowarea 第 1 步的图上没画扇形层');
+  ok(!/弓形/.test(svg1), 'bowarea 第 1 步的图上就画出了弓形层（提前给答案）');
+  ok(!/△OAB/.test(svg1), 'bowarea 第 1 步的图上就画出了三角形层（提前给答案）');
+  ok(M.S.walk && M.S.walk.steps[0].opts.length === 3, 'bowarea 第 1 步不是 3 个选项');
+
+  /* 走完 3 步：每步先选一个再下一步 */
+  ok(pickWalkOpt(0), 'bowarea 第 1 步没有可选的选项');
+  walkNext();
+  ok(M.S.walk && M.S.walk.i === 1, 'bowarea 走完第 1 步后 i 不是 1，实际 ' + (M.S.walk ? M.S.walk.i : 'null'));
+  const svg2 = walkFigSvg();
+  ok(/△OAB/.test(svg2), 'bowarea 第 2 步的图上没画三角形层');
+  ok(/opacity="0.16"/.test(svg2), 'bowarea 第 2 步没把第 1 层压暗');
+  /* 底图永远满不透明：压暗的只能是「之前走过的讲题层」，第 2 步只压 1 层 */
+  ok((svg2.match(/<g opacity="0\.16">/g) || []).length === 1, 'bowarea 第 2 步压暗层数不是 1（底图不该被压暗）');
+  ok(!/弓形/.test(svg2), 'bowarea 第 2 步的图上就画出了弓形层（提前给答案）');
+  ok(pickWalkOpt(0), 'bowarea 第 2 步没有可选的选项');
+  walkNext();
+  ok(M.S.walk && M.S.walk.i === 2, 'bowarea 走完第 2 步后 i 不是 2，实际 ' + (M.S.walk ? M.S.walk.i : 'null'));
+  const svg3 = walkFigSvg();
+  ok(/弓形/.test(svg3), 'bowarea 第 3 步的图上没画弓形层');
+  ok((svg3.match(/<g opacity="0\.16">/g) || []).length === 2, 'bowarea 第 3 步压暗层数不是 2（底图不该被压暗）');
+  ok(pickWalkOpt(0), 'bowarea 第 3 步没有可选的选项');
+  walkNext();
+  ok(M.S.walk && M.S.walk.done === true, 'bowarea 走完 3 步后 S.walk.done 不是 true');
+
+  /* 走完才出现正确答案与完整解析 */
+  const after = allText(app);
+  ok(/正确答案/.test(after), 'bowarea 走完后没出现「正确答案」');
+  ok(after.includes(ex0), 'bowarea 走完后没出现 explain 第一行');
+  /* 走完后的 fb 不再重复画「图象验证」（硬规则 7） */
+  ok(!/图象验证/.test(after), 'bowarea 走完后 fb 又画了一遍「图象验证」（讲题里已看过整张图）');
+
+  const bRec = M.db().recs[M.db().recs.length - 1];
+  ok(bRec.walk === 1 && bRec.walkStep === 3 && bRec.walkTotal === 3,
+    'bowarea 走完后记录不是 walk=1/walkStep=3/walkTotal=3，实际 ' + bRec.walk + '/' + bRec.walkStep + '/' + bRec.walkTotal);
+  ok(bRec.hint === true, 'bowarea 走过讲题没把 hint 置 true');
+}
 
 /* 跳过也算走过：先点跳过再抄答案，不能被当成干净作答 */
 {

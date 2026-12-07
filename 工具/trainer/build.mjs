@@ -86,11 +86,15 @@ for (const name of names) {
   }
 
   const uiSrc = isScaffold ? r(SUBJECT.uiFile) : uiScript(SUBJECT).replace(/^<script id="ui">|<\/script>\s*$/g, '');
+  /* geo 段（可选）：构图工厂，输出在 core 之后、ui 之前 —— core 里安全取 MT.geo，
+     拿不到就不挂 fig；放 core 之前会 ReferenceError。 */
+  const geoSrc = SUBJECT.geoFile ? r(SUBJECT.geoFile).trimEnd() : '';
   const mergeSrc = r('工具/trainer/merge.mjs').replace(/^export\s+/gm, '');
   const syncCore = r('工具/trainer/sync.mjs').replace(/^import[^\n]*\n/gm, '').replace(/^export\s+/gm, '');
-  // 语法体检：core / merge / sync / ui（及可选 data）都不能有语法错（适配层用 async/顶层 IIFE，vm 可解析）
+  // 语法体检：core / merge / sync / ui（及可选 data / geo）都不能有语法错（适配层用 async/顶层 IIFE，vm 可解析）
   const syntaxSegs = [['core', core], ['review', r('工具/trainer/review.js')], ['merge', mergeSrc],
     ['sync', syncCore + '\n' + r('工具/trainer/sync-adapter.mjs')], ['ui', uiSrc]];
+  if (geoSrc) syntaxSegs.push(['geo', geoSrc]);
   /* 数据段：dataFiles（多份，按顺序拼）或 dataFile（单份）。数学要同时内联
      第 12 周与 11.25 两批原题裁切图，各是一个 var 声明，拼在一起即可。 */
   const dataSources = SUBJECT.dataFiles || (SUBJECT.dataFile ? [SUBJECT.dataFile] : []);
@@ -102,6 +106,7 @@ for (const name of names) {
   }
 
   let html;
+  const geoSeg = geoSrc ? '<script id="geo">\n' + geoSrc + '\n</script>\n\n' : '';
   if (isScaffold) {
     const shellHtml = scaffoldShell(SUBJECT).replace('/*__CSS__*/', r(SUBJECT.cssFile).trimEnd());
     // 数据段（ADR-0009）：默认内联；科目配了 dataOutFile 则外置成同目录 JS，HTML 只留 <script src>。
@@ -113,12 +118,14 @@ for (const name of names) {
     html = shellHtml +
       dataSeg +
       '<script id="core">\n' + core.trimEnd() + '\n</script>\n\n' +
+      geoSeg +
       reviewScript() + mergeScript() + syncScript(name) +
       '<script id="ui">\n' + uiSrc.trimEnd() + '\n</script>\n' +
       '</body>\n</html>\n';
   } else {
     html = shell(SUBJECT) +
       '<script id="core">\n' + core.trimEnd() + '\n</script>\n\n' +
+      geoSeg +
       reviewScript() + mergeScript() + syncScript(name) +
       uiScript(SUBJECT);
   }
@@ -129,8 +136,10 @@ for (const name of names) {
   const nMerge = (html.match(/<script id="merge">/g) || []).length;
   const nSync = (html.match(/<script id="sync">/g) || []).length;
   const nUi = (html.match(/<script id="ui">/g) || []).length;
-  if (nCore !== 1 || nReview !== 1 || nMerge !== 1 || nSync !== 1 || nUi !== 1) {
-    console.error(`✗ 产物脚本节点异常：core×${nCore} review×${nReview} merge×${nMerge} sync×${nSync} ui×${nUi}`); process.exit(1);
+  const nGeo = (html.match(/<script id="geo">/g) || []).length;
+  const wantGeo = SUBJECT.geoFile ? 1 : 0;
+  if (nCore !== 1 || nReview !== 1 || nMerge !== 1 || nSync !== 1 || nUi !== 1 || nGeo !== wantGeo) {
+    console.error(`✗ 产物脚本节点异常：core×${nCore} review×${nReview} merge×${nMerge} sync×${nSync} ui×${nUi} geo×${nGeo}（应为 ${wantGeo}）`); process.exit(1);
   }
 
   const dest = path.join(ROOT, SUBJECT.outFile);

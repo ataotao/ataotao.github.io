@@ -49,6 +49,7 @@ const reviewM = html.match(/<script id="review">([\s\S]*?)<\/script>/);
 const mergeM = html.match(/<script id="merge">([\s\S]*?)<\/script>/);
 const syncM = html.match(/<script id="sync">([\s\S]*?)<\/script>/);
 const uiM = html.match(/<script id="ui">([\s\S]*?)<\/script>/);
+const geoM = html.match(/<script id="geo">([\s\S]*?)<\/script>/);
 if (!coreM || !uiM) fail('产物缺少 core / ui 脚本节点');
 if (!reviewM) fail('产物缺少 review 脚本节点（段四：共享错题回炉内核 ADR-0010）');
 if (!mergeM) fail('产物缺少 merge 脚本节点（段三：两族共用的事件并集合并函数）');
@@ -102,6 +103,25 @@ if (SUB.family === 'scaffold') {
     const src = joined != null ? joined : fs.readFileSync(path.join(ROOT, srcFile), 'utf8');
     if (n(inHtml) !== n(src)) fail(`${label} 段与真源 ${Array.isArray(srcFile) ? srcFile.join(' + ') : srcFile} 不一致（改了源忘重建？）`);
   }
+  /* geo 段（可选）：逐字节比对 + 在 vm 里跟着 core 一起执行。
+     core 里 genBowArea 安全取 MT.geo —— 拿不到就不挂 fig；这里必须真跑到，
+     否则「geo 段语法错 / 挂不上 MT.geo」要等到浏览器里才暴露。 */
+  if (SUB.geoFile) {
+    if (!geoM) fail(`科目配置了 geoFile=${SUB.geoFile}，但产物缺少 <script id="geo"> 段`);
+    const geoSrc = fs.readFileSync(path.join(ROOT, SUB.geoFile), 'utf8');
+    if (n(geoM[1]) !== n(geoSrc)) fail(`geo 段与真源 ${SUB.geoFile} 不一致（改了源忘重建？）`);
+    if ((html.match(/<script id="geo">/g) || []).length !== 1) fail('geo 脚本节点不唯一');
+    const gsb = { console };
+    vm.createContext(gsb);
+    try {
+      vm.runInContext(coreM[1], gsb, { filename: name + '.core.js' });
+      vm.runInContext(geoM[1], gsb, { filename: name + '.geo.js' });
+    } catch (e) { fail('core + geo 一起执行出错：' + e.message); }
+    const GM = gsb[SUB.coreGlobal];
+    if (!GM || !GM.geo || typeof GM.geo.sectorBow !== 'function') fail('geo 段跑完没有挂上 ' + SUB.coreGlobal + '.geo.sectorBow');
+  } else if (geoM) {
+    fail('产物有 geo 段但科目配置没有 geoFile');
+  }
   // core 暴露的全局名与配置一致
   if (!new RegExp('var\\s+' + SUB.coreGlobal + '\\s*=\\s*\\(function').test(coreM[1])) {
     fail(`core 没有暴露 ${SUB.coreGlobal}`);
@@ -125,7 +145,7 @@ if (SUB.family === 'scaffold') {
   if (refs.some((x) => x !== dataRef)) fail('产物有非词库的外部依赖：' + refs.filter((x) => x !== dataRef).join(', '));
   if (dataRef && refs.filter((x) => x === dataRef).length !== 1) fail('外置词库 <script src> 应恰好一次');
   console.log(`✓ ${name} 脚手架族内核自检通过`);
-  console.log('  css/core/ui 三源逐字节一致 · merge 段同源 · core 暴露 ' + SUB.coreGlobal + ' · 记录键 ' + SUB.key + (dataRef ? ` · 外置词库 ${dataRef}` : ' · 单文件'));
+  console.log('  css/core/ui 三源逐字节一致 · merge 段同源 · core 暴露 ' + SUB.coreGlobal + ' · 记录键 ' + SUB.key + (SUB.geoFile ? ' · geo 段同源且已执行' : '') + (dataRef ? ` · 外置词库 ${dataRef}` : ' · 单文件'));
   process.exit(0);
 }
 

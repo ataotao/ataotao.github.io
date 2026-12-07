@@ -13,6 +13,9 @@ export default {
   global: '__mt',
   cssFile: '数学/源/train.css',
   coreFile: '数学/源/train.core.js',
+  /* 构图工厂（C 档讲题用）：独立段 <script id="geo">，内联在 core 之后、ui 之前。
+     不许塞 dataFiles —— data 段在 core 之前输出，MT.geo 会 ReferenceError。 */
+  geoFile: '数学/源/train.geo.js',
   uiFile: '数学/源/train.ui.js',
   /* 原题裁切图（data URI）：构建内联成 <script id="data">，只给「小测错题」引用；
      week12 = 第 12 周（11.18）卷，week13 = 11.25 圆2 卷。没有时 core 退化成不画裁切图。 */

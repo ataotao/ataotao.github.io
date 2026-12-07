@@ -723,7 +723,9 @@
     (q.explain || []).forEach(function (line) { exBox.appendChild(h('div', { class: 'small', html: fracify(line) })); });
     card.appendChild(exBox);
     if (q.learn || MT.learnOf(q.mod, q.kind)) card.appendChild(learnPanel(q, true));
-    if (figEx && !figEx.need) {
+    /* 例题页同理：C 档的图只在讲题里出现（layers），这里不画 ——
+       例题页给的是「答案 + 怎么想」，再挂一张只有底图的「图象」是噪音。 */
+    if (figEx && !figEx.need && !figEx.layers) {
       card.appendChild(h('div', { class: 'figcap' }, figEx.cap || '图象'));
       card.appendChild(h('div', { class: 'figbox' + (q.cropKey ? ' wide' : ''), html: MT.svgFor({ fig: figEx }) }));
     }
@@ -1001,7 +1003,9 @@
       });
       fb.appendChild(ul);
       (q.explain || []).forEach(function (line) { fb.appendChild(h('div', { class: 'small', html: fracify(line) })); });
-      if (figP && !figP.need) {
+      /* 讲题走过的图不在这里重画（硬规则 7）：C 档的图只在讲题里出现，
+         走完已经看过整张图，再画一遍「图象验证」是重复。 */
+      if (figP && !figP.need && !figP.layers) {
         fb.appendChild(h('div', { class: 'figcap' }, '图象验证：上面的式子画出来是这样——对着图再读一遍顶点、交点、增减。'));
         fb.appendChild(h('div', { class: 'figbox' + (q.cropKey ? ' wide' : ''), html: MT.svgFor({ fig: figP }) }));
       }

@@ -2073,7 +2073,7 @@ var MT = (function () {
     var kS = rad * rad / 4, tri = rad * rad / 2;
     var right = frac(kS) + 'π − ' + tri;
     var opts = shuffle(r, [right, frac(kS) + 'π + ' + tri, frac(kS) + 'π', frac(kS) + 'π − ' + (2 * tri)]);
-    return {
+    var q = {
       id: 'drill.bowarea', kind: 'bowarea', title: '弓形面积（扇形 − 三角形）',
       prompt: '在半径为 ' + rad + ' 的 ⊙O 中，圆心角 ∠AOB = 90°，弦 AB 与弧 AB 围成弓形。<br><span class="muted small">先算扇形，再算 △OAB，最后相减。</span>',
       fields: [
@@ -2088,6 +2088,30 @@ var MT = (function () {
         '坑：把弓形当成扇形（漏减三角形）；或者用三角形的斜边 AB 去算面积。'],
       kp: ['圆的基本性质', '扇形面积', '弓形面积']
     };
+    /* C 档讲题图：构图工厂在独立的 geo 脚本段（core 之后、ui 之前）。
+       安全取 geo —— check-training.mjs 只抽 core 段在 vm 里跑，
+       那里没有 MT.geo：直接调用会让 gen 抛错，pools 的 catch 会把 bowarea 整类跳过，
+       POOLS 实测变 0、验收第 2 条红。取不到就不挂 fig，teachOf 已有 fig.layers 判空，
+       自动退回 B1，行为可接受。
+       fig 里只放固定顺序（选项打散在 renderWalk 渲染期做）：sigOf 会哈希整份 fig，
+       数据期打散会让 POOLS 按「题干 × 排列」膨胀。
+       不写 need —— 题干已把位置关系写全，图只在讲题里出现（kickoff 硬规则 7）。
+       probe 只给 check-figs 用，**不挂进 fig**：错题快照会把整份 fig 写进 localStorage
+       （train.ui.js reviewAnswer 的 `fig: q.cropKey ? null : q.fig`），probe 是检查期数据，
+       不该跟着题目进存储，也不该进 sigOf 的哈希范围。 */
+    var G = (typeof MT !== 'undefined' && MT.geo) ? MT.geo : null;
+    if (G && typeof G.sectorBow === 'function') {
+      var g = G.sectorBow({ r: rad, angle: 90 });
+      if (g && g.layers && g.layers.length > 1) {
+        q.fig = {
+          w: g.w, h: g.h,
+          cap: '题图：半径 ' + rad + '，∠AOB = 90°',
+          layers: g.layers
+        };
+        q.probe = g.probe;
+      }
+    }
+    return q;
   }
 
   /* ⑤ 已知两点和半径：圆心在 AB 的垂直平分线上，到中点距离 h = √(r² − (d/2)²)。
@@ -3725,7 +3749,7 @@ var MT = (function () {
         { id: 'chordradius', name: '弦等于半径（等边三角形）', group: '圆·弦与垂径', gen: genChordRadius },
         { id: 'cycqext', name: '圆内接四边形·外角', group: '圆·概念与角', gen: genCycQuadExt },
         { id: 'concentric', name: '同心圆·一条弦截两圆', group: '圆·弦与垂径', gen: genConcentric },
-        { id: 'bowarea', name: '弓形面积（扇形 − 三角形）', group: '圆·弧长面积与应用', gen: genBowArea },
+        { id: 'bowarea', name: '弓形面积（扇形 − 三角形）', group: '圆·弧长面积与应用', gen: genBowArea, teach: 'C' },
         { id: 'circnum', name: '确定圆的个数', group: '圆·概念与角', gen: genCircNum },
         /* —— 2026-12-02 周三练习补 —— */
         { id: 'hiddenarc', name: '隐圆轨迹与最短距离', group: '圆·弦与垂径', gen: genHiddenArc,
@@ -4134,6 +4158,25 @@ var MT = (function () {
   function svgFor(q) {
     var f = q.fig;
     if (!f) return '';
+    /* C 档讲题图：layers[0] 是底图，layers[1..] 每层一个判断步。
+       step 不传 → 只画 layers[0]（答题时的题设图，底图不含填色）；
+       step = i + 1 → 画 layers[0..i]，当前层正常、之前的层 opacity 0.16。
+       现行调用是 MT.svgFor({ fig: figP })，别改成 svgFor(q)。 */
+    if (f.layers && f.layers.length) {
+      var st = (typeof q.step === 'number' && isFinite(q.step)) ? Math.max(0, Math.min(Math.floor(q.step), f.layers.length - 1)) : 0;
+      var lw = f.w || 360, lh = f.h || 280;
+      var ls = '<svg viewBox="0 0 ' + lw + ' ' + lh + '" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="题图">' +
+        '<rect width="' + lw + '" height="' + lh + '" fill="#fbfcff" rx="10"/>';
+      for (var li = 0; li <= st; li++) {
+        var L = f.layers[li];
+        if (!L || !L.svg) continue;
+        /* 底图（layers[0]）永远满不透明：它是题设（圆、半径、弦、标注），
+           压暗等于让孩子看不见题目。压暗只作用于「之前走过的讲题层」（li ≥ 1），
+           当前层正常 —— 与 demo 的 bowSVG 一致（demo 只对三层填色做 0.16）。 */
+        ls += (li === 0 || li === st) ? L.svg : '<g opacity="0.16">' + L.svg + '</g>';
+      }
+      return ls + '</svg>';
+    }
     /* 圆/几何题用内联 SVG：与题包 fig.svg 同格式（f.svg 是 <svg> 内部片段），
        不走坐标系变换，免得把圆、扇形压扁。只画题设，不标答案。 */
     if (f.svg) {
