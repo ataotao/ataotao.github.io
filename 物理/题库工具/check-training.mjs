@@ -1049,8 +1049,42 @@ function runUI() {
     pt.go('today');
   });
 
+  /* 每个模块都要能「做一半退出 → 下次只出剩下的」。原来只测了 calc，
+     但各模块题量不同（算到底 4 / 认量 4 / 认模型 3 / 读数 2 / 作图 2），
+     分母写错（比如拿 DAILY_N 当分母）只会在某些模块上翻车，必须逐个走一遍。 */
+  step('今日任务：每个模块都能部分完成续做', () => {
+    const PT = pt.PT;
+    const log = [];
+    PT.DAILY_ORDER.forEach((modId) => {
+      const n = pt.planPeek(0)[modId].n;
+      if (!n) return;                                  /* 双日没有作图 */
+      clearPlan();
+      pt.startDaily(modId);
+      const full = queueSigs();
+      if (full.length !== n) throw new Error(modId + ' 首轮题单不是 ' + n + ' 题：' + full.length);
+      const k = Math.max(1, Math.floor(n / 2));        /* 做一半就退出 */
+      for (let i = 0; i < k; i++) {
+        fillCorrect(pt, dom.doc, pt.S.q);
+        pt.submit();
+        pt.next();
+      }
+      pt.go('today');
+      pt.startDaily(modId);
+      const rest = queueSigs();
+      if (rest.length !== n - k) throw new Error(modId + ' 续做应剩 ' + (n - k) + ' 题，实际 ' + rest.length);
+      rest.forEach((s) => { if (full.slice(0, k).indexOf(s) >= 0) throw new Error(modId + ' 续做又把做过的题出了一遍'); });
+      if (rest.join() !== full.slice(k).join()) throw new Error(modId + ' 续做的不是原题单剩下的那几题');
+      /* 把剩下的做完 → 这一轮凑满 → 轮次 +1，下次进来就是新一轮 */
+      for (let i = 0; i < rest.length; i++) { fillCorrect(pt, dom.doc, pt.S.q); pt.submit(); pt.next(); }
+      if (pt.roundOf(modId) !== 1) throw new Error(modId + ' 做完一轮后轮次不是 1：' + pt.roundOf(modId));
+      log.push(modId + ' ' + k + '/' + n + '→剩' + rest.length);
+    });
+    if (log.length < 3) throw new Error('可测模块太少：' + log.join(' '));
+    pt.go('today');
+  });
+
   const okN = steps.filter(Boolean).length;
-  if (okN !== steps.length || steps.length !== 29) {
+  if (okN !== steps.length || steps.length !== 30) {
     console.error('✗ --ui ' + okN + '/' + steps.length + ' 项通过');
     process.exit(1);
   }
