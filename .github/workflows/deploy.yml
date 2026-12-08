@@ -1,4 +1,9 @@
 name: 构建并发布站点
+# 动作版本说明（2026-12-08）：这些 action 必须选「声明 node24」的那一档，否则 GitHub 会告警
+# 「targets Node.js 20 but forced to run on Node.js 24」，等 Node 20 彻底下线就整条链路挂掉。
+# 各动作最低的 node24 档：checkout v5 / setup-node v5 / setup-python v6 / upload-pages-artifact v5
+# （v3、v4 内部钉的是 upload-artifact@v4，仍是 node20）/ deploy-pages v5。
+# 注意：这里升的是 **action 自身的运行时**，与下面 `node-version`（构建用的 Node）是两回事，别一起改。
 on:
   push:
     branches: [master]
@@ -14,13 +19,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 20
           cache: npm
           cache-dependency-path: apps/english/package-lock.json
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.x'
       - name: 英语工程
@@ -44,7 +49,7 @@ jobs:
           node 工具/check-size.mjs
       - name: 组装站点
         run: bash 工具/assemble-site.sh _site
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
   deploy:
@@ -55,4 +60,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
