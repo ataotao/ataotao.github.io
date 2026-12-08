@@ -877,43 +877,180 @@ function runUI() {
     pt.go('today');
   });
 
-  /* 首题让给未覆盖（2026-11-23）：今日任务每项的第 1 题，同题型换成没见过的情境。
-     只换第 1 题：题型、题量、后面的轮换都不许动；非今日任务入口不许换。 */
-  step('首题让给未覆盖', () => {
-    const PT = pt.PT, DB = pt.db();
+  /* 今日任务统一数学逻辑（2026-12-08）：
+     题单冻结 / 覆盖优先 / 整卷换未覆盖情境 / 读数每天有 / 错题回炉最后 / 部分完成续做。
+     旧实现每次点「开始」现场随机，这几条全都测不出来 —— 所以先钉住「同一天一套」。 */
+  function clearPlan() {
+    const DB = pt.db();
     DB.recs.length = 0;
+    if (DB.meta) { delete DB.meta.dayPlan; delete DB.meta.firstSeen; }
+  }
+  function queueSigs() { return (pt.S.sess.queue || []).map((q) => pt.PT.sigOf(q)); }
+
+  step('今日任务：顺序与配比', () => {
+    const PT = pt.PT;
+    clearPlan();
+    pt.go('today');
+    const card = dom.app.children[0];
+    if (!card) throw new Error('今日任务卡没渲染');
+    const rows = card.children.filter((c) => /(^|\s)task(\s|$)/.test(c._cls || ''));
+    const labels = rows.map((r) => textOf(r));
+    if (rows.length < 4) throw new Error('任务行只有 ' + rows.length + ' 条');
+    if (!/算到底/.test(labels[0])) throw new Error('第 1 步不是算到底：' + labels[0]);
+    if (!/错题回炉/.test(labels[labels.length - 1])) throw new Error('最后一步不是错题回炉：' + labels[labels.length - 1]);
+    const hasRead = labels.some((t) => /读数/.test(t));
+    if (!hasRead) throw new Error('今天没有读数步骤（读数应当每天都练）');
+    const plan = pt.planPeek(0);
+    const hasDraw = labels.some((t) => /作图判断/.test(t));
+    if (hasDraw !== !!plan.drawDay) throw new Error('作图判断的出现与否和单双日不符（drawDay=' + plan.drawDay + '）');
+    /* 副标题必须列题型名，不能只有「热身/覆盖最少」这类空话 */
+    const readRow = labels.filter((t) => /读数/.test(t))[0];
+    if (!/量程|分度值|读数|电流表|电压表|温度计|弹簧|变阻箱|U-I|传感器/.test(readRow)) {
+      throw new Error('读数卡副标题没列题型名：' + readRow);
+    }
+    if (plan.calc.n !== 4 || plan.amount.n !== 4 || plan.model.n !== 3 || plan.read.n !== 2) {
+      throw new Error('配比不对：' + JSON.stringify({ calc: plan.calc.n, amount: plan.amount.n, model: plan.model.n, read: plan.read.n }));
+    }
+    if (plan.read.kinds.length !== 2) throw new Error('读数不是 2 类各 1 题');
+    /* 题单完整性：每道题都必须带 mod/kind，且 kind 落在本轮计划里。
+       数学那边就是漏了这一步 —— 今日任务的大题前两步作答记录 kind 为空，
+       该模块覆盖率永远是 0，覆盖优先就永远挑同样 3 个得分点（数学侧已修，这里钉住物理不再犯）。 */
+    PT.DAILY_ORDER.forEach((modId) => {
+      const p = plan[modId];
+      if (!p || !p.n) return;
+      const qs = PT.dailyQueue(plan, modId);
+      if (qs.length !== p.n) throw new Error(modId + ' 题单题数 ' + qs.length + '≠' + p.n);
+      const ids = PT.kindsOf(modId);
+      qs.forEach((q) => {
+        if (q.mod !== modId) throw new Error(modId + ' 题单里混进了 ' + q.mod);
+        if (!q.kind) throw new Error(modId + ' 题单有题没带 kind（该模块覆盖率会永远是 0）');
+        if (ids.indexOf(q.kind) < 0) throw new Error(modId + ' 题单的 kind=' + q.kind + ' 不在题型表里');
+        if (p.kinds.indexOf(q.kind) < 0) throw new Error(modId + ' 题单的 kind=' + q.kind + ' 不在本轮计划里');
+      });
+    });
+  });
+
+  step('今日任务：单双日（读数每天有、作图单日加）', () => {
+    const PT = pt.PT;
+    const hist = { done: {}, last: {} };
+    const odd = PT.planForDay('2026-12-7', hist);      /* 单日 */
+    const even = PT.planForDay('2026-12-8', hist);     /* 双日 */
+    if (!odd.drawDay || even.drawDay) throw new Error('单双日判断错了');
+    if (odd.read.n !== 2 || even.read.n !== 2) throw new Error('读数不是每天都 2 题');
+    if (odd.draw.n !== 2) throw new Error('单日作图不是 2 题：' + odd.draw.n);
+    if (even.draw.n !== 0) throw new Error('双日不该有作图题：' + even.draw.n);
+    const qs = PT.dailyQueue(odd, 'draw');
+    if (qs.length !== 2) throw new Error('单日作图题单不是 2 题：' + qs.length);
+    qs.forEach((q) => { if (q.mod !== 'draw') throw new Error('作图题单混进了别的模块：' + q.mod); });
+    if (new Set(qs.map((q) => PT.sigOf(q))).size !== 2) throw new Error('作图题单出现重复题');
+    /* 单双日只影响作图；其余模块题量不许跟着变 */
+    ['calc', 'amount', 'model', 'read'].forEach((m) => {
+      if (odd[m].n !== even[m].n) throw new Error(m + ' 的题量被单双日影响了');
+    });
+  });
+
+  step('今日任务：同一天一套（冻结）', () => {
+    const DB = pt.db();
+    clearPlan();
+    pt.startDaily('calc');
+    const a = queueSigs();
+    if (a.length !== 4) throw new Error('算到底题单不是 4 题：' + a.length);
+    if (new Set(a).size !== a.length) throw new Error('同一套内出现重复题面');
+    /* 把这一套用到的题型刷成「已经练过很多」：覆盖度明显变了，
+       冻结着的题单必须还是原来那套（否则就成了「每次开始都现场重算」）。 */
+    pt.planRound(0).calc.kinds.forEach((id) => {
+      for (let i = 0; i < 5; i++) {
+        DB.recs.push({ mod: 'calc', kind: id, ok: true, ts: Date.now() - 1e6, skel: 'fake|' + id + '|' + i, sig: 'fake|' + id + '|' + i });
+      }
+    });
+    pt.startDaily('calc');
+    const b = queueSigs();
+    if (a.join() !== b.join()) throw new Error('覆盖度变了以后同一天的题单跟着变了（没冻结）');
+  });
+
+  step('今日任务：覆盖优先', () => {
+    const PT = pt.PT, DB = pt.db();
+    clearPlan();
+    const kinds = PT.moduleById('calc').kinds.map((k) => k.id);
+    const cold = kinds[kinds.length - 1];
+    kinds.slice(0, -1).forEach((id) => {
+      DB.recs.push({ mod: 'calc', kind: id, ok: true, ts: Date.now(), skel: 'fake|' + id, sig: 'fake|' + id });
+    });
+    const plan = pt.planRound(0);
+    if (plan.calc.kinds.indexOf(cold) < 0) throw new Error('没练过的题型「' + cold + '」没进今日题单：' + plan.calc.kinds.join(','));
+    if (new Set(plan.calc.kinds).size !== 4) throw new Error('算到底不是 4 类各 1 题');
+  });
+
+  step('今日任务：整卷换未覆盖情境', () => {
+    const PT = pt.PT, DB = pt.db();
+    clearPlan();
+    /* calc.qheat 有 3 个情境 / 270 道变体：盖住 2 个，只留 1 个没见过的。
+       同时把其它 17 类刷到 done=3（假 skel，不影响真实情境覆盖），
+       让 qheat 的 done=2 严格最小 —— 否则覆盖优先会把 qheat 排到后面，测不到这一条。 */
     const list = PT.enumerateKind('calc', 'qheat');
     const skels = Array.from(new Map(list.map((it) => [it.skel, it])).values());
-    if (skels.length < 2) throw new Error('calc.qheat 情境太少（' + skels.length + '），测试前提不成立');
+    if (skels.length !== 3) throw new Error('calc.qheat 情境数变了（' + skels.length + '），测试前提不成立');
     const keep = skels[skels.length - 1];
     skels.slice(0, -1).forEach((it) => {
       DB.recs.push({ mod: 'calc', kind: 'qheat', ok: true, ts: Date.now(), skel: it.skel, sig: it.key });
     });
-    /* 连开 10 次：剩下 1 个未覆盖情境时，每次都必须抽到它。
-       只试 1 次的话，退回旧实现有 1/3 概率恰好蒙对，测不出回归。 */
-    for (let i = 0; i < 10; i++) {
-      pt.startSession('calc', 'qheat', 1, true);
-      if (pt.S.q.kind !== 'qheat') throw new Error('首题题型被换掉了：' + pt.S.q.kind);
-      if (PT.skelOf(pt.S.q) !== keep.skel) throw new Error('第 ' + (i + 1) + ' 次首题没用上剩下的那个未覆盖情境');
-      if (pt.S.sess.total !== 1) throw new Error('首题替换改到了题量：' + pt.S.sess.total);
-    }
-    /* 非今日任务入口不许换题：模块页「开始」和「再来一轮」走同一个 startSession，不带第 4 参。
-       这里查会话标记而不是靠随机抽样 —— 抽样断言既会偶发假红，也可能假绿。 */
-    pt.startSession('calc', 'qheat', 1);
-    if (pt.S.sess.coverFirst) throw new Error('普通开一轮也开了首题未覆盖，改动扩散出了今日任务');
-
-    /* 全覆盖之后：静默退化，不弹窗、不空轮，题型照旧 */
-    DB.recs.length = 0;
-    skels.forEach((it) => {
-      DB.recs.push({ mod: 'calc', kind: 'qheat', ok: true, ts: Date.now(), skel: it.skel, sig: it.key });
+    PT.moduleById('calc').kinds.forEach((k) => {
+      if (k.id === 'qheat') return;
+      for (let i = 0; i < 3; i++) {
+        DB.recs.push({ mod: 'calc', kind: k.id, ok: true, ts: Date.now() - 1e6, skel: 'fake|' + k.id + '|' + i, sig: 'fake|' + k.id + '|' + i });
+      }
     });
-    pt.startSession('calc', 'qheat', 1, true);
-    if (pt.S.view !== 'practice' || pt.S.q.kind !== 'qheat') throw new Error('全覆盖后首题降级失败');
+    pt.startDaily('calc');
+    const qs = pt.S.sess.queue;
+    if (qs.length !== 4) throw new Error('题单不是 4 题：' + qs.length);
+    const qheatQs = qs.filter((q) => q.kind === 'qheat');
+    if (!qheatQs.length) throw new Error('qheat 没进题单（覆盖优先没按 done 最小挑）');
+    if (PT.skelOf(qheatQs[0]) !== keep.skel) throw new Error('qheat 没用上剩下的那个未覆盖情境');
+    const sks = qs.map((q) => PT.skelOf(q));
+    if (new Set(sks).size !== sks.length) throw new Error('同一套里两道题撞了同一个情境');
+  });
+
+  step('今日任务：部分完成续做 + 换轮', () => {
+    const PT = pt.PT;
+    clearPlan();
+    pt.startDaily('calc');
+    const full = queueSigs();
+    const answered = [];
+    for (let i = 0; i < 2; i++) {
+      const q = pt.S.q;
+      answered.push(PT.sigOf(q));
+      fillCorrect(pt, dom.doc, q);
+      pt.submit();
+      if (!pt.S.res || !pt.S.res.ok) throw new Error('正确解被判错：' + (q.id || '?'));
+      pt.next();
+    }
+    if (pt.S.sess.done !== 2) throw new Error('只做了 ' + pt.S.sess.done + ' 题');
+    /* 中途退出再进：只出没做过的那 2 题，不把做过的再放一遍 */
+    pt.go('today');
+    const rows = dom.app.children[0].children.filter((c) => /(^|\s)task(\s|$)/.test(c._cls || ''));
+    const calcRow = rows.map((r) => textOf(r)).filter((t) => /算到底/.test(t))[0] || '';
+    if (!/已做 2\/4/.test(calcRow)) throw new Error('卡片没显示「已做 2/4」：' + calcRow);
+    pt.startDaily('calc');
+    const rest = queueSigs();
+    if (rest.length !== 2) throw new Error('续做应只剩 2 题，实际 ' + rest.length);
+    rest.forEach((s) => { if (answered.indexOf(s) >= 0) throw new Error('做过的题又出了一遍'); });
+    if (rest.join() !== full.slice(2).join()) throw new Error('续做的不是原题单剩下的那两题');
+    /* 做完这一轮 → 轮次 +1，下一轮换一批没练过的题型 */
+    for (let i = 0; i < 2; i++) {
+      fillCorrect(pt, dom.doc, pt.S.q);
+      pt.submit();
+      pt.next();
+    }
+    if (pt.roundOf('calc') !== 1) throw new Error('做完一轮后轮次不是 1：' + pt.roundOf('calc'));
+    pt.startDaily('calc');
+    const r2 = queueSigs();
+    if (r2.length !== 4) throw new Error('第 2 轮题单不是 4 题：' + r2.length);
+    if (r2.filter((s) => full.indexOf(s) >= 0).length) throw new Error('第 2 轮还在出第 1 轮的题（没按最新覆盖度重选）');
     pt.go('today');
   });
 
   const okN = steps.filter(Boolean).length;
-  if (okN !== steps.length || steps.length !== 24) {
+  if (okN !== steps.length || steps.length !== 29) {
     console.error('✗ --ui ' + okN + '/' + steps.length + ' 项通过');
     process.exit(1);
   }

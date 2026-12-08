@@ -3746,6 +3746,111 @@ var PT = (function () {
     return null;
   }
 
+  /* =====================================================================
+     今日任务：覆盖优先 + 当天固定题单（纯函数，可在 node 里单测）
+     与数学闪练卡同一套机制（2026-12-08 统一），规则（页面「今日任务的规则」同步显示）：
+     ① 一轮一套：题由「日期种子」生成，同一轮打开几次都是同一套，换轮/换天才换。
+     ② 覆盖优先：题型按「历史练过多少道情境」排队——没练过的先上，练得少的其次，
+        同样少的最久没练优先，仍平手用日期种子打散（同一天可复现、换天换一批）。
+     ③ 固定配比：算到底 4 / 认量 4 / 认模型 3 / 读数 2 / 作图判断 2（只在单日）；
+        每个模块取「覆盖最少的 N 类」各 1 题。读数每天都有，作图判断单日加练。
+     ④ 错题回炉按到期，固定排在最后一步。
+     ⑤ 同一套内题干不重复。
+     ===================================================================== */
+  var DAILY_N = { calc: 4, amount: 4, model: 3, read: 2, draw: 2 };
+  var DAILY_ORDER = ['calc', 'amount', 'model', 'read', 'draw'];
+  function daySeed(key) {
+    var h = 2166136261, k = String(key);
+    for (var i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function kindsOf(modId) {
+    var m = moduleById(modId);
+    return (m && m.kinds) ? m.kinds.map(function (x) { return x.id; }) : [];
+  }
+  function kindName(modId, id) {
+    var m = moduleById(modId);
+    if (m && m.kinds) for (var i = 0; i < m.kinds.length; i++) if (m.kinds[i].id === id) return m.kinds[i].name;
+    return id;
+  }
+  /* 把 kinds 数组按「首次出现顺序」分组：uniq = 题型 id 顺序，cnt = 每类题数 */
+  function groupKinds(kinds) {
+    var uniq = [], cnt = {};
+    kinds.forEach(function (id) { if (cnt[id] == null) { cnt[id] = 0; uniq.push(id); } cnt[id]++; });
+    return { uniq: uniq, cnt: cnt };
+  }
+  /* 带题数的明细（页面「今天的配比」与自检断言用） */
+  function mixText(modId, kinds) {
+    var g = groupKinds(kinds);
+    return g.uniq.map(function (id) { return kindName(modId, id) + ' ' + g.cnt[id]; }).join(' · ');
+  }
+  /* 题单的副标题（任务卡用）：直接列这一轮会做的题型名，一眼知道今天练什么。
+     每类 1 题就不标题数，同一类出现多次才标 ×2。 */
+  function briefOf(modId, kinds) {
+    var g = groupKinds(kinds);
+    return g.uniq.map(function (id) {
+      return kindName(modId, id) + (g.cnt[id] > 1 ? ' ×' + g.cnt[id] : '');
+    }).join(' · ');
+  }
+  /* ---------- 覆盖优先排序 ----------
+     按历史覆盖度排队：练过的情境数少的先上 → 同样少的最久没练优先 → 仍平手用日期种子打散。
+     hist 由 UI 从作答记录统计后传入（core 不碰 localStorage）：
+       { done: { 'mod.kind': 练过的情境数 }, last: { 'mod.kind': 最近一次时间戳 } }
+     没有 hist（node 单测 / 第一次用）时退化成「全 0 + 种子打散」，同一天仍然可复现。 */
+  function coverOrder(modId, ids, hist, seed) {
+    var done = (hist && hist.done) || {}, last = (hist && hist.last) || {};
+    var r = mulberry32((seed >>> 0) ^ 0x9e3779b9);
+    var tie = {};
+    ids.forEach(function (id) { tie[id] = r(); });
+    return ids.slice().sort(function (a, b) {
+      var da = done[modId + '.' + a] || 0, db = done[modId + '.' + b] || 0;
+      if (da !== db) return da - db;
+      var la = last[modId + '.' + a] || 0, lb = last[modId + '.' + b] || 0;
+      if (la !== lb) return la - lb;
+      return tie[a] - tie[b];
+    });
+  }
+  /* 单双日：作图判断只在单日加练（读数改成每天固定，不再和作图二选一） */
+  function isOddDay(key) {
+    var d = Number(String(key).split('#')[0].split('-')[2]);
+    return (d || 0) % 2 === 1;
+  }
+  function planForDay(key, hist) {
+    var seed = daySeed(key), odd = isOddDay(key);
+    var plan = { v: 2, day: key, seed: seed, drawDay: odd };
+    DAILY_ORDER.forEach(function (modId) {
+      if (modId === 'draw' && !odd) { plan.draw = { n: 0, kinds: [], note: '', brief: '' }; return; }
+      var ids = kindsOf(modId);
+      var n = Math.min(DAILY_N[modId] || 0, ids.length);
+      var order = coverOrder(modId, ids, hist, seed ^ (modId.length * 7919 + modId.charCodeAt(0)));
+      var picked = order.slice(0, n);
+      /* 模块内按注册顺序输出（与页面题型表一致，便于对照） */
+      picked.sort(function (a, b) { return ids.indexOf(a) - ids.indexOf(b); });
+      plan[modId] = { n: picked.length, kinds: picked, note: mixText(modId, picked), brief: briefOf(modId, picked) };
+    });
+    plan.note = '算到底 ' + (plan.calc ? plan.calc.n : 0) + ' · 认量 ' + (plan.amount ? plan.amount.n : 0) +
+      ' · 认模型 ' + (plan.model ? plan.model.n : 0) + ' · 读数 ' + (plan.read ? plan.read.n : 0) +
+      (odd ? ' · 作图判断 ' + (plan.draw ? plan.draw.n : 0) : ' · 作图判断今天不加练') + ' · 错题回炉按到期（最后一步）';
+    return plan;
+  }
+  /* 当天固定题单：同 key 同 plan 必然同一套；同一套内题干不重复（按 sig 去重） */
+  function dailyQueue(plan, modId) {
+    var p = plan[modId];
+    if (!p || !p.n) return [];
+    var out = [], used = {};
+    for (var i = 0; i < p.n; i++) {
+      var kindId = p.kinds[i] || p.kinds[0];
+      var q = null, guard = 0;
+      do {
+        q = gen(modId, kindId, (plan.seed + i * 7919 + guard * 104729) >>> 0);
+        guard++;
+      } while (used[sigOf(q)] && guard < 20);
+      used[sigOf(q)] = 1;
+      out.push(q);
+    }
+    return out;
+  }
+
   /* ================= 出题 ================= */
   function gen(modId, kindId, seed) {
     var m = moduleById(modId);
@@ -3919,6 +4024,10 @@ var PT = (function () {
     parseNum: parseNum, fmtNum: fmtNum, near: near, relTol: relTol,
     selfTest: selfTest, drawItems: DRAW,
     armFocusQueue: armFocusQueue,
+    DAILY_N: DAILY_N, DAILY_ORDER: DAILY_ORDER,
+    coverOrder: coverOrder, planForDay: planForDay, dailyQueue: dailyQueue,
+    briefOf: briefOf, mixText: mixText, groupKinds: groupKinds,
+    kindsOf: kindsOf, kindName: kindName, isOddDay: isOddDay,
     armProbe: {
       geom: armGeom,
       rot: function (seg, O, rad) {
