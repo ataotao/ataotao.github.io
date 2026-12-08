@@ -1,6 +1,8 @@
 (function () {
   'use strict';
   var KEY = 'mathtrain_v1';
+  /* 今日题单规则版本：改了 planForDay 的选题口径就 +1，让当天冻结的旧题单作废重算 */
+  var PLAN_V = 2;
   var app = document.getElementById('app');
   var tabs = document.getElementById('tabs');
 
@@ -31,7 +33,7 @@
     if (o.meta && typeof o.meta === 'object' && !Array.isArray(o.meta)) {
       out.meta = o.meta;
       var dp = out.meta.dayPlan;
-      if (dp && (typeof dp !== 'object' || !dp.plan || !dp.plan.drill)) delete out.meta.dayPlan;
+      if (dp && (typeof dp !== 'object' || !dp.rounds)) delete out.meta.dayPlan;
     }
     return out;
   }
@@ -54,16 +56,47 @@
     try { localStorage.setItem(KEY, JSON.stringify(DB)); SAVE_FAIL = false; }
     catch (e) { SAVE_FAIL = true; }
   }
-  /* 当天题单固化：同一天打开几次都是同一套；弱项只在换天后影响主力 */
-  function dayPlan() {
+  /* 当天题单：按「轮」冻结。
+     round 0 是「今日任务」卡上那套；同一个模块做完一轮再点「再来」进入下一轮，
+     下一轮用当时的覆盖度重新选题（所以会换一批没练过的题型），各自冻结互不干扰。
+     同一天中途退出再进，还是原来那一轮 —— 「一天一套」防的是刷新换题，不是禁止再练一轮。 */
+  function dayPlan(round) {
     var d = today();
+    round = round || 0;
     if (!DB.meta || typeof DB.meta !== 'object') DB.meta = {};
-    var p = DB.meta.dayPlan;
-    if (p && typeof p === 'object' && p.day === d && p.plan) return p.plan;
-    var plan = MT.planForDay(d, weakKind());
-    DB.meta.dayPlan = { day: d, plan: plan };
+    var store = DB.meta.dayPlan;
+    if (!store || store.day !== d || !store.rounds) store = DB.meta.dayPlan = { day: d, rounds: {} };
+    var plan = store.rounds[round];
+    /* v 对不上就重算：改选题规则后，冻结着的旧题单要让位给新规则（否则用户看不到变化） */
+    if (plan && plan.v === PLAN_V) return plan;
+    plan = MT.planForDay(round ? d + '#' + round : d, weakKind(), histOf());
+    plan.round = round;
+    store.rounds[round] = plan;
     save();
     return plan;
+  }
+  /* 今天某个模块已经做完几轮：题量按「今日任务」的固定配比算（6 / 8 / 3） */
+  var DAILY_N = { drill: 6, write: 8, entry: 3 };
+  function roundOf(modId) {
+    var n = DAILY_N[modId] || 6, done = 0;
+    todayRecs().forEach(function (r) { if (r.daily && r.mod === modId) done++; });
+    return Math.floor(done / n);
+  }
+  /* 历史覆盖：给「今日任务」按覆盖优先选题用。
+     done 按「练过多少个不同情境」算（与页面「情境 a/b」同一把尺子，同一情境换数字不涨），
+     老记录没有情境指纹就按 1 道算（练过就是练过，不能当没练）。
+     last 记最近一次时间戳，覆盖度相同时优先「最久没练」的那一类。 */
+  function histOf() {
+    var done = {}, last = {}, seen = {};
+    DB.recs.forEach(function (r) {
+      if (!r || !r.kind) return;
+      var k = r.mod + '.' + r.kind;
+      if (!seen[k]) seen[k] = {};
+      if (r.skel) { if (!seen[k][r.skel]) { seen[k][r.skel] = 1; done[k] = (done[k] || 0) + 1; } }
+      else done[k] = (done[k] || 0) + 1;
+      if (!last[k] || (r.ts || 0) > last[k]) last[k] = r.ts || 0;
+    });
+    return { done: done, last: last };
   }
   function dayKey(ts) { var t = new Date(ts); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); }
   function today() { return dayKey(Date.now()); }
@@ -149,16 +182,20 @@
   /* ---------- 今日 ---------- */
   function renderToday() {
     var tr = todayRecs();
-    var plan = dayPlan();
+    var plan = dayPlan(0);   /* 规则卡与「约 25 分钟」用第 0 轮：配比文案与轮次无关 */
     var META = {
-      drill: { n: 6, sub: '6 题 · 5 分钟 · ' + plan.drill.note },
-      write: { n: 8, sub: '8 题 · 10 分钟 · ' + plan.write.note },
-      entry: { n: 3, sub: '3 题 · 8 分钟 · ' + MT.moduleById('entry').items.length + ' 个得分点里按今天这套取 3 个' }
+      drill: { sub: '6 题 · 5 分钟 · ' },
+      write: { sub: '8 题 · 10 分钟 · ' },
+      entry: { sub: '3 题 · 8 分钟 · ' }
     };
-    /* 顺序由 MT.modules 决定，这里只配题量与说明；daily:false 的临时项目（小测错题）不进今日任务 */
+    /* 顺序由 MT.modules 决定，这里只配题量与说明；daily:false 的临时项目（小测错题）不进今日任务。
+       副标题直接列「这一轮会做的题型名」，取当前轮（做完一轮再回来，卡片上写的已经是下一轮的题型）。 */
     var tasks_plan = MT.modules.filter(function (m) { return m.daily !== false; }).map(function (m) {
-      var x = META[m.id] || { n: 6, sub: '' };
-      return { mod: m.id, n: x.n, label: m.name, sub: x.sub, go: m.id };
+      var x = META[m.id] || { sub: '' };
+      var mp = dayPlan(roundOf(m.id));
+      var n = (mp[m.id] && mp[m.id].n) || DAILY_N[m.id] || 6;
+      var sub = x.sub + ((mp[m.id] && (mp[m.id].brief || mp[m.id].note)) || '');
+      return { mod: m.id, n: n, label: m.name, sub: sub, go: m.id };
     });
     var dueN = window.__ltReview.dueList(DB.wrong).length;
     tasks_plan.push({ mod: 'wrong', n: 1, label: '错题回炉', sub: (dueN ? '到期 ' + dueN + ' 题' : '暂无到期') + ' · 2 分钟', go: 'wrong' });
@@ -175,15 +212,22 @@
       h('span', { class: 'pill' + (plan.weak ? ' warn' : '') }, plan.weak ? '弱项覆盖' : '今天这一套')));
     tasks.appendChild(h('div', { class: 'small muted', style: 'margin-top:4px' }, '顺序：热身 → 写式 → 入口 → 错题。四个都做，不用等一个练熟。'));
     tasks_plan.forEach(function (p, i) {
-      var isDone = done[p.mod] >= p.n;
+      /* 进度按「当前这一轮」算：全天累计 done 可能已经跨了几轮（8/8 之后又做了 2/8），
+         直接拿累计值和 n 比，会把第 1 轮的 2/8 误判成「做完」。 */
+      var cur = done[p.mod] % p.n;
+      var isDone = done[p.mod] > 0 && cur === 0;
+      /* 练一半退出：按钮写「继续」，进去只出没做过的那几题（startDaily 按本轮已答 sig 过滤） */
+      var started = cur > 0;
       var row = h('div', { class: 'task' + (isDone ? ' done' : '') },
         h('div', { class: 'no' }, isDone ? '✓' : String(i + 1)),
-        h('div', { class: 'tt' }, h('b', null, p.label), h('span', null, p.sub)),
+        h('div', { class: 'tt' }, h('b', null, p.label), h('span', null, p.sub),
+          started && !isDone ? h('span', { class: 'muted small', style: 'display:block;margin-top:2px' },
+            '已做 ' + cur + '/' + p.n + '，还剩 ' + (p.n - cur) + ' 题') : null),
         h('button', {
           class: 'btn btn-sm ' + (isDone ? '' : 'btn-primary'), onclick: function () {
             if (p.go === 'wrong') startWrong(); else startDaily(p.go);
           }
-        }, isDone ? '再来' : '开始')
+        }, isDone ? '再来' : (started ? '继续' : '开始'))
       );
       tasks.appendChild(row);
     });
@@ -193,10 +237,12 @@
     app.appendChild(h('div', { class: 'card', style: 'margin-top:12px' },
       h('div', { class: 'small' }, h('b', null, '今日任务的规则')),
       h('ul', { class: 'small muted', style: 'margin:6px 0 0;padding-left:20px' },
-        h('li', null, '一天一套：题目由「日期种子」生成，同一天打开几次都是同一套，换天才换。'),
-        h('li', null, '今天的配比：' + plan.note),
-        h('li', null, '主力题型按 8 类轮换（顶点式 → 交点式 → 反比例 → 线段 → 分段 → 利润 → 拱桥 → 对称轴），8 天一轮全覆盖；最近一轮有错题时，主力换成错的那一类（弱项优先）。'),
-        h('li', null, '难度顺序：因式分解 → 解方程 → 轮换题；写解析式先顶点式（要写全式），再主力，再次主力。'),
+        h('li', null, '一轮一套：题目由「日期种子」生成，同一轮打开几次都是同一套（中途退出能接着做，只出没做过的那几题，不会把做过的再放一遍）。凑满一轮再点「再来」，会按最新覆盖度重新选题——换一批题型，题目也换成没练过的情境。'),
+        h('li', { title: plan.note }, '今天的配比：基础快练 6 题 · 写解析式 8 题 · 大题前两步 3 题 · 错题回炉按到期；' +
+          '具体练哪些题型，看每张卡片的副标题。'),
+        h('li', null, '选题按覆盖度排队：练过的情境少的题型先上（没练过的排最前），练得一样少就选最久没练的；不再按日期轮换 —— 隔一周才练一次，轮换等于每次都在同一批题型里打转。'),
+        h('li', null, '弱项优先：最近一轮写解析式有错题，那一类多给 1 题，顶掉「除它以外练得最多」的那一类；除它以外都还没练过时保持 8 类各 1，不为加题砍掉新题型。'),
+        h('li', null, '难度顺序：因式分解 → 解方程 → 其余按章节序；写解析式按顶点式 → 交点式 → 反比例 → 线段 → 分段 → 利润 → 拱桥 → 对称轴。'),
         h('li', null, '同一套内题干不重复；错题按 1/3/7/14 天档位回炉，到期后连续 2 次答对才算掌握（看提示/秒答不算）；跳过几天不累计欠账。'),
         h('li', null, '「小测错题」是两条小测卷的错题合集（11.18 限时练习 + 11.25 圆2 周三练习卷），按基础题/进阶题分组；每题都能点「不会」看原题截图 + 分步解法 + 考点，不计入上面 4 个任务。')
       )
@@ -418,35 +464,47 @@
     }
     return null;
   }
-  /* 首题让给未覆盖：题量、配比、难度顺序都不动，只把第 1 题换成该题型没见过的情境。
-     返回 null 的三种情况，调用方一律保持原题：
+  /* 让给未覆盖：题量、配比、难度顺序都不动，只把这一题换成该题型没见过的情境。
+     slot 是这一题在今日题单里的下标（同一题型可能出现 2 题，必须各自冻结，不能互相顶掉）；
+     seenSkels 是本轮已经用掉的情境，避免两道题撞同一个情境。
+     返回 null 的四种情况，调用方一律保持原题：
        ① 题型没有情境表（SKELS -1，页面标「数字随机」）或固定得分点（没有 kind）；
        ② 该题型情境已经全见过；
-       ③ 今天这一项已经选过首题了 —— 见下面的冻结。
-     为什么要冻结：同一天答完首题后覆盖集就变了，不冻结的话再点「开始」会换题，
-     而页面写的是「同一天打开几次都是同一套」。所以当天选定的**具体题目**（sig）
-     记进 DB.meta.firstSeen，之后答题、刷新、重开都按它取，换天才重新选。 */
-  function firstUncovered(mod, kind, seed, day) {
+       ③ 本轮这个位置已经选过题了 —— 见下面的冻结；
+       ④ 剩下的未覆盖情境都被本轮别的题用掉了。
+     为什么要冻结：答完这道题后覆盖集就变了，不冻结的话再点「开始」会换题，
+     而页面写的是「同一轮打开几次都是同一套」。所以选定的**具体题目**（sig）
+     记进 DB.meta.firstSeen，之后答题、刷新、重开都按它取，换轮/换天才重新选。 */
+  function firstUncovered(mod, kind, seed, day, slot, seenSkels) {
     if (!kind) return null;
-    /* 先看当天有没有冻结：答完首题后这个题型可能已经全覆盖（open=0），
-       这时若先查 open 就会退回原题，同一天的第 1 题就换了 —— 所以冻结的判断必须在前面。 */
+    /* 先看有没有冻结：答完这题后该题型可能已经全覆盖（open=0），
+       这时若先查 open 就会退回原题，同一轮的题就换了 —— 所以冻结的判断必须在前面。 */
     var memo = DB.meta.firstSeen = DB.meta.firstSeen || {};
-    /* 只留当天：不然一天 3 条、一年上千条，白占 localStorage。换天自然失效。 */
-    if (day) Object.keys(memo).forEach(function (k) { if (k.indexOf(day + '|') !== 0) delete memo[k]; });
-    var key = (day || '') + '|' + mod + '|' + kind;
+    /* 清理按「自然日」而不是按轮：同一天可能有多轮、多个模块，按轮清会把别的轮/别的模块的冻结项删掉，
+       那些轮下次进来就会换题。day 形如 2026-12-8 或 2026-12-8#2，取 '#' 前那段当基准日。 */
+    var base = String(day || '').split('#')[0];
+    if (base) {
+      Object.keys(memo).forEach(function (k) {
+        var kd = k.split('|')[0];
+        if (kd !== base && kd.indexOf(base + '#') !== 0) delete memo[k];
+      });
+      /* 一天最多几十条；一天刷很多轮时兜底丢最早的（对象保留插入顺序），别把 localStorage 撑大 */
+      var left = Object.keys(memo);
+      if (left.length > 120) left.slice(0, left.length - 120).forEach(function (k) { delete memo[k]; });
+    }
+    var key = (day || '') + '|' + mod + '|' + kind + '|' + (slot || 0);
     var rec = memo[key];
     if (rec) {
       /* 按 sig（具体题目）而不是 skel（情境）取回：一个情境底下有十几道换数值的变体，
-         只记 skel 的话，同一天第二次点「开始」会拿到同情境的另一个数值版本 —— 题面就变了。 */
+         只记 skel 的话，同一轮第二次点「开始」会拿到同情境的另一个数值版本 —— 题面就变了。 */
       if (!rec.sig) return null;
       var list = MT.enumerateKind(mod, kind);
       for (var i = 0; i < list.length; i++) if (list[i].key === rec.sig) return list[i].q;
     }
     var c = coverOf(mod, kind);
     if (c.pct == null || !c.open) return null;
-    var q = pickUncovered(mod, kind, [], seed);
+    var q = pickUncovered(mod, kind, seenSkels || [], seed);
     memo[key] = { sig: q ? MT.sigOf(q) : null, skel: q ? MT.skelOf(q) : null };
-    save();
     return q;
   }
   /* 同一套里题干+选项完全相同就算重复（core 的 qKey 没导出，这里按同样的口径比） */
@@ -574,21 +632,37 @@
     S.view = 'practice';
     nextQuestion();
   }
-  /* 今日任务：用当天固定题单开一轮（不是现场随机） */
+  /* 今日任务：用「当前轮」的固定题单开一轮（不是现场随机）。
+     做完一轮再点「再来」→ roundOf 变大 → 用最新覆盖度重选题型，所以下一轮换一批没练过的。 */
   function startDaily(modId) {
     S.back = null;
-    var plan = dayPlan();
+    var plan = dayPlan(roundOf(modId));
     var qs = MT.dailyQueue(modId, plan);
-    /* 今日任务第 1 题让给未覆盖：同题型换成没见过的情境，题量配比与难度顺序都不动。
-       同一天的首题在 firstUncovered 里冻结，答完题再点「开始」也还是这一道（「一天一套」）。
-       替换后还要跟同一套后面的题比一次：撞题就放弃替换，守住「同一套内题干不重复」。 */
-    if (qs.length) {
-      var q1 = firstUncovered(modId, qs[0].kind, plan.seed, plan.day);
-      if (q1 && !qs.slice(1).some(function (q) { return sameQ(q, q1); })) qs[0] = q1;
-    }
+    /* 每一题都让给「没见过的情境」：题量、配比、难度顺序都不动，只把同题型的题换成没练过的变式。
+       同一轮内按 slot 冻结（见 firstUncovered），答完题再点「开始」也还是这一套；
+       替换后还要跟同一套其它题比一次：撞题就放弃替换，守住「同一套内题干不重复」。 */
+    var seen = [];
+    qs.forEach(function (q, i) {
+      var rep = firstUncovered(modId, q.kind, (plan.seed + i * 7919) >>> 0, plan.day, i, seen);
+      if (!rep) return;
+      var sk = MT.skelOf(rep);
+      if (seen.indexOf(sk) >= 0) return;
+      for (var j = 0; j < qs.length; j++) if (j !== i && sameQ(qs[j], rep)) return;
+      qs[i] = rep;
+      seen.push(sk);
+    });
+    /* 本轮已经答过的题不再重复出：练 4 题就退出，下次接着做剩下 2 题（凑满 6 题才进下一轮）。
+       只按「本轮」的记录过滤 —— 跨轮时新旧题可能撞 sig，按全局过滤会误删新一轮的题。 */
+    var answered = {};
+    todayRecs().forEach(function (r) {
+      if (r.mod === modId && r.daily && (r.round || 0) === plan.round && r.sig) answered[r.sig] = 1;
+    });
+    var rest = qs.filter(function (q) { return !answered[MT.sigOf(q)]; });
+    if (rest.length && rest.length < qs.length) qs = rest;
+    save();
     S.mode = 'new';
     S.example = false;
-    S.sess = { mod: modId, kind: null, total: qs.length, done: 0, right: 0, t0: Date.now(), queue: qs, daily: true };
+    S.sess = { mod: modId, kind: null, total: qs.length, done: 0, right: 0, t0: Date.now(), queue: qs, daily: true, round: plan.round };
     S.view = 'practice';
     nextQuestion();
   }
@@ -1336,7 +1410,7 @@
     /* qid 要和历史记录兼容：entry 的 kind 现在是得分点 id，拼进去会把老记录拆成两条 */
     var qid = recMod + '.' + (q.mod === 'entry' ? '' : (q.kind || '')) + '.' + String(q.title || '');
     DB.recs.push({ ts: Date.now(), mod: recMod, kind: q.kind, kn: q.title, ok: res.ok, got: res.got, total: res.total, sec: sec, hint: S.hint, mode: S.mode, daily: !!s.daily,
-      qid: qid, sig: MT.sigOf(q), skel: MT.skelOf(q) });
+      qid: qid, sig: MT.sigOf(q), skel: MT.skelOf(q), round: s.round || 0 });
     /* 记住这个模块最近练的题型：模块页「先看例题」用它，别随机抽到别的题型 */
     if (q.kind) { DB.meta.lastKind = DB.meta.lastKind || {}; DB.meta.lastKind[recMod] = q.kind; }
     snapAdd(s.mod === 'wrong' ? (S.q.mod || 'drill') : s.mod, q, res, sec);
@@ -1785,7 +1859,7 @@
     startSession: startSession, startWrong: startWrong, startOneWrong: startOneWrong, startDaily: startDaily, startExample: startExample,
     startGroupRandom: startGroupRandom, startNocover: startNocover, startFreshKinds: startFreshKinds,
     cover: coverOf, coverMod: coverOfMod,
-    plan: function () { return dayPlan(); },
+    plan: function () { return dayPlan(0); }, planRound: dayPlan, roundOf: roundOf, hist: histOf,
     submit: submit, submitFix: submitFix, next: next, go: go, render: render,
     skipWrong: skipWrong
   };

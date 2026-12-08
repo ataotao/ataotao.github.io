@@ -12,8 +12,10 @@
 //   B. 今日任务规则（planForDay / dailyQueue）：断言
 //      ① 同一天两次：seed 相同、题单逐字相同（一天一套、可复现）；
 //      ② 7 天 seed 互不相同；③ 题量 6/8/3；④ 同一套题干不重复；
-//      ⑤ 题型与 plan 一致；⑥ 连续 6 天主力 6 类全覆盖；
-//      ⑦ 弱项覆盖：传 weakKind 后主力换成该类且占 4 题。
+//      ⑤ 题型与 plan 一致；⑥ 覆盖优先：没练过的题型必须先上（2026-12-08 起，
+//         取代「8 天轮换」——一周练一次的人轮换等于每次都在同一批题型里打转）；
+//      ⑦ 弱项覆盖：有可顶的类时该类 2 题、顶掉练得最多的那一类（仍 8 题 7 类）；
+//         除弱项外全是没练过的则保持 8 类各 1，不砍新题型。
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -150,34 +152,73 @@ for (let i = 0; i < days.length; i++) {
       if (mod !== 'entry' && q.kind !== p[mod].kinds[j]) pf.push(k + ' ' + mod + '#' + j + ' 题型不符（' + q.kind + '≠' + p[mod].kinds[j] + '）');
     });
   });
-  // 基础快练必须含因式分解与解方程
+  // 基础快练：热身 2 类（因式分解 / 解方程）各 1 题 + 覆盖最少的 4 类各 1 题 → 6 题必须 6 类
   const dk = p.drill.kinds;
-  if (dk.filter((x) => x === 'factor').length !== 2) pf.push(k + ' 因式分解不是 2 题');
-  if (dk.filter((x) => x === 'eq').length !== 2) pf.push(k + ' 解方程不是 2 题');
-  // 写解析式必须含顶点式 2 题
-  if (p.write.kinds.filter((x) => x === 'vertex').length < 2) pf.push(k + ' 顶点式少于 2 题');
+  if (dk[0] !== 'factor' || dk[1] !== 'eq') pf.push(k + ' 基础快练前两题不是因式分解 / 解方程热身：' + dk.join(','));
+  if (new Set(dk).size !== 6) pf.push(k + ' 基础快练不是 6 类题型：' + dk.join(','));
+  // 写解析式：无弱项时 8 类各 1 题（一天把写解析式整个过一遍），且第一题是顶点式（先易后难）
+  if (new Set(p.write.kinds).size !== 8) pf.push(k + ' 写解析式没覆盖全部 8 类：' + p.write.kinds.join(','));
+  if (p.write.kinds[0] !== 'vertex') pf.push(k + ' 写解析式第一题不是顶点式（难度序被打乱）');
+  // 大题前两步：按覆盖优先选 3 个得分点，且队列顺序与 plan 一致
+  const eqs = MT.dailyQueue('entry', p);
+  if (p.entry.ids.length !== 3 || new Set(p.entry.ids).size !== 3) pf.push(k + ' 大题前两步不是 3 个不同得分点');
+  eqs.forEach((q, j) => { if (q.kind !== p.entry.ids[j]) pf.push(k + ' 大题前两步#' + j + ' 得分点不符'); });
 }
 
-// ⑥ 主力轮换：连续「轮换池长度」天要覆盖全部主力题型（池子有 8 类就查 8 天）
-//    轮换池以 MT 的 WRITE_ROT 为准（planForDay 里过滤掉不存在的题型），这里按 kinds 数量推天数
-const ROT = MT.moduleById('write').kinds.map((k) => k.id);
-const rotDays = [];
-for (let i = 0; i < ROT.length; i++) rotDays.push(dayKey(new Date(2026, 10, 13 + i)));
-const rotPlans = rotDays.map((k) => MT.planForDay(k, null));
-const mains = rotPlans.map((p) => p.main);
-if (new Set(mains).size !== ROT.length) pf.push('连续 ' + ROT.length + ' 天主力未覆盖全部题型：' + mains.join(','));
-if (!MT.moduleById('write').kinds.some((k) => k.id === 'intercept')) pf.push('写解析式没有交点式题型');
-if (mains.indexOf('intercept') < 0) pf.push(ROT.length + ' 天轮换里没有轮到交点式');
+// ⑥ 覆盖优先：没练过的题型必须先上（原来这里是「8 天轮换」，一周练一次等于打转，已废弃）
+const DRILL_REST = MT.moduleById('drill').kinds.map((k) => k.id).filter((id) => id !== 'factor' && id !== 'eq');
+const never = DRILL_REST.slice(0, 4);
+const hNever = { done: {}, last: {} };
+DRILL_REST.forEach((id) => { if (never.indexOf(id) < 0) hNever.done['drill.' + id] = 5; });
+const pNever = MT.planForDay(days[0], null, hNever);
+never.forEach((id) => { if (pNever.drill.kinds.indexOf(id) < 0) pf.push('覆盖优先：一次没练的 ' + id + ' 没进今日题单'); });
+if (new Set(pNever.drill.kinds).size !== 6) pf.push('覆盖优先：题单里出现重复题型');
+// 练得少优先于练得多：1 道 vs 0 道，两个都要进
+const hFew = { done: {}, last: {} };
+DRILL_REST.forEach((id) => { hFew.done['drill.' + id] = 9; });
+hFew.done['drill.' + never[0]] = 0;
+hFew.done['drill.' + never[1]] = 1;
+const pFew = MT.planForDay(days[0], null, hFew);
+[never[0], never[1]].forEach((id) => {
+  if (pFew.drill.kinds.indexOf(id) < 0) pf.push('覆盖优先：练得最少的 ' + id + ' 没进今日题单');
+});
+// 覆盖度一样时，最久没练的优先（last 越小越靠前）
+const five = DRILL_REST.slice(0, 5);
+const hOld = { done: {}, last: {} };
+DRILL_REST.forEach((id) => { hOld.done['drill.' + id] = 3; });
+five.forEach((id, i) => { hOld.done['drill.' + id] = 0; hOld.last['drill.' + id] = 1000 + i; });
+const pOld = MT.planForDay(days[0], null, hOld);
+five.slice(0, 4).forEach((id) => {
+  if (pOld.drill.kinds.indexOf(id) < 0) pf.push('覆盖优先：最久没练的 ' + id + ' 没进今日题单');
+});
+if (pOld.drill.kinds.indexOf(five[4]) >= 0) pf.push('覆盖优先：选了最新练的那一类（最久没练排序没生效）');
+// 同一天 + 同一份历史 → 同一套（「一天一套」不能被覆盖度打乱）
+if (JSON.stringify(MT.planForDay(days[0], null, hNever)) !== JSON.stringify(pNever)) pf.push('覆盖优先：同一天同一份历史算出两套题单');
+// 空历史时不同日期不能天天同一批（种子打散要生效）
+const sets = new Set(plans.map((p) => p.drill.kinds.join(',')));
+if (sets.size < 5) pf.push('空历史下 7 天基础快练只有 ' + sets.size + ' 种组合，日期种子没打散');
 
-// ⑦ 弱项覆盖
-const pw = MT.planForDay(days[0], 'profit');
+// ⑦ 弱项覆盖：有「真练过的类」可顶时才给弱项加 1 题（8 题 7 类）；
+//    除弱项外全是没练过的，就保持 8 类各 1 —— 不为加题砍掉一个全新题型。
+const pw = MT.planForDay(days[0], 'profit');   // 无历史：其它类都是 0 覆盖
 if (pw.main !== 'profit') pf.push('弱项覆盖：主力没换成 profit');
-if (pw.write.kinds.filter((x) => x === 'profit').length !== 4) pf.push('弱项覆盖：profit 不是 4 题');
 if (!pw.weak) pf.push('弱项覆盖：weak 标记没置位');
+if (pw.write.kinds.length !== 8) pf.push('弱项覆盖：写解析式不是 8 题');
+if (new Set(pw.write.kinds).size !== 8) pf.push('弱项覆盖：没有可顶的类时不该砍掉新题型（应仍是 8 类）');
+if (pw.write.kinds.filter((x) => x === 'profit').length !== 1) pf.push('弱项覆盖：没有可顶的类时不该给弱项加题');
+const hW = { done: {}, last: {} };
+hW.done['write.segment'] = 30;
+hW.done['write.profit'] = 2;
+const pw2 = MT.planForDay(days[0], 'profit', hW);
+if (pw2.write.kinds.filter((x) => x === 'profit').length !== 2) pf.push('弱项覆盖：profit 不是 2 题');
+if (pw2.write.kinds.length !== 8) pf.push('弱项覆盖：加题后写解析式不是 8 题');
+if (new Set(pw2.write.kinds).size !== 7) pf.push('弱项覆盖：加题后应覆盖 7 类');
+if (pw2.write.kinds.indexOf('segment') >= 0) pf.push('弱项覆盖：没顶掉练得最多的 segment');
 const noWeak = MT.planForDay(days[0], null);
 if (noWeak.weak) pf.push('无错题时 weak 标记不该置位');
 
-console.log('今日题单：' + days.length + ' 天 × ' + (qTotal / days.length) + ' 题（主力：' + mains.join(' → ') + '）');
+console.log('今日题单：' + days.length + ' 天 × ' + (qTotal / days.length) + ' 题（基础快练 ' + plans[0].drill.kinds.join(',') +
+  ' / 写解析式 ' + plans[0].write.kinds.join(',') + '）');
 if (pf.length) {
   console.error('✗ 今日题单 ' + pf.length + ' 处失败：');
   pf.slice(0, 20).forEach((f) => console.error('  - ' + f));

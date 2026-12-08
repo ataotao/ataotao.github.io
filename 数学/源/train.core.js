@@ -4475,11 +4475,15 @@ var MT = (function () {
      今日任务：规则 + 当天固定题单（纯函数，可在 node 里单测）
      规则（页面「今日任务的规则」同步显示）：
      ① 一天一套：题由「日期种子」生成，同一天打开几次都是同一套，换天才换。
-     ② 固定配比：基础快练 6 = 因式分解 2 + 解方程 2 + 轮换 2；
-        写解析式 8 = 顶点式 2 + 主力 4 + 次主力 2；大题前两步 3；错题回炉按到期。
-     ③ 主力轮换：6 类（顶点式→交点式→反比例→线段→分段→利润）按日期轮，6 天一轮全覆盖。
-     ④ 弱项覆盖：最近 8 条写解析式记录里有错题，主力换成错题那一类。
-     ⑤ 难度顺序：先易后难（因式分解 → 方程 → 轮换；顶点式 → 主力 → 次主力）。
+     ② 覆盖优先：题型按「历史练过多少道情境」排队——没练过的先上，练得少的其次，
+        同样少的最久没练优先，仍平手用日期种子打散（同一天可复现、换天换一批）。
+        按日期轮换只适合天天练的人；一周才练一次，轮换等于每次都在同一批题型里打转。
+     ③ 固定配比：基础快练 6 = 因式分解 1 + 解方程 1（热身）+ 覆盖最少的 4 类各 1；
+        写解析式 8 = 8 类各 1（弱项那类 2 题，顶掉练得最多的那一类）；
+        大题前两步 3 = 覆盖最少的 3 个得分点；错题回炉按到期。
+     ④ 弱项覆盖：最近 8 条写解析式记录里有错题，那一类多给 1 题，顶掉「除它以外练得最多」的那一类；
+        除它以外都还没练过时保持 8 类各 1 —— 不为加题砍掉全新题型。
+     ⑤ 难度顺序：先易后难（因式分解 → 解方程 → 按章节序；顶点式 → … → 对称轴）。
      ⑥ 同一套内题干不重复。
      ===================================================================== */
   var WRITE_ROT = ['vertex', 'intercept', 'inverse', 'segment', 'piece', 'profit', 'arch', 'axis'];
@@ -4497,36 +4501,106 @@ var MT = (function () {
     if (m && m.kinds) for (var i = 0; i < m.kinds.length; i++) if (m.kinds[i].id === id) return m.kinds[i].name;
     return id;
   }
-  function dayIndex(key) {
-    var p = String(key).split('-');
-    return Math.floor(Date.UTC(+p[0], (+p[1]) - 1, +p[2]) / 86400000);
+  /* 把 kinds 数组按「首次出现顺序」分组：uniq = 题型 id 顺序，cnt = 每类题数 */
+  function groupKinds(kinds) {
+    var uniq = [], cnt = {};
+    kinds.forEach(function (id) { if (cnt[id] == null) { cnt[id] = 0; uniq.push(id); } cnt[id]++; });
+    return { uniq: uniq, cnt: cnt };
   }
-  /* 把 kinds 数组按「首次出现顺序」汇总成「因式分解 2 · 解方程 2 · 判别式 2」 */
+  /* 带题数的明细：「因式分解 2 · 解方程 2 · 判别式 2」（页面「今天的配比」与 B08 断言用） */
   function mixText(modId, kinds) {
-    var seen = [], cnt = {};
-    kinds.forEach(function (id) { if (cnt[id] == null) { cnt[id] = 0; seen.push(id); } cnt[id]++; });
-    return seen.map(function (id) { return kindName(modId, id) + ' ' + cnt[id]; }).join(' · ');
+    var g = groupKinds(kinds);
+    return g.uniq.map(function (id) { return kindName(modId, id) + ' ' + g.cnt[id]; }).join(' · ');
   }
-  function planForDay(key, weakKind) {
+  /* 题单的副标题（任务卡用）：直接列这一轮会做的题型名，让人一眼知道今天练什么。
+     每类 1 题就不标题数，同一类出现多次才标 ×2（弱项那类）。 */
+  function briefOf(modId, kinds) {
+    var g = groupKinds(kinds);
+    return g.uniq.map(function (id) {
+      return kindName(modId, id) + (g.cnt[id] > 1 ? ' ×' + g.cnt[id] : '');
+    }).join(' · ');
+  }
+  /* ---------- 覆盖优先排序（2026-12-08） ----------
+     一周才练一次的人，按「日期轮换」会连续几周撞同一类题型（8 天一轮 + 弱项把主力钉住）。
+     改成按历史覆盖度排队：练过的情境数少的先上 → 同样少的最久没练优先 → 仍平手用日期种子打散。
+     hist 由 UI 从作答记录统计后传入（core 不碰 localStorage）：
+       { done: { 'mod.kind': 练过的情境数 }, last: { 'mod.kind': 最近一次时间戳 } }
+     没有 hist（node 单测 / 第一次用）时退化成「全 0 + 种子打散」，同一天仍然可复现。 */
+  function coverOrder(modId, ids, hist, seed) {
+    var done = (hist && hist.done) || {}, last = (hist && hist.last) || {};
+    var r = mulberry32((seed >>> 0) ^ 0x9e3779b9);
+    var tie = {};
+    ids.forEach(function (id) { tie[id] = r(); });
+    return ids.slice().sort(function (a, b) {
+      var da = done[modId + '.' + a] || 0, db = done[modId + '.' + b] || 0;
+      if (da !== db) return da - db;
+      var la = last[modId + '.' + a] || 0, lb = last[modId + '.' + b] || 0;
+      if (la !== lb) return la - lb;
+      return tie[a] - tie[b];
+    });
+  }
+  function planForDay(key, weakKind, hist) {
     var seed = daySeed(key);
-    /* 轮换顺序以 WRITE_ROT 为准（页面文案写的也是这个顺序），不是模块注册顺序 */
+    /* 写解析式的出题顺序以 WRITE_ROT 为准（页面文案写的也是这个顺序），不是模块注册顺序 */
     var rot = WRITE_ROT.filter(function (id) { return kindsOf('write').indexOf(id) >= 0; });
     if (!rot.length) rot = kindsOf('write');
-    var di = dayIndex(key);
-    var main = (weakKind && rot.indexOf(weakKind) >= 0) ? weakKind : rot[((di % rot.length) + rot.length) % rot.length];
-    var second = rot[(rot.indexOf(main) + 1) % rot.length];
-    var dk = kindsOf('drill').filter(function (id) { return id !== 'factor' && id !== 'eq'; });
-    var extra = dk.length ? dk[seed % dk.length] : 'eq';
-    var drillKinds = ['factor', 'factor', 'eq', 'eq', extra, extra];
-    var writeKinds = ['vertex', 'vertex', main, main, main, main, second, second];
+    var wOrder = coverOrder('write', rot, hist, seed);
+    var weak = !!(weakKind && rot.indexOf(weakKind) >= 0);
+    var main = weak ? weakKind : (wOrder[0] || rot[0]);
+
+    /* 写解析式：8 类各 1 题，一天把「写解析式」整个过一遍（8 类正好 8 题）。
+       有弱项时那一类多 1 题，顶掉「练得最多」的那一类 —— 题量不变，少掉的是最熟的一类。
+       但「最熟的那类」必须是真练过的（done > 0）：如果除弱项外全是没练过的，
+       宁可保持 8 类各 1，也不为了给弱项加 1 题砍掉一个全新题型（那和「没练过的先上」冲突）。 */
+    var doneMap = (hist && hist.done) || {};
+    var writeKinds = rot.slice();
+    var dup = false;
+    if (weak) {
+      var victim = null;
+      for (var vi = wOrder.length - 1; vi >= 0; vi--) {
+        if (wOrder[vi] === weakKind) continue;
+        if ((doneMap['write.' + wOrder[vi]] || 0) > 0) { victim = wOrder[vi]; break; }
+      }
+      if (victim) { writeKinds = rot.filter(function (id) { return id !== victim; }); dup = true; }
+    }
+    var wi = 0;
+    if (dup) {
+      var at = writeKinds.indexOf(weakKind);
+      writeKinds.splice(at < 0 ? writeKinds.length : at + 1, 0, weakKind);
+    }
+    /* 兜底：题型被删到不足 8 类时，按覆盖序补足题量（正常 8 类时这段不执行） */
+    while (writeKinds.length < 8 && rot.length) writeKinds.push(wOrder[(wi++) % wOrder.length]);
+
+    /* 基础快练：因式分解 1 + 解方程 1 当热身（每天 1 分钟的起点），
+       剩下 4 个位置全部让给「覆盖最少」的 4 类，各 1 题 —— 一天见 6 类，而不是 3 类里重复。 */
+    var dAll = kindsOf('drill');
+    var warm = ['factor', 'eq'].filter(function (id) { return dAll.indexOf(id) >= 0; });
+    var rest = dAll.filter(function (id) { return warm.indexOf(id) < 0; });
+    var dOrder = coverOrder('drill', rest, hist, seed ^ 0x2545f491);
+    var picked = dOrder.slice(0, Math.max(0, 6 - warm.length));
+    picked.sort(function (a, b) { return dAll.indexOf(a) - dAll.indexOf(b); });   /* 按章节/难度序出题 */
+    var drillKinds = warm.concat(picked);
+    while (drillKinds.length < 6 && dOrder.length) drillKinds.push(dOrder[drillKinds.length % dOrder.length]);
+
+    /* 大题前两步：3 个得分点同样按覆盖优先，别再靠洗牌撞重复。
+       brief 用得分点标题（如「21(1) 求交点」），卡片上要能看出今天做哪几个得分点。 */
+    var eItems = moduleById('entry').items;
+    var eAll = eItems.map(function (x) { return x.id; });
+    var entryIds = coverOrder('entry', eAll, hist, seed ^ 0x5bf03635).slice(0, 3);
+    var entryBrief = entryIds.map(function (id) {
+      for (var i = 0; i < eItems.length; i++) if (eItems[i].id === id) return eItems[i].title || id;
+      return id;
+    }).join(' · ');
+
     var drillNote = mixText('drill', drillKinds), writeNote = mixText('write', writeKinds);
     return {
-      day: key, seed: seed, main: main, second: second, weak: !!(weakKind && rot.indexOf(weakKind) >= 0),
-      drill: { n: 6, kinds: drillKinds, note: drillNote },
-      write: { n: 8, kinds: writeKinds, note: writeNote },
-      entry: { n: 3, kinds: [] },
+      v: 2, day: key, seed: seed, main: main, weak: weak,
+      drill: { n: drillKinds.length, kinds: drillKinds, note: drillNote, brief: briefOf('drill', drillKinds) },
+      write: { n: writeKinds.length, kinds: writeKinds, note: writeNote, brief: briefOf('write', writeKinds) },
+      entry: { n: entryIds.length, ids: entryIds, brief: entryBrief },
       wrong: { n: 1 },
-      note: '基础快练 6：' + drillNote + '；写解析式 8：' + writeNote + '；大题前两步 3；错题回炉按到期。'
+      note: '基础快练 ' + drillKinds.length + '：' + drillNote + '；写解析式 ' + writeKinds.length + '：' + writeNote +
+        '；大题前两步 ' + entryIds.length + '；错题回炉按到期。'
     };
   }
   /* 同一套内的去重键：题干 + 选项（选择题题干固定，靠选项区分） */
@@ -4538,13 +4612,26 @@ var MT = (function () {
     var p = plan[modId] || plan.write;
     var out = [];
     if (modId === 'entry') {
-      var items = moduleById('entry').items.map(function (x) { return JSON.parse(JSON.stringify(x)); });
-      var r = mulberry32(plan.seed ^ 0x5bf03635);
+      var all = moduleById('entry').items;
       var r2 = mulberry32(plan.seed ^ 0x1f2e3d4c);
-      items = items.map(function (x) { return { x: shuffleChoices(x, r2), k: r() }; })
-        .sort(function (a, b) { return a.k - b.k; })
-        .map(function (o) { return o.x; });
-      return items.slice(0, p.n);
+      var byId = {};
+      all.forEach(function (x) { byId[x.id] = x; });
+      /* 得分点由 planForDay 按覆盖优先选好（plan.entry.ids）；选项顺序按日期种子打散，
+         同一天两次点开一模一样，换天换选项顺序。旧 plan（没有 ids）退回按种子洗牌。 */
+      var picked = (p.ids || []).map(function (id) { return byId[id]; }).filter(Boolean);
+      if (picked.length !== p.n) {
+        var r = mulberry32(plan.seed ^ 0x5bf03635);
+        picked = all.map(function (x) { return { x: x, k: r() }; })
+          .sort(function (a, b) { return a.k - b.k; })
+          .slice(0, p.n).map(function (o) { return o.x; });
+      }
+      return picked.map(function (x) {
+        var copy = JSON.parse(JSON.stringify(x));
+        /* kind 必须写回题目：模块页统计、覆盖率、记录里的题型都靠它（与 gen 的 items 分支同口径） */
+        copy.mod = modId;
+        copy.kind = copy.id;
+        return shuffleChoices(copy, r2);
+      });
     }
     var used = {};
     for (var i = 0; i < p.n; i++) {
@@ -4563,7 +4650,7 @@ var MT = (function () {
   return {
     VERSION: VERSION, DAY: DAY,
     modules: MODULES, moduleById: moduleById,
-    planForDay: planForDay, dailyQueue: dailyQueue, daySeed: daySeed, kindName: kindName,
+    planForDay: planForDay, dailyQueue: dailyQueue, daySeed: daySeed, kindName: kindName, coverOrder: coverOrder,
     gen: gen, judge: judge, ansText: ansText, svgFor: svgFor, cropFig: cropFig, learnOf: learnOf,
     kindOf: kindOf, teachOf: teachOf, isTeachC: isTeachC,
     kindPool: kindPool, kindSkel: kindSkel, sigOf: sigOf, skelOf: skelOf, enumerateKind: enumerateKind,

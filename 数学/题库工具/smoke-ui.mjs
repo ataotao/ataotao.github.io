@@ -8,6 +8,7 @@
 // 断言这几条真实路径：
 //   ① 「今日」渲染出任务卡 + 规则卡 + 今日配比；
 //   ② 今日题单同一天两次一致、写解析式 8 题、第一题是顶点式；
+//   ②b 覆盖优先：没练过的题型进今日题单；改规则后当天旧题单按 v 版本号作废；
 //   ③ 顶点式第一空是 expr（y = a(x−h)²+k 三个空）+ 一个求值空，填对判对；
 //   ④ 报告视图能渲染；
 //   ⑤ 模块页有「专项 3 题」、板块随机按钮与混抽说明；板块随机的题量/覆盖/重来。
@@ -146,7 +147,29 @@ const all = textOf(app);
 ok(all.includes('今日任务'), '今日任务卡没渲染');
 ok(all.includes('今日任务的规则'), '规则卡没渲染');
 ok(all.includes('今天的配比'), '今日配比没渲染');
-ok(all.includes('因式分解'), '配比里没有因式分解');
+ok(all.includes('因式分解'), '卡片副标题里没有具体题型（只剩「热身 / 覆盖最少」这类空话）');
+/* 副标题要直接列出这一轮的题型名（2026-12-08 用户要求）：基础快练 6 类、写解析式 8 类、大题前两步 3 个得分点 */
+{
+  const p0 = M.plan();
+  /* 用 kindName 反查而不是按「 · 」切分：得分点标题本身就带「 · 」（如「15 尺规作圆 · 切线判定」） */
+  p0.drill.kinds.forEach((id) => {
+    const n = ctx.MT.kindName('drill', id);
+    ok(p0.drill.brief.includes(n), '基础快练副标题里缺题型「' + n + '」：' + p0.drill.brief);
+    ok(all.includes(n), '卡片上没有显示题型「' + n + '」');
+  });
+  p0.write.kinds.forEach((id) => {
+    const n = ctx.MT.kindName('write', id);
+    ok(p0.write.brief.includes(n), '写解析式副标题里缺题型「' + n + '」：' + p0.write.brief);
+  });
+  ok(p0.entry.ids.length === 3, '大题前两步不是 3 个得分点：' + p0.entry.ids.join(','));
+  const eItems = ctx.MT.moduleById('entry').items;
+  p0.entry.ids.forEach((id) => {
+    const t = (eItems.filter((x) => x.id === id)[0] || {}).title;
+    ok(t && p0.entry.brief.includes(t), '大题前两步副标题里缺得分点「' + t + '」：' + p0.entry.brief);
+    ok(t && all.includes(t), '卡片上没有显示得分点「' + t + '」');
+  });
+  ok(!/覆盖最少|热身/.test(p0.drill.brief + p0.write.brief), '副标题里还在用「覆盖最少 / 热身」这类空话');
+}
 ok(all.includes('弱项覆盖') || all.includes('今天这一套'), '今天这一套标记没渲染');
 
 const plan = M.plan();
@@ -561,6 +584,41 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
   const noteNums = (plan.write.note.match(/\d+/g) || []).map(Number).sort((a, b) => a - b);
   const realNums = Object.values(cnt).sort((a, b) => a - b);
   ok(JSON.stringify(noteNums) === JSON.stringify(realNums), '配比文案题数与实际队列不一致（B08 回归）：' + plan.write.note);
+}
+
+// B09：覆盖优先（2026-12-08）——一周练一次也要见到没练过的题型
+{
+  const db = M.db();
+  const recs0 = db.recs.slice();
+  const plan0 = JSON.parse(JSON.stringify(db.meta.dayPlan || {}));
+
+  /* ① 历史统计：同一情境练两次只算 1 个情境（与页面「情境 a/b」同一把尺子） */
+  db.recs.push({ ts: 1, mod: 'drill', kind: 'circangle', ok: true, skel: 'drill.circangle.s1' });
+  db.recs.push({ ts: 2, mod: 'drill', kind: 'circangle', ok: false, skel: 'drill.circangle.s1' });
+  db.recs.push({ ts: 3, mod: 'drill', kind: 'circangle', ok: true, skel: 'drill.circangle.s2' });
+  ok(M.hist().done['drill.circangle'] === 2,
+    '历史覆盖把同一情境的两次作答算成了两个：' + M.hist().done['drill.circangle']);
+
+  /* ② 没练过的题型必须进今日题单（构造历史走纯函数，不动作答记录） */
+  const rest = ctx.MT.moduleById('drill').kinds.map((k) => k.id).filter((id) => id !== 'factor' && id !== 'eq');
+  const never = rest.slice(0, 4);
+  const hist = { done: {}, last: {} };
+  rest.forEach((id) => { if (never.indexOf(id) < 0) hist.done['drill.' + id] = 6; });
+  const p = ctx.MT.planForDay('2026-12-08', null, hist);
+  never.forEach((id) => ok(p.drill.kinds.indexOf(id) >= 0, '没练过的 ' + id + ' 没进今日题单'));
+  ok(new Set(p.drill.kinds).size === 6, '今日基础快练不是 6 类题型：' + p.drill.kinds.join(','));
+  ok(new Set(p.write.kinds).size === 8, '今日写解析式没覆盖 8 类：' + p.write.kinds.join(','));
+
+  /* ③ 改规则后当天冻结的旧题单必须作废（v 版本号），否则用户当天看不到变化。
+     结构必须是新的 {day, rounds}，否则走的是「结构不对 → 重算」那条分支，测不到 v。 */
+  db.recs = recs0;
+  db.meta.dayPlan = plan0;
+  const cur = M.plan();
+  db.meta.dayPlan = { day: cur.day, rounds: { 0: Object.assign({}, cur, { v: 1 }) } };
+  ok(M.plan().v === 2, '旧版本（v=1）的当天题单没被作废，用户当天看不到新规则');
+  ok(M.plan() === M.plan(), '同一轮每次调用都重新算，冻结失效（v 相同却重算）');
+  db.meta.dayPlan = plan0;
+  db.recs = recs0;
 }
 
 /* ---------- 8. 2026-11-20 功能审计回归 ---------- */
@@ -980,11 +1038,93 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
      环扫先命中的变体恰好不是 list 第一条时，只记 skel 的实现才会换题面，平时测不出；
      记 sig 是确定性正确的，这里直接查。 */
   const fsMemo = M.db().meta.firstSeen || {};
-  const fsKey = Object.keys(fsMemo)[0];
+  const fsKey = Object.keys(fsMemo).filter((k) => /\|drill\|factor\|0$/.test(k))[0];
   ok(fsKey && fsMemo[fsKey] && fsMemo[fsKey].sig === firstSig,
     '冻结记录里没有存题目指纹 sig（只记情境的话，同一天可能换成同情境的另一个数值版本）');
+  /* 整卷都让给未覆盖（2026-12-08）：不止第 1 题，同一轮里每一题都换成了没见过的情境，
+     而且同一轮内不能有两题撞同一个情境。 */
+  ok(Object.keys(fsMemo).length >= 2, '只有第 1 题换了未覆盖情境，其余题还是种子抽的旧情境');
+  /* 逐题核对：凡是「有情境表且还有没见过的情境」的题，都必须在这轮里被换过（有冻结记录） */
+  {
+    const day0 = M.plan().day;
+    M.S.sess.queue.forEach((q, i) => {
+      if (ctx.MT.kindSkel('drill', q.kind) <= 0) return;
+      ok(!!fsMemo[day0 + '|drill|' + q.kind + '|' + i],
+        '第 ' + (i + 1) + ' 题（' + q.kind + '）没走「换未覆盖情境」');
+    });
+  }
+  const qSkels = M.S.sess.queue.map((x) => ctx.MT.skelOf(x)).filter((s) => s);
+  ok(new Set(qSkels).size === qSkels.length, '同一轮里有两题用了同一个情境');
   M.db().recs.length = recN;
   delete M.db().meta.firstSeen;
+
+  /* 轮次（2026-12-08）：同一个模块做完一轮再点「开始」，题型要按最新覆盖度换一批 ——
+     否则一天练两次拿到的是两套一模一样的题，违反「练过就要有新的练习点」。 */
+  {
+    const db = M.db();
+    const recs0 = db.recs.length;
+    const firstSet = M.plan().drill.kinds.join(',');
+    for (let i = 0; i < 6; i++) db.recs.push({ ts: Date.now(), mod: 'drill', kind: 'factor', ok: true, daily: true });
+    ok(M.roundOf('drill') === 1, '做完 6 题后轮次不是 1：' + M.roundOf('drill'));
+    const p1 = M.planRound(1);
+    ok(p1.drill.kinds.join(',') !== firstSet, '第二轮基础快练题型和第 0 轮一模一样：' + p1.drill.kinds.join(','));
+    ok(M.plan().drill.kinds.join(',') === firstSet, '第 0 轮题单被第二轮顶掉了（中途退出再进就换题了）');
+    /* 第 1 轮做了 2/6：卡片要显示「继续 / 已做 2/6」。全天累计 done=8 ≥ 6，
+       直接拿累计值和题量比会误判成「做完」。 */
+    for (let i = 0; i < 2; i++) db.recs.push({ ts: Date.now(), mod: 'drill', kind: 'factor', ok: true, daily: true, round: 1 });
+    ok(M.roundOf('drill') === 1, '做完 1 轮又做 2 题，轮次不是 1：' + M.roundOf('drill'));
+    M.go('today');
+    const r1Txt = textOf(app);
+    ok(/已做 2\/6/.test(r1Txt), '第 1 轮做了 2/6，卡片没显示「已做 2/6」');
+    ok(r1Txt.includes('继续'), '第 1 轮做了 2/6，按钮不是「继续」');
+    db.recs.length = recs0;
+  }
+
+  /* 部分完成（2026-12-08）：练 4 题就退出，下次只出没做过的那 2 题，不把做过的再放一遍；
+     凑满 6 题才进下一轮。 */
+  {
+    const db = M.db();
+    const recs0 = db.recs.length;
+    M.startDaily('drill');
+    const real = M.S.sess.queue.slice();
+    ok(real.length === 6, '整轮题量不是 6：' + real.length);
+    real.slice(0, 4).forEach((q) => db.recs.push({
+      ts: Date.now(), mod: 'drill', kind: q.kind, ok: true, daily: true, round: 0,
+      sig: ctx.MT.sigOf(q), skel: ctx.MT.skelOf(q),
+    }));
+    ok(M.roundOf('drill') === 0, '练 4 题就被判成下一轮了');
+    M.go('today');
+    const partTxt = textOf(app);
+    ok(partTxt.includes('继续'), '练 4 题后按钮不是「继续」');
+    ok(/已做 4\/6/.test(partTxt), '今日卡没显示「已做 4/6」进度');
+    M.startDaily('drill');
+    ok(M.S.sess.queue.length === 2, '练 4 题后重进不是剩下 2 题，是 ' + M.S.sess.queue.length);
+    const done4 = new Set(real.slice(0, 4).map((q) => ctx.MT.sigOf(q)));
+    ok(!M.S.sess.queue.some((q) => done4.has(ctx.MT.sigOf(q))), '重进后又把做过的题放回来了');
+    ok(M.S.sess.queue.map((q) => ctx.MT.sigOf(q)).join('|') ===
+      real.slice(4).map((q) => ctx.MT.sigOf(q)).join('|'), '剩下的 2 题不是本轮没做过的那 2 题');
+    db.recs.length = recs0;
+  }
+
+  /* 跨轮不误清（2026-12-08）：drill 进到第 1 轮时，不能把 write 第 0 轮的冻结项清掉 ——
+     清了的话 write 下次进来会重挑情境，中途退出就不再是「接着做」。 */
+  {
+    const db = M.db();
+    const recs0 = db.recs.length;
+    M.startDaily('write');
+    const wq = M.S.sess.queue.map((q) => ctx.MT.sigOf(q));
+    const firstW = M.S.sess.queue[0];
+    db.recs.push({ ts: Date.now(), mod: 'write', kind: firstW.kind, ok: true, daily: true, round: 0,
+      sig: ctx.MT.sigOf(firstW), skel: ctx.MT.skelOf(firstW) });
+    for (let i = 0; i < 6; i++) db.recs.push({ ts: Date.now(), mod: 'drill', kind: 'factor', ok: true, daily: true });
+    M.startDaily('drill');            /* drill 进第 1 轮，day 变成 2026-…#1，触发冻结项清理 */
+    ok(Object.keys(db.meta.firstSeen || {}).some((k) => k.split('|')[1] === 'write'),
+      'drill 进第 1 轮把 write 的冻结项清掉了');
+    M.startDaily('write');
+    ok(M.S.sess.queue.map((q) => ctx.MT.sigOf(q)).join('|') === wq.slice(1).join('|'),
+      '跨轮后 write 第 0 轮剩下的题变了（冻结项被误清）');
+    db.recs.length = recs0;
+  }
 
   /* 报告页有知识覆盖面 */
   M.go('report');
