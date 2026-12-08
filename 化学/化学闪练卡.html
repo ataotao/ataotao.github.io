@@ -4143,6 +4143,9 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
       body += feedbackHtml(q, S.res);
       body += '<div class="row" style="margin-top:14px"><button class="btn btn-primary" data-act="next">' +
         (s.done + 1 >= s.total ? '查看本轮报告' : '下一题') + '</button>' +
+        /* 今日任务最后一题：直接加练下一轮，跳过 summary（普通轮不出现）。受 CFG.daily 门控。 */
+        (CFG.daily && s.mode === 'daily' && s.done + 1 >= s.total
+          ? '<button class="btn" data-act="daily-next">加练一轮</button>' : '') +
         '<button class="btn" data-act="again">重做本题</button>' +
         '<button class="btn btn-ghost" data-act="exit">退出练习</button></div>';
     }

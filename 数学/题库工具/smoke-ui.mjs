@@ -1560,6 +1560,36 @@ function fillWrong(q) {
   ok(M.S.walk === null, '答对也进了讲题');
 }
 
+/* 今日任务答题页直接加练：最后一题有「加练一轮」，点击进下一轮（跳过 summary）；普通轮不出现 */
+{
+  const fillRight = (q) => {
+    q.fields.forEach((f, i) => {
+      if (f.type === 'choice') M.S.choice[i] = f.ans;
+      else if (f.type === 'set') (f.ans || []).forEach((v, j) => fill('in' + i + '_' + j + '_n', v));
+      else if (f.type === 'expr') return;
+      else fill('in' + i + '_n', f.ans);
+    });
+  };
+  M.go('today');
+  M.startDaily('drill');
+  const beforeRound = M.roundOf('drill');
+  const dTotal = M.S.sess.total;
+  for (let i = 0; i < dTotal; i++) {
+    fillRight(M.S.q);
+    M.submit();
+    ok(M.S.res && M.S.res.ok, '数学加练断言：答对却被判错 ' + (M.S.q.kind || '?'));
+    if (i < dTotal - 1) M.next();
+  }
+  const add = findBtn('加练一轮');
+  ok(!!add, '数学今日任务最后一题没有「加练一轮」按钮');
+  if (add) (add._ls.click || []).forEach((fn) => fn.call(add));
+  ok(M.S.view === 'practice' && M.S.sess.daily === true, '数学加练没进下一轮今日题单');
+  ok(M.roundOf('drill') > beforeRound, '数学加练后轮次没递增：' + beforeRound + ' → ' + M.roundOf('drill'));
+  M.startSession('drill', 'eqdef', 1);
+  fillRight(M.S.q); M.submit();
+  ok(!findBtn('加练一轮'), '数学普通轮错误出现「加练一轮」');
+}
+
 if (fails.length) {
   console.error('✗ UI 冒烟失败 ' + fails.length + ' 处：');
   fails.forEach((f) => console.error('  - ' + f));

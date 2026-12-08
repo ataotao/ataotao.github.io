@@ -1083,8 +1083,38 @@ function runUI() {
     pt.go('today');
   });
 
+  /* 今日任务答题页直接加练：最后一题反馈区有「加练一轮」，点击进下一轮（跳过 summary）；
+     普通轮不出现此按钮。 */
+  step('今日任务：最后一题可直接加练下一轮', () => {
+    const findBtnEl = (n, frag) => {
+      if (!n) return null;
+      if (n.tagName === 'BUTTON' && textOf(n).indexOf(frag) >= 0) return n;
+      for (const c of n.children || []) { const r = findBtnEl(c, frag); if (r) return r; }
+      return null;
+    };
+    clearPlan();
+    pt.startDaily('calc');
+    const before = pt.roundOf('calc');
+    const total = pt.S.sess.total;
+    for (let i = 0; i < total; i++) {
+      fillCorrect(pt, dom.doc, pt.S.q);
+      pt.submit();
+      if (!pt.S.res || !pt.S.res.ok) throw new Error('物理加练断言：答对却被判错 ' + (pt.S.q.kind || '?'));
+      if (i < total - 1) pt.next();
+    }
+    const btn = findBtnEl(dom.app, '加练一轮');
+    if (!btn) throw new Error('物理今日任务最后一题没有「加练一轮」按钮');
+    btn.click();
+    if (pt.S.view !== 'practice' || !pt.S.sess.daily) throw new Error('物理加练没进下一轮今日题单');
+    if (pt.roundOf('calc') <= before) throw new Error('物理加练后轮次没递增：' + before + ' → ' + pt.roundOf('calc'));
+    pt.startSession('calc', null, 2);
+    fillCorrect(pt, dom.doc, pt.S.q); pt.submit();
+    if (findBtnEl(dom.app, '加练一轮')) throw new Error('物理普通轮错误出现「加练一轮」');
+    pt.go('today');
+  });
+
   const okN = steps.filter(Boolean).length;
-  if (okN !== steps.length || steps.length !== 30) {
+  if (okN !== steps.length || steps.length !== 31) {
     console.error('✗ --ui ' + okN + '/' + steps.length + ' 项通过');
     process.exit(1);
   }

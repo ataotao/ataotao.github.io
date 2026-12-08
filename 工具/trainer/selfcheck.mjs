@@ -612,6 +612,28 @@ if (name === '化学') {
   if (!(T.db().wrong['dk-1'].due > dueBefore)) fail('今日任务跳过到期错题没推 due（没走统一回炉）');
   if (T.db().meta.dayPlan.rounds['1|'].queue.length !== qLen + 1) fail('跳过递补没回写冻结题单');
 
+  /* 答题页直接加练：今日任务最后一题反馈区有「加练一轮」，点它进下一轮（跳过 summary）；
+     非最后一题 / 普通轮不出现此按钮。 */
+  T.action('reset');
+  D.startDaily();
+  const roundBefore = T.S.sess.round;
+  T.S.sess.done = T.S.sess.total - 1;   /* 跳到最后一题（反馈区待显示） */
+  T.S.answered = true;
+  T.S.res = { ok: true, got: 0, total: 0, res: T.S.q.fields.map(function () { return { ok: true }; }) };
+  T.render();
+  if (app.innerHTML.indexOf('data-act="daily-next"') < 0) fail('今日任务最后一题没有「加练一轮」按钮');
+  T.action('daily-next');
+  if (T.S.view !== 'quiz' || !T.S.q || T.S.sess.mode !== 'daily') fail('点加练没进下一轮答题页');
+  if (T.S.sess.round <= roundBefore) fail('加练后轮次没递增：' + roundBefore + ' → ' + T.S.sess.round);
+  /* 普通轮最后一题不应出现加练按钮 */
+  T.action('reset');
+  T.startRound(null, null, 10);
+  T.S.sess.done = T.S.sess.total - 1;
+  T.S.answered = true;
+  T.S.res = { ok: true, got: 0, total: 0, res: T.S.q.fields.map(function () { return { ok: true }; }) };
+  T.render();
+  if (app.innerHTML.indexOf('data-act="daily-next"') >= 0) fail('普通轮错误地出现了「加练一轮」按钮');
+
   T.action('reset');
 }
 

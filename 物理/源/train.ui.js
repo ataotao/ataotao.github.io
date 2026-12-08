@@ -1263,7 +1263,10 @@
 
       if (S.res.ok || !S.fix || S.fix.ok) {
         card.appendChild(h('div', { class: 'row', style: 'margin-top:14px' },
-          h('button', { class: 'btn btn-primary', onclick: next }, s.done >= s.total ? '看本轮总结' : '下一题 →')
+          h('button', { class: 'btn btn-primary', onclick: next }, s.done >= s.total ? '看本轮总结' : '下一题 →'),
+          /* 今日任务最后一题：直接加练下一轮，跳过 summary；普通轮不出现。 */
+          s.daily && s.done >= s.total
+            ? h('button', { class: 'btn', onclick: function () { startDaily(S.sess.mod); } }, '加练一轮') : null
         ));
       }
     }
