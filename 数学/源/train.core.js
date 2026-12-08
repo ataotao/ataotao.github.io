@@ -44,7 +44,7 @@ var MT = (function () {
   function near(a, b, tol) { return isFinite(a) && Math.abs(a - b) <= (tol || 1e-6); }
 
   /* ---------- 原题裁切图（第 12 周 11.18 卷 + 11.25 圆2 卷，2026-11-27） ----------
-     图放在 数学/源/week12-img.js 与 数学/源/week13-img.js（构建各内联成一段 <script id="data">），
+     图放在 数学/源/week12-img.js 与 数学/源/week13-img.js（构建合并外置成同目录 题库图片.js），
      只给「小测错题」用：每道练习点旁边显示卷面原题，点「不会」时连图带解析一起看。
      没有这些全局（如 check-training 只抽 core）就返回 null——不画图，其余照跑。 */
   var WEEK_IMG = {};

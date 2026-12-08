@@ -190,3 +190,11 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-bottom-width
 .recap-step{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .recap-step:first-of-type{border-top:0;padding-top:2px}
 .recap-step .opt{cursor:default}
+
+/* 首屏加载遮罩（2026-12-08）：标记由训练器壳输出，收尾脚本在 UI 启动后淡出移除 */
+.lt-loading{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .22s ease}
+.lt-loading.done{opacity:0;pointer-events:none}
+.lt-loading-box{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 28px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);color:var(--muted);font-size:14px}
+.lt-spinner{width:26px;height:26px;border:3px solid #dbe3f5;border-top-color:var(--brand);border-radius:50%;animation:lt-spin .8s linear infinite}
+@keyframes lt-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.lt-spinner{animation:none}}

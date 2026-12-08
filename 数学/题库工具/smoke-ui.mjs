@@ -23,8 +23,10 @@ const html = readFileSync(FILE, 'utf8');
 const core = html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
 /* geo 段（C 档讲题图）：core 之后、ui 之前跑；不跑它 bowarea 就拿不到 fig，会退回 B1 */
 const geo = (html.match(/<script id="geo">([\s\S]*?)<\/script>/) || [])[1];
-/* 数据段（第 12 周原题裁切图）：core 启动时读 W12_IMG，不先跑这一段就拿不到裁切图 */
-const dataSeg = (html.match(/<script id="data">([\s\S]*?)<\/script>/) || [])[1];
+/* 数据段（两周原题裁切图）：core 启动时读 W12_IMG/W13_IMG；2026-12-08 起外置成 题库图片.js，
+   冒烟按「内联优先、外置兜底」取同一份源码，不先跑就拿不到裁切图 */
+const dataSeg = (html.match(/<script id="data">([\s\S]*?)<\/script>/) || [])[1]
+  || readFileSync(join(ROOT, '数学', '题库图片.js'), 'utf8');
 const ui = html.match(/<script id="ui">([\s\S]*?)<\/script>/)[1];
 /* 段四–段三：review / merge / sync 段也在 <script> 里，UI 启动就调 __ltReview.dueList，
    不先跑这三段会直接 TypeError（2026-11-19 修：本冒烟停在四科回炉内核合入之前）。 */
@@ -877,7 +879,7 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
     ok(dm.kinds.some((k) => k.id === 'missingconst'), '基础快练漏了缺常数项（提公因式）');
 
     /* 每题都要有「卷面第几题」+ 原题裁切图（data URI，离线可用）；11.25 的图走 w13- 前缀，别串到 11.18 的图 */
-    ok(!!dataSeg, '产物没有 <script id="data"> 段（两周原题裁切图）');
+    ok(!!dataSeg, '内联数据段与外置 题库图片.js 都没有（两周原题裁切图）');
     wm.kinds.forEach((k) => {
       const kq = ctx.MT.gen('quiz', k.id, 2026);
       ok(kq.no && kq.noLabel, '小测错题没标卷面题号：' + k.id);

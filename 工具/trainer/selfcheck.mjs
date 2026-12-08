@@ -88,7 +88,9 @@ if (SUB.family === 'scaffold') {
       if (dataM) fail('数据已外置，产物不应再内联 <script id="data">');
       const outPath = path.join(ROOT, SUB.dataOutFile);
       if (!fs.existsSync(outPath)) fail(`外置词库产物不存在：${SUB.dataOutFile}`);
-      seg.push(['data(外置)', fs.readFileSync(outPath, 'utf8'), dataFiles[0]]);
+      // 数学有两份裁切图源，外置文件是它们按顺序拼接的结果；与内联分支同口径比对
+      const joinedData = dataFiles.map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8').trimEnd()).join('\n');
+      seg.push(['data(外置)', fs.readFileSync(outPath, 'utf8'), dataFiles, joinedData]);
     } else if (dataM) {
       // 多份数据源在产物里是一段拼接后的 <script id="data">，按同样的顺序与分隔符比对
       seg.push(['data', dataM[1], dataFiles, dataFiles.map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8').trimEnd()).join('\n')]);
@@ -144,9 +146,13 @@ if (SUB.family === 'scaffold') {
   const refs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g), ...html.matchAll(/<link[^>]+href="([^"]+)"/g)].map((m) => m[1]);
   if (refs.some((x) => x !== dataRef)) fail('产物有非词库的外部依赖：' + refs.filter((x) => x !== dataRef).join(', '));
   if (dataRef && refs.filter((x) => x === dataRef).length !== 1) fail('外置词库 <script src> 应恰好一次');
+  // 首屏遮罩：配了 loading 的科目必须有标记 + 收尾脚本；没配的物理必须没有，避免误伤
+  const hasLoading = html.indexOf('id="ltLoading"') >= 0;
+  if (hasLoading !== !!SUB.loading) fail(`${name} loading 遮罩与配置不一致（有标记=${hasLoading}）`);
+  if (SUB.loading && html.indexOf('e.classList.add("done")') < 0) fail('loading 遮罩缺少淡出收尾脚本');
   console.log(`✓ ${name} 脚手架族内核自检通过`);
   const srcCount = SUB.geoFile ? 'css/core/ui/geo 四源' : 'css/core/ui 三源';
-  console.log('  ' + srcCount + '逐字节一致 · merge 段同源 · core 暴露 ' + SUB.coreGlobal + ' · 记录键 ' + SUB.key + (SUB.geoFile ? ' · geo 段已执行' : '') + (dataRef ? ` · 外置词库 ${dataRef}` : ' · 单文件'));
+  console.log('  ' + srcCount + '逐字节一致 · merge 段同源 · core 暴露 ' + SUB.coreGlobal + ' · 记录键 ' + SUB.key + (SUB.geoFile ? ' · geo 段已执行' : '') + (dataRef ? ` · 外置数据 ${dataRef}` : ' · 单文件'));
   process.exit(0);
 }
 

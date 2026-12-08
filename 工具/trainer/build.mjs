@@ -121,6 +121,10 @@ for (const name of names) {
       geoSeg +
       reviewScript() + mergeScript() + syncScript(name) +
       '<script id="ui">\n' + uiSrc.trimEnd() + '\n</script>\n' +
+      // 首屏遮罩收尾：UI 脚本跑完（首屏已渲染）再淡出移除；物理无 loading 配置时输出空串，产物逐字节不变
+      (SUBJECT.loading
+        ? '<script>(function(){var e=document.getElementById("ltLoading");if(e){e.classList.add("done");setTimeout(function(){e.remove();},250);}})();</script>\n'
+        : '') +
       '</body>\n</html>\n';
   } else {
     html = shell(SUBJECT) +
@@ -154,7 +158,7 @@ for (const name of names) {
     fs.mkdirSync(path.dirname(dataDest), { recursive: true });
     fs.writeFileSync(dataDest, dataRaw + '\n', 'utf8');
     const dkb = (Buffer.byteLength(fs.readFileSync(dataDest)) / 1024).toFixed(1);
-    console.log(`  ↳ 外置词库 ${SUBJECT.dataOutFile}  ${dkb} KB  ← <script src="${SUBJECT.dataRef || path.basename(SUBJECT.dataOutFile)}">`);
+    console.log(`  ↳ 外置数据 ${SUBJECT.dataOutFile}  ${dkb} KB  ← <script src="${SUBJECT.dataRef || path.basename(SUBJECT.dataOutFile)}">`);
   }
   console.log(`  记录键 ${SUBJECT.key} · core ${SUBJECT.contract.MODULES} (${SUBJECT.contract.gen} / ${SUBJECT.contract.judge}) · 回炉 ${SUBJECT.plan.join('/')} 天`);
 }

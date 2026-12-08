@@ -19,8 +19,13 @@
 export function shell(cfg) {
   const h = cfg.head;
   const tabs = cfg.tabs.map((t) => t.href
-    ? '    <a class="tablink" href="' + t.href + '">' + t.n + '</a>'
+    ? '    <a class="tablink" href="' + t.href + '"' + (t.blank ? ' target="_blank" rel="noopener"' : '') + '>' + t.n + '</a>'
     : '    <button data-go="' + t.go + '">' + t.n + '</button>').join('\n');
+  /* 首屏加载遮罩（可选）：物理没配 loading，输出空串，产物逐字节不变。
+     样式放各科 train.css（保证 <style> 段与真源逐字节一致）；标记放在重型脚本之前。 */
+  const loadingHtml = cfg.loading
+    ? `<div class="lt-loading" id="ltLoading" role="status" aria-live="polite"><div class="lt-loading-box"><div class="lt-spinner"></div><div>正在加载${h.title}…</div></div></div>\n`
+    : '';
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -32,7 +37,7 @@ export function shell(cfg) {
 </style>
 </head>
 <body>
-<header class="top">
+${loadingHtml}<header class="top">
   <div class="top-in">
     <div class="brand">${h.brandName}</div>
     <span class="ver">${h.ver}</span>

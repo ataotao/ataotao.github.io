@@ -197,7 +197,7 @@
       file: '坐标图象训练.html', quick: '#lv=L1', quickText: '找点', wrong: '#lv=L5', wrongText: '综合' },
     { key: 'train',    name: '数学闪练',    icon: '🧭', accent: '#3b6fe0', href: '数学/数学闪练卡.html', desc: '基础快练 · 写解析式 · 大题前两步',
       file: '数学闪练卡.html', quick: '#view=write', quickText: '写解析式', wrong: '#view=report', wrongText: '训练报告' },
-    { key: 'mathformula', name: '中考公式表', icon: '🧮', accent: '#3b6fe0', href: '数学/中考数学公式列表.html',
+    { key: 'mathformula', name: '中考公式表', icon: '🧮', accent: '#3b6fe0', href: '数学/中考数学公式列表.html', blank: true,
       file: '中考数学公式列表.html', quick: '', quickText: '', wrong: '', wrongText: '',
       desc: '中考数学公式速查 · 七大类 · 可搜索 / 打印', note: '按板块查公式，带「高频」的是常考点' },
     { key: 'wrong',    name: '数学错题',    icon: '📕', accent: '#d9480f', href: '数学/错题本.html', desc: '11 道错题 · 原图 + 详细解析 + 到期复习',
@@ -775,6 +775,7 @@
     grid.innerHTML = '';
     function subjectCard(meta) {
       var a = h('a', { class: 'jump', href: meta.href, style: '--accent:' + meta.accent });
+      if (meta.blank) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
       var head = h('div', { class: 'jump-head' });
       head.appendChild(h('span', { class: 'jump-ico', text: meta.icon }));
       var nm = h('div', null);

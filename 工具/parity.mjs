@@ -38,7 +38,7 @@ const TARGETS = [
   {
     name: '数学 · 闪练卡（训练器模板）',
     cmd: ['node', ['工具/trainer/build.mjs', '数学']],
-    watch: ['数学/数学闪练卡.html', '工具/trainer/review.js'],
+    watch: ['数学/数学闪练卡.html', '数学/题库图片.js', '工具/trainer/review.js'],
   },
   {
     name: '化学 · 思维脚手架',
