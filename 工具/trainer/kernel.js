@@ -732,6 +732,24 @@ export function uiScript(cfg) {
       /* 补位题（跳过难题后顺补的、还没到期的错题）：答对不能算有效确认 → reviewAnswer 走 practice。
          标记存在队列条目上（fill），会话进 localStorage 快照也不丢。 */
       s.earlyQ = !!(entry.fill && !window.__ltReview.isDue(w, Date.now()));
+    } else if (s.mode === 'daily') {
+      /* 混合队列：按条目 type 分派，不能按 s.mode（错题条目会被当题型字符串解析）。 */
+      var ent = s.queue[s.done];
+      if (!ent) { S.view = 'summary'; render(); return; }
+      if (ent.type === 'wrong') {
+        var wq = DB.wrong[ent.key];
+        if (!wq) { s.done++; return nextQuestion(); }
+        S.q = { mod: wq.mod, kind: wq.kind, kindName: wq.kindName, modName: wq.modName, title: wq.title,
+          prompt: wq.prompt, display: wq.display, fields: wq.fields, tip: wq.tip, explain: wq.explain, kp: wq.kp, _wrongKey: ent.key };
+        s.earlyQ = false;
+      } else {
+        s.earlyQ = false;
+        /* 先抽没见过的情境；该类情境全见过则退回确定性随机题，不让题单卡死。 */
+        var fresh = pickUncovered(ent.mod, ent.kind, s.skels || []);
+        S.q = fresh || CH.gen(ent.mod, ent.kind, ent.seed);
+        if (fresh) s.skels.push(skelOf(fresh));
+      }
+      if (sigOf(S.q)) s.sigs.push(sigOf(S.q));
     } else if (s.mode === 'nocover') {
       s.earlyQ = false;
       /* 专练未覆盖：按队列里的题型逐个抽“没做过”的题；某题型抽空就换下一个，
@@ -775,6 +793,8 @@ export function uiScript(cfg) {
       title: S.q.title, ok: res.ok, got: res.got, total: res.total,
       prompt: S.q.prompt, kp: S.q.kp, mode: s.mode,
       qid: qid, skel: skelOf(S.q) });
+    if (s.mode === 'daily') DB.recs[DB.recs.length - 1].round = s.round;
+    markDailyAnswered(S.q);
     /* 不再截断 recs：整学期作答（含每次答错）是期末复盘的原始依据，见 ADR-0010。
        单条记录约 200B，一学期几千条约 1MB，localStorage 5MB 配额内。 */
     if (res.ok) s.right++;
@@ -833,6 +853,193 @@ export function uiScript(cfg) {
   }
   function dueWrong() { return window.__ltReview.dueList(DB.wrong); }
 
+  /* ---------- 今日任务题单（flash 族共用内核；未配 CFG.daily 的科目完全不走这里） ----------
+     ① 一天一套：daySeed(日期#轮) 决定题型与参数，同一天刷新不变、换天换新；
+     ② 新旧各半：base 4 = 2 题没练过 + 2 题练过但最久没练（全练过就都按最久没练补）；
+     ③ 三槽配比：base 4 / set 2（basic 1 + advanced 1）/ wrong 2（不足用旧题型候补）；
+     ④ 按轮冻结：plan 落 DB.meta.dayPlan.rounds['轮|']，渲染只读 preview，开练才落盘；
+     ⑤ 队列条目对象化：{type:'kind'|'wrong'}，nextQuestion 按条目类型分支；
+     ⑥ 跳过降权：DB.meta.skipMarks[mod.kind] 记时间戳，3 天内不排前两位；
+     ⑦ 续做走会话快照 SKEY（不在 DB 里，merge / 云同步碰不到），dayPlan 只管当天题单稳定。 */
+  var PLAN_V = 3;
+  var SKIP_DAYS = 3;
+  function seeded(seed) {
+    var t = seed >>> 0;
+    return function () {
+      t = (t + 0x6D2B79F5) >>> 0;
+      var x = Math.imul(t ^ (t >>> 15), 1 | t);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function daySeed(key) {
+    var h = 2166136261, s = String(key);
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function histOf() {
+    var done = {}, last = {}, seen = {};
+    DB.recs.forEach(function (r) {
+      var k = r.mod + '.' + r.kind, sk = r.skel || sigOf(r), kk = k + '|' + sk;
+      if (!seen[kk]) { seen[kk] = 1; done[k] = (done[k] || 0) + 1; }
+      if (!last[k] || (r.ts || 0) > last[k]) last[k] = r.ts || 0;
+    });
+    return { done: done, last: last };
+  }
+  function skipMarks() {
+    if (!DB.meta.skipMarks) DB.meta.skipMarks = {};
+    return DB.meta.skipMarks;
+  }
+  function skippedRecently(key, now) {
+    var t = skipMarks()[key];
+    return !!t && (now - t) < SKIP_DAYS * 86400e3;
+  }
+  /* 排序：最近跳过的题型降权（3 天内排末尾，不会进前两位）→ 练得少 → 最久没练 → 种子打散 */
+  function coverOrder(ids, hist, seed) {
+    var done = (hist && hist.done) || {}, last = (hist && hist.last) || {};
+    var marks = skipMarks(), now = Date.now(), rnd = seeded((seed >>> 0) ^ 0x9e3779b9), tie = {};
+    ids.forEach(function (id) { tie[id] = rnd(); });
+    return ids.slice().sort(function (a, b) {
+      var ka = a.replace('/', '.'), kb = b.replace('/', '.');
+      var sa = skippedRecently(ka, now) ? 1 : 0, sb = skippedRecently(kb, now) ? 1 : 0;
+      if (sa !== sb) return sa - sb;
+      var da = done[ka] || 0, db = done[kb] || 0;
+      if (da !== db) return da - db;
+      var la = last[ka] || 0, lb = last[kb] || 0;
+      if (la !== lb) return la - lb;
+      return tie[a] - tie[b];
+    });
+  }
+  function allKindIds() {
+    return CH.allKinds.map(function (k) { return k.mod + '/' + (k.kind || k.id); });
+  }
+  function briefOf(ids) {
+    return ids.map(function (id) {
+      var p = id.split('/'), m = CH.moduleById(p[0]);
+      if (!m) return id;
+      var k = m.kinds.filter(function (x) { return x.id === p[1]; })[0];
+      return k ? k.name : id;
+    }).join(' · ');
+  }
+  /* 纯函数：给定日期 / 覆盖历史 / 轮次，产出冻结题单。不读写 localStorage。 */
+  function planForDay(day, hist, round) {
+    var cfg = CFG.daily;
+    var want = {}; cfg.slots.forEach(function (x) { want[x.id] = x.n; });
+    var seed = daySeed(String(day) + '#' + round);
+    var done = (hist && hist.done) || {};
+    var ordered = coverOrder(allKindIds(), hist, seed);
+    var fresh = ordered.filter(function (id) { return !done[id.replace('/', '.')]; });
+    var old = ordered.filter(function (id) { return done[id.replace('/', '.')]; });
+    /* base：没练过的最多 2，其余用最久没练的旧题型补；旧题型不够（如空历史）就再用新题型补满，
+       保证题量不缩水——「2 新 + 2 旧」只在两边都够时成立。 */
+    var base = fresh.slice(0, 2);
+    old.forEach(function (id) { if (base.length < (want.base || 4) && base.indexOf(id) < 0) base.push(id); });
+    fresh.forEach(function (id) { if (base.length < (want.base || 4) && base.indexOf(id) < 0) base.push(id); });
+    /* set：basic 1 + advanced 1（固定各一，不按日期轮换） */
+    var setIds = [], rnd = seeded(seed ^ 0x5bf03635);
+    (CFG.quickSets || []).forEach(function (set) {
+      if (setIds.length >= (want.set || 2)) return;
+      var sk = set.kinds || [];
+      if (sk.length) setIds.push(sk[Math.floor(rnd() * sk.length)]);
+    });
+    /* wrong：到期题；不足用「练过但最久没练」的旧题型候补（不占新题名额） */
+    var due = dueWrong().slice(0, want.wrong || 0);
+    var fill = [], spare = old.concat(fresh);   /* 先用旧题型，旧的不够再动新题型 */
+    spare.forEach(function (id) {
+      if (fill.length >= (want.wrong || 0) - due.length) return;
+      if (base.indexOf(id) < 0 && setIds.indexOf(id) < 0 && fill.indexOf(id) < 0) fill.push(id);
+    });
+    var raw = [];
+    base.forEach(function (id) { raw.push({ type: 'kind', slot: 'base', id: id }); });
+    setIds.forEach(function (id) { raw.push({ type: 'kind', slot: 'set', id: id }); });
+    due.forEach(function (w) { raw.push({ type: 'wrong', slot: 'wrong', key: w.key, mod: w.mod, kind: w.kind }); });
+    fill.forEach(function (id) { raw.push({ type: 'kind', slot: 'wrong', id: id }); });
+    var plan = { v: PLAN_V, day: day, round: round, seed: seed, queue: [], answered: [], brief: '' };
+    var seenSig = {};
+    raw.forEach(function (item, i) {
+      var entry = { type: item.type, slot: item.slot, seed: (seed + i * 7919) >>> 0 };
+      if (item.type === 'wrong') {
+        entry.key = item.key; entry.mod = item.mod; entry.kind = item.kind; entry.sig = item.key;
+      } else {
+        var p = item.id.split('/');
+        entry.mod = p[0]; entry.kind = p[1];
+        var q;
+        try { q = CH.gen(entry.mod, entry.kind, entry.seed); } catch (e) { return; }
+        if (!q || !q.prompt) return;
+        entry.sig = sigOf(q);
+      }
+      if (seenSig[entry.sig]) return;
+      seenSig[entry.sig] = 1;
+      plan.queue.push(entry);
+    });
+    plan.brief = briefOf(plan.queue.filter(function (x) { return x.type === 'kind'; })
+      .map(function (x) { return x.mod + '/' + x.kind; }));
+    return plan;
+  }
+  function planKey(round) { return String(round) + '|'; }
+  function planPreview(round) {
+    if (!CFG.daily) return null;
+    var meta = DB.meta.dayPlan, rec = meta && meta.rounds && meta.rounds[planKey(round)];
+    if (rec && rec.v === PLAN_V && rec.day === todayKey()) return rec;
+    return planForDay(todayKey(), histOf(), round);
+  }
+  function currentRound() {
+    var meta = DB.meta.dayPlan;
+    return (meta && meta.round) || 1;
+  }
+  function roundDone(round) {
+    var meta = DB.meta.dayPlan, rec = meta && meta.rounds && meta.rounds[planKey(round)];
+    return !!(rec && rec.answered && rec.answered.length >= rec.queue.length && rec.queue.length);
+  }
+  function startDaily() {
+    if (!CFG.daily) return;
+    var day = todayKey(), round = currentRound();
+    if (roundDone(round)) { round++; DB.meta.dayPlan.round = round; }
+    var meta = DB.meta.dayPlan || (DB.meta.dayPlan = { v: PLAN_V, rounds: {}, round: round });
+    var key = planKey(round), rec = meta.rounds[key];
+    if (!rec || rec.v !== PLAN_V || rec.day !== day) {
+      rec = planForDay(day, histOf(), round);
+      meta.rounds[key] = rec;
+      meta.round = round;
+      save();
+    }
+    var answered = rec.answered || (rec.answered = []);
+    var queue = rec.queue.filter(function (x) { return answered.indexOf(x.sig) < 0; });
+    if (!queue.length) { DB.meta.dayPlan.round = round + 1; save(); S.view = 'summary'; render(); return; }
+    S.sess = { mod: null, kind: null, total: queue.length, done: 0, right: 0,
+      mode: 'daily', queue: queue, sigs: [], skels: [], seed: rec.seed, round: round, roundKey: key };
+    S.view = 'quiz'; S.q = null; S.res = null; S.answered = false; S.hint = false;
+    nextQuestion();
+  }
+  /* 今日任务续做只读会话快照（SKEY 不进 DB、不参与合并） */
+  function dailySess() {
+    try {
+      var x = JSON.parse(localStorage.getItem(SKEY) || 'null');
+      if (x && x.sess && x.sess.mode === 'daily' && x.sess.done < x.sess.total) return x.sess;
+    } catch (e) {}
+    return null;
+  }
+  function dailyCandidate(sess) {
+    var used = {}, done = histOf().done;
+    sess.queue.forEach(function (x) { if (x.mod && x.kind) used[x.mod + '.' + x.kind] = 1; });
+    var ids = coverOrder(allKindIds(), histOf(), (sess.seed ^ (sess.queue.length * 7919)) >>> 0);
+    var old = ids.filter(function (id) { return done[id.replace('/', '.')] && !used[id.replace('/', '.')]; });
+    var pick = old[0] || ids.filter(function (id) { return !used[id.replace('/', '.')]; })[0];
+    if (!pick) return null;
+    var p = pick.split('/');
+    return { mod: p[0], kind: p[1] };
+  }
+  function markDailyAnswered(q) {
+    if (!CFG.daily || !S.sess || S.sess.mode !== 'daily') return;
+    var meta = DB.meta.dayPlan, rec = meta && meta.rounds && meta.rounds[S.sess.roundKey];
+    if (!rec) return;
+    var sig = sigOf(q);
+    if (rec.answered.indexOf(sig) < 0) rec.answered.push(sig);
+  }
   /* ---------- 路由 ---------- */
   function parseHash() {
     var h = (location.hash || '').replace(/^#\\/?/, ''), p = {};
@@ -853,6 +1060,7 @@ export function uiScript(cfg) {
       if (p.k) startKind = p.k;
     } else if (v === 'wrong') S.view = 'wrong';
     else if (v === 'report') S.view = 'report';
+    else if (v === 'task' && CFG.daily) S.view = 'today';   /* task 是今日的别名：不自动开题 */
     else S.view = 'today';
     render();
     if (startKind) startRound(S.mod, startKind, 10);
@@ -946,6 +1154,29 @@ export function uiScript(cfg) {
     }).join('');
     return '<h2>复盘练习（按试卷题型）</h2><div class="modgrid">' + cards + '</div>';
   }
+  /* 今日任务题单卡：插在「今日」页顶部（不新增页签）。渲染只读 preview，不落盘。 */
+  function taskCard() {
+    if (!CFG.daily) return '';
+    var round = currentRound(), plan = planPreview(round), sess = dailySess();
+    var total = sess ? sess.total : plan.queue.length;
+    var done = sess ? sess.done : (plan.answered || []).length;
+    var st = stats();
+    var slots = CFG.daily.slots.map(function (x) {
+      var n = plan.queue.filter(function (e) { return e.slot === x.id; }).length;
+      return x.id === 'wrong' ? '错题回炉 ' + n : (x.id === 'base' ? '基础巩固 ' + n : '专项复盘 ' + n);
+    }).join(' · ');
+    var cta = sess ? '继续今日任务（' + done + '/' + total + '）' : (done >= total && total ? '再来一轮' : '开始今日任务');
+    var act = sess ? 'resume' : (done >= total && total ? 'daily-next' : 'daily');
+    return '<div class="card"><div class="row"><h2 style="margin:0">今日任务 · 第 ' + round + ' 轮</h2><span class="grow"></span>' +
+      '<span class="pill">' + esc(plan.day) + '</span></div>' +
+      '<p class="muted small">' + esc(T.taskIntro || '') + '</p>' +
+      statBoxes([['今日题量', total], ['已做', done], ['正确率', st.rate + '%'], ['今日到期', st.due]], 'margin:12px 0') +
+      '<div class="row"><button class="btn btn-primary" data-act="' + act + '">' + esc(cta) + '</button>' +
+      '<span class="muted small">' + esc(slots) + '</span></div>' +
+      '<p class="muted small">题型：' + esc(plan.brief || '') + '</p>' +
+      '<details><summary style="cursor:pointer;font-size:13px;color:var(--brand)">今日任务的规则</summary>' +
+      '<p class="muted small">' + esc(T.taskRule || '') + '</p></details></div>';
+  }
   function viewToday() {
     var st = stats(), resume = '';
     try {
@@ -969,7 +1200,7 @@ export function uiScript(cfg) {
     }).join('');
     var scope = fillTpl(T.scopePill, { units: CH.modules.length, kinds: CH.allKinds.length });
     var intro = fillTpl(T.intro, { plan: PLAN.join(' / ') });
-    return '<div class="card"><div class="row"><h2 style="margin:0">今日练习</h2><span class="grow"></span>' +
+    return taskCard() + '<div class="card"><div class="row"><h2 style="margin:0">今日练习</h2><span class="grow"></span>' +
       '<span class="pill">' + scope + '</span></div>' +
       '<p class="muted small">' + esc(intro) + '</p>' +
       statBoxes([['累计做题', st.done], ['正确率', st.rate + '%'], ['错题库', st.wrong], ['今日到期', st.due]], 'margin:12px 0') +
@@ -1303,6 +1534,10 @@ export function uiScript(cfg) {
     };
   }
   function action(a) {
+    if (a === 'daily') { startDaily(); saveSess(); return; }
+    else if (a === 'daily-next') {
+      DB.meta.dayPlan.round = currentRound() + 1; save(); startDaily(); saveSess(); return;
+    }
     if (a === 'all') { startRound(null, null, 10); }
     else if (a === 'all20') { startRound(null, null, 20); }
     else if (a.indexOf('quick:') === 0) { startRound(null, null, 10, 'set:' + a.slice(6)); saveSess(); }
@@ -1339,6 +1574,25 @@ export function uiScript(cfg) {
         }
         s0.skipped = (s0.skipped || 0) + 1;
         s0.done++;
+      } else if (s0 && s0.mode === 'daily') {
+        /* 今日任务：跳过不写 recs、不进分母；从已练过的候选题型递补一道，题量不缩水；
+           同时记 skipMarks（3 天内降权，只影响选题排序，不进统计）。 */
+        var sigNow = S.q ? sigOf(S.q) : '';
+        s0.sigs = (s0.sigs || []).filter(function (x) { return x !== sigNow; });
+        if (S.q && S.q.mod && S.q.kind) {
+          var mk = skipMarks(); mk[S.q.mod + '.' + S.q.kind] = Date.now(); save();
+        }
+        var cand = dailyCandidate(s0);
+        if (cand) {
+          var entNew = { type: 'kind', mod: cand.mod, kind: cand.kind,
+            seed: (s0.seed + s0.queue.length * 7919) >>> 0 };
+          entNew.sig = sigOf(CH.gen(cand.mod, cand.kind, entNew.seed));
+          s0.queue.push(entNew);
+          s0.total++;
+          s0.supplemented = (s0.supplemented || 0) + 1;
+        }
+        s0.skipped = (s0.skipped || 0) + 1;
+        s0.done++;
       } else if (s0) {
         s0.total++; s0.done++; s0.skipped = (s0.skipped || 0) + 1;
       }
@@ -1352,16 +1606,22 @@ export function uiScript(cfg) {
     else if (a === 'wrongdue') { startRound(null, null, 20, 'wrong'); }
     else if (a === 'wrongall') { startRound(null, null, Object.keys(DB.wrong).length, 'wrongall'); }
     else if (a === 'again-round') {
-      /* 保留本轮入口（单元 / 题型 / 模式）：未覆盖专练再来一轮仍是未覆盖专练 */
+      /* 保留本轮入口（单元 / 题型 / 模式）：未覆盖专练再来一轮仍是未覆盖专练；
+         今日任务再来一轮用最新覆盖度重排题单（plan 按轮冻结） */
       var ss = S.sess || {}, mo = ss.mode;
       clearSess();
+      if (mo === 'daily' && CFG.daily) { action('daily-next'); return; }
       startRound(ss.mod, ss.kind, 10, mo === 'nocover' ? 'nocover' : undefined);
     }
     else if (a === 'modnocover') {
       if (!nocoverQueue(S.mod, null).length) { alert('这个单元的题已经全部做过了，可以先清错题或整卷复盘。'); return; }
       startRound(S.mod, null, 10, 'nocover');
     }
-    else if (a === 'exit') { clearSess(); go('today'); return; }
+    else if (a === 'exit') {
+      /* 今日任务轮保留会话快照（SKEY 不进 DB，导入/云同步碰不到），续做靠它 */
+      if (S.sess && S.sess.mode === 'daily') saveSess(); else clearSess();
+      go('today'); return;
+    }
     else if (a === 'export') {
       var blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
       var u = URL.createObjectURL(blob), a2 = document.createElement('a');
@@ -1393,6 +1653,7 @@ export function uiScript(cfg) {
     var p = parseHash(), v = p.view;
     if (v === 'today') go('today'); else if (v === 'wrong') go('wrong');
     else if (v === 'report') go('report');
+    else if (v === 'task' && CFG.daily) go('today');   /* 别名，停今日页 */
     else if (v === 'mod' && p.m) go('mod', p.m, p.k || null);
   });
 
@@ -1408,7 +1669,8 @@ export function uiScript(cfg) {
   window[CFG.global] = { S: S, DB: DB, CH: CH, go: go, startRound: startRound, action: action,
     save: save, load: load, render: render, mergeRecords: mergeRecords, importText: importText,
     submit: submit, db: function () { return DB; },   /* 只给自检脚本用（不参与界面） */
-    symkeys: SYMKEYS, insertSym: insertSym, skelOf: skelOf };
+    symkeys: SYMKEYS, insertSym: insertSym, skelOf: skelOf, sigOf: sigOf, boot: boot,
+    daily: { planForDay: planForDay, startDaily: startDaily, planPreview: planPreview } };
 })();
 </script>
 `;

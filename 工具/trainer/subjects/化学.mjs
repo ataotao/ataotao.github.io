@@ -11,6 +11,10 @@
  */
 const plan = [1, 3, 7, 14];
 const views = [{ k: 'today', n: '今日' }, { k: 'wrong', n: '错题回炉' }, { k: 'report', n: '训练报告' }];
+/* 今日任务题单（2026-12-08）：三槽配比，全部复用已有维度——
+   base 4 = 2 没练过 + 2 练过但最久没练；set 2 = basic 1 + advanced 1（固定各一）；
+   wrong 2 = 到期错题，不足用旧题型候补。scopeByProgress 留退路，默认关（见本卡四·4）。 */
+const daily = { size: 8, slots: [{ id: 'base', n: 4 }, { id: 'set', n: 2 }, { id: 'wrong', n: 2 }], scopeByProgress: false };
 const texts = {
   scopePill: '全 {units} 单元 · {kinds} 类考点',
   intro: '每题随机生成，选择点选即判、数值 / 符号填空输入后提交；答案解析讲清考点与难点。答错自动进错题库，按 {plan} 天回炉。',
@@ -23,7 +27,9 @@ const texts = {
   wrongTimes: '错',
   wrongIntro: '答错的题自动进本，按 {plan} 天档位回炉；到期后连续 2 次答对才算掌握（看提示/秒答不算）。',
   downloadName: '化学闪练卡记录.json',
-  resetConfirm: '确定清空所有做题记录和错题库？此操作不可撤销。'
+  resetConfirm: '确定清空所有做题记录和错题库？此操作不可撤销。',
+  taskIntro: '每天一套 8 题，同一天点开是同一套，换天换新：2 题没练过的新题型 + 2 题最久没练的旧题型，别老在同一批题里打转。',
+  taskRule: '① 一天一套：题由日期种子生成，同一天刷新不变；② 新旧各半：基础巩固 4 题里 2 题没练过、2 题练过但最久没练；③ 固定配比：基础巩固 4 + 专项复盘 2（基础题 / 进阶题各 1）+ 到期错题 2（不够用旧题型补）；④ 不会的题跳过，自动补一道、题量不缩水，跳过不算对也不算错，跳过的题型 3 天内不再优先排。'
 };
 /* 复盘专项卡（2026-12）：把思维脚手架两份卷子的题型直接搬进闪练卡。
    basic = 期中卷 / 第14周周练里的基础单点题；advanced = 两卷失分集中的综合题。
@@ -71,7 +77,7 @@ const SUBJECT = {
     norm: 'CH.normChem'
   },
 
-  plan, views, texts, quickSets,
+  plan, views, texts, quickSets, daily,
 
   head: {
     icon: '⚗', name: '化学闪练卡', title: '化学闪练卡 · 人教版初三全考点',
@@ -83,7 +89,7 @@ const SUBJECT = {
   wrongKeyExpr: 'CH.normChem(q.mod + "." + q.kind + "|" + q.prompt).slice(0, 90)',
 
   // 注入 UI 的运行时配置（从上面单一来源派生，避免两处漂移）
-  ui_cfg: { key, sessionSuffix, coreGlobal, inputPrefix, global: globalHook, plan, views, texts, quickSets }
+  ui_cfg: { key, sessionSuffix, coreGlobal, inputPrefix, global: globalHook, plan, views, texts, quickSets, daily }
 };
 
 export default SUBJECT;

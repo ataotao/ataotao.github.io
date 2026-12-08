@@ -446,6 +446,101 @@ if (name === '化学' || name === '化学专项') {
   T.action('reset');
 }
 
+/* ⑥ 今日任务题单（2026-12-08；v2 评审后）：日期确定 / 2 新 + 2 旧 / 三槽 / 跳过降权递补 / 续做 / #view=task 别名。
+   化学专属：flash 族共用内核，未配 daily 的科目不得出现这些行为（由其自身 selfcheck 守门）。 */
+if (name === '化学') {
+  T.action('reset');
+  const D = T.daily;
+  if (!D || typeof D.planForDay !== 'function' || typeof D.startDaily !== 'function') {
+    fail('内核未暴露今日任务接口 T.daily（planForDay / startDaily）');
+  }
+  const day = '2026-12-08', hist = { done: {}, last: {} };
+  const cnt = (plan, slot) => plan.queue.filter(function (x) { return x.slot === slot; }).length;
+  const kindIds = (plan, slot) => plan.queue.filter(function (x) { return x.slot === slot; })
+    .map(function (x) { return x.mod + '/' + x.kind; });
+
+  /* 无到期错题：wrong 槽用旧题型补足，总量 8 */
+  const pEmpty = D.planForDay(day, hist, 1);
+  if (pEmpty.queue.length !== 8) fail('今日题单不是 8 题：' + pEmpty.queue.length);
+  if (cnt(pEmpty, 'wrong') !== 2 || new Set(kindIds(pEmpty, 'wrong')).size < 1) {
+    fail('无到期题时 wrong 槽没用题型候补补满：' + cnt(pEmpty, 'wrong'));
+  }
+
+  /* 有到期错题：4 / 2 / 2，set 固定 basic 1 + advanced 1 */
+  const nowD = Date.now(), wDue = {};
+  ['daily-w-1', 'daily-w-2'].forEach(function (k) {
+    wDue[k] = { key: k, due: nowD - 1000, n: 1, lvl: 1, okStreak: 0, lastAt: nowD, ts: nowD,
+      mod: 'air', kind: 'comp', kindName: '空气', modName: '空气', title: k, prompt: k,
+      fields: [{ type: 'num', ans: 1, label: '答案' }] };
+  });
+  T.importText(JSON.stringify({ v: 1, recs: [], wrong: wDue, meta: {} }));
+
+  const p1 = D.planForDay(day, hist, 1), p2 = D.planForDay(day, hist, 1);
+  if (JSON.stringify(p1) !== JSON.stringify(p2)) fail('同一天两次生成今日题单不同（日期种子未生效）');
+  if (JSON.stringify(p1.queue) === JSON.stringify(D.planForDay('2026-12-09', hist, 1).queue)) fail('换天今日题单没换');
+  if (cnt(p1, 'base') !== 4 || cnt(p1, 'set') !== 2 || cnt(p1, 'wrong') !== 2) fail('三槽配比错：' + JSON.stringify({ base: cnt(p1, 'base'), set: cnt(p1, 'set'), wrong: cnt(p1, 'wrong') }));
+  /* 2 新 + 2 旧：灌入历史后 base 槽至少 2 个没练过 + 至少 2 个练过最久没练 */
+  const all = T.CH.allKinds.slice(0, 20).map(function (k) { var id = k.kind || k.id; return { id: k.mod + '/' + id, dot: k.mod + '.' + id }; });
+  const histDone = { done: {}, last: {} };
+  all.slice(0, 10).forEach(function (x, i) { histDone.done[x.dot] = 5; histDone.last[x.dot] = nowD - i * 1000; });
+  const pCov = D.planForDay(day, histDone, 1);
+  const baseIds = kindIds(pCov, 'base');
+  const nNew = baseIds.filter(function (id) { return histDone.done[id.replace('/', '.')] == null; }).length;
+  const nOld = baseIds.length - nNew;
+  if (nNew < 2 || nOld < 2) fail('base 槽不是 2 新 + 2 旧：新 ' + nNew + ' / 旧 ' + nOld);
+
+  /* 跳过递补：不写 recs、不进分母、total+1、题量不缩水；skipMarks 3 天降权 */
+  T.action('reset');
+  D.startDaily();
+  if (T.S.sess.mode !== 'daily' || T.S.sess.queue[0].type == null) fail('startDaily 未进入 daily 模式或队列条目未对象化');
+  const totalBefore = T.S.sess.total, recsBefore = T.db().recs.length;
+  const skippedMod = T.S.q.mod, skippedKind = T.S.q.kind;
+  T.action('skip');
+  if (T.S.sess.total !== totalBefore + 1) fail('今日任务跳过没有递补：total ' + totalBefore + ' → ' + T.S.sess.total);
+  if (T.S.sess.skipped !== 1) fail('今日任务 skipped 计数不对：' + T.S.sess.skipped);
+  if (T.db().recs.length !== recsBefore) fail('跳过写了作答流水（正确率分母会被污染）');
+  const nextPlan = D.planForDay(day, histDone, 1);
+  const front = kindIds(nextPlan, 'base').slice(0, 2);
+  if (front.indexOf(skippedMod + '/' + skippedKind) >= 0) fail('跳过的题型 3 天内仍排在题单前两位');
+
+  /* 情境全见过时题单不空：pickUncovered 返回 null 有兜底 */
+  T.action('reset');
+  D.startDaily();
+  if (!T.S.q || !T.S.q.prompt) fail('今日任务首题为空（pickUncovered 无兜底）');
+
+  /* #view=task 是今日别名：停「今日」页、题单卡可见、不自动开题；非法值回今日 */
+  T.action('reset');
+  T.S.sess = null;
+  sandbox.location.hash = '#view=task';
+  T.boot();
+  if (T.S.view !== 'today' || app.innerHTML.indexOf('今日任务 · 第') < 0) fail('#view=task 没停今日页或题单卡不可见');
+  if (T.S.sess) fail('#view=task 自动开题了（应只停今日页）');
+  sandbox.location.hash = '#view=bogus';
+  T.boot();
+  if (T.S.view !== 'today') fail('非法 view 没回今日');
+  sandbox.location.hash = '';
+
+  /* 续做走会话快照：做 3/8 退出 → 题单卡显示「继续 3/8」→ 点继续只做剩 5 题 */
+  T.action('reset');
+  D.startDaily();
+  const realQuery = sandbox.document.querySelector;
+  sandbox.document.querySelector = function () { return { getAttribute(k) { return k === 'data-choice-val' ? '0' : null; } }; };
+  for (let i = 0; i < 3; i++) {
+    sandbox.document.getElementById(SUB.inputPrefix + '0').value = String(T.S.q.fields[0].ans);
+    T.submit();
+    T.action('next');
+  }
+  sandbox.document.querySelector = realQuery;
+  T.action('exit');
+  if (T.S.view !== 'today') fail('退出今日任务没回今日页');
+  if (app.innerHTML.indexOf('继续今日任务（3/8）') < 0) fail('题单卡没显示「继续 3/8」：' + app.innerHTML.slice(0, 400));
+  T.action('resume');
+  if (T.S.sess.mode !== 'daily' || T.S.sess.total - T.S.sess.done !== 5) {
+    fail('续做没只出剩余 5 题：total ' + T.S.sess.total + ' / done ' + T.S.sess.done);
+  }
+  T.action('reset');
+}
+
 /* ② 各视图渲染 */
 for (const [view, needle] of [['wrong', '错题回炉'], ['report', '导入记录 JSON']]) {
   T.go(view);
@@ -477,6 +572,7 @@ const union = T.mergeRecords(mk(0), mk(10));
 if (union.recs.length !== 6) fail('事件并集错误：期望 6 得到 ' + union.recs.length);
 
 console.log(`✓ ${name} 训练器内核自检通过`);
-console.log('  启动/各视图渲染 · 单套统计 DOM · tabs 数据驱动 · 导入幂等 · 旧记录可读 · 事件并集 · 覆盖面/未覆盖专练 · 回炉跳过顺补（补位题答对不清连对）');
+console.log('  启动/各视图渲染 · 单套统计 DOM · tabs 数据驱动 · 导入幂等 · 旧记录可读 · 事件并集 · 覆盖面/未覆盖专练 · 回炉跳过顺补（补位题答对不清连对）' +
+  (name === '化学' ? ' · 今日任务题单（日期确定/2新2旧/三槽/跳过降权递补/SKEY续做/#view=task别名）' : ''));
 
 
