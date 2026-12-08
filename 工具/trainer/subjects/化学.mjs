@@ -13,8 +13,16 @@ const plan = [1, 3, 7, 14];
 const views = [{ k: 'today', n: '首页' }, { k: 'wrong', n: '错题回炉' }, { k: 'report', n: '训练报告' }];
 /* 今日任务题单（2026-12-08）：三槽配比，全部复用已有维度——
    base 4 = 2 没练过 + 2 练过但最久没练；set 2 = basic 1 + advanced 1（固定各一）；
-   wrong 2 = 到期错题，不足用旧题型候补。scopeByProgress 留退路，默认关（见本卡四·4）。 */
-const daily = { size: 8, slots: [{ id: 'base', n: 4 }, { id: 'set', n: 2 }, { id: 'wrong', n: 2 }], scopeByProgress: false };
+   wrong 2 = 到期错题，不足用旧题型候补（空历史首日再用新题型补满 8 题）。
+   n = 题量，name = 卡片上的槽名（内核只认这两个字段）；scopeByProgress 留退路，默认关（见本卡四·4）。 */
+const daily = {
+  slots: [
+    { id: 'base', n: 4, name: '基础巩固' },
+    { id: 'set', n: 2, name: '专项复盘' },
+    { id: 'wrong', n: 2, name: '错题回炉' }
+  ],
+  scopeByProgress: false
+};
 const texts = {
   scopePill: '全 {units} 单元 · {kinds} 类考点',
   intro: '每题随机生成，选择点选即判、数值 / 符号填空输入后提交；答案解析讲清考点与难点。答错自动进错题库，按 {plan} 天回炉。',

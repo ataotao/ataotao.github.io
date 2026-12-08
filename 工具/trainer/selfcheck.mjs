@@ -541,6 +541,60 @@ if (name === '化学') {
   if (T.S.sess.mode !== 'daily' || T.S.sess.total - T.S.sess.done !== 5) {
     fail('续做没只出剩余 5 题：total ' + T.S.sess.total + ' / done ' + T.S.sess.done);
   }
+
+  /* 计划即定题（2026-12-08 修）：实际出的题 == 题单冻结的那道；同一天重开还是同一道 */
+  T.action('reset');
+  D.startDaily();
+  const rec0 = T.db().meta.dayPlan.rounds['1|'].queue[0];
+  if (rec0.type === 'kind' && T.sigOf(T.S.q) !== rec0.sig) fail('实际出的题与题单冻结的题不一致（计划即定题失效）');
+  T.action('exit');
+  sandbox.localStorage.removeItem(SUB.key + SUB.sessionSuffix);   /* 模拟点了别的页签把会话清掉 */
+  T.action('daily');
+  if (rec0.type === 'kind' && T.sigOf(T.S.q) !== rec0.sig) fail('同一天重开换了题（冻结没生效）');
+
+  /* 会话丢了也不从头来：已做的题靠 rec.answered 过滤掉（错题槽的 sig 是错题键，也要对得上） */
+  T.action('reset');
+  D.startDaily();
+  const realQuery2 = sandbox.document.querySelector;
+  sandbox.document.querySelector = function () { return { getAttribute(k) { return k === 'data-choice-val' ? '0' : null; } }; };
+  for (let i = 0; i < 2; i++) {
+    sandbox.document.getElementById(SUB.inputPrefix + '0').value = String(T.S.q.fields[0].ans);
+    T.submit();
+    T.action('next');
+  }
+  sandbox.document.querySelector = realQuery2;
+  T.action('exit');
+  sandbox.localStorage.removeItem(SUB.key + SUB.sessionSuffix);
+  T.action('daily');
+  if (T.S.sess.total !== 6) fail('会话丢了重开没跳过已做的 2 题：total ' + T.S.sess.total);
+
+  /* 跨天：题单卡轮次与实际开练轮次必须一致（原来卡片第 1 轮、开练第 2 轮） */
+  T.action('reset');
+  D.startDaily();
+  const metaD = T.db().meta.dayPlan, recD = metaD.rounds['1|'];
+  recD.day = '2026-12-07';
+  recD.answered = recD.queue.map(function (x) { return x.sig; });
+  metaD.round = 1; metaD.day = '2026-12-07';
+  T.go('today');
+  if (app.innerHTML.indexOf('第 1 轮') < 0) fail('跨天后题单卡轮次不是第 1 轮');
+  D.startDaily();
+  if (T.S.sess.round !== 1) fail('跨天后开练轮次与卡片不一致：' + T.S.sess.round);
+
+  /* 错题槽跳过：按统一回炉推到期（原来既不推 due 也不记连对），递补回写冻结题单 */
+  T.action('reset');
+  const nowK = Date.now();
+  T.importText(JSON.stringify({ v: 1, recs: [], meta: {}, wrong: { 'dk-1': {
+    key: 'dk-1', due: nowK - 1000, n: 1, lvl: 1, okStreak: 0, lastAt: nowK, ts: nowK,
+    mod: 'air', kind: 'comp', kindName: '空气', modName: '空气', title: 'dk', prompt: 'dk',
+    fields: [{ type: 'num', ans: 1, label: '答案' }] } } }));
+  D.startDaily();
+  const dueBefore = T.db().wrong['dk-1'].due;
+  const qLen = T.db().meta.dayPlan.rounds['1|'].queue.length;
+  T.S.q = { _wrongKey: 'dk-1', mod: 'air', kind: 'comp' };
+  T.action('skip');
+  if (!(T.db().wrong['dk-1'].due > dueBefore)) fail('今日任务跳过到期错题没推 due（没走统一回炉）');
+  if (T.db().meta.dayPlan.rounds['1|'].queue.length !== qLen + 1) fail('跳过递补没回写冻结题单');
+
   T.action('reset');
 }
 
