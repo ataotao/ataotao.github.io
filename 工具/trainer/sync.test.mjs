@@ -91,4 +91,30 @@ assert.deepStrictEqual(daysPlan.db.sess, localWithDays.sess, '本机 sess 必须
 assert.equal('days' in daysPlan.snapshot, false, '载体仍不得带 days');
 ok('写回本机保留 days/sess 设备态，载体仍净（数学报告页不崩）');
 
-console.log('✓ 云同步编排测试全过（9 组断言）');
+/* ⑩ 写回本机时 meta 里的设备态必须原样保留（ADR-0007 决定 7 修订）
+ * 曾经的真 bug：syncPlan 写回 `meta: acc.meta`，而 mergeRecords 产出的 meta 只有
+ * round/lastKind/created —— 点一次「云同步」，当天题单冻结（dayPlan）、整卷情境冻结（firstSeen）、
+ * 上一轮防重（lastRound）全被抹掉，页面承诺的「同一天打开几次都是同一套」当场失效。
+ * 规则：meta 只有 SYNCED_META 三个键是跨设备事实，其余默认留在本机（白名单，不是黑名单）。 */
+const localMeta = mkDB([rec(1, 'M')], {}, {
+  created: 7, round: 3, lastKind: { calc: 'qheat' },
+  lastRound: { calc: { at: 1, kinds: ['qheat'], sigs: ['s1'] } },
+  dayPlan: { day: '2026-12-8', rounds: { 0: { v: 2 } } },
+  firstSeen: { '2026-12-8|calc|qheat|0': { sig: 'x', skel: 'y' } },
+  someFutureDeviceState: { a: 1 }
+});
+const metaPlan = syncPlan(localMeta, {}, 'dev-meta', '物理');
+assert.deepStrictEqual(metaPlan.db.meta.lastRound, localMeta.meta.lastRound, 'lastRound 必须留在本机');
+assert.deepStrictEqual(metaPlan.db.meta.dayPlan, localMeta.meta.dayPlan, 'dayPlan 必须留在本机');
+assert.deepStrictEqual(metaPlan.db.meta.firstSeen, localMeta.meta.firstSeen, 'firstSeen 必须留在本机');
+assert.deepStrictEqual(metaPlan.db.meta.someFutureDeviceState, localMeta.meta.someFutureDeviceState,
+  '以后新增的设备态字段默认就该留在本机（白名单语义）');
+assert.equal(metaPlan.db.meta.created, 7, 'created 是同步事实，仍然生效');
+assert.equal(metaPlan.db.meta.round, 3);
+/* 载体仍不得带设备态 */
+assert.equal('dayPlan' in metaPlan.snapshot.meta, false);
+assert.equal('firstSeen' in metaPlan.snapshot.meta, false);
+assert.equal('lastRound' in metaPlan.snapshot.meta, false);
+ok('写回本机保留 meta 里的设备态（dayPlan/firstSeen/lastRound 不再被云同步抹掉）');
+
+console.log('✓ 云同步编排测试全过（10 组断言）');

@@ -82,22 +82,27 @@
   function fmtSec(s) { s = Math.round(s); return s < 60 ? s + ' 秒' : Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒'; }
   function todayRecs() { var t = today(); return DB.recs.filter(function (r) { return dayKey(r.ts) === t; }); }
 
-  /* ---------- 今日题单（按轮冻结，与数学闪练卡同一套机制，2026-12-08 统一） ----------
+  /* ---------- 今日题单（按「轮 × 模块」冻结，与数学闪练卡同一套机制，2026-12-08 统一） ----------
      round 0 是「今日任务」卡上那套；同一模块做完一轮再点「再来」进下一轮，
      下一轮用当时的覆盖度重新选题（所以会换一批没练过的题型），各自冻结互不干扰。
-     同一天中途退出再进，还是原来那一轮 —— 防的是刷新换题，不是禁止再练一轮。 */
+     同一天中途退出再进，还是原来那一轮 —— 防的是刷新换题，不是禁止再练一轮。
+
+     为什么冻结粒度是「模块」而不只是「轮」：各模块做完一轮的时刻不同。A 模块先做完第 0 轮时
+     冻住的第 1 轮计划，不含 B 模块随后做完第 0 轮的作答；B 若复用这份计划，就会把它刚练过的
+     题型再出一遍。按模块各冻一份，每个模块拿到的都是「它自己要开始这一轮那一刻」的覆盖度。 */
   var PLAN_V = 2;   /* 改了 planForDay 的选题口径就 +1，让当天冻结的旧题单作废重算 */
-  function dayPlan(round) {
+  function dayPlan(round, modId) {
     var d = today();
     round = round || 0;
     if (!DB.meta || typeof DB.meta !== 'object') DB.meta = {};
     var store = DB.meta.dayPlan;
     if (!store || store.day !== d || !store.rounds) store = DB.meta.dayPlan = { day: d, rounds: {} };
-    var plan = store.rounds[round];
+    var key = round + '|' + modId;
+    var plan = store.rounds[key];
     if (plan && plan.v === PLAN_V) return plan;
     plan = PT.planForDay(round ? d + '#' + round : d, histOf());
     plan.round = round;
-    store.rounds[round] = plan;
+    store.rounds[key] = plan;
     save();
     return plan;
   }
@@ -105,9 +110,9 @@
      没有冻结过就现算一份**不落盘**的 —— 渲染时不能把下一轮提前冻死，
      否则用户看到卡片之后又练了几题，点「再来」用的还是渲染那一刻的旧计划。
      落盘只在 startDaily 里发生（那一刻才是真的开这一轮）。 */
-  function planPreview(round) {
+  function planPreview(round, modId) {
     var store = DB.meta && DB.meta.dayPlan;
-    var frozen = store && store.day === today() && store.rounds && store.rounds[round];
+    var frozen = store && store.day === today() && store.rounds && store.rounds[round + '|' + modId];
     if (frozen && frozen.v === PLAN_V) return frozen;
     var p = PT.planForDay(round ? today() + '#' + round : today(), histOf());
     p.round = round;
@@ -121,7 +126,7 @@
     return done;
   }
   function roundOf(modId) {
-    var p = planPreview(0)[modId];
+    var p = planPreview(0, modId)[modId];
     var n = (p && p.n) || 0;
     return n ? Math.floor(dailyDone(modId) / n) : 0;
   }
@@ -198,7 +203,7 @@
       var m = PT.moduleById(modId);
       if (!m) return;
       var x = TODAY_META[modId] || { min: 0 };
-      var mp = planPreview(roundOf(modId));
+      var mp = planPreview(roundOf(modId), modId);
       var p = mp[modId] || { n: 0, brief: '' };
       /* 作图判断只在单日加练：双日整卡不出现，别摆一张 0 题的卡让人点 */
       if (!p.n) return;
@@ -222,7 +227,7 @@
     tasks.appendChild(h('div', { class: 'row' },
       h('h2', { style: 'margin:0;font-size:18px' }, '今日任务'),
       h('span', { class: 'pill' }, '约 ' + mins + ' 分钟'),
-      h('span', { class: 'pill' }, planPreview(0).drawDay ? '今天这一套 · 单日加作图' : '今天这一套')
+      h('span', { class: 'pill' }, planPreview(0, 'calc').drawDay ? '今天这一套 · 单日加作图' : '今天这一套')
     ));
     tasks.appendChild(h('div', { class: 'small muted', style: 'margin-top:4px' },
       '顺序：' + tasks_plan.map(function (p) { return p.label; }).join(' → ') + '。都做，不用等一个练熟。'));
@@ -252,7 +257,7 @@
       h('div', { class: 'small' }, h('b', null, '今日任务的规则')),
       h('ul', { class: 'small muted', style: 'margin:6px 0 0;padding-left:20px' },
         h('li', null, '一轮一套：题目由「日期种子」生成，同一轮打开几次都是同一套；中途退出能接着做，只出没做过的那几题，不会把做过的再放一遍。凑满一轮再点「再来」，会按最新覆盖度重新选题 —— 换一批题型，题目也换成没练过的情境。'),
-        h('li', null, '今天的配比：' + planPreview(0).note + '。具体练哪些题型，看每张卡片的副标题。'),
+        h('li', null, '今天的配比：' + planPreview(0, 'calc').note + '。具体练哪些题型，看每张卡片的副标题。'),
         h('li', null, '选题按覆盖度排队：练过的情境少的题型先上（没练过的排最前），练得一样少就选最久没练的；不再按日期轮换 —— 隔一周才练一次，轮换等于每次都在同一批题型里打转。'),
         h('li', null, '读数每天都练 2 题（量程 / 分度值 / 读数）；作图判断只在单日加练 2 题，双日不出这张卡。'),
         h('li', null, '同一套内题干不重复；错题按 1/3/7/14 天档位回炉，到期后连续 2 次答对才算掌握（看提示/秒答不算）；回炉固定排在最后一步。')
@@ -693,7 +698,7 @@
      做完一轮再点「再来」→ roundOf 变大 → 用最新覆盖度重选题型，所以下一轮换一批没练过的。 */
   function startDaily(modId) {
     S.back = null;
-    var plan = dayPlan(roundOf(modId));
+    var plan = dayPlan(roundOf(modId), modId);
     var qs = PT.dailyQueue(plan, modId);
     /* 每一题都让给「没见过的情境」：题量、配比、难度顺序都不动，只把同题型的题换成没练过的变式。
        同一轮内按 slot 冻结（见 firstUncovered），答完题再点「开始」也还是这一套；

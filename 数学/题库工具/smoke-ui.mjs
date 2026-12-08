@@ -614,11 +614,42 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
   db.recs = recs0;
   db.meta.dayPlan = plan0;
   const cur = M.plan();
-  db.meta.dayPlan = { day: cur.day, rounds: { 0: Object.assign({}, cur, { v: 1 }) } };
+  /* 冻结粒度是「轮次|模块」（2026-12-08）：各模块做完一轮的时刻不同，共用一份会让后做的模块
+     重复它刚练过的题型。结构仍是 {day, rounds}，只是键换了。 */
+  db.meta.dayPlan = { day: cur.day, rounds: { '0|drill': Object.assign({}, cur, { v: 1 }) } };
   ok(M.plan().v === 2, '旧版本（v=1）的当天题单没被作废，用户当天看不到新规则');
   ok(M.plan() === M.plan(), '同一轮每次调用都重新算，冻结失效（v 相同却重算）');
+  /* 渲染只能预览、不能落盘：否则看一眼卡片就把下一轮冻死了，
+     用户随后又练几题、再点「再来」用的还是渲染那一刻的旧计划。 */
+  {
+    const before = JSON.stringify(db.meta.dayPlan);
+    M.planPeek(1, 'drill');
+    ok(JSON.stringify(db.meta.dayPlan) === before, 'planPeek 落盘了：渲染一次就把下一轮提前冻死');
+    ok(M.planPeek(1, 'drill').drill.n === 6, 'planPeek 拿不到下一轮的题量');
+  }
   db.meta.dayPlan = plan0;
   db.recs = recs0;
+}
+
+// B10：冻结粒度是「轮次|模块」（2026-12-08）
+/* 各模块做完一轮的时刻不同。共用一份「第 N 轮计划」时，A 模块先做完第 0 轮就把第 1 轮冻住了，
+   B 模块随后开始第 1 轮会复用那份不含 B 作答的计划 —— B 会把它刚练过的题型再出一遍。
+   按模块各冻一份，B 拿到的才是「它自己开始那一刻」的覆盖度。 */
+{
+  const db = M.db();
+  const recs0 = db.recs.length;
+  db.recs.length = 0;
+  delete db.meta.dayPlan;
+  const a = M.planRound(1, 'drill');
+  const firstKinds = a.drill.kinds.slice().sort().join(',');
+  /* 把 drill 第 1 轮刚冻住的那几类都练一遍（模拟「第 0 轮练完了这几类」） */
+  a.drill.kinds.forEach((k) => db.recs.push({ ts: Date.now(), mod: 'drill', kind: k, ok: true, daily: true, round: 0, skel: 's|' + k }));
+  const b = M.planRound(1, 'entry');
+  ok(b.drill.kinds.slice().sort().join(',') !== firstKinds,
+    '别的模块的第 1 轮计划被上一份冻结项顶掉了：模块 B 会重复它刚练过的题型');
+  ok(a.drill.kinds.slice().sort().join(',') === firstKinds, 'drill 自己的第 1 轮冻结项被别人改掉了');
+  db.recs.length = recs0;
+  delete db.meta.dayPlan;
 }
 
 /* ---------- 8. 2026-11-20 功能审计回归 ---------- */
@@ -1066,7 +1097,7 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
     const firstSet = M.plan().drill.kinds.join(',');
     for (let i = 0; i < 6; i++) db.recs.push({ ts: Date.now(), mod: 'drill', kind: 'factor', ok: true, daily: true });
     ok(M.roundOf('drill') === 1, '做完 6 题后轮次不是 1：' + M.roundOf('drill'));
-    const p1 = M.planRound(1);
+    const p1 = M.planRound(1, 'drill');
     ok(p1.drill.kinds.join(',') !== firstSet, '第二轮基础快练题型和第 0 轮一模一样：' + p1.drill.kinds.join(','));
     ok(M.plan().drill.kinds.join(',') === firstSet, '第 0 轮题单被第二轮顶掉了（中途退出再进就换题了）');
     /* 第 1 轮做了 2/6：卡片要显示「继续 / 已做 2/6」。全天累计 done=8 ≥ 6，

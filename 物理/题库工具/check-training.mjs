@@ -900,7 +900,7 @@ function runUI() {
     if (!/错题回炉/.test(labels[labels.length - 1])) throw new Error('最后一步不是错题回炉：' + labels[labels.length - 1]);
     const hasRead = labels.some((t) => /读数/.test(t));
     if (!hasRead) throw new Error('今天没有读数步骤（读数应当每天都练）');
-    const plan = pt.planPeek(0);
+    const plan = pt.planPeek(0, 'calc');
     const hasDraw = labels.some((t) => /作图判断/.test(t));
     if (hasDraw !== !!plan.drawDay) throw new Error('作图判断的出现与否和单双日不符（drawDay=' + plan.drawDay + '）');
     /* 副标题必须列题型名，不能只有「热身/覆盖最少」这类空话 */
@@ -958,7 +958,7 @@ function runUI() {
     if (new Set(a).size !== a.length) throw new Error('同一套内出现重复题面');
     /* 把这一套用到的题型刷成「已经练过很多」：覆盖度明显变了，
        冻结着的题单必须还是原来那套（否则就成了「每次开始都现场重算」）。 */
-    pt.planRound(0).calc.kinds.forEach((id) => {
+    pt.planRound(0, 'calc').calc.kinds.forEach((id) => {
       for (let i = 0; i < 5; i++) {
         DB.recs.push({ mod: 'calc', kind: id, ok: true, ts: Date.now() - 1e6, skel: 'fake|' + id + '|' + i, sig: 'fake|' + id + '|' + i });
       }
@@ -976,7 +976,7 @@ function runUI() {
     kinds.slice(0, -1).forEach((id) => {
       DB.recs.push({ mod: 'calc', kind: id, ok: true, ts: Date.now(), skel: 'fake|' + id, sig: 'fake|' + id });
     });
-    const plan = pt.planRound(0);
+    const plan = pt.planRound(0, 'calc');
     if (plan.calc.kinds.indexOf(cold) < 0) throw new Error('没练过的题型「' + cold + '」没进今日题单：' + plan.calc.kinds.join(','));
     if (new Set(plan.calc.kinds).size !== 4) throw new Error('算到底不是 4 类各 1 题');
   });
@@ -1056,7 +1056,7 @@ function runUI() {
     const PT = pt.PT;
     const log = [];
     PT.DAILY_ORDER.forEach((modId) => {
-      const n = pt.planPeek(0)[modId].n;
+      const n = pt.planPeek(0, modId)[modId].n;
       if (!n) return;                                  /* 双日没有作图 */
       clearPlan();
       pt.startDaily(modId);

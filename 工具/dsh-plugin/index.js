@@ -92,6 +92,15 @@ function statOf(path) {
   }
 }
 
+/* 「源比产物新」的判定要带容差。一次构建/一次 git checkout 会在同一秒内写好几个文件，
+   mtime 相差几十毫秒是常态（实测 pack-第二十九章 比 HTML 晚 38ms）—— 按毫秒严格比较会
+   天天报「页面未重建」，而实际上产物就是最新的。1 秒足够盖住同批写入，又远小于人工改源
+   到重新构建之间的间隔（人不可能 1 秒内改完源并构建完）。 */
+const STALE_TOL_MS = 1000
+function isNewer(srcMtimeMs, builtMtimeMs) {
+  return srcMtimeMs - builtMtimeMs > STALE_TOL_MS
+}
+
 function readJson(path) {
   try {
     return { ok: true, value: JSON.parse(readFileSync(path, 'utf8')), error: null }
@@ -235,7 +244,7 @@ function scanCards(root, subject) {
   const html = abs(root, subject.html)
   const built = statOf(html)
   const source = newest([dataPath, subject.paper ? abs(root, subject.paper) : null])
-  const stale = built.exists && source !== null && source.mtimeMs > built.mtimeMs
+  const stale = built.exists && source !== null && isNewer(source.mtimeMs, built.mtimeMs)
 
   return {
     key: subject.key,
@@ -289,7 +298,7 @@ function scanFormula(root, subject) {
     ],
     built: buildState(root, html, built),
     source: source ? { at: iso(source.mtimeMs), file: relPath(root, source.path) } : null,
-    stale: built.exists && source !== null && source.mtimeMs > built.mtimeMs,
+    stale: built.exists && source !== null && isNewer(source.mtimeMs, built.mtimeMs),
     todos,
     error: null,
   }
@@ -323,7 +332,7 @@ function checkAggregate(root, dir, signatures, todos, sourcePaths) {
   }
   // 用文件 mtime 而不是文件里的 generatedAt：有的构建脚本只写 mtime，字段会停留在旧值。
   const newestSource = sourcePaths.length ? newest(sourcePaths) : null
-  if (newestSource && statOf(aggPath).mtimeMs < newestSource.mtimeMs) {
+  if (newestSource && isNewer(newestSource.mtimeMs, statOf(aggPath).mtimeMs)) {
     drift.push(`合并文件比 ${relPath(root, newestSource.path)} 旧`)
   }
   if (drift.length) {
@@ -454,7 +463,7 @@ function scanPacks(root, subject) {
   const html = abs(root, subject.html)
   const built = statOf(html)
   const source = newest(sourcePaths)
-  const stale = built.exists && source !== null && source.mtimeMs > built.mtimeMs
+  const stale = built.exists && source !== null && isNewer(source.mtimeMs, built.mtimeMs)
   if (stale) {
     todos.push(todo('stale_artifact', '页面未重建', `${relPath(root, source.path)} 比 HTML 新，需要跑一次构建`, relPath(root, html)))
   }
@@ -531,7 +540,7 @@ function scanEnglish(root, subject) {
   const html = abs(root, subject.html)
   const built = statOf(html)
   const source = newest(sourcePaths)
-  const stale = built.exists && source !== null && source.mtimeMs > built.mtimeMs
+  const stale = built.exists && source !== null && isNewer(source.mtimeMs, built.mtimeMs)
   if (stale) todos.push(todo('stale_artifact', '页面未重建', 'data/ 比 HTML 新，需要跑一次 node build.mjs', relPath(root, html)))
 
   return {
