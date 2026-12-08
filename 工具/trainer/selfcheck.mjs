@@ -548,6 +548,17 @@ if (name === '化学') {
     fail('续做没只出剩余 5 题：total ' + T.S.sess.total + ' / done ' + T.S.sess.done);
   }
 
+  /* 退出后再点页签：leaveSess 二次触发不得用空 q 覆盖好快照；即便被旧快照覆盖，resume 也要靠冻结 seed 复原题。
+     复现用户报障：题单卡显示「继续今日任务（0/8）」却点不进去。 */
+  T.action('reset');
+  D.startDaily();
+  const firstSig = T.S.q ? T.sigOf(T.S.q) : '';
+  T.action('exit');
+  T.action('exit');   /* 已在今日页再退出一次 → 旧实现在此把快照 q 清成 null */
+  T.action('resume');
+  if (T.S.view !== 'quiz' || !T.S.q) fail('退出后再点页签，点继续进不了练习（空 q 快照没兜底）');
+  if (firstSig && T.sigOf(T.S.q) !== firstSig) fail('兜底恢复没按冻结 seed 复原题');
+
   /* 计划即定题（2026-12-08 修）：实际出的题 == 题单冻结的那道；同一天重开还是同一道 */
   T.action('reset');
   D.startDaily();

@@ -3559,14 +3559,23 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
         S.hint = !!x.hint; S.vals = x.vals || null; S.view = 'quiz';
         return true;
       }
+      /* 旧快照可能被「离开页签时空 q 覆盖」弄坏（2026-12-08 修）：sess 在、q 丢了也能续做。
+         题单冻结了 seed/queue，nextQuestion() 按 s.done 原样复现，不会换题。 */
+      if (x && x.sess && x.sess.mode === 'daily' && x.sess.queue && x.sess.done < x.sess.total) {
+        S.sess = x.sess; S.q = null; S.res = null; S.answered = false;
+        S.hint = false; S.vals = null; S.view = 'quiz';
+        nextQuestion();   /* 内部 save(); render() */
+        return true;
+      }
     } catch (e) {}
     return false;
   }
   function saveSess() { try { localStorage.setItem(SKEY, JSON.stringify(snapshot())); } catch (e) {} }
   function clearSess() { try { localStorage.removeItem(SKEY); } catch (e) {} DB.sess = null; save(); }
-  /* 离开当前页：今日任务轮保留会话快照——点页签看一眼报告不该把续做进度清掉（评审 2026-12-08 修） */
+  /* 离开当前页：今日任务轮保留会话快照——点页签看一眼报告不该把续做进度清掉（评审 2026-12-08 修）。
+     只在确实有题可续时写：go() 已把 S.q 清空后再存，会把好快照覆盖成空 q（用户报障 2026-12-08）。 */
   function leaveSess() {
-    if (S.sess && S.sess.mode === 'daily') { saveSess(); return; }
+    if (S.sess && S.sess.mode === 'daily') { if (S.q) saveSess(); return; }
     clearSess();
   }
 
