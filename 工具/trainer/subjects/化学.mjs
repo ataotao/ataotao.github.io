@@ -10,7 +10,7 @@
  *   texts        所有科目文案（含 {plan} / {units} / {kinds} 占位符）
  */
 const plan = [1, 3, 7, 14];
-const views = [{ k: 'today', n: '今日' }, { k: 'wrong', n: '错题回炉' }, { k: 'report', n: '训练报告' }];
+const views = [{ k: 'today', n: '首页' }, { k: 'wrong', n: '错题回炉' }, { k: 'report', n: '训练报告' }];
 /* 今日任务题单（2026-12-08）：三槽配比，全部复用已有维度——
    base 4 = 2 没练过 + 2 练过但最久没练；set 2 = basic 1 + advanced 1（固定各一）；
    wrong 2 = 到期错题，不足用旧题型候补。scopeByProgress 留退路，默认关（见本卡四·4）。 */

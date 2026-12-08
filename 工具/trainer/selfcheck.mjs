@@ -217,6 +217,9 @@ if ((app.innerHTML.match(/statgrid/g) || []).length !== (app.innerHTML.match(/cl
 }
 /* tabs 数据驱动 */
 if (!/data-go="today"/.test(tabs.innerHTML) || !/data-go="report"/.test(tabs.innerHTML)) fail('tabs 未从 VIEWS 生成');
+/* 首个导航名：化学叫「首页」；化学专项沿用「今日」（共用内核随 views[0].n 取，不写死） */
+if (name === '化学' && tabs.innerHTML.indexOf('>首页</button>') < 0) fail('化学首个导航名不是「首页」');
+if (name === '化学专项' && tabs.innerHTML.indexOf('>今日</button>') < 0) fail('化学专项首个导航名被改名（共用内核隔离失效）');
 
 /* 化学方程式富排版：display 标记必须在真实渲染层变成「上条件 / 箭头 / 下条件」 */
 if (name === '化学' || name === '化学专项') {

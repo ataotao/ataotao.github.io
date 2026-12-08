@@ -1274,7 +1274,7 @@ export function uiScript(cfg) {
   }
   function viewMod() {
     var m = CH.moduleById(S.mod);
-    if (!m) return '<div class="card"><h2>未找到单元</h2><button class="btn" data-go="today">回今日</button></div>';
+    if (!m) return '<div class="card"><h2>未找到单元</h2><button class="btn" data-go="today">回' + esc(VIEWS[0].n) + '</button></div>';
     var recs = DB.recs.filter(function (r) { return r.mod === m.id; });
     var ok = recs.filter(function (r) { return r.ok; }).length;
     var cm = coverOfMod(m);
@@ -1296,7 +1296,7 @@ export function uiScript(cfg) {
         '；分母是情境数，同一句话换数字算同一个情境';
     var openTotal = 0;
     m.kinds.forEach(function (k) { var c = coverOf(m.id, k.id); if (c.open > 0) openTotal += c.open; });
-    return '<div class="card"><div class="row"><button class="btn btn-ghost btn-sm" data-go="today">← 今日</button>' +
+    return '<div class="card"><div class="row"><button class="btn btn-ghost btn-sm" data-go="today">← ' + esc(VIEWS[0].n) + '</button>' +
       '<h2 style="margin:0">' + m.icon + ' ' + esc(m.name) + '</h2></div>' +
       '<p class="muted small">' + esc(m.desc) + ' 已练 ' + recs.length + ' 题' +
       (recs.length ? '，正确率 ' + Math.round(ok / recs.length * 100) + '%，练过 ' + kindSeen(recs, m) + '/' + m.kinds.length + ' 类题型' + covLine : '，还没开始练') + '。</p>' +
@@ -1307,7 +1307,7 @@ export function uiScript(cfg) {
   }
   function viewQuiz() {
     var s = S.sess, q = S.q;
-    if (!s || !q) return '<div class="card"><p>练习已结束。</p><button class="btn" data-go="today">回今日</button></div>';
+    if (!s || !q) return '<div class="card"><p>练习已结束。</p><button class="btn" data-go="today">回' + esc(VIEWS[0].n) + '</button></div>';
     var pct = Math.round(s.done / s.total * 100);
     var head = '<div class="row"><span class="pill">' + ((s.mode === 'wrong' || s.mode === 'wrongall') ? '错题回炉' : esc(q.modName || T.allScope)) + '</span>' +
       '<span class="small muted">' + esc(q.title || '') + ' · ' + esc(q.kindName || '') + '</span>' +
@@ -1392,7 +1392,7 @@ export function uiScript(cfg) {
       '<p class="muted small" style="margin-top:12px">' + esc(rate >= 80 ? fillTpl(T.summaryGood, { plan: PLAN.join(' / ') }) : T.summaryLow) + '</p>' +
       skipNote + outNote +
       '<div class="row"><button class="btn btn-primary" data-act="again-round">再来一轮（新题）</button>' +
-      '<button class="btn" data-go="wrong">去清错题</button><button class="btn btn-ghost" data-go="today">回今日</button></div></div>';
+      '<button class="btn" data-go="wrong">去清错题</button><button class="btn btn-ghost" data-go="today">回' + esc(VIEWS[0].n) + '</button></div></div>';
   }
   function viewWrong() {
     var R = window.__ltReview;
