@@ -136,6 +136,22 @@ ok("同步科目是「增强英语」（快照按科隔离）", (await $(`window
 await click('[data-act="sync"]');
 await sleep(250);
 ok("没填 PAT 时提示先填", /请先填入 PAT/.test((await $(`(document.getElementById('syncMsg')||{}).textContent||''`)) || ""));
+// 桩掉 fetch 跑完整条链：拉目录（首次不存在→404）→ 合并 → 写回 → 提示。不碰真实云端。
+const syncMsg = await $(`(async () => {
+  document.getElementById('syncPat').value = 'stub-pat';
+  const real = window.fetch;
+  window.fetch = async (url, opt) => {
+    const u = String(url), json = (body, status) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+    if (u.indexOf('/contents') < 0) return json({ default_branch: 'main' }, 200);        // 探分支
+    if (opt && opt.method === 'PUT') return json({ content: { sha: 'x' } }, 200);          // 写回成功
+    return json({}, 404);                                                                 // 本科目录还不存在
+  };
+  document.querySelector('[data-act="sync"]').click();
+  await new Promise(r => setTimeout(r, 500));
+  window.fetch = real;
+  return (document.getElementById('syncMsg') || {}).textContent || '';
+})()`);
+ok("填了 PAT 能跑完整条同步链（桩网络）", /同步完成/.test(syncMsg || ""), syncMsg);
 await shot("record");
 
 group("手机布局");
