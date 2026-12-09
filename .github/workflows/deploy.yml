@@ -44,6 +44,7 @@ jobs:
           node 英语/练习工具/check-build.mjs
           node 英语/练习工具/check-special.mjs
           node 英语/练习工具/check-grading.mjs
+          node 英语/增强英语专项/check-data.mjs
           node 工具/trainer/selfcheck.mjs 化学
           node 工具/trainer/selfcheck.mjs 化学专项
           node 工具/trainer/selfcheck.mjs 英语单词

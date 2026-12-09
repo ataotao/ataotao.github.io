@@ -1,0 +1,22 @@
+{
+ "notes": [
+  {
+   "id": "another-other",
+   "title": "another / other / the other / others / the others",
+   "match": [
+    "another",
+    "other",
+    "the other",
+    "others",
+    "the others"
+   ],
+   "body": [
+    "another + 单数：另一个（三者及以上）",
+    "other + 复数：其他的",
+    "the other：两者里另一个；the other + 复数：剩下全部",
+    "others = other + 名词复数",
+    "the others = 剩下全部那些"
+   ]
+  }
+ ]
+}

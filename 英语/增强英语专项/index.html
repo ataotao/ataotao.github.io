@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>增强英语 · 挖空卡训练</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--brand:#2563eb;--ink:#1e293b;--ink2:#475569;--ink3:#94a3b8;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--chip:#eef2ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px 96px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+header h1{font-size:17px;margin:0;font-weight:600}
+header .sub{font-size:12px;color:var(--ink3)}
+.grow{flex:1}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tab{flex:0 0 auto;padding:8px 14px;min-height:44px;border:0;background:transparent;color:var(--ink2);font-size:14px;border-radius:10px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--chip);color:var(--brand);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:14px;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--ink3)}
+.small{font-size:12px}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stat div{flex:1;min-width:78px;background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;font-weight:600}
+.stat span{font-size:11px;color:var(--ink3)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--brand);margin:0 4px 4px 0}
+.badge.weak{background:#fef3c7;color:#b45309}
+.badge.src{background:#f1f5f9;color:var(--ink2)}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stem{font-size:17px;line-height:1.8;margin:6px 0 14px}
+.blank{display:inline-block;min-width:88px;border:0;border-bottom:2px solid var(--brand);background:#f8fafc;border-radius:4px 4px 0 0;padding:2px 6px;margin:0 3px;font:inherit;text-align:center;color:var(--brand)}
+.blank:focus{outline:none;background:#eff6ff}
+.cn{color:var(--ink2);font-size:13px;background:var(--bg);padding:6px 10px;border-radius:8px;margin-bottom:10px}
+.passage{background:var(--bg);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:2}
+.passage .pn{color:var(--brand);font-weight:600}
+.reveal{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px}
+.ans{font-size:16px;font-weight:600;margin-bottom:10px}
+.ans.ok{color:var(--ok)}.ans.bad{color:var(--bad)}
+.ex b{color:var(--ink2)}
+.ex div{margin:6px 0}
+.note-hit{background:#faf5ff;border:1px solid #e9d5ff;border-radius:10px;padding:10px 12px;margin-top:10px}
+.note-hit h4{margin:0 0 6px;font-size:13px;color:#7e22ce}
+.note-hit ul{margin:0;padding-left:18px;font-size:13px}
+.empty{padding:28px 16px;text-align:center;color:var(--ink3)}
+details summary{cursor:pointer;color:var(--brand);font-size:13px}
+.log{font-size:12px;color:var(--ink2);border-left:2px solid var(--line);padding-left:10px;margin:6px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:8px 14px;z-index:9}
+.bar .wrap{padding:0;max-width:760px}
+.progress{height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:var(--brand);width:0}
+@media(max-width:480px){.stem{font-size:16px}.stat b{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>增强英语 · 挖空卡训练</h1>
+  <span class="grow"></span>
+  <span class="sub" id="hdcount">—</span>
+</header>
+<div class="tabs" id="tabs">
+  <button class="tab" data-view="today" aria-selected="true">今日任务</button>
+  <button class="tab" data-view="pool" aria-selected="false">卡片池</button>
+  <button class="tab" data-view="wrong" aria-selected="false">错题本</button>
+  <button class="tab" data-view="notes" aria-selected="false">锦囊</button>
+  <button class="tab" data-view="record" aria-selected="false">记录</button>
+</div>
+<main id="main"></main>
+</div>
+<div class="bar"><div class="wrap" id="bar"></div></div>
+
+<script src="data/bundle.js"></script>
+<script>
+(function(){
+"use strict";
+var R = window.__ltReview;
+var DATA = window.CARD_DATA;
+var KEY = "eng-boost-v1";
+var MIN_SEC = 3;
+var VIEW = "today";
+var CARDS = DATA.cards;
+var BY_ID = {};
+CARDS.forEach(function(c){ BY_ID[c.id] = c; });
+
+/* ---------- 存储层 ---------- */
+function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function obj(v){ return v && typeof v==="object" && !Array.isArray(v) ? v : {}; }
+function load(){
+  var raw;
+  try{ raw = JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ raw = {}; }
+  raw = obj(raw);
+  var db = {
+    recs: Array.isArray(raw.recs)?raw.recs:[],
+    wrong: obj(raw.wrong),
+    done: obj(raw.done),
+    lastAt: obj(raw.lastAt)
+  };
+  Object.keys(db.wrong).forEach(function(k){ if(R) R.migrate(db.wrong[k]); });
+  return db;
+}
+var DB = load();
+function save(){ localStorage.setItem(KEY, JSON.stringify(DB)); }
+function doneToday(){ return (DB.done[todayKey()]||[]).slice(); }
+function markDone(qid){ var t=todayKey(); var l=DB.done[t]||(DB.done[t]=[]); if(l.indexOf(qid)<0) l.push(qid); }
+
+/* ---------- 组卷：到期卡 + 弱项加权的新卡，交错 ---------- */
+function tagWeight(c){ return (c.tags||[]).reduce(function(s,t){ return s+(DATA.weak[t]||0); },0); }
+function shuffle(a){ var arr=a.slice(); for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i];arr[i]=arr[j];arr[j]=t; } return arr; }
+function dueCards(){ return R ? R.dueList(DB.wrong).map(function(w){ return w.qid; }).filter(function(id){ return !!BY_ID[id]; }) : []; }
+function newCards(limit){
+  var done = doneToday();
+  var pool = CARDS.filter(function(c){ return !DB.wrong[c.id] && done.indexOf(c.id)<0; });
+  var weighted = [];
+  pool.forEach(function(c){
+    var w = 1 + tagWeight(c)*3;
+    for(var i=0;i<w;i++) weighted.push(c.id);
+  });
+  var picked = [], seen = {};
+  shuffle(weighted).forEach(function(id){ if(!seen[id] && picked.length<limit){ seen[id]=1; picked.push(id); } });
+  return picked;
+}
+function buildQueue(){
+  var due = dueCards();
+  var fresh = newCards(Math.max(6, 12-due.length));
+  // 到期卡优先排前段（按 id 稳定），新卡在后段交错打乱；与「到期卡优先」文案一致
+  return due.concat(shuffle(fresh));
+}
+
+/* ---------- 会话（刷新后可续做） ---------- */
+function freshSession(){ return { queue:[], idx:0, revealed:false, hint:false, correct:0, answered:0, startAt:0 }; }
+var S = freshSession();
+function restoreSession(){
+  try{
+    var x = JSON.parse(sessionStorage.getItem(KEY+":sess")||"null");
+    if(x && x.queue && x.queue.length && x.idx < x.queue.length){ S.queue=x.queue; S.idx=x.idx; S.correct=x.correct||0; S.answered=x.answered||0; return true; }
+  }catch(e){}
+  return false;
+}
+function saveSession(){ sessionStorage.setItem(KEY+":sess", JSON.stringify({queue:S.queue,idx:S.idx,correct:S.correct,answered:S.answered})); }
+function clearSession(){ sessionStorage.removeItem(KEY+":sess"); }
+
+/* ---------- 判分 ---------- */
+function norm(s){ return String(s||"").toLowerCase().replace(/[\s,.!?;:'"]/g,"").trim(); }
+function judge(c, vals){
+  var given = (vals||[]).map(norm).filter(Boolean);
+  if(!given.length) return false;
+  var accept = [c.answer].concat(c.alt||[]).map(norm);
+  return given.every(function(g,i){ return accept.indexOf(g)>=0; });
+}
+function fieldsOf(c){ return c.fields>1 ? c.fields : 1; }
+
+/* ---------- 排期：接共享内核 ---------- */
+function reviewAnswer(c, ok, sec, hint){
+  var k=c.id, now=Date.now();
+  var rec={ts:now,qid:k,mod:c.source&&c.source.unit||"",kind:c.kind,kn:(c.source&&c.source.section)||c.stem.slice(0,30),ok:ok,sec:Math.round(sec*100)/100};
+  DB.recs.push(rec);
+  if(ok!==false && !DB.wrong[k]){ save(); return "none"; }
+  var w=DB.wrong[k];
+  if(ok===false){
+    if(!w){ w={qid:k,fields:[k],stem:c.stem,answer:c.answer,explain:c.explain,unit:c.source&&c.source.unit||"",ts:now}; DB.wrong[k]=w; }
+    R.onWrong(w,now); save(); return "wrong";
+  }
+  if(!w){ save(); return "none"; }
+  var res=R.onPass(w,{sec:sec,minSec:MIN_SEC,hint:!!hint,fixed:false},now);
+  if(res==="mastered") delete DB.wrong[k];
+  save(); return res;
+}
+
+/* ---------- 渲染 ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];}); }
+function el(id){ return document.getElementById(id); }
+function statBoxes(rows){
+  return '<div class="stat">'+rows.map(function(r){ return '<div><b>'+esc(r[1])+'</b><span>'+esc(r[0])+'</span></div>'; }).join("")+'</div>';
+}
+function renderTabs(){
+  document.querySelectorAll("#tabs .tab").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.view===VIEW?"true":"false"); });
+}
+function renderToday(){
+  var due=dueCards(), done=doneToday();
+  var weakCount=CARDS.filter(function(c){ return (c.tags||[]).some(function(t){ return DATA.weak[t]; }); }).length;
+  var h='<div class="card"><h2 style="margin:0 0 4px">每天十分钟，先回忆再看答案</h2>'+
+    '<div class="small muted">把老师资料做成挖空卡：到期卡优先，弱项考点多推，打乱顺序交错练。先自己填，提交后才看对错和解析。</div>'+
+    statBoxes([["卡片总数",CARDS.length],["今日到期",due.length],["今日已做",done.length],["弱项考点卡",weakCount]])+
+    '<div class="row"><button class="btn primary" data-act="start"'+(S.queue.length&&S.idx<S.queue.length?"":'')+'>'+
+    (S.queue.length&&S.idx<S.queue.length?"继续今日任务（"+(S.idx+1)+"/"+S.queue.length+"）":"开始今日任务")+'</button>'+
+    (S.queue.length&&S.idx<S.queue.length?'<button class="btn ghost" data-act="reset-sess">重新开始</button>':'')+'</div>'+
+    '<details style="margin-top:12px"><summary>今日任务怎么组卷</summary><div class="small muted" style="margin-top:8px">'+
+    '① 到期的错题全部进任务（按到期先后）；② 其余位置从没做过的卡里选，命中老师点名弱项（'+esc(DATA.weakSource||"老师反馈")+'）的卡权重更高；③ 整组打乱，相邻题不按卷面顺序。'+
+    '</div></details></div>';
+  if(S.queue.length&&S.idx<S.queue.length){
+    h+=renderPractice();
+  }
+  el("main").innerHTML=h;
+  el("bar").innerHTML='<div class="progress"><i style="width:'+(S.queue.length?Math.round(S.idx/S.queue.length*100):0)+'%"></i></div>'+
+    '<div class="small muted">今日 '+S.idx+' / '+S.queue.length+' · 正确 '+S.correct+'</div>';
+  bindPractice();
+}
+function stemHTML(c){
+  var parts=String(c.stem||"").split(/_{3,}/);
+  var n=fieldsOf(c), out="";
+  for(var i=0;i<parts.length;i++){
+    out+=esc(parts[i]);
+    if(i<parts.length-1) out+='<input class="blank" data-field="'+i+'" autocomplete="off" spellcheck="false" aria-label="第 '+(i+1)+' 空">';
+  }
+  return out;
+}
+function passageHTML(c){
+  if(!c.passages||!c.stem||c.stem.indexOf("短文")<0) return "";
+  var txt=Object.values(c.passages)[0]||"";
+  txt=esc(txt).replace(/\{\{(\d+)\}\}/g,function(_,n){ return '<span class="pn">('+n+')</span>'; });
+  return '<div class="passage">'+txt+'</div>';
+}
+function noteFor(c){
+  var hay=(String(c.stem||"")+" "+String(c.answer||"")+" "+String(c.explain&&c.explain.topic||"")).toLowerCase();
+  return (DATA.notes||[]).filter(function(n){
+    return (n.match||[]).some(function(k){
+      var kw=String(k).toLowerCase();
+      // 英文关键词用词边界匹配，避免 other 命中 mother/brother/another；中文按子串
+      var re=/^[a-z]+$/.test(kw) ? new RegExp("\\b"+kw+"\\b","i") : new RegExp(kw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");
+      return re.test(hay);
+    });
+  });
+}
+function renderPractice(){
+  var c=BY_ID[S.queue[S.idx]];
+  if(!c) return '<div class="empty">卡片数据缺失，点「重新开始」。</div>';
+  var weak=(c.tags||[]).filter(function(t){ return DATA.weak[t]; });
+  var h='<div class="card" id="qcard">';
+  h+='<div class="qmeta"><span class="badge src">'+esc(c.source&&c.source.unit||"")+' · '+esc(c.source&&c.source.section||"")+'</span>'+
+    (weak.length?weak.map(function(t){return '<span class="badge weak">弱项 · '+esc(t)+'</span>';}).join(""):"")+'</div>';
+  h+=passageHTML(c);
+  if(c.cn) h+='<div class="cn">提示：'+esc(c.cn)+'</div>';
+  h+='<div class="stem">'+stemHTML(c)+'</div>';
+  h+='<div class="row"><button class="btn primary" data-act="submit"'+(S.revealed?" disabled":"")+'>提交，看对错</button>'+
+    (!S.revealed?'<button class="btn ghost" data-act="hint">'+(S.hint?"考点已展开":"看考点提示")+'</button>':'')+
+    (S.revealed?'<button class="btn" data-act="next">'+(S.idx+1>=S.queue.length?"完成":"下一张")+'</button>':'')+
+    '</div>';
+  if(S.hint) h+='<div class="cn" style="margin-top:10px">考点提示：'+esc(c.explain.topic)+'（看过提示，本次答对不计入连对）</div>';
+  if(S.revealed){
+    var ok=judge(c, S.submitted);
+    h+='<div class="reveal"><div class="ans '+(ok?"ok":"bad")+'">'+(ok?"✓ 对了":"✗ 再看一眼")+'　参考答案：'+esc(c.answer)+(c.alt&&c.alt.length?"（也可："+esc(c.alt.join(" / "))+"）":"")+'</div>';
+    h+='<div class="ex"><div><b>考点：</b>'+esc(c.explain.topic)+'</div><div><b>怎么认出：</b>'+esc(c.explain.point)+'</div>'+
+      '<div><b>规则：</b>'+esc(c.explain.why)+'</div><div><b>易错点：</b>'+esc(c.explain.trap)+'</div></div>';
+    var notes=noteFor(c);
+    if(notes.length){
+      h+='<div class="note-hit"><h4>辨析口诀 · 考点锦囊</h4><ul>'+notes.map(function(n){ return '<li>'+esc(n.title)+'：'+esc((n.body||[]).join("；"))+'</li>'; }).join("")+'</ul></div>';
+    }
+    h+='</div>';
+  }
+  h+='</div>';
+  return h;
+}
+function renderPool(){
+  var h='<div class="card"><h2 style="margin:0 0 6px">卡片池</h2><div class="small muted">按资料批次汇总；训练时跨批次交错，这里只供浏览。</div></div>';
+  (DATA.batches||[]).forEach(function(b){
+    h+='<div class="card"><h3 style="margin:0">'+esc(b.label)+' · '+esc(b.date)+'</h3><div class="small muted">'+esc(b.count)+' 张卡</div></div>';
+  });
+  var bySection={};
+  CARDS.forEach(function(c){ var s=(c.source&&c.source.section)||"其他"; (bySection[s]||(bySection[s]=[])).push(c); });
+  Object.keys(bySection).forEach(function(s){
+    h+='<div class="card"><h3 style="margin:0 0 6px">'+esc(s)+' <span class="small muted">('+bySection[s].length+')</span></h3><div class="small muted">'+
+      bySection[s].slice(0,6).map(function(c){ return esc(c.stem.slice(0,44)); }).join("<br>")+'</div></div>';
+  });
+  el("main").innerHTML=h; el("bar").innerHTML="";
+}
+function renderWrong(){
+  var due=R?R.dueList(DB.wrong):[];
+  var all=Object.keys(DB.wrong).map(function(k){ return DB.wrong[k]; });
+  var h='<div class="card"><h2 style="margin:0 0 6px">错题本</h2><div class="small muted">答错回退一档，到期后连续两次认真答对才移出；跳过只推到期、不删。</div>'+
+    statBoxes([["在册错题",all.length],["今日到期",due.length]])+'</div>';
+  if(!all.length){ h+='<div class="empty">还没有错题。去做今日任务吧。</div>'; }
+  all.sort(function(a,b){ return (a.due||0)-(b.due||0); }).forEach(function(w){
+    var c=BY_ID[w.qid];
+    h+='<div class="card"><div class="small muted">'+esc(w.unit||"")+' · '+esc(R?R.statusText(w):"")+'</div>'+
+      '<div style="margin:6px 0">'+esc(c?c.stem:w.stem)+'</div>'+
+      '<div class="small">答案：'+esc(c?c.answer:w.answer)+'</div>'+
+      '<div class="row" style="margin-top:10px"><button class="btn" data-act="skip" data-id="'+esc(w.qid)+'">跳过本次</button></div></div>';
+  });
+  var hist=R?R.everWrong(DB.recs,DB.wrong):[];
+  if(hist.length){
+    h+='<div class="card"><h3 style="margin:0 0 8px">曾经错过 · 期末复盘</h3>';
+    hist.slice(0,30).forEach(function(e){ h+='<div class="log">'+esc(e.label)+' · 错 '+e.wrong+' 次'+(e.inBook?" · 仍在复习":" · 已掌握")+'</div>'; });
+    h+='</div>';
+  }
+  el("main").innerHTML=h; el("bar").innerHTML="";
+}
+function renderNotes(){
+  var h='<div class="card"><h2 style="margin:0 0 6px">考点锦囊</h2><div class="small muted">老师给的辨析口诀，按考点保存；题目命中时会在揭示后自动展开。</div></div>';
+  (DATA.notes||[]).forEach(function(n){
+    h+='<div class="card"><h3 style="margin:0 0 8px">'+esc(n.title)+'</h3><ul style="margin:0;padding-left:20px">'+
+      (n.body||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul></div>';
+  });
+  el("main").innerHTML=h; el("bar").innerHTML="";
+}
+function renderRecord(){
+  var h='<div class="card"><h2 style="margin:0 0 6px">记录</h2><div class="small muted">作答流水与错题库分开保存，可导出备份。</div>'+
+    statBoxes([["累计作答",DB.recs.length],["在册错题",Object.keys(DB.wrong).length]])+
+    '<div class="row"><button class="btn" data-act="export">导出记录</button><button class="btn" data-act="import">导入记录</button>'+
+    '<button class="btn ghost" data-act="clear">清空记录</button></div>'+
+    '<input type="file" id="fileIn" accept="application/json" style="display:none"></div>';
+  el("main").innerHTML=h; el("bar").innerHTML="";
+  el("main").querySelector('[data-act="export"]').onclick=function(){
+    var blob=new Blob([JSON.stringify(DB,null,1)],{type:"application/json"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="增强英语专项-记录.json"; a.click();
+  };
+  el("main").querySelector('[data-act="import"]').onclick=function(){ el("fileIn").click(); };
+  el("fileIn").onchange=function(e){
+    var f=e.target.files[0]; if(!f) return; var rd=new FileReader();
+    rd.onload=function(){ try{ var x=JSON.parse(rd.result); DB={recs:Array.isArray(x.recs)?x.recs:[],wrong:obj(x.wrong),done:obj(x.done),lastAt:obj(x.lastAt)}; save(); render(); }catch(err){ alert("导入失败：文件格式不对"); } };
+    rd.readAsText(f);
+  };
+  el("main").querySelector('[data-act="clear"]').onclick=function(){
+    if(!confirm("清空全部作答与错题记录？不可撤销。")) return;
+    DB={recs:[],wrong:{},done:{},lastAt:{}}; save(); clearSession(); S=freshSession(); render();
+  };
+}
+function render(){
+  renderTabs();
+  el("hdcount").textContent=CARDS.length+" 张卡";
+  if(VIEW==="today") renderToday();
+  else if(VIEW==="pool") renderPool();
+  else if(VIEW==="wrong") renderWrong();
+  else if(VIEW==="notes") renderNotes();
+  else renderRecord();
+}
+
+/* ---------- 事件 ---------- */
+function currentCard(){ return BY_ID[S.queue[S.idx]]; }
+function bindPractice(){
+  var root=el("main");
+  var start=root.querySelector('[data-act="start"]');
+  if(start) start.onclick=function(){
+    if(!S.queue.length||S.idx>=S.queue.length){ S.queue=buildQueue(); S.idx=0; S.correct=0; S.answered=0; }
+    S.revealed=false; S.hint=false; S.startAt=Date.now(); saveSession(); render();
+  };
+  var rs=root.querySelector('[data-act="reset-sess"]');
+  if(rs) rs.onclick=function(){ clearSession(); S=freshSession(); render(); };
+  var sub=root.querySelector('[data-act="submit"]');
+  if(sub) sub.onclick=function(){
+    var c=currentCard(); if(!c||S.revealed) return;
+    var vals=[]; root.querySelectorAll("[data-field]").forEach(function(inp){ vals.push(inp.value); });
+    S.submitted=vals; S.revealed=true;
+    var sec=(Date.now()-S.startAt)/1000;
+    var ok=judge(c,vals);
+    S.res=reviewAnswer(c, ok, sec, S.hint);
+    if(ok && !S.hint) S.correct++; S.answered++; markDone(c.id); save(); saveSession(); render();
+  };
+  var nx=root.querySelector('[data-act="next"]');
+  if(nx) nx.onclick=function(){
+    S.idx++; S.revealed=false; S.hint=false; S.startAt=Date.now();
+    if(S.idx>=S.queue.length) clearSession(); else saveSession();
+    render();
+  };
+}
+document.getElementById("tabs").addEventListener("click",function(e){
+  var b=e.target.closest(".tab"); if(!b) return; VIEW=b.dataset.view; render();
+});
+document.getElementById("main").addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]"); if(!b) return;
+  var act=b.dataset.act;
+  if(act==="start"||act==="reset-sess"||act==="submit"||act==="next") return;
+  if(act==="hint"){ S.hint=true; render(); return; }
+  if(act==="skip"){ var w=DB.wrong[b.dataset.id]; if(w&&R){ R.skip(w); save(); render(); } }
+});
+window.addEventListener("DOMContentLoaded",function(){ restoreSession(); render(); });
+if(document.readyState!=="loading"){ restoreSession(); render(); }
+})();
+</script>
+</body>
+</html>

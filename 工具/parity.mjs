@@ -71,6 +71,12 @@ const TARGETS = [
     watch: ['英语/九上英语过关练习.html', '英语/练习工具/data/bundle.js'],
   },
   {
+    name: '英语 · 增强英语专项训练',
+    cmd: ['node', ['英语/增强英语专项/build.mjs']],
+    watch: ['英语/增强英语专项训练.html', '英语/增强英语专项/data/bundle.js', '工具/trainer/review.js'],
+    note: '单文件内联共享回炉内核，改 review.js 后须重建本产物',
+  },
+  {
     name: '英语 · 词库提取（apps/english + textbook.js → train.data.js）',
     cmd: ['node', ['英语/题库工具/extract-vocab.mjs']],
     watch: ['英语/源/train.data.js'],
