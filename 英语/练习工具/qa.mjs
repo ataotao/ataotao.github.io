@@ -395,31 +395,56 @@ await send("Emulation.clearDeviceMetricsOverride");
 
 /* ── 9. 深链 ─────────────────────────────────── */
 group("深链");
+/* 线上（GitHub Pages）首屏比本地慢，固定 sleep 会在页面还没挂载时就去查 DOM，
+   后面整串断言会连坐失败。这里改成轮询「页面就绪」，本地跑同样更快。 */
+const waitReady = async (tries = 80) => {
+  for (let i = 0; i < tries; i++) {
+    const v = await $(`document.readyState==='complete' && !!window.QUIZ_DATA && !!document.querySelector('#view-practice')`);
+    if (v === true) return true;
+    await sleep(150);
+  }
+  return false;
+};
+/* 断言「页面最终落到这个状态」，而不是加载完立刻查一次：线上首屏慢，
+   一次查不到就判红会把后面整串断言带崩。 */
+const waitOk = async (expr, tries = 40) => {
+  for (let i = 0; i < tries; i++) {
+    const v = await $(expr);
+    if (v === true) return true;
+    await sleep(150);
+  }
+  return false;
+};
 const dl = async (hash, expr) => {
   await send("Page.navigate", { url: url + hash });
-  await sleep(400);
+  await sleep(250);
   await send("Page.reload", { ignoreCache: true });
-  await sleep(1000);
-  ok("深链 " + hash, await $(expr));
+  await waitReady();
+  ok("深链 " + hash, await waitOk(expr));
 };
 await dl("#view=review", `document.querySelector('#view-review').classList.contains('is-active')`);
 await dl("#view=mistakes", `document.querySelector('#view-review').classList.contains('is-active') && document.querySelector('#view-review [data-rtab="wrong"]').getAttribute('aria-selected')==='true'`);
 const nav = async (hash) => {
   await send("Page.navigate", { url: url + hash });
-  await sleep(300);
+  await sleep(250);
   await send("Page.reload", { ignoreCache: false });
-  await sleep(1000);
+  await waitReady();
 };
 await dl("#view=practice&mode=exam&unit=U3", `document.querySelector('#view-practice .qcard').dataset.id.startsWith('U3-') && document.querySelector('[data-mode="exam"]').getAttribute('aria-pressed')==='true'`);
 await nav("#view=fills");
-const fillsDiag = await $(`(() => { const c = document.querySelector('#view-practice .qcard');
-  const u = window.QUIZ_DATA.units.find(x => x.unit === 'U3');
-  return { ref: c ? c.querySelector('.type')?.textContent : null,
-    prog: document.querySelector('.bottombar .progress')?.textContent || '',
-    want: u.items.filter(i => i.kind === 'fill').length,
-    onlyFills: document.querySelector('#view-practice .bar [data-act="only-fills"]')?.getAttribute('aria-pressed') }; })()`);
+let fillsDiag = null;
+for (let i = 0; i < 40; i++) {
+  fillsDiag = await $(`(() => { const c = document.querySelector('#view-practice .qcard');
+    const u = window.QUIZ_DATA.units.find(x => x.unit === 'U3');
+    return { ref: c ? c.querySelector('.type')?.textContent : null,
+      prog: document.querySelector('.bottombar .progress')?.textContent || '',
+      want: u.items.filter(i => i.kind === 'fill').length,
+      onlyFills: document.querySelector('#view-practice .bar [data-act="only-fills"]')?.getAttribute('aria-pressed') }; })()`);
+  if (fillsDiag && fillsDiag.ref === "填空" && fillsDiag.prog === "1 / " + fillsDiag.want && fillsDiag.onlyFills === "true") break;
+  await sleep(150);
+}
 ok("深链 #view=fills 落到只看填空",
-  fillsDiag && fillsDiag.ref === "填空" && fillsDiag.prog === "1 / " + fillsDiag.want && fillsDiag.onlyFills === "true",
+  !!fillsDiag && fillsDiag.ref === "填空" && fillsDiag.prog === "1 / " + fillsDiag.want && fillsDiag.onlyFills === "true",
   JSON.stringify(fillsDiag));
 await dl("#view=practice", `document.querySelector('[data-mode="drill"]').getAttribute('aria-pressed')==='true'`);
 ok("迁移表 41 条", (await $(`Object.keys(window.__ID_MIGRATION).length`)) === 41);
@@ -529,7 +554,7 @@ const errs = [];
 for (const e of events) {
   if (e.method === "Runtime.exceptionThrown") errs.push("EXCEPTION " + (e.params.exceptionDetails.exception?.description || e.params.exceptionDetails.text));
   if (e.method === "Runtime.consoleAPICalled" && e.params.type === "error") errs.push("CONSOLE " + e.params.args.map((a) => a.value ?? a.description).join(" "));
-  if (e.method === "Log.entryAdded" && e.params.entry.level === "error") errs.push("LOG " + e.params.entry.text);
+  if (e.method === "Log.entryAdded" && e.params.entry.level === "error") errs.push("LOG " + e.params.entry.text + " @ " + (e.params.entry.url || ""));
 }
 ok("无 JS 报错", errs.length === 0, errs.slice(0, 3).join(" | "));
 
