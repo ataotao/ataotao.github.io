@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>化学必背 · 元素周期表 / 化合价 / 化学式 / 原子和离子</title>
+<!--
+  化学 · 化学必背（背诵版）
+  真源就是本文件（独立单文件，无构建步骤）。改完跑：
+    node 化学/题库工具/check-periodic.mjs
+  发布白名单：工具/assemble-site.sh 的 pub 行；入口：开始.html 的 SUBJECTS/GROUP_OF。
+  本页不写 localStorage，不进「今天做什么」，也不进错题回炉（纯背诵工具）。
+  2026-11-29：由「元素周期表（背诵版）」扩为「化学必背」，路径保持不变（开始页/白名单/契约都指向它）。
+-->
+<style>
+:root{
+  --bg:#f4f7f8; --card:#fff; --ink:#17232b; --sub:#5f6f7a; --line:#dfe7ea;
+  --brand:#0e7490; --brand-soft:#e0f2f6; --ok:#0f7b4f; --bad:#b42318; --warn:#a16207;
+  --r:14px; --sh:0 1px 2px rgba(16,40,50,.05),0 10px 28px -20px rgba(16,40,50,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 48px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(244,247,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1000px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;letter-spacing:.2px}
+.ver{font-size:11px;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:20px;padding:1px 8px;vertical-align:2px}
+.top-note{font-size:12px;color:var(--sub);margin-left:auto}
+.tabs{max-width:1000px;margin:0 auto;padding:6px 16px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:0;background:transparent;color:var(--sub);font:inherit;font-size:14px;padding:8px 12px;border-radius:10px 10px 0 0;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button:hover{color:var(--ink);background:#eaf0f2}
+.tabs button.active{color:var(--brand);font-weight:700;border-bottom-color:var(--brand)}
+.view{display:none}
+.view.active{display:block}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:8px 0}
+.muted{color:var(--sub)}
+.small{font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.card+.card,.card+.core-lines,.core-lines+.hint-line,.table-wrap+.card,.rule-list+.card,.memo-list+.card{margin-top:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tools{margin-top:10px}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:10px;cursor:pointer;transition:border-color .12s,background .12s}
+.btn:hover{border-color:#c3d3d8}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:#0b6379}
+.btn.ghost{background:transparent}
+.btn.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+select{font:inherit;font-size:13.5px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]{font:inherit;font-size:13.5px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:170px}
+input[type=text]:focus,select:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer;user-select:none}
+.hint-line{font-size:12px;color:var(--sub);margin:8px 2px 0}
+
+/* ① 前 20 号 */
+.rhyme{margin:6px 0 4px;padding:10px 14px;border-left:3px solid var(--brand);background:#f0f7f8;border-radius:0 10px 10px 0;font-size:19px;font-weight:800;line-height:1.9;letter-spacing:.5px}
+.core-lines{display:grid;gap:12px}
+.core-line{display:grid;gap:6px}
+.core-line-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
+.core-line-head b{color:var(--brand);font-size:12px}
+.core-line-head::after{content:'';flex:1;height:1px;background:var(--line)}
+.core-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.core-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--sh);cursor:pointer;font:inherit;transition:transform .08s,border-color .12s}
+.core-card:hover{transform:translateY(-2px);border-color:#c3d3d8}
+.cc-z{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums;min-width:20px;text-align:center}
+.cc-sym{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:.5px;min-width:40px;text-align:center;min-height:30px}
+.cc-name{font-size:14px;font-weight:600;min-width:44px;text-align:center}
+.cc-py{font-size:11px;color:var(--sub);min-height:15px;min-width:36px;text-align:center}
+.cc-z.masked,.cc-sym.masked,.cc-name.masked,.cc-py.masked{background:#e8eef0;border-radius:6px;color:var(--sub)}
+
+/* ② 完整周期表 */
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;color:var(--sub);cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:3px;background:var(--b,#fff);border:1px solid var(--c,#ccc);display:inline-block}
+.chip.active{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.table-wrap{overflow-x:auto;margin-top:12px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.ptable{display:grid;grid-template-columns:26px repeat(18,minmax(0,1fr));gap:3px;min-width:780px;user-select:none}
+.gh,.ph{display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--sub);font-variant-numeric:tabular-nums;text-align:center}
+.ph-series{font-size:9px;line-height:1.2;flex-direction:column}
+.el{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:46px;padding:1px;border:1px solid var(--cbd,var(--line));border-radius:7px;background:var(--cbg,#fff);cursor:pointer;font:inherit;line-height:1.1;transition:opacity .12s,box-shadow .12s}
+.el:hover{box-shadow:0 0 0 2px var(--brand-soft)}
+.el .z{font-size:9px;color:var(--sub);font-variant-numeric:tabular-nums}
+.el .sym{font-size:13px;font-weight:800;letter-spacing:.2px;color:var(--cink,var(--ink))}
+.el .nm{font-size:10px;color:var(--cink,var(--sub))}
+.el.dim{opacity:.16;filter:saturate(.15)}
+.el.sel{outline:2px solid var(--brand);outline-offset:1px;box-shadow:0 0 0 4px var(--brand-soft)}
+.el.cat-alkali{--cbg:#fff1d9;--cbd:#f0cf9a;--cink:#a34d00}
+.el.cat-alkaline{--cbg:#ffe8e6;--cbd:#f3bcb7;--cink:#b42318}
+.el.cat-transition{--cbg:#e6ebff;--cbd:#bcc7f2;--cink:#3447a8}
+.el.cat-post{--cbg:#eef1f4;--cbd:#cfd6de;--cink:#475467}
+.el.cat-metalloid{--cbg:#e4f6ea;--cbd:#abdcc0;--cink:#1e7a46}
+.el.cat-nonmetal{--cbg:#e0f4f2;--cbd:#a7d9d4;--cink:#0f766e}
+.el.cat-halogen{--cbg:#f9e8ff;--cbd:#e7b5f4;--cink:#a21caf}
+.el.cat-noble{--cbg:#efe9ff;--cbd:#d1c4f7;--cink:#6d28d9}
+.el.cat-lanthanide{--cbg:#f1f6dc;--cbd:#d3dfa3;--cink:#5b6b1a}
+.el.cat-actinide{--cbg:#f9e9f2;--cbd:#e5b9d4;--cink:#8a3a6b}
+.detail{margin-top:12px}
+.detail-top{display:flex;align-items:center;gap:14px}
+.detail-sym{font-size:34px;font-weight:800;color:var(--brand);line-height:1}
+.detail-name{font-size:18px;font-weight:700}
+.detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:12px 0 0}
+.detail dl div{border-top:1px dashed var(--line);padding-top:6px}
+.detail dt{font-size:11px;color:var(--sub)}
+.detail dd{margin:2px 0 0;font-size:14px;font-weight:600}
+
+/* ③–⑥ 表格 / 清单 */
+table.data{width:100%;border-collapse:collapse;font-size:13.5px}
+table.data th,table.data td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.data th{background:#f0f7f8;font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap}
+table.data td.c{text-align:center}
+table.data tbody tr:nth-child(even) td{background:#fbfdfd}
+table.data td.narrow{white-space:nowrap}
+.v{font-weight:700;color:var(--brand)}
+.maskable.masked .v{filter:blur(5px);cursor:pointer;user-select:none}
+.maskable.masked .v.revealed{filter:none}
+.steps{margin:8px 0 0;padding-left:22px}
+.steps li{margin:5px 0}
+.steps.plain{list-style:none;padding-left:2px}
+.tip{font-size:12px;color:var(--sub);font-weight:400;margin-top:2px}
+.why{margin:8px 0 0;padding:8px 12px;background:#f6fafb;border-left:3px solid #bcd6de;border-radius:0 8px 8px 0;font-size:13px;color:#3d5560}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.memo-list{display:grid;gap:12px;margin-top:12px}
+.memo-list .card{margin-top:0}
+.badge{display:inline-block;font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.memo-table th{width:32%;font-size:12.5px;color:var(--ink);background:#f7fbfc}
+.atom-wrap{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center;margin-top:6px}
+.atom-svg{width:200px;height:200px;display:block}
+.atom-svg .shell{fill:none;stroke:#c3d3d8;stroke-width:1}
+.atom-svg .nuc{fill:#e0f2f6;stroke:var(--brand);stroke-width:1.5}
+.atom-svg .nuct{font-size:12px;font-weight:700;text-anchor:middle;fill:var(--brand)}
+.atom-svg .n-sh{font-size:11px;font-weight:700;text-anchor:middle;fill:#33424b;paint-order:stroke fill;stroke:#fff;stroke-width:3.5}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0}
+.facts div{border-top:1px dashed var(--line);padding-top:5px}
+.facts dt{font-size:11px;color:var(--sub)}
+.facts dd{margin:1px 0 0;font-size:13.5px;font-weight:700}
+.atom-note{margin-top:10px;font-size:13px;color:#3d5560}
+
+/* ⑦ 口诀规律 */
+.rule-list{display:grid;gap:10px;margin-top:12px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.recite{margin:4px 0 8px;padding:9px 12px;background:#f0f7f8;border-left:3px solid var(--brand);border-radius:0 8px 8px 0;font-size:15px;font-weight:700;line-height:1.85;transition:filter .15s}
+.rule.masked .recite{filter:blur(6px);cursor:pointer;user-select:none}
+.rule.masked .recite.revealed{filter:none}
+.rule-body{margin:0;font-size:14px;line-height:1.75}
+
+/* ⑧ 抽背默写 */
+.quiz-box{margin-top:12px;padding:18px;border:1px dashed #c7d7dc;border-radius:12px;background:#fbfdfd;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.quiz-q{font-size:18px;font-weight:700}
+.quiz-a{display:none;font-size:15px;color:var(--ok)}
+.quiz-box.show .quiz-a{display:block}
+.quiz-tip{font-size:12.5px;color:var(--sub);margin-top:4px}
+.quiz-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.write-table{width:100%;border-collapse:collapse;margin-top:6px}
+.write-table th,.write-table td{border:1px solid var(--line);padding:5px 8px;text-align:center;font-size:13px}
+.write-table th{background:#f0f7f8;font-size:12px;color:var(--sub);font-weight:600}
+.write-table td{height:32px}
+.write-table.key td{font-weight:600}
+.answer-key{margin-top:12px}
+.print-only{display:none}
+
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:var(--brand)}
+
+@media(max-width:700px){
+  .top-note{display:none}
+}
+
+@media(max-width:560px){
+  .core-row{gap:6px}
+  .core-card{padding:8px 3px 6px;border-radius:10px}
+  .cc-z{font-size:10px}
+  .cc-sym{font-size:22px;min-width:34px;min-height:26px}
+  .cc-name{font-size:13px;min-width:38px}
+  .cc-py{font-size:10px;min-width:30px}
+  .atom-wrap{grid-template-columns:1fr}
+  .atom-svg{margin:0 auto}
+  table.data{font-size:12.5px}
+  table.data th,table.data td{padding:5px 6px}
+}
+
+@media print{
+  body{background:#fff}
+  .top,.tabs,.tools,.no-print,footer,.hint-line,.legend,.detail,.answer-key{display:none!important}
+  main{padding:0;max-width:none}
+  .view{display:none!important}
+  .view.active{display:block!important}
+  .card{box-shadow:none;border:0;padding:0;margin:0 0 10px}
+  .print-only{display:block}
+  .maskable.masked .v,.rule.masked .recite{filter:none!important}
+  .write-table th,.write-table td,table.data th,table.data td{border-color:#888}
+  .write-table td{height:34px}
+  h2{font-size:16px}
+  .memo-list{gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">化学必背 <span class="ver">背诵版</span></div>
+    <div class="top-note">周期表 · 化合价 · 写化学式 · 原子和离子 · 必背清单 · 抽背</div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="页面视图">
+    <button class="active" data-v="core">① 前20必背</button>
+    <button data-v="table">② 完整周期表</button>
+    <button data-v="valence">③ 化合价</button>
+    <button data-v="formula">④ 写化学式</button>
+    <button data-v="atom">⑤ 原子和离子</button>
+    <button data-v="memo">⑥ 必背清单</button>
+    <button data-v="rules">⑦ 口诀规律</button>
+    <button data-v="quiz">⑧ 抽背默写</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ① 前 20 号 -->
+  <section class="view active" id="view-core">
+    <div class="card intro">
+      <h2>先背口诀，再用卡片自测</h2>
+      <p class="rhyme" id="rhyme"></p>
+      <p class="muted small">四句各 5 个，按原子序数 1→20 排。背的时候把「序号—符号—名称」连在一起念。</p>
+      <div class="row tools">
+        <button class="btn" data-mask="sym" aria-pressed="false">遮住符号</button>
+        <button class="btn" data-mask="name" aria-pressed="false">遮住名称</button>
+        <button class="btn" data-mask="z" aria-pressed="false">遮住序号</button>
+        <button class="btn ghost" id="coreReset">全部显示</button>
+      </div>
+    </div>
+    <div class="core-lines" id="coreGrid"></div>
+    <p class="hint-line">四句各一行、每行 5 张，按口诀顺序排；点一张卡片单独翻面，遮住后先自己说，再点开核对。</p>
+  </section>
+
+  <!-- ② 完整周期表 -->
+  <section class="view" id="view-table">
+    <div class="card">
+      <h2>完整周期表（1–118）</h2>
+      <p class="muted small">横看周期，竖看族。初中只要求前 20 号；<b>序号也只背前 20 号</b>，铁、铜、银等常见元素只要求会写符号，不要求背原子序数。104–118 号是人工合成的超重元素，认识符号即可，不要求中文名。</p>
+      <div class="row tools">
+        <label class="chk"><input type="checkbox" id="onlyCore"> 只亮必背与常见</label>
+        <input type="text" id="search" placeholder="搜：铁 / Fe / 26" aria-label="搜索元素">
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="table-wrap">
+      <div class="ptable" id="ptable"></div>
+    </div>
+    <div class="card detail" id="detail"></div>
+  </section>
+
+  <!-- ③ 化合价 -->
+  <section class="view" id="view-valence">
+    <div class="card no-print">
+      <h2>常见化合价</h2>
+      <p class="muted small">口诀先背顺，再用两张表核对。<b>单质里元素化合价为 0</b>；化合物里各元素化合价的<b>代数和为 0</b>；原子团整体算一个「价」。表里没写的元素，用「代数和为 0」现算（下面有例子）。</p>
+      <div class="row tools">
+        <button class="btn" data-mask-toggle="valenceWrap" aria-pressed="false">遮住化合价</button>
+        <button class="btn ghost" data-unmask="valenceWrap">全部显示</button>
+        <button class="btn" id="printValence">打印本页</button>
+      </div>
+      <p class="hint-line">遮住后逐行自己说，点一下那一格核对；打印时自动恢复显示。练「给物质算化合价」去 ⑧ 抽背。</p>
+    </div>
+    <div class="card maskable" id="valenceWrap"></div>
+    <div class="card">
+      <h3>怎么算未知元素的化合价</h3>
+      <ol class="steps">
+        <li>先写出已知元素（或原子团）的化合价；<b>单质里为 0</b>。</li>
+        <li>设未知元素为 <b>x</b>，数清它在化学式里的原子个数。</li>
+        <li>列式：<b>各元素化合价 × 原子个数的代数和 = 0</b>。</li>
+        <li>解出 x；写答案时带上正负号。</li>
+      </ol>
+      <p class="why"><b>例 1</b> KMnO₄：K 为 +1、O 为 -2 → (+1) + x + 4×(-2) = 0 → x = <b>+7</b>（锰）。</p>
+      <p class="why"><b>例 2</b> NH₄NO₃：铵根整体 +1 → 铵根里的 N：x + 4×(+1) = +1 → x = <b>-3</b>；硝酸根整体 -1 → 硝酸根里的 N：y + 3×(-2) = -1 → y = <b>+5</b>。<span class="muted">同一个化学式里两个氮的化合价不同，这是最容易错的。</span></p>
+      <p class="why"><b>例 3</b> Fe₃O₄：氧 -2 → 3x + 4×(-2) = 0 → x = +8/3。<span class="muted">Fe₃O₄ 是特殊氧化物，初中只要会写、不要求算铁的平均化合价。</span></p>
+    </div>
+  </section>
+
+  <!-- ④ 写化学式 -->
+  <section class="view" id="view-formula">
+    <div class="card no-print">
+      <h2>用化合价写化学式</h2>
+      <p class="muted small">五步走：排顺序 → 标化合价 → 交叉 → 约简 → 检验。写完一定用「<b>代数和为 0</b>」复核，再看原子团要不要加括号。</p>
+      <div class="row tools">
+        <button class="btn" data-mask-toggle="formulaWrap" aria-pressed="false">遮住化学式</button>
+        <button class="btn ghost" data-unmask="formulaWrap">全部显示</button>
+        <button class="btn" id="printFormula">打印默写表</button>
+      </div>
+    </div>
+    <div class="card no-print">
+      <h3>五步法</h3>
+      <ol class="steps plain" id="formulaSteps"></ol>
+    </div>
+    <div class="card maskable no-print" id="formulaWrap"></div>
+    <div class="card no-print">
+      <h3>易错四条</h3>
+      <table class="data">
+        <thead><tr><th>易错点</th><th>怎么判断</th></tr></thead>
+        <tbody>
+          <tr><td class="narrow">「亚铁」和「铁」</td><td>Fe²⁺ 叫亚铁：FeO、FeCl₂、FeSO₄、Fe(OH)₂；Fe³⁺ 叫铁：Fe₂O₃、FeCl₃、Fe₂(SO₄)₃、Fe(OH)₃。<b>名称里有没有「亚」是关键信息</b>。</td></tr>
+          <tr><td class="narrow">原子团要不要括号</td><td>OH、NO₃、SO₄、CO₃、NH₄ 作为整体出现、个数不是 1 时必须加括号：Ca(OH)₂、Cu(NO₃)₂、Al₂(SO₄)₃；Na₂CO₃ 里碳酸根只有 1 个，不加括号。</td></tr>
+          <tr><td class="narrow">数字写在哪</td><td>元素符号右下角的数字表示<b>原子个数</b>（H₂O 里 H 有 2 个）；化学式前面的数字表示<b>分子个数</b>（2H₂O 是 2 个水分子）。</td></tr>
+          <tr><td class="narrow">怎么读</td><td>从右往左读：两种元素读「某化某」（NaCl 氯化钠）、含酸根读「某酸某」（Na₂CO₃ 碳酸钠）、氧化物读「氧化某 / 几氧化几某」（CO₂ 二氧化碳、P₂O₅ 五氧化二磷）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card no-print">
+      <h3>顺带要会算：相对分子质量</h3>
+      <table class="data">
+        <thead><tr><th>化学式</th><th>相对分子质量 Mr</th><th>某元素质量分数</th></tr></thead>
+        <tbody>
+          <tr><td class="c">H₂O</td><td>1×2 + 16 = <b>18</b></td><td>氢：(1×2)/18×100% ≈ <b>11.1%</b>；氧：16/18×100% ≈ 88.9%</td></tr>
+          <tr><td class="c">CO₂</td><td>12 + 16×2 = <b>44</b></td><td>碳：12/44×100% ≈ <b>27.3%</b></td></tr>
+          <tr><td class="c">CaCO₃</td><td>40 + 12 + 16×3 = <b>100</b></td><td>钙：40/100×100% = <b>40%</b></td></tr>
+          <tr><td class="c">NaOH</td><td>23 + 16 + 1 = <b>40</b></td><td>钠：23/40×100% = <b>57.5%</b></td></tr>
+        </tbody>
+      </table>
+      <p class="why">某元素质量分数 = （该元素相对原子质量 × 原子个数）÷ 相对分子质量 × 100%。常用相对原子质量：H 1、C 12、N 14、O 16、Na 23、Mg 24、Al 27、S 32、Cl 35.5、K 39、Ca 40、Fe 56、Cu 64、Zn 65、Ag 108、Ba 137。</p>
+    </div>
+    <div class="card">
+      <h2 class="print-only">化学式默写表（名称 → 化学式）</h2>
+      <div class="row tools no-print"><h2>默写表</h2></div>
+      <p class="muted small no-print">打印出来按名称写化学式，写完再对下面的答案。打印时只出空白默写表，对照表与答案都不打印。</p>
+      <div id="formulaWrite"></div>
+    </div>
+    <div class="card answer-key no-print">
+      <h3>答案</h3>
+      <div id="formulaKey"></div>
+    </div>
+  </section>
+
+  <!-- ⑤ 原子和离子 -->
+  <section class="view" id="view-atom">
+    <div class="card no-print">
+      <h2>原子和离子</h2>
+      <p class="muted small">记住三句话：<b>核电荷数 = 质子数 = 核外电子数 = 原子序数</b>（原子不带电时）；<b>相对原子质量 ≈ 质子数 + 中子数</b>；<b>金属失电子带正电，非金属得电子带负电</b>。</p>
+      <div class="row tools">
+        <label class="chk">看第
+          <select id="atomZ" aria-label="选择原子序数"></select>
+          号元素
+        </label>
+      </div>
+      <p class="hint-line">结构示意图按人教版画法：圆心写「+质子数」，弧线上的数字是该层电子数。</p>
+    </div>
+    <div class="card" id="atomDiagram"></div>
+    <div class="card">
+      <h2 class="print-only">前 20 号原子结构表</h2>
+      <h3 class="no-print">前 20 号原子结构一览</h3>
+      <div id="atomTable"></div>
+      <p class="hint-line no-print">相对原子质量是初中计算用的近似值（Cl 取 35.5）；「常见离子」列初中常写到的，标「—」的是初中不要求写的。</p>
+    </div>
+    <div class="card maskable" id="ionWrap"></div>
+    <div class="card">
+      <h3>离子符号和化合价，写法不一样</h3>
+      <table class="data">
+        <thead><tr><th>项目</th><th>写在哪</th><th>顺序</th><th>例子</th></tr></thead>
+        <tbody>
+          <tr><td class="narrow">离子符号</td><td>元素符号<b>右上角</b></td><td>数字在前、正负号在后</td><td>Mg²⁺、Cl⁻、SO₄²⁻、NH₄⁺；电荷数为 1 时「1」省略</td></tr>
+          <tr><td class="narrow">化合价</td><td>元素符号<b>正上方</b></td><td>符号在前、数字在后</td><td>+2、-1；单质写 0</td></tr>
+        </tbody>
+      </table>
+      <p class="why">离子符号表示一个离子带多少电荷（Mg²⁺ 是 1 个镁离子带 2 个单位正电荷）；化合价表示元素在化合物里的价态。两者数字同源，但位置和顺序相反，别写反。<span class="muted">例：镁的化合价是 +2，镁离子写作 Mg²⁺。</span></p>
+    </div>
+  </section>
+
+  <!-- ⑥ 必背清单 -->
+  <section class="view" id="view-memo">
+    <div class="card no-print">
+      <h2>必背清单（按 11 个单元）</h2>
+      <p class="muted small">每一行右边都是「考试要原样写到」的内容。遮住后自己说，点一下核对。这里只收背诵点；配平、写方程式去「化学方程式专项」，刷题去「化学闪练卡」。</p>
+      <div class="row tools">
+        <button class="btn" data-mask-toggle="memoWrap" aria-pressed="false">遮住答案</button>
+        <button class="btn ghost" data-unmask="memoWrap">全部显示</button>
+        <button class="btn" id="printMemo">打印清单</button>
+      </div>
+      <p class="hint-line">按人教版 2024 版 11 单元排；第 3、5 单元大部分已在 ③④⑤ 单独成页，这里只留索引。</p>
+    </div>
+    <h2 class="print-only">化学必背清单</h2>
+    <div class="memo-list maskable" id="memoWrap"></div>
+  </section>
+
+  <!-- ⑦ 口诀规律 -->
+  <section class="view" id="view-rules">
+    <div class="card">
+      <h2>口诀与规律</h2>
+      <p class="muted small">先遮住口诀自己背，再逐条核对；青色底的是要原样背下来的。细节表在 ③④⑤。</p>
+      <div class="row tools">
+        <button class="btn" id="ruleMask" aria-pressed="false">遮住口诀</button>
+        <button class="btn ghost" id="ruleReset">全部显示</button>
+      </div>
+    </div>
+    <div class="rule-list" id="rules"></div>
+  </section>
+
+  <!-- ⑧ 抽背默写 -->
+  <section class="view" id="view-quiz">
+    <div class="card no-print">
+      <h2>抽背：说不出就点「看答案」</h2>
+      <div class="row tools">
+        <select id="qmode" aria-label="抽背方向">
+          <option value="z2sn">给序号 → 说符号和名称（只考前 20 号）</option>
+          <option value="s2n">给符号 → 说名称</option>
+          <option value="n2s">给名称 → 说符号</option>
+          <option value="vq">给物质 → 说某元素的化合价</option>
+          <option value="n2f">给名称 → 写化学式</option>
+          <option value="f2n">给化学式 → 说名称</option>
+          <option value="n2i">给名称 → 写离子符号</option>
+        </select>
+        <select id="qpool" aria-label="抽背范围">
+          <option value="1">前 20 号</option>
+          <option value="2">必背 + 常见</option>
+          <option value="0">全部 118 个</option>
+        </select>
+        <button class="btn primary" id="qdraw">抽一题</button>
+      </div>
+      <p class="muted small" id="quizNote">序号只考前 20 号；铁、铜、银等常见元素只考符号和名称。</p>
+      <div class="quiz-box" id="quizBox">点「抽一题」开始。</div>
+    </div>
+
+    <div class="card">
+      <h2 class="print-only">元素符号默写表（前 20 号）</h2>
+      <div class="row tools no-print">
+        <h2>默写表</h2>
+        <button class="btn" id="printQuiz">打印默写表</button>
+      </div>
+      <p class="muted small no-print">打印出来，按序号写符号和名称；写完再对下面的答案。答案不打印。</p>
+      <div id="writeTable"></div>
+    </div>
+
+    <div class="card answer-key no-print">
+      <h3>答案</h3>
+      <div id="answerKey"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>化学 · 化学必背（背诵版）—— 不记作答，不进「今天做什么」</span>
+    <a href="../开始.html">← 回开始页</a>
+  </footer>
+</main>
+
+<script>
+/* =====================================================================
+   数据：118 号元素
+   字段：[原子序数, 符号, 中文名, 读音, 周期, 列(1–18；镧/锕系填 0), 类别, 级别]
+   级别：1 = 必背（前 20 号）／2 = 常见（初中常写错的元素符号）／0 = 了解
+   ===================================================================== */
+var ELEMENTS = [
+  [1,'H','氢','qīng',1,1,'nonmetal',1],
+  [2,'He','氦','hài',1,18,'noble',1],
+  [3,'Li','锂','lǐ',2,1,'alkali',1],
+  [4,'Be','铍','pí',2,2,'alkaline',1],
+  [5,'B','硼','péng',2,13,'metalloid',1],
+  [6,'C','碳','tàn',2,14,'nonmetal',1],
+  [7,'N','氮','dàn',2,15,'nonmetal',1],
+  [8,'O','氧','yǎng',2,16,'nonmetal',1],
+  [9,'F','氟','fú',2,17,'halogen',1],
+  [10,'Ne','氖','nǎi',2,18,'noble',1],
+  [11,'Na','钠','nà',3,1,'alkali',1],
+  [12,'Mg','镁','měi',3,2,'alkaline',1],
+  [13,'Al','铝','lǚ',3,13,'post',1],
+  [14,'Si','硅','guī',3,14,'metalloid',1],
+  [15,'P','磷','lín',3,15,'nonmetal',1],
+  [16,'S','硫','liú',3,16,'nonmetal',1],
+  [17,'Cl','氯','lǜ',3,17,'halogen',1],
+  [18,'Ar','氩','yà',3,18,'noble',1],
+  [19,'K','钾','jiǎ',4,1,'alkali',1],
+  [20,'Ca','钙','gài',4,2,'alkaline',1],
+  [21,'Sc','钪','kàng',4,3,'transition',0],
+  [22,'Ti','钛','tài',4,4,'transition',0],
+  [23,'V','钒','fán',4,5,'transition',0],
+  [24,'Cr','铬','gè',4,6,'transition',0],
+  [25,'Mn','锰','měng',4,7,'transition',2],
+  [26,'Fe','铁','tiě',4,8,'transition',2],
+  [27,'Co','钴','gǔ',4,9,'transition',0],
+  [28,'Ni','镍','niè',4,10,'transition',0],
+  [29,'Cu','铜','tóng',4,11,'transition',2],
+  [30,'Zn','锌','xīn',4,12,'transition',2],
+  [31,'Ga','镓','jiā',4,13,'post',0],
+  [32,'Ge','锗','zhě',4,14,'metalloid',0],
+  [33,'As','砷','shēn',4,15,'metalloid',0],
+  [34,'Se','硒','xī',4,16,'nonmetal',0],
+  [35,'Br','溴','xiù',4,17,'halogen',0],
+  [36,'Kr','氪','kè',4,18,'noble',0],
+  [37,'Rb','铷','rú',5,1,'alkali',0],
+  [38,'Sr','锶','sī',5,2,'alkaline',0],
+  [39,'Y','钇','yǐ',5,3,'transition',0],
+  [40,'Zr','锆','gào',5,4,'transition',0],
+  [41,'Nb','铌','ní',5,5,'transition',0],
+  [42,'Mo','钼','mù',5,6,'transition',0],
+  [43,'Tc','锝','dé',5,7,'transition',0],
+  [44,'Ru','钌','liǎo',5,8,'transition',0],
+  [45,'Rh','铑','lǎo',5,9,'transition',0],
+  [46,'Pd','钯','bǎ',5,10,'transition',0],
+  [47,'Ag','银','yín',5,11,'transition',2],
+  [48,'Cd','镉','gé',5,12,'transition',0],
+  [49,'In','铟','yīn',5,13,'post',0],
+  [50,'Sn','锡','xī',5,14,'post',0],
+  [51,'Sb','锑','tī',5,15,'metalloid',0],
+  [52,'Te','碲','dì',5,16,'metalloid',0],
+  [53,'I','碘','diǎn',5,17,'halogen',2],
+  [54,'Xe','氙','xiān',5,18,'noble',0],
+  [55,'Cs','铯','sè',6,1,'alkali',0],
+  [56,'Ba','钡','bèi',6,2,'alkaline',2],
+  [57,'La','镧','lán',6,0,'lanthanide',0],
+  [58,'Ce','铈','shì',6,0,'lanthanide',0],
+  [59,'Pr','镨','pǔ',6,0,'lanthanide',0],
+  [60,'Nd','钕','nǚ',6,0,'lanthanide',0],
+  [61,'Pm','钷','pǒ',6,0,'lanthanide',0],
+  [62,'Sm','钐','shān',6,0,'lanthanide',0],
+  [63,'Eu','铕','yǒu',6,0,'lanthanide',0],
+  [64,'Gd','钆','gá',6,0,'lanthanide',0],
+  [65,'Tb','铽','tè',6,0,'lanthanide',0],
+  [66,'Dy','镝','dí',6,0,'lanthanide',0],
+  [67,'Ho','钬','huǒ',6,0,'lanthanide',0],
+  [68,'Er','铒','ěr',6,0,'lanthanide',0],
+  [69,'Tm','铥','diū',6,0,'lanthanide',0],
+  [70,'Yb','镱','yì',6,0,'lanthanide',0],
+  [71,'Lu','镥','lǔ',6,0,'lanthanide',0],
+  [72,'Hf','铪','hā',6,4,'transition',0],
+  [73,'Ta','钽','tǎn',6,5,'transition',0],
+  [74,'W','钨','wū',6,6,'transition',0],
+  [75,'Re','铼','lái',6,7,'transition',0],
+  [76,'Os','锇','é',6,8,'transition',0],
+  [77,'Ir','铱','yī',6,9,'transition',0],
+  [78,'Pt','铂','bó',6,10,'transition',0],
+  [79,'Au','金','jīn',6,11,'transition',0],
+  [80,'Hg','汞','gǒng',6,12,'transition',2],
+  [81,'Tl','铊','tā',6,13,'post',0],
+  [82,'Pb','铅','qiān',6,14,'post',0],
+  [83,'Bi','铋','bì',6,15,'post',0],
+  [84,'Po','钋','pō',6,16,'metalloid',0],
+  [85,'At','砹','ài',6,17,'halogen',0],
+  [86,'Rn','氡','dōng',6,18,'noble',0],
+  [87,'Fr','钫','fāng',7,1,'alkali',0],
+  [88,'Ra','镭','léi',7,2,'alkaline',0],
+  [89,'Ac','锕','ā',7,0,'actinide',0],
+  [90,'Th','钍','tǔ',7,0,'actinide',0],
+  [91,'Pa','镤','pú',7,0,'actinide',0],
+  [92,'U','铀','yóu',7,0,'actinide',0],
+  [93,'Np','镎','ná',7,0,'actinide',0],
+  [94,'Pu','钚','bù',7,0,'actinide',0],
+  [95,'Am','镅','méi',7,0,'actinide',0],
+  [96,'Cm','锔','jú',7,0,'actinide',0],
+  [97,'Bk','锫','péi',7,0,'actinide',0],
+  [98,'Cf','锎','kāi',7,0,'actinide',0],
+  [99,'Es','锿','āi',7,0,'actinide',0],
+  [100,'Fm','镄','fèi',7,0,'actinide',0],
+  [101,'Md','钔','mén',7,0,'actinide',0],
+  [102,'No','锘','nuò',7,0,'actinide',0],
+  [103,'Lr','铹','láo',7,0,'actinide',0],
+  [104,'Rf','𬬻','lú',7,4,'transition',0],
+  [105,'Db','𬭊','dù',7,5,'transition',0],
+  [106,'Sg','𬭳','xǐ',7,6,'transition',0],
+  [107,'Bh','𬭛','bō',7,7,'transition',0],
+  [108,'Hs','𬭶','hēi',7,8,'transition',0],
+  [109,'Mt','鿏','mài',7,9,'transition',0],
+  [110,'Ds','𫟼','dá',7,10,'transition',0],
+  [111,'Rg','𬬭','lún',7,11,'transition',0],
+  [112,'Cn','鿔','gē',7,12,'transition',0],
+  [113,'Nh','鿭','nǐ',7,13,'post',0],
+  [114,'Fl','𫓧','fū',7,14,'post',0],
+  [115,'Mc','镆','mò',7,15,'post',0],
+  [116,'Lv','𫟷','lì',7,16,'post',0],
+  [117,'Ts','鿬','tián',7,17,'halogen',0],
+  [118,'Og','鿫','ào',7,18,'noble',0]
+];
+
+var CATS = {
+  alkali:     {n:'碱金属',   c:'#a34d00', b:'#fff1d9'},
+  alkaline:   {n:'碱土金属', c:'#b42318', b:'#ffe8e6'},
+  transition: {n:'过渡金属', c:'#3447a8', b:'#e6ebff'},
+  post:       {n:'其他金属', c:'#475467', b:'#eef1f4'},
+  metalloid:  {n:'类金属',   c:'#1e7a46', b:'#e4f6ea'},
+  nonmetal:   {n:'非金属',   c:'#0f766e', b:'#e0f4f2'},
+  halogen:    {n:'卤素',     c:'#a21caf', b:'#f9e8ff'},
+  noble:      {n:'稀有气体', c:'#6d28d9', b:'#efe9ff'},
+  lanthanide: {n:'镧系',     c:'#5b6b1a', b:'#f1f6dc'},
+  actinide:   {n:'锕系',     c:'#8a3a6b', b:'#f9e9f2'}
+};
+
+var LEVELS = {1:'必背（前 20 号）', 2:'常见（课本要求会写）', 0:'了解'};
+var GROUP_LABEL = {1:'ⅠA',2:'ⅡA',3:'ⅢB',4:'ⅣB',5:'ⅤB',6:'ⅥB',7:'ⅦB',8:'Ⅷ',9:'Ⅷ',10:'Ⅷ',11:'ⅠB',12:'ⅡB',13:'ⅢA',14:'ⅣA',15:'ⅤA',16:'ⅥA',17:'ⅦA',18:'0'};
+
+/* =====================================================================
+   数据：原子结构（只前 20 号）
+   SHELLS = 各层电子数；NEUTRONS = 中子数（按最常见同位素，Cl 取 18）
+   RAM20 = 初中计算用相对原子质量；ION_OF = 初中要求会写的简单离子
+   ===================================================================== */
+var SHELLS = {
+  1:[1], 2:[2], 3:[2,1], 4:[2,2], 5:[2,3], 6:[2,4], 7:[2,5], 8:[2,6], 9:[2,7], 10:[2,8],
+  11:[2,8,1], 12:[2,8,2], 13:[2,8,3], 14:[2,8,4], 15:[2,8,5], 16:[2,8,6], 17:[2,8,7], 18:[2,8,8],
+  19:[2,8,8,1], 20:[2,8,8,2]
+};
+var NEUTRONS = {1:0,2:2,3:4,4:5,5:6,6:6,7:7,8:8,9:10,10:10,11:12,12:12,13:14,14:14,15:16,16:16,17:18,18:22,19:20,20:20};
+var RAM20 = {1:1,2:4,3:7,4:9,5:11,6:12,7:14,8:16,9:19,10:20,11:23,12:24,13:27,14:28,15:31,16:32,17:35.5,18:40,19:39,20:40};
+var ION_OF = {1:'H⁺', 11:'Na⁺', 12:'Mg²⁺', 13:'Al³⁺', 19:'K⁺', 20:'Ca²⁺', 8:'O²⁻', 9:'F⁻', 16:'S²⁻', 17:'Cl⁻'};
+var METAL20 = [3,4,11,12,13,19,20];
+var NOBLE20 = [2,10,18];
+
+/* =====================================================================
+   数据：化合价 / 原子团
+   ===================================================================== */
+var VALENCE_ROWS = [
+  {el:'H',  name:'氢',  v:'+1',        ex:'H₂O、HCl', note:'与活泼金属组成氢化物时为 -1（初中不要求）'},
+  {el:'Na', name:'钠',  v:'+1',        ex:'NaCl、Na₂CO₃'},
+  {el:'K',  name:'钾',  v:'+1',        ex:'KCl、KMnO₄'},
+  {el:'Ag', name:'银',  v:'+1',        ex:'AgNO₃'},
+  {el:'Ca', name:'钙',  v:'+2',        ex:'CaO、Ca(OH)₂'},
+  {el:'Mg', name:'镁',  v:'+2',        ex:'MgO、MgCl₂'},
+  {el:'Ba', name:'钡',  v:'+2',        ex:'BaSO₄'},
+  {el:'Zn', name:'锌',  v:'+2',        ex:'ZnSO₄'},
+  {el:'Cu', name:'铜',  v:'+1 / +2',   ex:'Cu₂O / CuO', note:'初中最常见 +2；Cu₂O 了解即可'},
+  {el:'Hg', name:'汞',  v:'+2',        ex:'HgO'},
+  {el:'Fe', name:'铁',  v:'+2 / +3',   ex:'FeCl₂（氯化亚铁）/ FeCl₃（氯化铁）'},
+  {el:'Al', name:'铝',  v:'+3',        ex:'Al₂O₃、Al(OH)₃'},
+  {el:'C',  name:'碳',  v:'+2 / +4',   ex:'CO / CO₂'},
+  {el:'Si', name:'硅',  v:'+4',        ex:'SiO₂'},
+  {el:'O',  name:'氧',  v:'-2',        ex:'H₂O、CO₂', note:'H₂O₂ 中为 -1，不能说氧总是 -2'},
+  {el:'S',  name:'硫',  v:'-2 / +4 / +6', ex:'H₂S / SO₂ / H₂SO₄'},
+  {el:'F',  name:'氟',  v:'-1',        ex:'NaF'},
+  {el:'Cl', name:'氯',  v:'-1 / +5',   ex:'NaCl / KClO₃'},
+  {el:'N',  name:'氮',  v:'-3 / +2 / +4 / +5', ex:'NH₃ / NO / NO₂ / HNO₃', note:'NH₄NO₃ 里两个氮分别是 -3 和 +5'},
+  {el:'P',  name:'磷',  v:'+5',        ex:'P₂O₅'},
+  {el:'Mn', name:'锰',  v:'+4 / +6 / +7', ex:'MnO₂ / K₂MnO₄ / KMnO₄', note:'K₂MnO₄ 了解即可'}
+];
+
+var RADICAL_ROWS = [
+  {s:'OH',  name:'氢氧根',   ion:'OH⁻',   v:'-1', ex:'NaOH、Ca(OH)₂'},
+  {s:'NO₃', name:'硝酸根',   ion:'NO₃⁻',  v:'-1', ex:'Cu(NO₃)₂、AgNO₃'},
+  {s:'ClO₃',name:'氯酸根',   ion:'ClO₃⁻', v:'-1', ex:'KClO₃'},
+  {s:'MnO₄',name:'高锰酸根', ion:'MnO₄⁻', v:'-1', ex:'KMnO₄'},
+  {s:'HCO₃',name:'碳酸氢根', ion:'HCO₃⁻', v:'-1', ex:'NaHCO₃'},
+  {s:'SO₄', name:'硫酸根',   ion:'SO₄²⁻', v:'-2', ex:'CuSO₄、BaSO₄'},
+  {s:'CO₃', name:'碳酸根',   ion:'CO₃²⁻', v:'-2', ex:'Na₂CO₃、CaCO₃'},
+  {s:'PO₄', name:'磷酸根',   ion:'PO₄³⁻', v:'-3', ex:'Ca₃(PO₄)₂'},
+  {s:'NH₄', name:'铵根',     ion:'NH₄⁺',  v:'+1', ex:'NH₄Cl、NH₄NO₃'}
+];
+
+var VALENCE_QUIZ = [
+  {q:'KMnO₄ 中锰元素的化合价是？', a:'+7', tip:'钾 +1、氧 -2：(+1) + x + 4×(-2) = 0 → x = +7'},
+  {q:'NH₄Cl 中氮元素的化合价是？', a:'-3', tip:'铵根整体 +1：x + 4×(+1) = +1 → x = -3'},
+  {q:'MnO₂ 中锰元素的化合价是？', a:'+4', tip:'x + 2×(-2) = 0 → x = +4'},
+  {q:'KClO₃ 中氯元素的化合价是？', a:'+5', tip:'(+1) + x + 3×(-2) = 0 → x = +5'},
+  {q:'H₂SO₄ 中硫元素的化合价是？', a:'+6', tip:'2×(+1) + x + 4×(-2) = 0 → x = +6'},
+  {q:'Na₂CO₃ 中碳元素的化合价是？', a:'+4', tip:'碳酸根整体 -2：x + 3×(-2) = -2 → x = +4'},
+  {q:'Fe₂O₃ 中铁元素的化合价是？', a:'+3', tip:'2x + 3×(-2) = 0 → x = +3'},
+  {q:'FeCl₂ 中铁元素的化合价是？', a:'+2', tip:'氯 -1：x + 2×(-1) = 0 → x = +2（氯化亚铁）'},
+  {q:'H₂O₂ 中氧元素的化合价是？', a:'-1', tip:'特例：2×(+1) + 2x = 0 → x = -1'},
+  {q:'CH₄ 中碳元素的化合价是？', a:'-4', tip:'x + 4×(+1) = 0 → x = -4'},
+  {q:'SO₂ 中硫元素的化合价是？', a:'+4', tip:'x + 2×(-2) = 0 → x = +4'},
+  {q:'Ca(OH)₂ 中钙元素的化合价是？', a:'+2', tip:'氢氧根整体 -1：x + 2×(-1) = 0 → x = +2'},
+  {q:'NH₄NO₃ 中铵根里氮元素的化合价是？', a:'-3', tip:'NH₄⁺ 整体 +1：x + 4×(+1) = +1 → x = -3；硝酸根里的氮是 +5'},
+  {q:'Al₂(SO₄)₃ 中铝元素的化合价是？', a:'+3', tip:'硫酸根整体 -2：2x + 3×(-2) = 0 → x = +3'}
+];
+
+/* =====================================================================
+   数据：用化合价写化学式
+   ===================================================================== */
+var FORMULA_STEPS = [
+  {t:'① 排顺序', b:'正价元素（或原子团）写在左边，负价写在右边；金属在左、非金属在右，氧一般写在右边。'},
+  {t:'② 标化合价', b:'在各元素（或原子团）上方标出已知化合价。先查 ③ 的表，别凭感觉。'},
+  {t:'③ 交叉', b:'把化合价的绝对值交叉写到对方符号的右下角：Al(+3) 与 O(-2) → Al₂O₃。'},
+  {t:'④ 约简', b:'能约成最简整数比的要化简：C(+4) 与 O(-2) 交叉得 C₂O₄ → CO₂。'},
+  {t:'⑤ 检验', b:'各元素化合价 × 原子个数相加必须等于 0；原子团多于 1 个要加括号，如 Ca(OH)₂、Al₂(SO₄)₃。'}
+];
+
+var FORMULA_ROWS = [
+  {n:'水',        f:'H₂O',      how:'氢 +1、氧 -2 → 交叉 2∶1 约简'},
+  {n:'氧化铝',    f:'Al₂O₃',    how:'铝 +3、氧 -2 → 交叉 2∶3'},
+  {n:'氧化铁',    f:'Fe₂O₃',    how:'铁 +3、氧 -2 → 交叉 2∶3'},
+  {n:'氧化亚铁',  f:'FeO',      how:'亚铁 +2、氧 -2 → 1∶1 约简'},
+  {n:'氧化铜',    f:'CuO',      how:'铜 +2、氧 -2 → 1∶1 约简'},
+  {n:'二氧化碳',  f:'CO₂',      how:'碳 +4、氧 -2 → 交叉 1∶2 约简'},
+  {n:'氯化钙',    f:'CaCl₂',    how:'钙 +2、氯 -1 → 1∶2'},
+  {n:'氯化铁',    f:'FeCl₃',    how:'铁 +3、氯 -1 → 1∶3'},
+  {n:'氯化亚铁',  f:'FeCl₂',    how:'亚铁 +2、氯 -1 → 1∶2'},
+  {n:'氢氧化钙',  f:'Ca(OH)₂',  how:'钙 +2、氢氧根 -1 → 2 个 OH，加括号'},
+  {n:'氢氧化铝',  f:'Al(OH)₃',  how:'铝 +3、氢氧根 -1 → 3 个 OH，加括号'},
+  {n:'氢氧化亚铁',f:'Fe(OH)₂',  how:'亚铁 +2、氢氧根 -1 → 2 个 OH，加括号'},
+  {n:'硫酸铝',    f:'Al₂(SO₄)₃',how:'铝 +3、硫酸根 -2 → 交叉 2∶3，硫酸根加括号'},
+  {n:'硫酸铁',    f:'Fe₂(SO₄)₃',how:'铁 +3、硫酸根 -2 → 交叉 2∶3'},
+  {n:'碳酸钠',    f:'Na₂CO₃',   how:'钠 +1、碳酸根 -2 → 2 个钠，碳酸根不加括号'},
+  {n:'碳酸钙',    f:'CaCO₃',    how:'钙 +2、碳酸根 -2 → 1∶1 约简'},
+  {n:'硝酸铜',    f:'Cu(NO₃)₂', how:'铜 +2、硝酸根 -1 → 2 个 NO₃，加括号'},
+  {n:'硝酸铵',    f:'NH₄NO₃',   how:'铵根 +1、硝酸根 -1 → 直接并写'},
+  {n:'氯化铵',    f:'NH₄Cl',    how:'铵根 +1、氯 -1 → 直接并写'},
+  {n:'五氧化二磷',f:'P₂O₅',     how:'磷 +5、氧 -2 → 交叉 2∶5'},
+  {n:'高锰酸钾',  f:'KMnO₄',    how:'钾 +1、高锰酸根 -1'},
+  {n:'氯酸钾',    f:'KClO₃',    how:'钾 +1、氯酸根 -1'},
+  {n:'碳酸氢钠',  f:'NaHCO₃',   how:'钠 +1、碳酸氢根 -1'},
+  {n:'乙醇',      f:'C₂H₅OH',   how:'酒精，也写作 C₂H₆O'},
+  {n:'胆矾',      f:'CuSO₄·5H₂O', how:'硫酸铜晶体，「·」前后都要写'},
+  {n:'尿素',      f:'CO(NH₂)₂', how:'氮肥，括号里是 NH₂'}
+];
+
+var FORMULA_QUIZ = [
+  {q:'写出水的化学式', a:'H₂O', tip:'氢 +1、氧 -2 → 交叉 2∶1，约简后 H₂O'},
+  {q:'写出二氧化碳的化学式', a:'CO₂', tip:'碳 +4、氧 -2 → 交叉约简 1∶2'},
+  {q:'写出氧化铝的化学式', a:'Al₂O₃', tip:'铝 +3、氧 -2 → 交叉 2∶3，已是最简比'},
+  {q:'写出氧化铁的化学式', a:'Fe₂O₃', tip:'铁 +3、氧 -2 → 2∶3；「亚铁」才是 Fe²⁺ → FeO'},
+  {q:'写出氯化钙的化学式', a:'CaCl₂', tip:'钙 +2、氯 -1 → 1∶2'},
+  {q:'写出氯化铵的化学式', a:'NH₄Cl', tip:'铵根 +1、氯 -1 → 直接并写'},
+  {q:'写出氢氧化钙的化学式', a:'Ca(OH)₂', tip:'钙 +2、氢氧根 -1；原子团多于 1 个必须加括号'},
+  {q:'写出氢氧化铝的化学式', a:'Al(OH)₃', tip:'铝 +3、氢氧根 -1 → 3 个 OH，加括号'},
+  {q:'写出硫酸铝的化学式', a:'Al₂(SO₄)₃', tip:'铝 +3、硫酸根 -2 → 交叉 2∶3，硫酸根加括号'},
+  {q:'写出硫酸铁的化学式', a:'Fe₂(SO₄)₃', tip:'铁 +3、硫酸根 -2；硫酸亚铁才是 FeSO₄'},
+  {q:'写出碳酸钠的化学式', a:'Na₂CO₃', tip:'钠 +1、碳酸根 -2 → 2 个钠；碳酸根是 1 个，不加括号'},
+  {q:'写出硝酸铜的化学式', a:'Cu(NO₃)₂', tip:'铜 +2、硝酸根 -1 → 2 个 NO₃ 要加括号'},
+  {q:'写出五氧化二磷的化学式', a:'P₂O₅', tip:'磷 +5、氧 -2 → 交叉 2∶5'},
+  {q:'写出氢氧化亚铁的化学式', a:'Fe(OH)₂', tip:'亚铁 +2、氢氧根 -1 → 2 个 OH'},
+  {q:'写出碳酸氢钠的化学式', a:'NaHCO₃', tip:'钠 +1、碳酸氢根 -1；不能写成 Na₂HCO₃'},
+  {q:'写出高锰酸钾的化学式', a:'KMnO₄', tip:'钾 +1、高锰酸根 -1'},
+  {q:'写出氯酸钾的化学式', a:'KClO₃', tip:'钾 +1、氯酸根 -1'},
+  {q:'写出乙醇的化学式', a:'C₂H₅OH', tip:'也写作 C₂H₆O；就是酒精'},
+  {q:'写出胆矾的化学式', a:'CuSO₄·5H₂O', tip:'硫酸铜晶体，「·」前后都要写'},
+  {q:'写出尿素的化学式', a:'CO(NH₂)₂', tip:'氮肥；括号里是 NH₂，两个'}
+];
+
+var FORMULA_READ = [
+  {q:'「NaCl」读作什么？', a:'氯化钠', tip:'两种元素组成的化合物读「某化某」，从右往左读'},
+  {q:'「Na₂CO₃」读作什么？', a:'碳酸钠', tip:'含酸根的读「某酸某」'},
+  {q:'「CO₂」读作什么？', a:'二氧化碳', tip:'氧化物有两种元素时读「几氧化几某」'},
+  {q:'「Fe(OH)₃」读作什么？', a:'氢氧化铁', tip:'Fe³⁺ 是铁、Fe²⁺ 才是亚铁'},
+  {q:'「CuSO₄」读作什么？', a:'硫酸铜', tip:'从右往左：硫酸根 + 铜'},
+  {q:'「NH₄NO₃」读作什么？', a:'硝酸铵', tip:'铵根 + 硝酸根'},
+  {q:'「CaCO₃」读作什么？', a:'碳酸钙', tip:'石灰石、大理石的主要成分'},
+  {q:'「P₂O₅」读作什么？', a:'五氧化二磷', tip:'「几氧化几某」：2 个磷、5 个氧'},
+  {q:'「Fe₃O₄」读作什么？', a:'四氧化三铁', tip:'特例，按习惯读，不叫「四氧化三铁」以外的名字'},
+  {q:'「KMnO₄」读作什么？', a:'高锰酸钾', tip:'紫黑色固体，制氧气用'}
+];
+
+/* =====================================================================
+   数据：离子
+   ===================================================================== */
+var ION_ROWS = {
+  yang: [
+    {n:'氢离子', s:'H⁺'}, {n:'钠离子', s:'Na⁺'}, {n:'钾离子', s:'K⁺'}, {n:'银离子', s:'Ag⁺'},
+    {n:'铵根离子', s:'NH₄⁺'}, {n:'镁离子', s:'Mg²⁺'}, {n:'钙离子', s:'Ca²⁺'}, {n:'钡离子', s:'Ba²⁺'},
+    {n:'锌离子', s:'Zn²⁺'}, {n:'铜离子', s:'Cu²⁺'}, {n:'亚铁离子', s:'Fe²⁺'}, {n:'铁离子', s:'Fe³⁺'},
+    {n:'铝离子', s:'Al³⁺'}
+  ],
+  yin: [
+    {n:'氟离子', s:'F⁻'}, {n:'氯离子', s:'Cl⁻'}, {n:'氧离子', s:'O²⁻'}, {n:'硫离子', s:'S²⁻'},
+    {n:'氢氧根离子', s:'OH⁻'}, {n:'硝酸根离子', s:'NO₃⁻'}, {n:'氯酸根离子', s:'ClO₃⁻'},
+    {n:'高锰酸根离子', s:'MnO₄⁻'}, {n:'碳酸氢根离子', s:'HCO₃⁻'}, {n:'硫酸根离子', s:'SO₄²⁻'},
+    {n:'碳酸根离子', s:'CO₃²⁻'}, {n:'磷酸根离子', s:'PO₄³⁻'}
+  ]
+};
+
+var ION_QUIZ = [
+  {q:'写出氢离子的符号', a:'H⁺', tip:'数字在前、正负号在后；电荷数 1 省略「1」'},
+  {q:'写出钠离子的符号', a:'Na⁺', tip:'右上角写「+」，不写「+1」'},
+  {q:'写出钾离子的符号', a:'K⁺', tip:'钾 +1'},
+  {q:'写出银离子的符号', a:'Ag⁺', tip:'银 +1'},
+  {q:'写出铵根离子的符号', a:'NH₄⁺', tip:'原子团作整体，电荷写在右上角'},
+  {q:'写出镁离子的符号', a:'Mg²⁺', tip:'镁 +2，数字 2 在前'},
+  {q:'写出钙离子的符号', a:'Ca²⁺', tip:'钙 +2'},
+  {q:'写出钡离子的符号', a:'Ba²⁺', tip:'钡 +2'},
+  {q:'写出锌离子的符号', a:'Zn²⁺', tip:'锌 +2'},
+  {q:'写出铜离子的符号', a:'Cu²⁺', tip:'铜 +2；亚铜 +1 初中不要求'},
+  {q:'写出亚铁离子的符号', a:'Fe²⁺', tip:'「亚」= 低价 +2；铁离子才是 Fe³⁺'},
+  {q:'写出铁离子的符号', a:'Fe³⁺', tip:'铁 +3'},
+  {q:'写出铝离子的符号', a:'Al³⁺', tip:'铝 +3'},
+  {q:'写出氟离子的符号', a:'F⁻', tip:'氟 -1'},
+  {q:'写出氯离子的符号', a:'Cl⁻', tip:'氯 -1；别和氯酸根 ClO₃⁻ 混'},
+  {q:'写出氧离子的符号', a:'O²⁻', tip:'氧 -2'},
+  {q:'写出硫离子的符号', a:'S²⁻', tip:'硫 -2'},
+  {q:'写出氢氧根离子的符号', a:'OH⁻', tip:'整体 -1'},
+  {q:'写出硝酸根离子的符号', a:'NO₃⁻', tip:'整体 -1'},
+  {q:'写出硫酸根离子的符号', a:'SO₄²⁻', tip:'整体 -2，2 写在前'},
+  {q:'写出碳酸根离子的符号', a:'CO₃²⁻', tip:'整体 -2'},
+  {q:'写出磷酸根离子的符号', a:'PO₄³⁻', tip:'整体 -3'},
+  {q:'写出高锰酸根离子的符号', a:'MnO₄⁻', tip:'整体 -1'},
+  {q:'写出碳酸氢根离子的符号', a:'HCO₃⁻', tip:'整体 -1，别和碳酸根混'}
+];
+
+/* =====================================================================
+   数据：必背清单（人教版 2024 版 11 单元 + 跨单元）
+   ===================================================================== */
+var MEMO = [
+  {u:'第 1 单元', t:'走进化学世界', items:[
+    {k:'物理变化 / 化学变化', v:'看有没有新物质生成：没有 → 物理变化；有 → 化学变化'},
+    {k:'物理性质 / 化学性质', v:'不需要发生化学变化就表现出来的是物理性质（颜色、状态、气味、熔点、沸点、密度、硬度、溶解性）；需要发生化学变化才表现出来的是化学性质（可燃性、助燃性、氧化性、还原性、酸碱性、稳定性）'},
+    {k:'蜡烛燃烧', v:'火焰分三层，外焰温度最高；产物是水和二氧化碳（干冷烧杯内壁出现水雾，澄清石灰水变浑浊）'},
+    {k:'药品取用', v:'未说明用量时：固体盖满试管底部，液体 1~2 mL；用剩的药品不放回原瓶，倒入指定容器'},
+    {k:'加热与安全', v:'用酒精灯外焰加热；给试管里的液体加热，液体不超过试管容积的 1/3，管口不对着人；用灯帽盖灭酒精灯'}
+  ]},
+  {u:'第 2 单元', t:'空气和氧气', items:[
+    {k:'空气成分（体积分数）', v:'氮气 78% ｜ 氧气 21% ｜ 稀有气体 0.94% ｜ 二氧化碳 0.03% ｜ 其他气体和杂质 0.03%'},
+    {k:'氧气的检验', v:'把带火星的木条伸入集气瓶，木条复燃，说明是氧气'},
+    {k:'氧气的用途', v:'供给呼吸（医疗急救、潜水）；支持燃烧（炼钢、气焊、航天）'},
+    {k:'催化剂', v:'改变反应速率；本身的质量和化学性质在反应前后都不变（「一变两不变」）'},
+    {k:'实验室制氧气', v:'2KMnO₄ →(加热) K₂MnO₄ + MnO₂ + O₂↑；2KClO₃ →(MnO₂ 催化、加热) 2KCl + 3O₂↑；2H₂O₂ →(MnO₂ 催化) 2H₂O + O₂↑'},
+    {k:'收集与验满', v:'氧气不易溶于水、密度比空气略大 → 排水法或向上排空气法；验满：把带火星的木条放在瓶口'},
+    {k:'工业制氧气', v:'分离液态空气（物理变化）；先汽化的是氮气'},
+    {k:'燃烧现象（氧气中）', v:'木炭发出白光；硫蓝紫色火焰、有刺激性气味；红磷产生大量白烟；铁丝火星四射、生成黑色固体；镁发出耀眼白光。在空气中：硫是淡蓝色火焰，木炭红热（不发白光）'}
+  ]},
+  {u:'第 3 单元', t:'物质构成的奥秘', items:[
+    {k:'分子与原子的本质区别', v:'化学变化中分子可以再分，原子不能再分'},
+    {k:'原子的构成', v:'原子 = 原子核（质子 + 中子）+ 核外电子；核电荷数 = 质子数 = 核外电子数 = 原子序数'},
+    {k:'相对原子质量', v:'相对原子质量 ≈ 质子数 + 中子数（电子的质量忽略不计）'},
+    {k:'元素', v:'质子数（核电荷数）相同的一类原子的总称；地壳中含量：氧 > 硅 > 铝 > 铁'},
+    {k:'原子与离子', v:'带电的原子或原子团叫离子；详细结构、离子符号见「⑤ 原子和离子」'},
+    {k:'化学式与化合价', v:'化合价表和未知价算法见「③ 化合价」，交叉法见「④ 写化学式」'}
+  ]},
+  {u:'第 4 单元', t:'自然界的水', items:[
+    {k:'电解水', v:'2H₂O →(通电) 2H₂↑ + O₂↑；正极氧气、负极氢气；氢气与氧气的体积比 2∶1（质量比 1∶8）'},
+    {k:'水的组成', v:'水由氢、氧两种元素组成；1 个水分子由 2 个氢原子和 1 个氧原子构成'},
+    {k:'硬水与软水', v:'加肥皂水：泡沫多、浮渣少的是软水；煮沸或蒸馏可降低水的硬度'},
+    {k:'净化水', v:'自来水厂：沉淀 → 过滤 → 吸附（活性炭）→ 消毒；实验室制纯水用蒸馏（蒸馏得到的水是纯净物）'},
+    {k:'过滤要点', v:'一贴（滤纸紧贴漏斗内壁）；二低（滤纸边缘低于漏斗口、液面低于滤纸边缘）；三靠（烧杯口靠玻璃棒、玻璃棒靠三层滤纸、漏斗下端靠烧杯内壁）'},
+    {k:'爱护水资源', v:'节约用水；工业废水处理达标后排放；农业合理使用化肥和农药；生活污水集中处理'}
+  ]},
+  {u:'第 5 单元', t:'化学反应的定量关系', items:[
+    {k:'质量守恒定律', v:'参加化学反应的各物质质量总和，等于反应后生成的各物质质量总和'},
+    {k:'微观解释', v:'反应前后原子的种类、数目、质量都不变（所以质量守恒）'},
+    {k:'化学方程式的意义', v:'表示反应物、生成物和反应条件；表示各物质的质量比'},
+    {k:'相对分子质量', v:'Mr = 各原子相对原子质量之和；某元素质量分数 =（该元素相对原子质量 × 原子个数）÷ Mr × 100%'},
+    {k:'配平与计算', v:'配平四法与按方程式计算见「化学方程式专项」'}
+  ]},
+  {u:'第 6 单元', t:'碳和碳的氧化物', items:[
+    {k:'碳单质', v:'金刚石（天然最硬）、石墨（导电、润滑、铅笔芯）、C₆₀；木炭和活性炭有吸附性'},
+    {k:'CO₂ 的物理性质', v:'无色无味气体，密度比空气大，能溶于水；固态 CO₂ 叫干冰，升华吸热'},
+    {k:'CO₂ 的化学性质', v:'不燃烧、不支持燃烧；CO₂ + H₂O = H₂CO₃；CO₂ + Ca(OH)₂ = CaCO₃↓ + H₂O（检验）'},
+    {k:'CO₂ 的制取', v:'CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑（石灰石或大理石 + 稀盐酸）；不用稀硫酸（生成微溶的 CaSO₄ 阻碍反应），不用浓盐酸（易挥发，气体不纯）'},
+    {k:'CO₂ 的检验与验满', v:'检验：通入澄清石灰水，变浑浊；验满：把燃着的木条放在瓶口，熄灭'},
+    {k:'CO 的性质', v:'可燃（蓝色火焰）、有还原性（可炼铁）、有剧毒（与血红蛋白结合）；尾气要点燃处理'},
+    {k:'碳的还原性', v:'C + 2CuO →(高温) 2Cu + CO₂↑：黑色粉末变红，澄清石灰水变浑浊；碳作还原剂'},
+    {k:'温室效应', v:'CO₂ 等气体过多导致；低碳生活：少开空调、多植树、绿色出行'}
+  ]},
+  {u:'第 7 单元', t:'能源的合理利用与开发', items:[
+    {k:'燃烧的条件', v:'可燃物；与氧气（或空气）接触；温度达到着火点——三者同时满足'},
+    {k:'灭火的原理', v:'清除可燃物；隔绝氧气（或空气）；降温到着火点以下'},
+    {k:'化石燃料', v:'煤、石油、天然气（主要成分 CH₄）；不可再生；燃烧产物会污染空气'},
+    {k:'新能源', v:'太阳能、风能、地热能、潮汐能、氢能（最理想的清洁能源）'},
+    {k:'爆炸', v:'可燃性气体或粉尘与空气混合，遇明火急剧燃烧；油库、面粉厂、加油站严禁烟火'},
+    {k:'燃料充分燃烧', v:'有足够多的空气；增大燃料与空气的接触面积'}
+  ]},
+  {u:'第 8 单元', t:'金属和金属材料', items:[
+    {k:'金属活动性顺序', v:'K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au'},
+    {k:'置换反应', v:'单质 + 化合物 → 另一种单质 + 另一种化合物'},
+    {k:'铁生锈的条件', v:'铁与氧气、水同时接触；防锈：刷漆、涂油、镀锌、保持干燥'},
+    {k:'炼铁原理', v:'Fe₂O₃ + 3CO →(高温) 2Fe + 3CO₂'},
+    {k:'合金', v:'比组成它的纯金属熔点更低、硬度更大、抗腐蚀性更强；生铁含碳 2%~4.3%，钢含碳 0.03%~2%'},
+    {k:'金属资源保护', v:'回收利用废旧金属；防止金属锈蚀；合理开采矿物'}
+  ]},
+  {u:'第 9 单元', t:'溶液', items:[
+    {k:'溶液', v:'均一、稳定的混合物；溶质可以是固体、液体或气体'},
+    {k:'饱和溶液', v:'一定温度下，向一定量溶剂里加入某种溶质，不能继续溶解时所得的溶液；不饱和 → 饱和：加溶质、蒸发溶剂、降温（对多数固体）'},
+    {k:'溶解度', v:'一定温度下，100 g 溶剂里达到饱和状态时所溶解的溶质质量（单位 g）'},
+    {k:'溶解度随温度变化', v:'多数固体随温度升高而增大（KNO₃ 明显）；NaCl 变化不大；Ca(OH)₂ 随温度升高而减小'},
+    {k:'溶质质量分数', v:'溶质质量 ÷ 溶液质量 × 100%'},
+    {k:'结晶', v:'蒸发结晶（NaCl）；降温结晶（KNO₃）'},
+    {k:'粗盐提纯', v:'溶解 → 过滤 → 蒸发结晶；玻璃棒在过滤时引流、蒸发时搅拌防止液滴飞溅'},
+    {k:'配制一定溶质质量分数的溶液', v:'计算 → 称量（量取）→ 溶解 → 装瓶贴标签；用到托盘天平、量筒、烧杯、玻璃棒'},
+    {k:'乳化', v:'洗涤剂使油污分散成细小液滴随水冲走；乳化不是溶解'}
+  ]},
+  {u:'第 10 单元', t:'常见的酸、碱、盐', items:[
+    {k:'指示剂', v:'紫色石蕊：酸变红、碱变蓝；无色酚酞：酸不变色、碱变红'},
+    {k:'pH', v:'pH<7 酸性、=7 中性、>7 碱性；试纸不能用水润湿；用玻璃棒蘸取待测液滴在试纸上，与标准比色卡对照'},
+    {k:'浓硫酸', v:'有吸水性（可作干燥剂）、脱水性、强腐蚀性；稀释必须「酸入水」，沿器壁缓缓倒入并不断搅拌'},
+    {k:'酸的通性', v:'与指示剂、活泼金属、金属氧化物、碱、某些盐反应'},
+    {k:'碱的通性', v:'与指示剂、非金属氧化物、酸、某些盐反应'},
+    {k:'中和反应', v:'酸 + 碱 → 盐 + 水；实质 H⁺ + OH⁻ = H₂O；应用：改良酸性土壤、处理酸性废水、胃酸过多用 Al(OH)₃'},
+    {k:'复分解反应条件', v:'生成沉淀、气体或水（有其一即可）；盐+盐、盐+碱反应要求两者都可溶'},
+    {k:'溶解性', v:'钾、钠、铵、硝酸盐都可溶；盐酸盐除 AgCl（不溶）；硫酸盐除 BaSO₄（不溶）、CaSO₄（微溶）；碳酸盐只溶钾、钠、铵；碱溶 KOH、NaOH、Ba(OH)₂，Ca(OH)₂ 微溶'},
+    {k:'常见沉淀', v:'白色：CaCO₃、BaCO₃、AgCl、BaSO₄、Mg(OH)₂、Al(OH)₃；蓝色：Cu(OH)₂；红褐色：Fe(OH)₃'},
+    {k:'常见离子的检验', v:'Cl⁻：加 AgNO₃ 溶液和稀硝酸，生成白色沉淀；SO₄²⁻：加 BaCl₂（或 Ba(NO₃)₂）溶液和稀硝酸，生成白色沉淀；CO₃²⁻：加稀盐酸，产生使澄清石灰水变浑浊的气体；NH₄⁺：加熟石灰研磨有刺激性气味（或使湿润的红色石蕊试纸变蓝）'},
+    {k:'常见干燥剂', v:'浓硫酸（酸性，不能干燥 NH₃ 等碱性气体）；氢氧化钠固体、生石灰（碱性，能干燥 NH₃，不能干燥 CO₂、SO₂ 等酸性气体）'},
+    {k:'化肥', v:'氮肥（尿素、铵盐）、磷肥、钾肥、复合肥（KNO₃、NH₄H₂PO₄）；铵态氮肥不能与碱性物质混用'}
+  ]},
+  {u:'第 11 单元', t:'化学与社会', items:[
+    {k:'六大营养素', v:'蛋白质、糖类、油脂、维生素、无机盐、水'},
+    {k:'元素与健康', v:'缺铁—贫血；缺钙—骨质疏松或佝偻病；缺碘—甲状腺肿大；缺锌—发育不良；缺氟—龋齿'},
+    {k:'有机物', v:'含碳元素的化合物（CO、CO₂、碳酸 H₂CO₃、碳酸盐除外）'},
+    {k:'材料', v:'金属材料、无机非金属材料、有机高分子材料（塑料、橡胶、纤维）、复合材料'},
+    {k:'白色污染', v:'废弃塑料难降解；减少使用、回收利用、使用可降解塑料'}
+  ]},
+  {u:'跨单元', t:'通用必背（俗名 / 颜色 / 之最 / 安全）', items:[
+    {k:'俗名', v:'生石灰 CaO；熟石灰、消石灰 Ca(OH)₂；石灰石、大理石 CaCO₃；纯碱、苏打 Na₂CO₃；烧碱、火碱、苛性钠 NaOH；小苏打 NaHCO₃；食盐 NaCl；干冰（固态 CO₂）；胆矾、蓝矾 CuSO₄·5H₂O；酒精 C₂H₅OH；沼气 CH₄；水银 Hg'},
+    {k:'颜色与状态', v:'铜—紫红；CuO、Fe₃O₄、MnO₂、木炭—黑；Fe₂O₃—红棕；Cu(OH)₂—蓝色沉淀；Fe(OH)₃—红褐色沉淀；KMnO₄—暗紫色；硫—淡黄；液氧—淡蓝；氯气—黄绿；CuSO₄ 白色粉末、CuSO₄·5H₂O 蓝色晶体；CuSO₄ 溶液蓝、Fe³⁺ 溶液黄、Fe²⁺ 溶液浅绿'},
+    {k:'化学之最', v:'地壳中含量最多的元素—氧；含量最多的金属元素—铝；空气中含量最多的气体—氮气；最轻的气体—氢气；天然存在最硬的物质—金刚石；导电性最好的金属—银；熔点最高的金属—钨；使用最广泛的金属—铁；相对分子质量最小的氧化物—水；最简单的有机物—甲烷；人体中含量最多的元素—氧'},
+    {k:'化学式与化合价', v:'化合价表、原子团见「③」；交叉法、读法与相对分子质量见「④」；原子结构、离子符号见「⑤」'},
+    {k:'实验安全', v:'酒精灯用外焰加热、用灯帽盖灭、不可向燃着的酒精灯里加酒精；量筒读数平视凹液面最低处；点燃可燃性气体前先验纯；用剩药品不放回原瓶'},
+    {k:'方程式', v:'配平四法、写方程式与计算见「化学方程式专项」；每天纸笔 12 项见「化学每日五写」'}
+  ]}
+];
+
+/* =====================================================================
+   方言（口诀）：细节表在 ③④⑤，这里只留要背的句子 + 指路
+   ===================================================================== */
+var RULES = [
+  {t:'前 20 号口诀',
+   r:'氢氦锂铍硼，碳氮氧氟氖；<br>钠镁铝硅磷，硫氯氩钾钙。',
+   b:'四句各 5 个，按原子序数 1→20 排。先把顺序背顺，再把「序号—符号—名称」对上；去 ① 用卡片遮住自测。'},
+  {t:'元素符号怎么写',
+   r:'第一个字母大写，第二个字母小写。',
+   b:'只有一个字母时大写（H、O、C）；两个字母时第二个必须小写（Na、Mg、Cl）。大小写一变就是另一种物质：<b>CO</b> 是一氧化碳，<b>Co</b> 是钴。初中常写错的几个：<b>Fe</b> 铁、<b>Cu</b> 铜、<b>Zn</b> 锌、<b>Ag</b> 银、<b>Ba</b> 钡、<b>I</b> 碘、<b>Hg</b> 汞、<b>Mn</b> 锰。'},
+  {t:'化学式怎么读',
+   r:'从右往左读：<br>某化某，某酸某，几氧化几某。',
+   b:'两种元素组成的化合物读「某化某」（NaCl 氯化钠）；含酸根读「某酸某」（Na₂CO₃ 碳酸钠）；氧化物读「氧化某」或「几氧化几某」（CO₂ 二氧化碳、P₂O₅ 五氧化二磷）。「亚」表示低价：FeCl₂ 氯化亚铁。读法细节与易错见 <b>④ 写化学式</b>。'},
+  {t:'常见化合价口诀',
+   r:'一价钾钠氯氢银，二价氧钙钡镁锌；<br>三铝四硅五价磷，二三铁、二四碳；<br>二四六硫都齐全，铜汞二价最常见。',
+   b:'单质里元素化合价为 0；化合物里各元素化合价的代数和为 0。口诀只是入门，<b>完整表格、原子团和未知价算法在 ③</b>，别拿口诀硬套所有物质（H₂O₂、Fe₃O₄ 都是例外）。'},
+  {t:'用化合价写化学式',
+   r:'正价在左，负价在右；<br>交叉约简，代数和为零。',
+   b:'五步法与大量例子在 <b>④ 写化学式</b>；记住两条硬规则：<b>原子团多于 1 个要加括号</b>，名称里有「亚」就是低价。'},
+  {t:'原子和离子',
+   r:'金属失电子带正电，非金属得电子带负电。',
+   b:'Na 失 1 个电子 → Na⁺；Mg 失 2 个 → Mg²⁺；Al 失 3 个 → Al³⁺；Cl 得 1 个 → Cl⁻；O 得 2 个 → O²⁻。离子符号先写元素符号，再在右上角标电荷：<b>数字在前、正负在后</b>，1 省略不写；化合价则相反，符号在前。结构示意图、前 20 号结构表在 <b>⑤</b>。'},
+  {t:'金属活动性顺序',
+   r:'钾钙钠镁铝，锌铁锡铅（氢），铜汞银铂金。',
+   b:'排在（氢）前面的金属能置换出酸里的氢；排在前面的金属能把后面的金属从它的盐溶液里置换出来。K、Ca、Na 太活泼，先与水反应，不能直接置换盐溶液中的金属。'},
+  {t:'地壳里元素含量',
+   r:'氧 &gt; 硅 &gt; 铝 &gt; 铁 &gt; 钙 &gt; 钠 &gt; 钾 &gt; 镁。',
+   b:'前四位记「氧硅铝铁」。地壳中含量最多的元素是氧；含量最多的金属元素是铝。'},
+  {t:'周期表怎么读',
+   r:'横行是周期，纵列是族；<br>原子序数 = 质子数 = 核外电子数。',
+   b:'7 个横行（周期）对应 7 个电子层；18 个纵列分成 16 个族。同一主族元素最外层电子数相同，化学性质相似。原子序数 = 核电荷数 = 质子数 = 核外电子数（原子不带电时）。'}
+];
+
+/* =====================================================================
+   纯函数（node vm 自检直接调；不碰 document）
+   ===================================================================== */
+var LIST = ELEMENTS.map(function (a) {
+  return {z:a[0], sym:a[1], name:a[2], py:a[3], p:a[4], g:a[5], cat:a[6], lv:a[7]};
+});
+var BYZ = {};
+LIST.forEach(function (e) { BYZ[e.z] = e; });
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+function groupLabel(g) {
+  if (!GROUP_LABEL[g]) return '';
+  return g === 18 ? '0 族' : GROUP_LABEL[g] + '族';
+}
+
+function position(e) {
+  if (e.cat === 'lanthanide') return '第 6 周期 · 镧系第 ' + (e.z - 56) + ' 位';
+  if (e.cat === 'actinide') return '第 7 周期 · 锕系第 ' + (e.z - 88) + ' 位';
+  return '第 ' + e.p + ' 周期 · 第 ' + e.g + ' 列（' + groupLabel(e.g) + '）';
+}
+
+function cellHTML(e, row, col) {
+  return '<button class="el cat-' + e.cat + ' lv-' + e.lv + '" data-z="' + e.z + '"' +
+    ' title="' + esc(e.z + ' ' + e.sym + ' ' + e.name) + '"' +
+    ' style="grid-column:' + col + ';grid-row:' + row + '">' +
+    '<span class="z">' + e.z + '</span>' +
+    '<span class="sym">' + esc(e.sym) + '</span>' +
+    '<span class="nm">' + esc(e.name) + '</span>' +
+    '</button>';
+}
+
+function tableHTML() {
+  var h = '<div class="gh" style="grid-column:1;grid-row:1"></div>';
+  var g;
+  for (g = 1; g <= 18; g += 1) {
+    h += '<div class="gh" style="grid-column:' + (g + 1) + ';grid-row:1">' + g + '</div>';
+  }
+  var p;
+  for (p = 1; p <= 7; p += 1) {
+    h += '<div class="ph" style="grid-column:1;grid-row:' + (p + 1) + '">' + p + '</div>';
+    LIST.forEach(function (e) {
+      if (e.p === p && e.g > 0) h += cellHTML(e, p + 1, e.g + 1);
+    });
+  }
+  h += '<div class="ph ph-series" style="grid-column:4;grid-row:7">57–71<br>镧系</div>';
+  h += '<div class="ph ph-series" style="grid-column:4;grid-row:8">89–103<br>锕系</div>';
+  h += '<div class="ph" style="grid-column:1;grid-row:9">镧系</div>';
+  h += '<div class="ph" style="grid-column:1;grid-row:10">锕系</div>';
+  LIST.forEach(function (e) {
+    if (e.cat === 'lanthanide') h += cellHTML(e, 9, 4 + (e.z - 57));
+  });
+  LIST.forEach(function (e) {
+    if (e.cat === 'actinide') h += cellHTML(e, 10, 4 + (e.z - 89));
+  });
+  return h;
+}
+
+function rhymeHTML() {
+  var groups = [[1, 5], [6, 10], [11, 15], [16, 20]];
+  return groups.map(function (g) {
+    var line = '';
+    for (var z = g[0]; z <= g[1]; z += 1) line += BYZ[z].name;
+    return line;
+  }).join('，<br>') + '。';
+}
+
+function coreCardHTML(e, state) {
+  var hideS = state.mask.sym && !state.revealed[e.z];
+  var hideN = state.mask.name && !state.revealed[e.z];
+  var hideZ = state.mask.z && !state.revealed[e.z];
+  return '<button class="core-card" data-z="' + e.z + '" title="' + esc(e.z + ' ' + e.sym + ' ' + e.name) + '">' +
+    '<span class="cc-z' + (hideZ ? ' masked' : '') + '">' + (hideZ ? '?' : e.z) + '</span>' +
+    '<span class="cc-sym' + (hideS ? ' masked' : '') + '">' + (hideS ? '?' : esc(e.sym)) + '</span>' +
+    '<span class="cc-name' + (hideN ? ' masked' : '') + '">' + (hideN ? '?' : esc(e.name)) + '</span>' +
+    '<span class="cc-py' + (hideN ? ' masked' : '') + '">' + (hideN ? '' : esc(e.py)) + '</span>' +
+    '</button>';
+}
+
+function coreHTML(state) {
+  var lines = [[1, 5], [6, 10], [11, 15], [16, 20]];
+  var h = '';
+  lines.forEach(function (g, idx) {
+    h += '<div class="core-line">' +
+      '<div class="core-line-head"><b>第 ' + (idx + 1) + ' 句</b><span>' + g[0] + '–' + g[1] + '</span></div>' +
+      '<div class="core-row">';
+    for (var z = g[0]; z <= g[1]; z += 1) h += coreCardHTML(BYZ[z], state);
+    h += '</div></div>';
+  });
+  return h;
+}
+
+function legendHTML() {
+  var h = '<button class="chip active" data-cat="">全部</button>';
+  Object.keys(CATS).forEach(function (k) {
+    var c = CATS[k];
+    h += '<button class="chip" data-cat="' + k + '" style="--c:' + c.c + ';--b:' + c.b + '">' +
+      '<i></i>' + c.n + '</button>';
+  });
+  return h;
+}
+
+function matches(e, q) {
+  if (!q) return true;
+  var s = q.toLowerCase();
+  if (String(e.z) === q) return true;
+  if (e.name.indexOf(q) >= 0) return true;
+  if (e.sym.toLowerCase() === s) return true;
+  if (e.py && e.py.indexOf(q) >= 0) return true;
+  return false;
+}
+
+function visibleZ(opts) {
+  opts = opts || {};
+  var out = [];
+  LIST.forEach(function (e) {
+    if (opts.onlyCore && e.lv === 0) return;
+    if (opts.cat && e.cat !== opts.cat) return;
+    if (opts.q && !matches(e, String(opts.q).trim())) return;
+    out.push(e.z);
+  });
+  return out;
+}
+
+function detailOf(z) {
+  var e = BYZ[z];
+  if (!e) return null;
+  return {
+    z: e.z, sym: e.sym, name: e.name, py: e.py,
+    cat: e.cat, catName: CATS[e.cat] ? CATS[e.cat].n : '',
+    pos: position(e), lv: e.lv, lvName: LEVELS[e.lv] || ''
+  };
+}
+
+function poolZ(pool) {
+  return LIST.filter(function (e) {
+    if (pool === '1') return e.z <= 20;
+    if (pool === '2') return e.lv > 0;
+    return true;
+  }).map(function (e) { return e.z; });
+}
+
+/* ---------- ③ 化合价 ---------- */
+function valenceHTML() {
+  var h = '<h3>常见元素的化合价</h3>' +
+    '<div class="table-wrap"><table class="data"><thead><tr>' +
+    '<th>元素</th><th>名称</th><th>常见化合价</th><th>例子</th>' +
+    '</tr></thead><tbody>';
+  VALENCE_ROWS.forEach(function (r) {
+    h += '<tr><td class="c narrow"><b>' + esc(r.el) + '</b></td>' +
+      '<td class="c narrow">' + esc(r.name) + '</td>' +
+      '<td class="c narrow"><span class="v">' + esc(r.v) + '</span>' +
+      (r.note ? '<div class="tip">' + esc(r.note) + '</div>' : '') + '</td>' +
+      '<td>' + esc(r.ex) + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+
+  h += '<h3 style="margin-top:16px">常见原子团（根）</h3>' +
+    '<div class="table-wrap"><table class="data"><thead><tr>' +
+    '<th>原子团</th><th>名称</th><th>离子符号</th><th>化合价</th><th>例子</th>' +
+    '</tr></thead><tbody>';
+  RADICAL_ROWS.forEach(function (r) {
+    h += '<tr><td class="c narrow"><b>' + esc(r.s) + '</b></td>' +
+      '<td class="c narrow">' + esc(r.name) + '</td>' +
+      '<td class="c narrow">' + esc(r.ion) + '</td>' +
+      '<td class="c narrow"><span class="v">' + esc(r.v) + '</span></td>' +
+      '<td>' + esc(r.ex) + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  h += '<p class="tip" style="margin-top:10px">原子团是一个整体：NaOH 里是 Na⁺ 和 OH⁻，OH 整体 -1，不能把 O 和 H 分开算。</p>';
+  return h;
+}
+
+/* ---------- ④ 写化学式 ---------- */
+function formulaHTML() {
+  var h = '<h3>对照表：名称 → 推导 → 化学式</h3>' +
+    '<div class="table-wrap"><table class="data"><thead><tr>' +
+    '<th>名称</th><th>化学式</th><th>怎么来的</th>' +
+    '</tr></thead><tbody>';
+  FORMULA_ROWS.forEach(function (r) {
+    h += '<tr><td class="narrow">' + esc(r.n) + '</td>' +
+      '<td class="c narrow"><span class="v">' + esc(r.f) + '</span></td>' +
+      '<td>' + esc(r.how) + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  return h;
+}
+
+function formulaWriteHTML() {
+  var h = '<table class="write-table"><thead><tr><th style="width:38%">名称</th><th>化学式</th></tr></thead><tbody>';
+  FORMULA_QUIZ.forEach(function (r) { h += '<tr><td>' + esc(r.q.replace(/^写出/, '').replace(/的化学式$/, '')) + '</td><td></td></tr>'; });
+  return h + '</tbody></table>';
+}
+
+function formulaKeyHTML() {
+  var h = '<table class="write-table key"><thead><tr><th style="width:38%">名称</th><th>化学式</th></tr></thead><tbody>';
+  FORMULA_QUIZ.forEach(function (r) {
+    h += '<tr><td>' + esc(r.q.replace(/^写出/, '').replace(/的化学式$/, '')) + '</td><td>' + esc(r.a) + '</td></tr>';
+  });
+  return h + '</tbody></table>';
+}
+
+/* ---------- ⑤ 原子和离子 ---------- */
+function atomFacts(z) {
+  var e = BYZ[z];
+  var sh = SHELLS[z] || [];
+  var outer = sh[sh.length - 1];
+  var ion = ION_OF[z] || '';
+  var trend;
+  if (z === 1) {
+    trend = '氢原子既可得 1 个电子形成 H⁻，也可失去 1 个电子形成 H⁺；初中常见的是 H⁺';
+  } else if (NOBLE20.indexOf(z) >= 0) {
+    trend = '最外层已排满（' + outer + ' 个电子），是相对稳定结构，一般不易得失电子';
+  } else if (METAL20.indexOf(z) >= 0) {
+    trend = '最外层只有 ' + outer + ' 个电子，容易失去电子' + (ion ? '，形成 ' + ion : '（初中不要求写它的离子符号）');
+  } else if (!ion && outer < 4) {
+    trend = '最外层只有 ' + outer + ' 个电子，一般与其他原子共用电子对（初中不要求写离子符号）';
+  } else if (outer === 4) {
+    trend = '最外层 4 个电子，既不容易得也不容易失，通常与其他原子共用电子对';
+  } else {
+    trend = '最外层有 ' + outer + ' 个电子，容易得到电子' + (ion ? '，形成 ' + ion : '，通常与其他原子共用电子对（初中不要求写离子符号）');
+  }
+  return {
+    z: z, sym: e.sym, name: e.name, protons: z, neutrons: NEUTRONS[z],
+    electrons: z, shells: sh, outer: outer, ram: RAM20[z],
+    ion: ion || '—', trend: trend
+  };
+}
+
+function atomSVG(z) {
+  var e = BYZ[z];
+  var sh = SHELLS[z] || [];
+  var size = 200, c = size / 2;
+  var h = '<svg class="atom-svg" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="' + esc(e.name + '原子结构示意图') + '">';
+  h += '<title>' + esc(e.name + '（' + e.sym + '）原子结构示意图') + '</title>';
+  sh.forEach(function (n, i) {
+    h += '<circle class="shell" cx="' + c + '" cy="' + c + '" r="' + (28 + i * 16) + '"/>';
+  });
+  sh.forEach(function (n, i) {
+    var r = 28 + i * 16;
+    h += '<text class="n-sh" x="' + c + '" y="' + (c - r + 4) + '">' + n + '</text>';
+  });
+  h += '<circle class="nuc" cx="' + c + '" cy="' + c + '" r="14"/>';
+  h += '<text class="nuct" x="' + c + '" y="' + (c + 4) + '">+' + z + '</text>';
+  return h + '</svg>';
+}
+
+function atomDiagramHTML(z) {
+  var f = atomFacts(z);
+  var e = BYZ[z];
+  return '<div class="atom-wrap">' +
+    '<div>' + atomSVG(z) + '</div>' +
+    '<dl class="facts">' +
+    '<div><dt>元素</dt><dd>' + esc(e.sym) + ' ' + esc(e.name) + '</dd></div>' +
+    '<div><dt>质子数</dt><dd>' + f.protons + '</dd></div>' +
+    '<div><dt>中子数</dt><dd>' + f.neutrons + '</dd></div>' +
+    '<div><dt>电子数</dt><dd>' + f.electrons + '</dd></div>' +
+    '<div><dt>电子层排布</dt><dd>' + f.shells.join(', ') + '</dd></div>' +
+    '<div><dt>最外层电子</dt><dd>' + f.outer + '</dd></div>' +
+    '<div><dt>相对原子质量</dt><dd>' + f.ram + '</dd></div>' +
+    '<div><dt>常见离子</dt><dd>' + esc(f.ion) + '</dd></div>' +
+    '</dl></div>' +
+    '<p class="atom-note"><b>得失电子趋势：</b>' + esc(f.trend) + '。' +
+    (f.ion !== '—' ? '写成离子符号时，电荷写在右上角，数字在前：「' + esc(f.ion) + '」。' : '') + '</p>';
+}
+
+function atomTableHTML() {
+  var h = '<div class="table-wrap"><table class="data"><thead><tr>' +
+    '<th>序号</th><th>符号</th><th>质子数</th><th>中子数</th><th>电子层排布</th>' +
+    '<th>最外层</th><th>相对原子质量</th><th>常见离子</th>' +
+    '</tr></thead><tbody>';
+  for (var z = 1; z <= 20; z += 1) {
+    var e = BYZ[z];
+    var f = atomFacts(z);
+    h += '<tr><td class="c">' + z + '</td>' +
+      '<td class="c"><b>' + esc(e.sym) + '</b></td>' +
+      '<td class="c">' + f.protons + '</td>' +
+      '<td class="c">' + f.neutrons + '</td>' +
+      '<td class="c narrow">' + f.shells.join(', ') + '</td>' +
+      '<td class="c">' + f.outer + '</td>' +
+      '<td class="c">' + f.ram + '</td>' +
+      '<td class="c">' + esc(f.ion) + '</td></tr>';
+  }
+  return h + '</tbody></table></div>';
+}
+
+function ionHTML() {
+  function table(title, rows) {
+    var h = '<div><h3>' + esc(title) + '</h3><table class="data"><thead><tr><th>名称</th><th>离子符号</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr><td>' + esc(r.n) + '</td><td class="c"><span class="v">' + esc(r.s) + '</span></td></tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+  return '<h3>常见离子（名称 → 符号）</h3>' +
+    '<p class="tip">写法：元素符号（或原子团）写在左上，电荷写右上角，<b>数字在前、正负号在后</b>；电荷数为 1 时「1」省略。</p>' +
+    '<div class="two-col">' + table('阳离子（带正电）', ION_ROWS.yang) + table('阴离子（带负电）', ION_ROWS.yin) + '</div>';
+}
+
+/* ---------- ⑥ 必背清单 ---------- */
+function memoHTML() {
+  return MEMO.map(function (sec) {
+    var h = '<div class="card memo"><h3><span class="badge">' + esc(sec.u) + '</span>' + esc(sec.t) + '</h3>' +
+      '<table class="data memo-table"><tbody>';
+    sec.items.forEach(function (it) {
+      h += '<tr><th>' + esc(it.k) + '</th><td class="v">' + esc(it.v) + '</td></tr>';
+    });
+    return h + '</tbody></table></div>';
+  }).join('');
+}
+
+/* ---------- ⑦ 口诀 ---------- */
+function rulesHTML() {
+  return RULES.map(function (r, i) {
+    return '<div class="rule"><h3>' + (i + 1) + '. ' + esc(r.t) + '</h3>' +
+      '<p class="recite">' + r.r + '</p>' +
+      '<p class="rule-body">' + r.b + '</p></div>';
+  }).join('');
+}
+
+/* ---------- ⑧ 抽背 ---------- */
+var QUIZ_LISTS = {vq: VALENCE_QUIZ, n2f: FORMULA_QUIZ, f2n: FORMULA_READ, n2i: ION_QUIZ};
+var POOL_MODES = {z2sn: 1, s2n: 1, n2s: 1};
+
+function quizItem(mode, pool, rand) {
+  rand = rand || Math.random;
+  if (QUIZ_LISTS[mode]) {
+    var arr = QUIZ_LISTS[mode];
+    var it = arr[Math.floor(rand() * arr.length)];
+    return {q: it.q, a: it.a, tip: it.tip || ''};
+  }
+  var zs = poolZ(mode === 'z2sn' ? '1' : pool);
+  var z = zs[Math.floor(rand() * zs.length)];
+  var e = BYZ[z];
+  if (mode === 's2n') return {z: z, q: '「' + e.sym + '」的元素名称？', a: e.name + (e.py ? '（' + e.py + '）' : ''), tip: '符号第一个字母大写、第二个小写'};
+  if (mode === 'n2s') return {z: z, q: '「' + e.name + '」的元素符号？', a: e.sym, tip: '先想第一个字母，再想第二个是否小写'};
+  return {z: z, q: '第 ' + e.z + ' 号元素是什么？', a: e.sym + '（' + e.name + '）', tip: '按前 20 号口诀顺序推'};
+}
+
+var PT = {
+  ELEMENTS: LIST,
+  CATS: CATS,
+  LEVELS: LEVELS,
+  RULES: RULES,
+  MEMO: MEMO,
+  VALENCE_ROWS: VALENCE_ROWS,
+  RADICAL_ROWS: RADICAL_ROWS,
+  VALENCE_QUIZ: VALENCE_QUIZ,
+  FORMULA_STEPS: FORMULA_STEPS,
+  FORMULA_ROWS: FORMULA_ROWS,
+  FORMULA_QUIZ: FORMULA_QUIZ,
+  FORMULA_READ: FORMULA_READ,
+  ION_ROWS: ION_ROWS,
+  ION_QUIZ: ION_QUIZ,
+  SHELLS: SHELLS,
+  NEUTRONS: NEUTRONS,
+  RAM20: RAM20,
+  ION_OF: ION_OF,
+  VIEWS: ['core', 'table', 'valence', 'formula', 'atom', 'memo', 'rules', 'quiz'],
+  tableHTML: tableHTML,
+  coreHTML: coreHTML,
+  legendHTML: legendHTML,
+  rhymeHTML: rhymeHTML,
+  visibleZ: visibleZ,
+  detailOf: detailOf,
+  quizItem: quizItem,
+  valenceHTML: valenceHTML,
+  formulaHTML: formulaHTML,
+  formulaWriteHTML: formulaWriteHTML,
+  formulaKeyHTML: formulaKeyHTML,
+  atomSVG: atomSVG,
+  atomFacts: atomFacts,
+  atomDiagramHTML: atomDiagramHTML,
+  atomTableHTML: atomTableHTML,
+  ionHTML: ionHTML,
+  memoHTML: memoHTML,
+  rulesHTML: rulesHTML
+};
+
+/* =====================================================================
+   渲染与交互（只在浏览器里跑；check-periodic.mjs 用 DOM 桩也能跑）
+   ===================================================================== */
+function $(id) { return document.getElementById(id); }
+
+function closest(node, sel) {
+  while (node && node.nodeType === 1) {
+    if (node.matches && node.matches(sel)) return node;
+    node = node.parentNode;
+  }
+  return null;
+}
+
+var coreState = {mask: {sym: false, name: false, z: false}, revealed: {}};
+var catFilter = '';
+var onlyCoreFilter = false;
+var drawnCount = 0;
+var lastQuizKey = '';
+
+function renderCore() {
+  $('coreGrid').innerHTML = coreHTML(coreState);
+}
+
+function eachCell(fn) {
+  Array.prototype.forEach.call($('ptable').querySelectorAll('.el[data-z]'), fn);
+}
+
+function renderDetail(z) {
+  var d = detailOf(z);
+  if (!d) return;
+  $('detail').innerHTML =
+    '<div class="detail-top"><span class="detail-sym">' + esc(d.sym) + '</span>' +
+    '<div><div class="detail-name">' + esc(d.name) + (d.py ? ' <span class="muted small">' + esc(d.py) + '</span>' : '') + '</div>' +
+    '<div class="muted small">' + esc(d.pos) + '</div></div></div>' +
+    '<dl>' +
+    '<div><dt>原子序数</dt><dd>' + d.z + '</dd></div>' +
+    '<div><dt>元素符号</dt><dd>' + esc(d.sym) + '</dd></div>' +
+    '<div><dt>类别</dt><dd>' + esc(d.catName) + '</dd></div>' +
+    '<div><dt>背诵要求</dt><dd>' + esc(d.lvName) + '</dd></div>' +
+    '</dl>';
+  eachCell(function (el) {
+    el.classList.toggle('sel', Number(el.getAttribute('data-z')) === z);
+  });
+}
+
+function applyFilter() {
+  var vis = {};
+  var search = $('search');
+  visibleZ({onlyCore: onlyCoreFilter, cat: catFilter, q: search ? search.value : ''}).forEach(function (z) {
+    vis[z] = 1;
+  });
+  eachCell(function (el) {
+    var z = Number(el.getAttribute('data-z'));
+    el.classList.toggle('dim', !vis[z]);
+  });
+}
+
+function syncQuizControls() {
+  var mode = $('qmode').value || 'z2sn';
+  var elemMode = !!POOL_MODES[mode];
+  var zOnly = mode === 'z2sn';
+  $('qpool').disabled = !elemMode || zOnly;
+  if (zOnly) $('qpool').value = '1';
+  if (zOnly) {
+    $('quizNote').textContent = '给序号只考前 20 号（序号必背）；换成符号/名称时可以抽常见或全部。';
+  } else if (elemMode) {
+    $('quizNote').textContent = '序号只考前 20 号；铁、铜、银等常见元素只考符号和名称。';
+  } else {
+    $('quizNote').textContent = '这一项不看「范围」（前 20 / 必备 + 常见 / 全部），题目固定来自本页 ③④⑤ 的表格。';
+  }
+}
+
+function drawQuiz() {
+  var mode = $('qmode').value || 'z2sn';
+  var pool = mode === 'z2sn' ? '1' : ($('qpool').value || '1');
+  var it = quizItem(mode, pool);
+  var key = it.z != null ? 'z' + it.z : it.q;
+  var tries = 1;
+  while (key === lastQuizKey && tries < 8) {
+    it = quizItem(mode, pool);
+    key = it.z != null ? 'z' + it.z : it.q;
+    tries += 1;
+  }
+  lastQuizKey = key;
+  drawnCount += 1;
+  var box = $('quizBox');
+  box.className = 'quiz-box';
+  box.innerHTML =
+    '<div class="quiz-q">' + esc(it.q) + '</div>' +
+    '<div class="quiz-a">' + esc(it.a) + (it.tip ? '<div class="quiz-tip">' + esc(it.tip) + '</div>' : '') + '</div>' +
+    '<div class="quiz-actions">' +
+    '<button class="btn primary" data-act="show">看答案</button>' +
+    '<span class="muted small">本次第 ' + drawnCount + ' 题</span>' +
+    '</div>';
+}
+
+function rows20(cells) {
+  var h = '';
+  for (var z = 1; z <= 20; z += 1) h += '<tr>' + cells(BYZ[z]) + '</tr>';
+  return h;
+}
+
+function writeTableHTML() {
+  return '<table class="write-table"><thead><tr><th>序号</th><th>元素符号</th><th>元素名称</th></tr></thead><tbody>' +
+    rows20(function (e) { return '<td>' + e.z + '</td><td></td><td></td>'; }) +
+    '</tbody></table>';
+}
+
+function answerKeyHTML() {
+  return '<table class="write-table key"><thead><tr><th>序号</th><th>符号</th><th>名称</th><th>读音</th></tr></thead><tbody>' +
+    rows20(function (e) {
+      return '<td>' + e.z + '</td><td>' + esc(e.sym) + '</td><td>' + esc(e.name) + '</td><td>' + esc(e.py) + '</td>';
+    }) +
+    '</tbody></table>';
+}
+
+function renderAtom(z) {
+  $('atomDiagram').innerHTML = atomDiagramHTML(z);
+}
+
+function showView(v) {
+  Array.prototype.forEach.call(document.querySelectorAll('.view'), function (s) {
+    s.classList.remove('active');
+  });
+  $('view-' + v).classList.add('active');
+  Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function (b) {
+    b.classList.toggle('active', b.getAttribute('data-v') === v);
+  });
+}
+
+function hashView() {
+  var m = (location.hash || '').match(/(?:^#|&)view=([a-z]+)/);
+  return m && PT.VIEWS.indexOf(m[1]) >= 0 ? m[1] : 'core';
+}
+
+function unmaskAll(id) {
+  var el = $(id);
+  if (!el) return;
+  el.classList.remove('masked');
+  Array.prototype.forEach.call(el.querySelectorAll('.v'), function (v) { v.classList.remove('revealed'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mask-toggle="' + id + '"]'), function (b) {
+    b.classList.remove('on');
+    b.setAttribute('aria-pressed', 'false');
+  });
+}
+
+function bindMaskClick() {
+  document.addEventListener('click', function (ev) {
+    var btn = closest(ev.target, '[data-mask-toggle]');
+    if (btn) {
+      var id = btn.getAttribute('data-mask-toggle');
+      var el = $(id);
+      if (!el) return;
+      var on = !el.classList.contains('masked');
+      el.classList.toggle('masked', on);
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (!on) {
+        Array.prototype.forEach.call(el.querySelectorAll('.v'), function (v) { v.classList.remove('revealed'); });
+      }
+      return;
+    }
+    var un = closest(ev.target, '[data-unmask]');
+    if (un) { unmaskAll(un.getAttribute('data-unmask')); return; }
+    var v = closest(ev.target, '.v');
+    if (v && closest(v, '.maskable.masked')) v.classList.toggle('revealed');
+  });
+}
+
+function init() {
+  $('rhyme').innerHTML = rhymeHTML();
+  $('legend').innerHTML = legendHTML();
+  $('ptable').innerHTML = tableHTML();
+  $('detail').innerHTML = '<p class="muted">点表格里的任一元素，看它的名称、符号、序号、位置和背诵要求。</p>';
+  $('rules').innerHTML = rulesHTML();
+  $('writeTable').innerHTML = writeTableHTML();
+  $('answerKey').innerHTML = answerKeyHTML();
+  $('valenceWrap').innerHTML = valenceHTML();
+  $('formulaSteps').innerHTML = FORMULA_STEPS.map(function (s) {
+    return '<li><b>' + esc(s.t) + '</b>：' + esc(s.b) + '</li>';
+  }).join('');
+  $('formulaWrap').innerHTML = formulaHTML();
+  $('formulaWrite').innerHTML = formulaWriteHTML();
+  $('formulaKey').innerHTML = formulaKeyHTML();
+  $('ionWrap').innerHTML = ionHTML();
+  $('memoWrap').innerHTML = memoHTML();
+  $('atomTable').innerHTML = atomTableHTML();
+
+  var opts = '';
+  for (var z = 1; z <= 20; z += 1) opts += '<option value="' + z + '">' + z + ' ' + BYZ[z].sym + ' ' + BYZ[z].name + '</option>';
+  $('atomZ').innerHTML = opts;
+  $('atomZ').value = '11';
+  renderAtom(11);
+  renderCore();
+  bindMaskClick();
+
+  Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () { showView(b.getAttribute('data-v')); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mask]'), function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-mask');
+      coreState.mask[k] = !coreState.mask[k];
+      coreState.revealed = {};
+      b.setAttribute('aria-pressed', coreState.mask[k] ? 'true' : 'false');
+      b.classList.toggle('on', coreState.mask[k]);
+      renderCore();
+    });
+  });
+
+  $('coreReset').addEventListener('click', function () {
+    coreState.mask = {sym: false, name: false, z: false};
+    coreState.revealed = {};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mask]'), function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.classList.remove('on');
+    });
+    renderCore();
+  });
+
+  $('coreGrid').addEventListener('click', function (ev) {
+    var card = closest(ev.target, '.core-card');
+    if (!card) return;
+    if (!coreState.mask.sym && !coreState.mask.name && !coreState.mask.z) return;
+    var z = Number(card.getAttribute('data-z'));
+    coreState.revealed[z] = !coreState.revealed[z];
+    renderCore();
+  });
+
+  $('atomZ').addEventListener('change', function () { renderAtom(Number(this.value) || 11); });
+
+  $('onlyCore').addEventListener('change', function () {
+    onlyCoreFilter = this.checked;
+    applyFilter();
+  });
+
+  $('search').addEventListener('input', applyFilter);
+  $('search').addEventListener('change', applyFilter);
+
+  $('legend').addEventListener('click', function (ev) {
+    var chip = closest(ev.target, '.chip');
+    if (!chip) return;
+    catFilter = chip.getAttribute('data-cat') || '';
+    Array.prototype.forEach.call($('legend').querySelectorAll('.chip'), function (c) {
+      c.classList.toggle('active', (c.getAttribute('data-cat') || '') === catFilter);
+    });
+    applyFilter();
+  });
+
+  $('ptable').addEventListener('click', function (ev) {
+    var cell = closest(ev.target, '.el[data-z]');
+    if (!cell) return;
+    renderDetail(Number(cell.getAttribute('data-z')));
+  });
+
+  $('qdraw').addEventListener('click', drawQuiz);
+  $('qmode').addEventListener('change', syncQuizControls);
+  syncQuizControls();
+  $('quizBox').addEventListener('click', function (ev) {
+    if (closest(ev.target, '[data-act="show"]')) $('quizBox').classList.add('show');
+  });
+
+  $('ruleMask').addEventListener('click', function () {
+    var on = !$('rules').classList.contains('masked');
+    $('rules').classList.toggle('masked', on);
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    this.classList.toggle('on', on);
+  });
+  $('ruleReset').addEventListener('click', function () {
+    $('rules').classList.remove('masked');
+    Array.prototype.forEach.call($('rules').querySelectorAll('.rule'), function (r) {
+      r.classList.remove('revealed');
+    });
+    $('ruleMask').setAttribute('aria-pressed', 'false');
+    $('ruleMask').classList.remove('on');
+  });
+  $('rules').addEventListener('click', function (ev) {
+    var rule = closest(ev.target, '.rule');
+    if (rule && $('rules').classList.contains('masked')) rule.classList.toggle('revealed');
+  });
+
+  ['printQuiz', 'printValence', 'printFormula', 'printMemo'].forEach(function (id) {
+    var btn = $(id);
+    if (btn) btn.addEventListener('click', function () { window.print(); });
+  });
+
+  showView(hashView());
+}
+
+if (typeof document !== 'undefined' && document.getElementById('ptable')) init();
+</script>
+</body>
+</html>

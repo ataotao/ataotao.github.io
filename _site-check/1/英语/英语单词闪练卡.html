@@ -1,0 +1,1894 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英语单词闪练卡</title>
+<style>
+:root{
+  --bg:#f5f8f6; --card:#fff; --ink:#1b2333; --muted:#6b7280; --line:#e3ebe6;
+  --brand:#1f7a56; --brand-soft:#e7f5ee; --ok:#0f9d58; --ok-soft:#e8f6ee;
+  --bad:#d93025; --bad-soft:#fdecea; --warn:#c26a00; --warn-soft:#fff4e2;
+  --r:14px; --shadow:0 1px 2px rgba(20,30,60,.05),0 8px 24px rgba(20,30,60,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+header.top{
+  position:sticky;top:0;z-index:20;background:rgba(245,248,246,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.top-in{max-width:860px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;letter-spacing:.2px}
+.ver{font-size:11px;color:var(--muted);font-weight:600;border:1px solid var(--line);border-radius:20px;padding:1px 7px}
+.top-note{font-size:12px;color:var(--muted);margin-left:auto}
+nav.tabs{max-width:860px;margin:0 auto;padding:8px 16px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{
+  flex:0 0 auto;border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;
+  padding:8px 12px;border-radius:10px 10px 0 0;cursor:pointer;border-bottom:2px solid transparent;
+}
+nav.tabs button:hover{color:var(--ink);background:#eef3ef}
+nav.tabs button.active{color:var(--brand);font-weight:700;border-bottom-color:var(--brand)}
+main{padding-top:18px}
+h2{font-size:19px;margin:26px 0 10px;letter-spacing:.2px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card+.card{margin-top:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.wrap{flex-wrap:wrap}
+.grow{flex:1}
+.btn{
+  appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:11px;cursor:pointer;
+  transition:transform .06s ease,background .12s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary:hover{background:#196547}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--brand);padding:6px 8px}
+.btn-sm{padding:5px 11px;font-size:13px;border-radius:9px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--brand-soft);color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat b{display:block;font-size:24px;line-height:1.2;margin-top:2px}
+.stat span{font-size:13px;color:var(--muted)}
+.progress{height:8px;background:#e9eeeb;border-radius:20px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--brand);border-radius:20px;transition:width .18s ease}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qbody{font-size:18px;line-height:1.8}
+.wordprompt{font-size:30px;font-weight:800;letter-spacing:.3px;line-height:1.35}
+.wordipa{font-size:24px;font-weight:600;color:var(--brand);letter-spacing:.3px}
+.speakbtn{
+  display:inline-flex;align-items:center;gap:6px;margin:10px 0 4px;
+  border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand);
+  font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border-radius:20px;cursor:pointer;
+}
+.speakbtn:hover{background:#d5ecdf}
+.opt{
+  display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;
+  border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;cursor:pointer;
+  transition:border-color .1s ease,background .1s ease;
+}
+.opt:hover{border-color:#bcd6c7;background:#fafdfb}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft);font-weight:700}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fb{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fbfcff}
+.fb.good{border-color:#bfe6cf;background:var(--ok-soft)}
+.fb.bad{border-color:#f3c4bf;background:var(--bad-soft)}
+.fb .ftitle{font-weight:800;margin-bottom:6px}
+.exbox{margin-top:12px;padding:12px 14px;border-radius:11px;background:#fff;border:1px dashed #b9d6c5}
+.exbox.tsbox{background:#f2faf6;border-style:solid;border-color:#b9d6c5;border-left:4px solid var(--brand)}
+.tsbox .exlabel{color:var(--brand);display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.exlabel{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.exen{font-size:16px;line-height:1.75}
+.exzh{margin-top:4px}
+.hlword{background:linear-gradient(transparent 58%,#ffe08a 58%);color:#7a4b00;font-weight:800;padding:0 1px;border-radius:2px}
+.wrongitem{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 0;border-top:1px solid var(--line);
+}
+.wrongitem:first-of-type{border-top:0}
+.wrongitem .wt{flex:1;min-width:180px;font-weight:600}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.txt{
+  font:inherit;font-size:14px;padding:8px 11px;border:1px solid var(--line);
+  border-radius:10px;background:#fff;color:var(--ink);flex:1;min-width:160px;
+}
+.footer{max-width:860px;margin:26px auto 0;padding:0 16px 24px;color:var(--muted);font-size:12px;text-align:center}
+@media (max-width:520px){
+  .wordprompt{font-size:26px}.wordipa{font-size:21px}
+  .top-note{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">英语单词闪练卡</div>
+    <span class="ver">v1</span>
+    <span class="top-note">英→中 · 中→英 · 音→中 · 按年级单元反复练</span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-go="today">今日</button>
+    <button data-go="random">随机练习</button>
+    <button data-go="wrong">错题本</button>
+    <button data-go="report">报告</button>
+  </nav>
+</header>
+<main class="wrap" id="app"></main>
+<div class="footer">词库来自 apps/english 沪教版 + 沪教牛津小学 · 记录只存本机浏览器 · 离线可用（词库.js 与本页面放同一目录）</div>
+
+<script src="词库.js"></script>
+
+<script id="core">
+/* =====================================================================
+   英语单词闪练卡 · 纯逻辑层（不碰 DOM，可在 node 里单测）
+   词库来自 data 段的 EW_VOCAB（apps/english 提取）；三方向四选一参数化出题。
+   ===================================================================== */
+var EW = (function () {
+  'use strict';
+
+  var VERSION = 1;
+  var DAY = 86400000;
+
+  /* KINDS：e2c 看英文选中文 / c2e 看中文选英文 / p2c 看音标听发音选中文 */
+  var KINDS = [
+    { id: 'e2c', name: '英→中' },
+    { id: 'c2e', name: '中→英' },
+    { id: 'p2c', name: '音→中' }
+  ];
+  var KIND_IDS = ['e2c', 'c2e', 'p2c'];
+
+  /* 从 EW_VOCAB 展平出模块表。mod id = sourceId.gradeId.unitId，如 hb.hb7a.unit1
+     word = [en, ipa, pos, zh] */
+  var MODULES = [];
+  var MODULE_BY_ID = Object.create(null);
+  (function build() {
+    var vocab = (typeof EW_VOCAB !== 'undefined') ? EW_VOCAB : null;
+    if (!vocab || !vocab.sources) return;
+    vocab.sources.forEach(function (src) {
+      (src.grades || []).forEach(function (g) {
+        (g.units || []).forEach(function (u) {
+          var id = src.id + '.' + g.id + '.' + u.id;
+          var words = (u.words || []).map(function (w, i) {
+            return {
+              i: i,
+              en: String(w[0] || '').trim(),
+              ipa: String(w[1] || '').trim(),
+              pos: String(w[2] || '').trim(),
+              zh: String(w[3] || '').trim(),
+              ex: String(w[4] || '').trim(),      // 例句（粤学词词典语料）
+              exZh: String(w[5] || '').trim(),    // 例句中文
+              ts: String(w[6] || '').trim(),      // 课文原句（英语/源/textbook.js，无则空）
+              tsSrc: String(w[7] || '').trim()    // 课文出处（Reading / Section 4 …）
+            };
+          }).filter(function (w) { return w.en && w.zh; });
+          var m = {
+            id: id, sourceId: src.id, sourceName: src.name,
+            gradeId: g.id, gradeName: g.name,
+            unitId: u.id, unitName: u.name,
+            name: src.name + ' · ' + g.name + ' · ' + u.name,
+            words: words
+          };
+          MODULES.push(m);
+          MODULE_BY_ID[id] = m;
+        });
+      });
+    });
+  })();
+
+  function moduleById(id) { return MODULE_BY_ID[id] || null; }
+  function allUnitIds() { return MODULES.map(function (m) { return m.id; }); }
+
+  /* 可复现随机：同一 seed 同一题 */
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, r) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function makeChoice(r, correct, distractors) {
+    var pool = [correct].concat(distractors), opts = [];
+    for (var i = 0; i < pool.length; i++) if (opts.indexOf(pool[i]) < 0) opts.push(pool[i]);
+    opts = shuffle(opts, r);
+    return { type: 'choice', label: '', options: opts, ans: opts.indexOf(correct) };
+  }
+
+  /* 三方向题干与选项：题干字段 prompt；语音/音标供 UI 渲染；答案与选项同一维度 */
+  var FACE = {
+    e2c: function (w) { return { prompt: w.en, speak: w.en, ipa: w.ipa, answer: w.zh }; },
+    c2e: function (w) { return { prompt: w.zh, speak: '', ipa: '', answer: w.en }; },
+    p2c: function (w) { return { prompt: w.ipa || '听发音选中文', speak: w.en, ipa: w.ipa, answer: w.zh }; }
+  };
+  var FACE_KEY = {
+    e2c: function (x) { return x.zh; },
+    c2e: function (x) { return x.en; },
+    p2c: function (x) { return x.zh; }
+  };
+
+  /* 短语判定：英文含空格即为短语。短语题的干扰项必须也是短语，
+     否则「长短语 vs 两字单词」的结构差异一眼就能看穿答案（见 2026-11-19 反馈）。 */
+  function isPhrase(w) { return String(w.en || '').indexOf(' ') >= 0; }
+
+  /* 借词池：同年级 → 同来源 → 全库，逐层扩大；每层再按短语/单词分组。
+     gen（单方向）与 genUnitAll / genRandom（逐词出题）共用。 */
+  function donorsFor(m, kind, r) {
+    var hasIpa = function (w) { return kind !== 'p2c' || !!w.ipa; };
+    var sameGrade = [], sameSource = [], all = [];
+    MODULES.forEach(function (o) {
+      if (o.id === m.id) return;
+      if (o.gradeId === m.gradeId && o.sourceId === m.sourceId) sameGrade = sameGrade.concat(o.words.filter(hasIpa));
+      else if (o.sourceId === m.sourceId) sameSource = sameSource.concat(o.words.filter(hasIpa));
+      else all = all.concat(o.words.filter(hasIpa));
+    });
+    return [sameGrade, sameSource, all].map(function (pool) {
+      var sh = shuffle(pool, r);
+      return {
+        phrase: sh.filter(isPhrase),
+        word: sh.filter(function (w) { return !isPhrase(w); })
+      };
+    });
+  }
+
+  /* 给指定单词造一道四选一：pool 是本单元可用词（p2c 排除无音标），donors 是借词池。
+     干扰项优先「同类型」：短语只混短语、单词只混单词，避免结构差异泄题；
+     本层同类不足 3 个才退到异类。造不出 3 个不同干扰项返回 null。 */
+  function buildQ(m, w, kind, r, pool, donors) {
+    var face = FACE[kind], keyOf = FACE_KEY[kind];
+    var correct = face(w);
+    var wantPhrase = isPhrase(w);
+    var seenVal = Object.create(null);
+    seenVal[correct.answer] = 1;
+    var chosen = [], chosenWords = [];
+
+    function take(list) {
+      for (var k = 0; k < list.length && chosen.length < 3; k++) {
+        var d = list[k];
+        if (d.i === w.i && d.en === w.en) continue;
+        var val = keyOf(d);
+        if (val && !seenVal[val]) {
+          seenVal[val] = 1; chosen.push(val); chosenWords.push(d.en);
+        }
+      }
+    }
+    // 每层按 [同单元, 同年级, 同来源, 全库] 顺序，先取同类，不够再取异类兜底
+    var local = {
+      phrase: pool.filter(isPhrase),
+      word: pool.filter(function (x) { return !isPhrase(x); })
+    };
+    var own = wantPhrase ? 'phrase' : 'word', other = wantPhrase ? 'word' : 'phrase';
+    var layers = [local[own]].concat(donors.map(function (d) { return d[own]; }));
+    for (var i = 0; i < layers.length && chosen.length < 3; i++) take(layers[i]);
+    if (chosen.length < 3) {
+      var fb = [local[other]].concat(donors.map(function (d) { return d[other]; }));
+      for (var j = 0; j < fb.length && chosen.length < 3; j++) take(fb[j]);
+    }
+    if (chosen.length < 3) return null;
+    var field = makeChoice(r, correct.answer, chosen);
+    return {
+      id: m.id + '|' + w.i + '|' + kind,
+      mod: m.id, kind: kind,
+      modName: m.name, kindName: nameOf(kind),
+      prompt: correct.prompt, speak: correct.speak, ipa: correct.ipa,
+      fields: [field],
+      // phrase 是词性标签，不是短语里的一个词；用括号隔开，免得读成「hang out phrase」
+      tip: w.en + (w.ipa ? ' ' + w.ipa : '') + (w.pos === 'phrase' ? '（phrase）' : (w.pos ? ' ' + w.pos : '')) + ' · ' + w.zh,
+      kp: [m.gradeName, m.unitName, nameOf(kind)],
+      answerText: correct.answer,
+      word: w.en, ex: w.ex, exZh: w.exZh, ts: w.ts, tsSrc: w.tsSrc,
+      // 调试/自检用：干扰项英文；短语题必须全是短语结构
+      disWords: chosenWords
+    };
+  }
+
+  /* gen(mod, kind, seed, n)：从某单元某方向出题。n 默认 10。
+     p2c 只从有音标的词里选题干；干扰项优先同单元，不足时按「同年级→同来源→全库」借词。 */
+  function gen(mod, kind, seed, n) {
+    var m = typeof mod === 'string' ? moduleById(mod) : mod;
+    if (!m || KIND_IDS.indexOf(kind) < 0) return [];
+    n = n || 10;
+    var hasIpa = function (w) { return kind !== 'p2c' || !!w.ipa; };
+    var pool = m.words.filter(hasIpa);
+    if (pool.length < 2) return [];
+    var r = mulberry32(((seed || 1) >>> 0) ^ hashStr(m.id + kind));
+    var order = shuffle(pool, r);
+    var donors = donorsFor(m, kind, r);
+    var out = [], taken = Object.create(null);
+    for (var round = 0; round < n * 4 && out.length < n; round++) {
+      var w = order[round % order.length];
+      if (taken[w.i]) continue;
+      var q = buildQ(m, w, kind, r, pool, donors);
+      if (!q) continue;
+      taken[w.i] = 1;
+      out.push(q);
+    }
+    return out;
+  }
+
+  function normalizeKinds(kinds) {
+    if (Array.isArray(kinds) && kinds.length) {
+      return kinds.filter(function (k) { return KIND_IDS.indexOf(k) >= 0; });
+    }
+    if (KIND_IDS.indexOf(kinds) >= 0) return [kinds];
+    return KIND_IDS.slice();
+  }
+
+  /* genUnitAll：当前单元每个词恰好一题，乱序、不遗漏、可反复重建（完整循环）。
+     方向按 kinds 轮换；p2c 遇到无音标词降级 e2c，保证全部词都覆盖。 */
+  function genUnitAll(mod, kinds, seed) {
+    var m = typeof mod === 'string' ? moduleById(mod) : mod;
+    if (!m || !m.words.length) return [];
+    var ks = normalizeKinds(kinds);
+    if (!ks.length) ks = KIND_IDS.slice();
+    var r = mulberry32(((seed || 1) >>> 0) ^ hashStr(m.id + '|all|' + ks.join(',')));
+    var order = shuffle(m.words, r);
+    var out = [];
+    order.forEach(function (w, i) {
+      var kind = ks[i % ks.length];
+      if (kind === 'p2c' && !w.ipa) kind = 'e2c';
+      var pool = m.words.filter(function (x) { return kind !== 'p2c' || !!x.ipa; });
+      var q = buildQ(m, w, kind, r, pool, donorsFor(m, kind, r));
+      if (q) out.push(q);
+    });
+    return out;
+  }
+
+  /* genSession：快练队列——一次生成 n 题，同一队列内词不重复；
+     单元词数不足 n 时才循环复用（换一轮乱序，尽量避免相邻重复）。
+     kinds 与 genUnitAll 同义；纯 p2c 只取有音标的词（快练不降级，保持所选方向）。 */
+  function genSession(mod, kinds, seed, n) {
+    var m = typeof mod === 'string' ? moduleById(mod) : mod;
+    if (!m || !m.words.length) return [];
+    var ks = normalizeKinds(kinds);
+    if (!ks.length) ks = KIND_IDS.slice();
+    n = Math.max(1, Math.floor(n || 10));
+    var r = mulberry32(((seed || 1) >>> 0) ^ hashStr(m.id + '|sess|' + ks.join(',')));
+    var ipaPool = m.words.filter(function (w) { return !!w.ipa; });
+    var deckPool = (ks.length === 1 && ks[0] === 'p2c') ? ipaPool : m.words;
+    if (!deckPool.length) return [];
+    var donorsCache = Object.create(null), poolCache = Object.create(null);
+    function donorsOf(kind) { return donorsCache[kind] || (donorsCache[kind] = donorsFor(m, kind, r)); }
+    function poolOf(kind) { return poolCache[kind] || (poolCache[kind] = kind === 'p2c' ? ipaPool : m.words); }
+    var deck = shuffle(deckPool, r), pos = 0, last = null, out = [];
+    for (var guard = 0; guard < n * 12 + 50 && out.length < n; guard++) {
+      if (pos >= deck.length) {
+        deck = shuffle(deckPool, r); pos = 0;
+        if (deck.length > 1 && deck[0] === last) { var t = deck[0]; deck[0] = deck[1]; deck[1] = t; }
+      }
+      var w = deck[pos++], kind = ks[out.length % ks.length];
+      if (kind === 'p2c' && !w.ipa) kind = 'e2c';   // 混合方向里无音标降级；纯 p2c 已在 deckPool 过滤
+      var q = buildQ(m, w, kind, r, poolOf(kind), donorsOf(kind));
+      if (!q) continue;
+      out.push(q); last = w;
+    }
+    return out;
+  }
+
+  /* 全库词引用（含所属模块），供随机抽词用。 */
+  function allWordRefs() {
+    var out = [];
+    MODULES.forEach(function (m) {
+      m.words.forEach(function (w) { out.push({ m: m, w: w }); });
+    });
+    return out;
+  }
+
+  /* 按英文词去重的全库引用：词库有 281 个跨册同形词（green×3 等），
+     随机练习的去重单位必须是「词」而不是「单元×词位」。取首次出现的条目。
+     区分大小写：Miss（小姐）/ miss（错过）、May（五月）/ may（可以）是不同词条。 */
+  function uniqueWordRefs() {
+    var seen = Object.create(null), out = [];
+    MODULES.forEach(function (m) {
+      m.words.forEach(function (w) {
+        if (seen[w.en]) return;
+        seen[w.en] = 1;
+        out.push({ m: m, w: w });
+      });
+    });
+    return out;
+  }
+
+  /* genRandom：从全库按英文词去重抽 n 词，每词一题，方向轮换。n 超库容则取全库唯一词。
+     纯 p2c 只取有音标的词（与 genSession 一致，不静默混入英→中）；混合方向才降级。 */
+  function genRandom(n, seed, kinds) {
+    var ks = normalizeKinds(kinds);
+    if (!ks.length) ks = KIND_IDS.slice();
+    var refs = uniqueWordRefs();
+    if (ks.length === 1 && ks[0] === 'p2c') refs = refs.filter(function (ref) { return !!ref.w.ipa; });
+    n = Math.max(1, Math.min(n || 20, refs.length));
+    var r = mulberry32(((seed || 1) >>> 0) ^ hashStr('|rand|' + n));
+    var order = shuffle(refs, r);
+    var out = [];
+    order.forEach(function (ref, i) {
+      if (out.length >= n) return;
+      var kind = ks[out.length % ks.length];
+      if (kind === 'p2c' && !ref.w.ipa) kind = 'e2c';
+      var pool = ref.m.words.filter(function (x) { return kind !== 'p2c' || !!x.ipa; });
+      var q = buildQ(ref.m, ref.w, kind, r, pool, donorsFor(ref.m, kind, r));
+      if (q) out.push(q);
+    });
+    return out;
+  }
+
+  function nameOf(kind) {
+    for (var i = 0; i < KINDS.length; i++) if (KINDS[i].id === kind) return KINDS[i].name;
+    return kind;
+  }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  function judge(q, vals) {
+    var res = q.fields.map(function (f, i) {
+      var v = vals[i];
+      if (f.type === 'choice') return { ok: v === f.ans };
+      var ans = String(f.ans == null ? '' : f.ans).trim().toLowerCase();
+      var got = String(v == null ? '' : v).trim().toLowerCase();
+      return { ok: ans !== '' && got === ans };
+    });
+    var got = res.filter(function (x) { return x.ok; }).length;
+    return { ok: got === res.length, got: got, total: res.length, res: res };
+  }
+  function ansText(f) {
+    if (f.type === 'choice') return f.options[f.ans];
+    return String(f.ans || '');
+  }
+
+  /* 例句/课文原句高亮：把目标词在句子中标出来。
+     单词按词边界 + 常见词形；短语先试整条、再按「实词」逐个试（跳过 be/with/somebody
+     这类虚词/占位词），命中就标该实词的全部出现 —— 短语在句子里常变形换代词，
+     只按整条匹配会漏标，孩子就看不见这个词在哪。避免误伤：art 不会命中 cart（词边界）。
+     返回 HTML 字符串，调用方直接用 h('...', {html: ...})。 */
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  /* 不规则变形：只收词库里真会出现的（run→ran、sink→sank、lie→lay/lying 等） */
+  var IRREG = {
+    run: ['ran', 'runs', 'running'], sink: ['sank', 'sunk', 'sinking'], spring: ['sprang'],
+    tear: ['tore', 'torn', 'tearing'], lie: ['lay', 'lain', 'lying'], hit: ['hit', 'hitting'],
+    bet: ['bet', 'betting'], fight: ['fought', 'fighting'], catch: ['caught'], find: ['found'],
+    hold: ['held'], teach: ['taught'], think: ['thought'], buy: ['bought'], bring: ['brought'],
+    sit: ['sat'], stand: ['stood'], get: ['got', 'gotten'], go: ['went', 'gone'], do: ['did', 'done'],
+    make: ['made'], take: ['took', 'taken'], see: ['saw', 'seen'], eat: ['ate', 'eaten'],
+    fall: ['fell', 'fallen'], feel: ['felt'], keep: ['kept'], lose: ['lost'], meet: ['met'],
+    pay: ['paid'], say: ['said'], sell: ['sold'], send: ['sent'], spend: ['spent'], tell: ['told'],
+    win: ['won'], write: ['wrote', 'written'], leave: ['left'], sleep: ['slept'],
+    freeze: ['froze', 'frozen'], wear: ['wore', 'worn'], swim: ['swam', 'swum'],
+    blow: ['blew', 'blown'], grow: ['grew', 'grown'], know: ['knew', 'known'],
+    throw: ['threw', 'thrown'], fly: ['flew', 'flown'], begin: ['began', 'begun'],
+    break: ['broke', 'broken'], choose: ['chose', 'chosen'], drive: ['drove', 'driven'],
+    rise: ['rose', 'risen'], shake: ['shook', 'shaken'], forget: ['forgot', 'forgotten'],
+    light: ['lit'], learn: ['learnt', 'learned'], burn: ['burnt', 'burned'], smell: ['smelt', 'smelled'],
+    spell: ['spelt', 'spelled'], spoil: ['spoilt', 'spoiled'], deal: ['dealt'], mean: ['meant'],
+    lead: ['led'], feed: ['fed'], build: ['built'], lend: ['lent'], bend: ['bent'],
+    hide: ['hid', 'hidden'], bite: ['bit', 'bitten'], steal: ['stole', 'stolen'],
+    stick: ['stuck'], strike: ['struck'], hang: ['hung'], dig: ['dug'], draw: ['drew', 'drawn'],
+    beat: ['beat', 'beaten'], seek: ['sought'], understand: ['understood'], prove: ['proved', 'proven'],
+    show: ['showed', 'shown'], shut: ['shut'], hurt: ['hurt'], quit: ['quit'], cost: ['cost']
+  };
+  /* 短语里不参与高亮的虚词/占位词（somebody/something 等在课文里会换成具体词） */
+  var FUNC = /^(a|an|the|be|is|are|was|were|sb|sth|somebody|someone|something|one|one's|ones|it|this|that|them|him|her|us|me|you)$/i;
+
+  function normalizeWord(w) {
+    return String(w || '').trim().toLowerCase().replace(/[’]/g, "'").replace(/\.\.\.|…/g, ' ').replace(/\s+/g, ' ');
+  }
+  function wordForms(w) {
+    var s = normalizeWord(w);
+    if (!s) return [];
+    var f = [s];
+    var add = function (x) { if (x && f.indexOf(x) < 0) f.push(x); };
+    (IRREG[s] || []).forEach(add);
+    if (/[^aeiou]y$/.test(s)) { add(s.slice(0, -1) + 'ies'); add(s.slice(0, -1) + 'ied'); add(s.slice(0, -1) + 'ying'); }
+    else if (/ie$/.test(s)) { add(s.slice(0, -2) + 'ying'); }              // lie→lying / tie→tying
+    else if (/(fe|f)$/.test(s)) { add(s.replace(/(fe|f)$/, 'ves')); }      // leaf→leaves
+    else {
+      add(s + 's'); add(s + 'es');
+      if (/e$/.test(s)) { add(s + 'd'); add(s.slice(0, -1) + 'ing'); }    // drive→driving
+      else { add(s + 'ed'); add(s + 'ing'); }
+      if (/([^aeiou])([aeiou])([^aeiou])$/.test(s)) { add(s + s.slice(-1) + 'ed'); add(s + s.slice(-1) + 'ing'); } // run 类双写
+    }
+    return f;
+  }
+  /* 短语拆实词：保留顺序，去掉虚词/占位词；单词返回自身 */
+  function contentTokens(word) {
+    var parts = normalizeWord(word).split(/\s+/).filter(Boolean);
+    var out = parts.filter(function (t) { return t && !FUNC.test(t); });
+    return out.length ? out : parts;
+  }
+  function highlightExample(ex, word) {
+    var text = String(ex || '');
+    if (!text || !word) return escapeHtml(text);
+    var toks = contentTokens(word);
+    /* 整词优先（单词/整条短语都在句子里时，直接标整条） */
+    var whole = normalizeWord(word);
+    var candidates = [];
+    if (whole && whole.indexOf(' ') < 0) candidates.push(whole);
+    else if (whole) candidates.push(whole);
+    toks.forEach(function (t) { if (candidates.indexOf(t) < 0) candidates.push(t); });
+
+    for (var c = 0; c < candidates.length; c++) {
+      var forms = wordForms(candidates[c]);
+      if (!forms.length) continue;
+      var pattern = '\\b(?:' + forms.map(function (f) { return f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\\b';
+      var re;
+      try { re = new RegExp(pattern, 'gi'); } catch (e) { continue; }
+      if (!re.test(text)) continue;
+      re.lastIndex = 0;
+      var out = '', last = 0, m;
+      while ((m = re.exec(text)) !== null) {
+        out += escapeHtml(text.slice(last, m.index));
+        out += '<mark class="hlword">' + escapeHtml(m[0]) + '</mark>';
+        last = m.index + m[0].length;
+        if (m[0].length === 0) re.lastIndex++;
+      }
+      out += escapeHtml(text.slice(last));
+      return out;
+    }
+    return escapeHtml(text);
+  }
+
+  /* 自检：每方向 × 若干单元 × 多 seed，校验题量与判分 */
+  function selfTest(n) {
+    n = n || 200;
+    var fails = [], count = 0, cases = 0;
+    var units = allUnitIds();
+    if (!units.length) return { count: 0, fails: ['词库为空：EW_VOCAB 未加载或提取失败'], cases: 0 };
+    KIND_IDS.forEach(function (kind) {
+      // 覆盖 kind 的所有单元，n 不够就循环
+      for (var u = 0; u < units.length; u++) {
+        var qs = gen(units[u], kind, u + 1, Math.max(2, Math.min(8, Math.ceil(n / units.length) || 2)));
+        qs.forEach(function (q) {
+          count++;
+          if (!q.prompt || q.prompt.indexOf('undefined') >= 0 || q.prompt.indexOf('NaN') >= 0) fails.push(kind + ' 题干异常: ' + q.id);
+          if (!q.fields.length || q.fields[0].type !== 'choice') fails.push(kind + ' 字段异常: ' + q.id);
+          else {
+            var f = q.fields[0];
+            if (f.ans < 0 || f.ans >= f.options.length) fails.push(kind + ' 答案越界: ' + q.id);
+            if (new Set(f.options).size !== f.options.length) fails.push(kind + ' 选项重复: ' + q.id);
+            if (!judge(q, [f.ans]).ok) fails.push(kind + ' 正确解判错: ' + q.id);
+            var bad = (f.ans + 1) % f.options.length;
+            if (bad !== f.ans && judge(q, [bad]).ok) fails.push(kind + ' 错误解判对: ' + q.id);
+            cases += 2;
+          }
+          if (kind === 'p2c' && !q.ipa) fails.push('p2c 缺音标: ' + q.id);
+          // 例句：有例句必须能高亮出目标词，且转义后不能残留可执行标签
+          if (q.ex) {
+            var hl = highlightExample(q.ex, q.word);
+            if (hl.indexOf('<mark class="hlword">') < 0) fails.push('例句未高亮目标词: ' + q.id + ' / ' + q.ex);
+            if (/<script|<img|onerror=/i.test(hl)) fails.push('例句含未转义标签: ' + q.id);
+          }
+          // 课文原句：有就必须能高亮出目标词（数据错配在这里暴露），并注明出处
+          if (q.ts) {
+            var th = highlightExample(q.ts, q.word);
+            if (th.indexOf('<mark class="hlword">') < 0) fails.push('课文原句未高亮目标词: ' + q.id + ' / ' + q.ts);
+            if (!q.tsSrc) fails.push('课文原句缺出处: ' + q.id);
+            if (/<script|<img|onerror=/i.test(th)) fails.push('课文原句含未转义标签: ' + q.id);
+          }
+        });
+      }
+    });
+    return { count: count, fails: fails, cases: cases };
+  }
+
+  return {
+    VERSION: VERSION, DAY: DAY,
+    KINDS: KINDS, KIND_IDS: KIND_IDS, nameOf: nameOf,
+    modules: MODULES, moduleById: moduleById, allUnitIds: allUnitIds,
+    gen: gen, genUnitAll: genUnitAll, genSession: genSession, genRandom: genRandom,
+    allWordRefs: allWordRefs, uniqueWordRefs: uniqueWordRefs,
+    judge: judge, ansText: ansText, selfTest: selfTest,
+    highlightExample: highlightExample
+  };
+})();
+</script>
+
+<script id="review">
+/* 共享错题回炉内核（ADR-0010）
+ *
+ * 职责边界：只管错题条目的「调度字段」与状态转移，不碰 DOM、不碰 localStorage、
+ * 不认识任何科目。题目快照（prompt/fields/explain…）、错题键生成、最短用时阈值
+ * 都由各科自己提供，通过参数传进来。
+ *
+ * 调度字段：
+ *   ts        首次入库时间戳
+ *   due       下次到期时间戳（绝对毫秒）
+ *   n         累计答错次数（统计/合并用，不参与间隔计算）
+ *   lvl       回炉档位 1..4 → PLAN[1,3,7,14] 天
+ *   okStreak  到期后连续有效答对次数 0/1/2，到 2 才移出
+ *   lastOkAt  最近一次有效答对时间戳
+ *   lastAt    最近一次作答时间戳（无论对错）
+ *
+ * 规则（任务卡 docs/plans/错题回炉规则统一-2026-11-19.md）：
+ *   答错       → n+1、lvl 回退一档、连对清零、due = now + gap(lvl)*DAY
+ *   有效答对   → 连对 +1；满 2 返回 'mastered'（调用方移出）；否则 lvl 进一档并重排 due
+ *   无效答对   → 连对清零、重排 due；不惩罚 n/lvl
+ *   跳过本次   → due 推到一天后，其余不变
+ *   补位题     → 跳过难题后顺补的「还没到期」的错题，practice()：答对只记 lastAt（不加连对、也不清零），答错照答错
+ *   due 永远由「本次作答时间戳 + 新档位间隔」算出，不用日历天数、不累计欠账。
+ *
+ * 历史复盘：everWrong(recs, wrongMap) 只从作答流水聚合，不看调度状态；
+ *   掌握后删的是 DB.wrong 条目，recs 永久留档，所以整学期「曾经错过的题」查得到。
+ */
+var LT_REVIEW = (function () {
+  var DAY = 86400000;
+  var PLAN = [1, 3, 7, 14];
+  var KEEP = 2;
+
+  function gap(lvl) { return PLAN[Math.min(PLAN.length, Math.max(1, lvl | 0)) - 1]; }
+
+  /* 到期判断：只有due到了才允许计入连对（未到期答对不算，防同日连刷） */
+  function isDue(w, now) {
+    if (!w || typeof w.due !== 'number') return false;
+    return w.due <= (now == null ? Date.now() : now);
+  }
+
+  /* 旧条目迁移：补齐新字段；due 原样保留，不打乱用户已有计划。
+     返回 true 表示有字段被补，调用方据此决定是否保存。 */
+  function migrate(w, now) {
+    if (!w) return false;
+    now = now == null ? Date.now() : now;
+    var changed = false;
+    if (typeof w.n !== 'number' || w.n < 1) { w.n = 1; changed = true; }
+    if (typeof w.lvl !== 'number' || w.lvl < 1 || w.lvl > PLAN.length) {
+      w.lvl = Math.min(PLAN.length, Math.max(1, w.n || 1));
+      changed = true;
+    }
+    if (typeof w.okStreak !== 'number') { w.okStreak = 0; changed = true; }
+    if (typeof w.lastOkAt !== 'number') { w.lastOkAt = 0; changed = true; }
+    if (typeof w.ts !== 'number') { w.ts = now; changed = true; }
+    if (typeof w.lastAt !== 'number') { w.lastAt = w.ts || now; changed = true; }
+    if (typeof w.due !== 'number') { w.due = now + gap(w.lvl) * DAY; changed = true; }
+    return changed;
+  }
+
+  /* 新错题条目的调度字段（各科把它和题目快照合并后存入 DB.wrong[k]） */
+  function newEntry(now) {
+    now = now == null ? Date.now() : now;
+    return {
+      ts: now, due: now + PLAN[0] * DAY, n: 1, lvl: 1,
+      okStreak: 0, lastOkAt: 0, lastAt: now
+    };
+  }
+
+  /* 答错：回退一档、连对清零、按当前时间戳重排到期。就地改 w 并返回它。
+     首次入库的裸条目（各科 new 出的对象没有 n）按 n=1/lvl=1 处理——
+     不能先 migrate 补 n=1 再 +1，否则首次答错就被记成错过 2 次。 */
+  function onWrong(w, now) {
+    now = now == null ? Date.now() : now;
+    var fresh = typeof w.n !== 'number';
+    migrate(w, now);
+    if (fresh) {
+      w.n = 1;
+      w.lvl = 1;
+    } else {
+      w.n = (w.n || 1) + 1;
+      w.lvl = Math.max(1, w.lvl - 1);
+    }
+    w.okStreak = 0;
+    w.lastAt = now;
+    w.due = now + gap(w.lvl) * DAY;
+    return w;
+  }
+
+  /* 答对：由内核自己判定「有效」（不信任调用方的到期结论）。
+     sig = { sec, minSec, hint, fixed }
+       sec    本次作答用时（秒）
+       minSec 本科/本题型的最短有效用时；调用方不传则 0（只看到期与提示）
+       hint   是否看过提示/答案
+       fixed  是否是订正提交
+     返回：
+       'mastered' 连对已满 2 次 → 调用方把该题从 DB.wrong 删除
+       'streak'   有效但未满 2 次 → 连对 +1，已重排 due
+       'invalid'  无效答对 → 连对清零，已重排 due
+       'none'     错题库里没有该题
+  */
+  function onPass(w, sig, now) {
+    if (!w) return 'none';
+    now = now == null ? Date.now() : now;
+    migrate(w, now);
+    sig = sig || {};
+    var sec = Number(sig.sec) || 0;
+    var minSec = Number(sig.minSec) || 0;
+    var valid = isDue(w, now) && sec >= minSec && !sig.hint && !sig.fixed;
+    w.lastAt = now;
+    if (!valid) {
+      w.okStreak = 0;
+      w.due = now + gap(w.lvl) * DAY;
+      return 'invalid';
+    }
+    w.okStreak = (w.okStreak || 0) + 1;
+    w.lastOkAt = now;
+    if (w.okStreak >= KEEP) return 'mastered';
+    w.lvl = Math.min(PLAN.length, w.lvl + 1);
+    w.due = now + gap(w.lvl) * DAY;
+    return 'streak';
+  }
+
+  /* 跳过本次（替代原「已掌握」手动删除）：只把到期推到一天后，其余不变（连对进度保留） */
+  function skip(w, now) {
+    if (!w) return false;
+    now = now == null ? Date.now() : now;
+    migrate(w, now);
+    w.due = now + DAY;
+    return true;
+  }
+
+  /* 补位题（跳过难题后顺补进来的、还没到期的错题）：按「练习」处理，不能伤已有连对进度。
+     答对 → 只更新 lastAt：没到期本来就不算有效确认（1.5），但也不该把之前攒的连对清零——
+            那不是「同日连刷蒙对」，是真在做题；
+     答错 → 照答错处理（1.3「任何模式」），n+1、回退一档、due 重排，因为它确实还没掌握。
+     返回 'early-ok' / 'early-wrong' / 'none' */
+  function practice(w, ok, now) {
+    if (!w) return 'none';
+    now = now == null ? Date.now() : now;
+    migrate(w, now);
+    if (ok) {
+      w.lastAt = now;
+      return 'early-ok';
+    }
+    onWrong(w, now);
+    return 'early-wrong';
+  }
+
+  /* 顺补一道：错题本里本轮还没排过的题，挑最近到期的一道（跳过难题后补位用）。
+     usedKeys = 本轮队列里已有的错题键（对象或数组都可），这些不再补。
+     坏条目（缺题目快照）跳过，免得补进来渲染就崩。
+     返回 { key, w }；没有可补的返回 null。 */
+  function pickExtra(wrongMap, usedKeys, now) {
+    now = now == null ? Date.now() : now;
+    var used = {};
+    var list = Array.isArray(usedKeys) ? usedKeys : Object.keys(usedKeys || {});
+    list.forEach(function (k) { used[k] = 1; });
+    var best = null, bestKey = null;
+    Object.keys(wrongMap || {}).forEach(function (k) {
+      var w = wrongMap[k];
+      if (!w || used[k]) return;
+      if (!Array.isArray(w.fields) || !w.fields.length) return;
+      migrate(w, now);
+      if (!best || w.due < best.due || (w.due === best.due && (w.n || 0) > (best.n || 0))) {
+        best = w; bestKey = k;
+      }
+    });
+    return best ? { key: bestKey, w: best } : null;
+  }
+
+  /* 取到期题：按 due 升序（最早到期优先），cap 可选 */
+  function dueList(wrongMap, now, cap) {
+    now = now == null ? Date.now() : now;
+    var all = Object.keys(wrongMap || {}).map(function (k) {
+      var w = wrongMap[k];
+      migrate(w, now);
+      return w;
+    }).filter(function (w) { return isDue(w, now); });
+    all.sort(function (a, b) { return a.due - b.due; });
+    return cap ? all.slice(0, cap) : all;
+  }
+
+  /* 历史错题清单（期末复盘用）：从作答流水 recs 聚合「曾经错过」的题。
+     recs 里每笔作答都带 ok/qid/ts，答错事件是永久留档的——连对达标后只删 DB.wrong
+     那一条待复习条目，recs 不动，所以这里能还原整学期的错题史。
+     wrongMap 只用来判「现在还在不在错题本」：新规则下移出错题本的唯一途径是
+     连对 2 次有效答对，所以不在本 = 已真掌握（跳过本次不删，不会误判）。
+     返回按「错次降序、最近错的时间降序」排列，每项：
+       key/label/mod/kind/wrong/firstWrongAt/lastWrongAt/lastOkAt/okCount/inBook */
+  function everWrong(recs, wrongMap) {
+    var book = {};
+    Object.keys(wrongMap || {}).forEach(function (k) {
+      var w = wrongMap[k];
+      if (w && w.qid) book[w.qid] = true;
+    });
+    var map = {};
+    (recs || []).forEach(function (r) {
+      if (!r || (r.ok !== true && r.ok !== false)) return;
+      var k = r.qid || [r.mod || '', r.kind || '', r.kn || r.title || r.prompt || ''].join('|').slice(0, 120);
+      if (!k) return;
+      var e = map[k];
+      if (!e) {
+        e = map[k] = {
+          key: k, label: String(r.kn || r.title || r.prompt || r.kind || k),
+          mod: r.mod || '', kind: r.kind || '',
+          wrong: 0, okCount: 0, firstWrongAt: 0, lastWrongAt: 0, lastOkAt: 0, inBook: false
+        };
+      }
+      var t = Number(r.ts) || 0;
+      if (r.ok === false) {
+        e.wrong++;
+        if (!e.firstWrongAt || t < e.firstWrongAt) e.firstWrongAt = t;
+        if (t > e.lastWrongAt) e.lastWrongAt = t;
+      } else {
+        e.okCount++;
+        if (t > e.lastOkAt) e.lastOkAt = t;
+      }
+    });
+    var out = Object.keys(map).map(function (k) {
+      var e = map[k];
+      e.inBook = !!book[e.key];
+      return e;
+    }).filter(function (e) { return e.wrong > 0; });
+    out.sort(function (a, b) {
+      return (b.wrong - a.wrong) || (b.lastWrongAt - a.lastWrongAt);
+    });
+    return out;
+  }
+
+  /* 统一日期文本 YYYY-MM-DD（本地时区），报告页列表共用 */
+  function dayText(ts) {
+    if (!ts) return '—';
+    var d = new Date(ts);
+    function p(n) { return String(n).padStart(2, '0'); }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  /* 文案：错题本/报告页统一显示到期状态与连对进度 */
+  function statusText(w, now) {
+    if (!w) return '';
+    now = now == null ? Date.now() : now;
+    if (isDue(w, now)) {
+      return w.okStreak ? '已到期 · 待确认 ' + w.okStreak + '/' + KEEP : '已到期';
+    }
+    var days = Math.ceil((w.due - now) / DAY);
+    return '还有 ' + days + ' 天';
+  }
+
+  var api = {
+    DAY: DAY, PLAN: PLAN, KEEP: KEEP, gap: gap,
+    isDue: isDue, migrate: migrate, newEntry: newEntry,
+    onWrong: onWrong, onPass: onPass, skip: skip, practice: practice, pickExtra: pickExtra,
+    dueList: dueList, statusText: statusText,
+    everWrong: everWrong, dayText: dayText
+  };
+  if (typeof window !== 'undefined') window.__ltReview = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  return api;
+})();
+</script>
+
+<script id="merge">
+/* 事件并集合并 · 两族共用（化学内核族 / 物理数学脚手架族）
+ * ============================================================
+ * 唯一合并实现：页面导入按钮与云同步都调它，不许另写一套（ADR-0007 决定 4）。
+ *
+ * 去重键 (ts, mod, kind, ident)，ident = prompt[:40] || kn：
+ *   - 化学内核族 recs 写 prompt、无 kn（kernel.js:280）
+ *   - 物理/数学脚手架族与历史导出 recs 写 kn、无 prompt（train.ui.js:790/683）
+ *   取两者中有的那个，避免把脚手架族第 4 维压成空串。
+ *
+ * 合并不求和：并集 + 各自保留；设备态 days/lastRound/dayPlan/sess 不进载体。
+ * 本文件既是 node 可 import 的 ESM，也是 build.mjs 内联进产物的源（去掉 export 行）。
+ */
+
+/** 题目标识：prompt 前 40 字优先，回退 kn，都没有则空串 */
+function pickIdent(r) {
+  if (!r || typeof r !== 'object') return '';
+  var p = String(r.prompt || '').slice(0, 40);
+  if (p) return p;
+  return String(r.kn || '');
+}
+
+/** 去重键：时间戳 + 模块 + 题型 + 题目标识 */
+function recSig(r) {
+  if (!r || typeof r !== 'object') return '';
+  return [r.ts, r.mod, r.kind, pickIdent(r)].join('|');
+}
+
+/** 合并两份 DB：recs 取并集，wrong 字段互补，meta 取 max/最早，丢弃设备态 */
+function mergeRecords(base, incoming) {
+  var out = { v: 1, recs: [], wrong: {}, meta: {} };
+  var seen = Object.create(null);
+  function addRec(r) {
+    if (!r || typeof r !== 'object') return;
+    var k = recSig(r);
+    if (seen[k]) return;
+    seen[k] = 1;
+    out.recs.push(r);
+  }
+  ((base && base.recs) || []).forEach(addRec);
+  ((incoming && incoming.recs) || []).forEach(addRec);
+  out.recs.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+  /* 不截断 recs：整学期作答是期末复盘（everWrong）的原始依据，砍掉最老记录会丢历史。
+     单条约 200 B，几千条在 localStorage 5 MB 配额内；与 kernel.js 的提交段口径一致。 */
+
+  var bw = (base && base.wrong) || {}, iw = (incoming && incoming.wrong) || {};
+  Object.keys(bw).forEach(function (k) { if (bw[k]) out.wrong[k] = Object.assign({}, bw[k]); });
+  Object.keys(iw).forEach(function (k) {
+    var b = iw[k];
+    if (!b) return;
+    var a = out.wrong[k];
+    if (!a) { out.wrong[k] = Object.assign({}, b); return; }
+    var merged = Object.assign({}, a);
+    Object.keys(b).forEach(function (f) { if (merged[f] == null || merged[f] === '') merged[f] = b[f]; });
+    merged.ts = Math.min(a.ts || Infinity, b.ts || Infinity);
+    merged.due = Math.min(a.due || Infinity, b.due || Infinity);
+    merged.n = Math.max(a.n || 1, b.n || 1);
+    out.wrong[k] = merged;
+  });
+
+  var bm = (base && base.meta) || {}, im = (incoming && incoming.meta) || {};
+  var bc = typeof bm.created === 'number' ? bm.created : Infinity;
+  var ic = typeof im.created === 'number' ? im.created : Infinity;
+  var created = Math.min(bc, ic);
+  out.meta.round = Math.max(bm.round || 0, im.round || 0);
+  out.meta.lastKind = Object.assign({}, bm.lastKind || {}, im.lastKind || {});
+  if (created !== Infinity) out.meta.created = created;
+  return out;
+}
+window.__ltMerge = { pickIdent: pickIdent, recSig: recSig, mergeRecords: mergeRecords };
+</script>
+
+<script id="sync">
+var LT_SUBJECT = "英语单词";
+/* 云同步编排 · 纯函数（网络 I/O 由页面薄适配层负责）
+ * ============================================================
+ * 真源仍是各设备浏览器（GLOSSARY 同步载体）；本模块只决定「拉全部后怎么合、写回什么」。
+ * 网络适配（GitHub Contents API + PAT + sha 乐观锁）不在此处，本机测试覆盖不到，
+ * 由页面侧 sync-adapter 把快照读写接到 fetch，编排保持可测。
+ */
+
+/**
+ * 由本机 DB 生成写进载体的快照：只带 recs/wrong/meta，打上 deviceId，丢弃设备态。
+ */
+function carrierSnapshot(deviceId, db, subject) {
+  var merged = mergeRecords(db, { v: 1, recs: [], wrong: {}, meta: {} });
+  return {
+    v: 1,
+    deviceId: deviceId,
+    subject: subject || subjectFromId(deviceId) || '',
+    recs: merged.recs,
+    wrong: merged.wrong,
+    meta: merged.meta
+    /* days / lastRound / dayPlan / sess 故意不带上 */
+  };
+}
+
+/** 从 deviceId 前缀推断科目（形如「物理|legacy-2026-11-18」）。无前缀返回空串。 */
+function subjectFromId(deviceId) {
+  var s = String(deviceId || '');
+  var i = s.indexOf('|');
+  return i > 0 ? s.slice(0, i) : '';
+}
+
+/** 判断快照是否属于本科：优先看 subject 字段，回退 deviceId 前缀；两者都无则视为本科（兼容最老的裸快照）。 */
+function belongsToSubject(snapshot, deviceId, expected) {
+  if (!expected) return true;                       // 未指定科目：不过滤（老调用方）
+  var tag = snapshot.subject || subjectFromId(snapshot.deviceId || deviceId);
+  return tag ? tag === expected : true;
+}
+
+/* meta 里只有这三个键是「跨设备的学习事实」，其余全是设备态：
+     dayPlan    当天题单（按轮冻结，换台机器重算即可，不该跟着走）
+     firstSeen  整卷「这个位置选过哪道题」的冻结记录
+     lastRound  上一轮出过哪些题（避开重复用）
+   反过来写白名单而不是黑名单：以后再加设备态字段，默认就是「留在本机」，
+   不会因为忘了往黑名单里加而被动一次同步悄悄抹掉。
+   （ADR-0007 决定 7 原话是「写回本机只覆盖 recs/wrong/meta」，但设备态恰好就装在 meta 里，
+     两者冲突 —— 以「设备态留在设备上」为准，见该条修订。） */
+var SYNCED_META = ['round', 'lastKind', 'created'];
+
+/**
+ * 同步编排：本机 DB + 全部设备快照 → 合并后的本机 DB + 要写回的快照。
+ * @param local 本机 DB（浏览器里读出的完整结构）
+ * @param allSnapshots { [deviceId]: snapshot } 从载体拉到的全部快照
+ * @param deviceId 本机设备标识
+ * @returns {{ db, snapshot, writeTargets }}
+ */
+function syncPlan(local, allSnapshots, deviceId, subject) {
+  var acc = { v: 1, recs: [], wrong: {}, meta: {} };
+  // 本机先并入（保证本机最新作答不被远端旧快照盖掉）
+  acc = mergeRecords(acc, local);
+  // 再并入本科设备快照（包括自己旧的那份，取并集不会丢）；异科快照一律跳过，防串科
+  var ids = Object.keys(allSnapshots || {}).sort();
+  for (const id of ids) {
+    var s = allSnapshots[id];
+    if (s && typeof s === 'object' && belongsToSubject(s, id, subject)) acc = mergeRecords(acc, s);
+  }
+  // 写回本机：以本机 DB 为基底，覆盖 recs/wrong，meta 只覆盖「同步事实」那三个键。
+  // 其余顶层键（days/sess/…）与 meta 里的设备态（dayPlan/firstSeen/lastRound）一律原样留着。
+  // （载体快照故意不带设备态；但若写回本机也用干净的 acc，数学页 renderReport 依赖的
+  //   DB.days 会丢失、dayKeys() 抛错 → 报告页渲染中断。这是真机验证发现的 bug。）
+  var meta = Object.assign({}, (local && local.meta) || {});
+  SYNCED_META.forEach(function (k) { if (acc.meta[k] != null) meta[k] = acc.meta[k]; });
+  var db = Object.assign({}, local || {}, { v: 1, recs: acc.recs, wrong: acc.wrong, meta: meta });
+  // 写回云端：只覆盖自己那份，且绝不带设备态
+  var snapshot = carrierSnapshot(deviceId, acc, subject);
+  var writeTargets = {};
+  writeTargets[deviceId] = snapshot;
+  return { db: db, snapshot: snapshot, writeTargets: writeTargets };
+}
+window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjectFromId: subjectFromId };
+/* 云同步网络适配层（内联进产物；GitHub Contents API + PAT + sha 乐观锁）
+ * ============================================================
+ * 本机测试覆盖不到真实 fetch，故这里刻意做薄：只负责 I/O 与提示，
+ * 合并编排全部交给 window.__ltSync.syncPlan（已单测）。
+ * 由各族 UI 注入宿主接口后调用：
+ *   window.__ltSyncUI.init({ getDB, setDB, key, notify })
+ *   window.__ltSyncUI.run()  // 点按钮触发
+ * PAT 存本机浏览器；科目由 build 注入的 LT_SUBJECT 常量确定，
+ * deviceId 带科目前缀、快照按科分目录 —— 三科互不污染（本次修复）。
+ * sha 409 冲突时重拉→重并→重写（最多 3 次）。
+ *
+ * 所有请求只发 api.github.com（该域正确处理 CORS 预检 OPTIONS）。读快照正文走
+ * Contents API 的 raw 媒体类型，**不要**用列表返回的 download_url —— 它指向
+ * raw.githubusercontent.com，那个域不响应预检，带 Authorization 的 fetch 会被浏览器拦下
+ * （真机 2026-11-18 报错：Response to preflight request doesn't pass access control check）。
+ */
+(function () {
+  'use strict';
+  var REPO = 'ataotao/ataotao.github.io_learning-records';
+  var API = 'https://api.github.com/repos/' + REPO + '/contents';
+  var HOST = null, BRANCH = null, CONFLICT_RETRY = 3;
+  var PAT_KEY = '__lt_pat_v1';
+
+  var PAT_HELP = '先到 GitHub → 头像 → Settings → Developer settings → Personal access tokens ' +
+    '→ Fine-grained tokens 生成：只选 ' + REPO + ' 这一个仓，权限只开 Contents（读写），' +
+    '把生成的令牌填这里（只显示一次）。它存在本机浏览器，随时可在 GitHub 撤销。';
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} return true; }
+
+  /** 当前科目：build 注入常量优先，宿主 subject 兜底（未注入时退化为不分科的老行为）。 */
+  function subject() {
+    if (typeof LT_SUBJECT !== 'undefined' && LT_SUBJECT) return LT_SUBJECT;
+    return (HOST && HOST.subject) || '';
+  }
+  /** 快照所在子目录（按科隔离）；英文/中文科目名都做路径编码。 */
+  function deviceDir(s) { return '/devices' + (s ? '/' + encodeURIComponent(s) : ''); }
+
+  function deviceId() {
+    var s = subject();
+    var key = '__lt_device_id_v1' + (s ? '_' + s : '');
+    var id = lsGet(key);
+    if (!id) {
+      id = (s ? s + '|' : '') + 'dev-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1e6).toString(36);
+      lsSet(key, id);
+    }
+    return id;
+  }
+  /* 请求头：全部发往 api.github.com（该域正确应答 CORS 预检）。
+     accept 缺省 JSON 元数据；读快照正文用 raw，直接拿到文件内容。 */
+  function headers(accept) {
+    return {
+      'Authorization': 'Bearer ' + (lsGet(PAT_KEY) || ''),
+      'Accept': accept || 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+  function rawHeaders() { return headers('application/vnd.github.raw'); }
+
+  /* 探测默认分支：失败回退 main，不写死成唯一路径 */
+  async function detectBranch() {
+    if (BRANCH) return BRANCH;
+    try {
+      var r = await fetch('https://api.github.com/repos/' + REPO, { headers: headers() });
+      if (r.ok) { var j = await r.json(); BRANCH = j.default_branch || 'main'; return BRANCH; }
+    } catch (e) {}
+    BRANCH = 'main';
+    return BRANCH;
+  }
+
+  async function pullAll(s) {
+    var dir = deviceDir(s);
+    var r = await fetch(API + dir, { headers: headers() });
+    if (r.status === 404) {
+      // 本科目录还不存在（首次同步），视为空载体（正常情况，不是错误）
+      return { snaps: {}, shas: {} };
+    }
+    if (!r.ok) {
+      var msg = r.status === 401 ? 'PAT 无效或已过期，请重新生成并填入'
+        : r.status === 403 ? 'PAT 没有该仓权限（需 Contents 读写）'
+          : '拉取目录失败 ' + r.status;
+      throw new Error(msg);
+    }
+    var list = await r.json();
+    var out = {}, shas = {}, failed = 0;
+    for (const item of list) {
+      if (!/\.json$/i.test(item.name)) continue;
+      if (item.sha) shas[item.name] = item.sha;      // 目录列表自带 sha：写回时直接用，省一次 GET（否则首次写回必留个 404）
+      /* 正文从 Contents API 取（Accept: raw），与列目录同一个域，不触发跨域预检。
+         不用 item.download_url：它指向 raw.githubusercontent.com，该域不响应 OPTIONS 预检，
+         带 Authorization 的 fetch 必被浏览器拦下（真机 2026-11-18 CORS 报错）。 */
+      var fr = await fetch(API + dir + '/' + encodeURIComponent(item.name), { headers: rawHeaders() });
+      if (!fr.ok) { failed++; continue; }
+      try {
+        var j = JSON.parse(await fr.text());
+        if (!j || !Array.isArray(j.recs)) { failed++; continue; }   // 不是快照（例如元数据 JSON）：跳过，不当设备
+        var key = String(j.deviceId || item.name.replace(/\.json$/, ''));
+        // 双保险：目录已按科分，这里再按 deviceId 前缀过滤一次，拦住误放进来的异科快照
+        var tag = j.subject || (key.indexOf('|') > 0 ? key.slice(0, key.indexOf('|')) : '');
+        if (s && tag && tag !== s) { continue; }   // 明确异科：丢掉
+        if (s && !tag) { j.subject = s; }          // 无标签老快照：按所在目录归科，杜绝裸快照串科
+        out[key] = j;
+      } catch (e) { failed++; }
+    }
+    if (failed) HOST && HOST.notify('有 ' + failed + ' 份快照未能读取，已跳过（下次同步会重试）');
+    return { snaps: out, shas: shas };
+  }
+
+  /** 本机 deviceId 对应的载体文件名（去掉科目前缀）。 */
+  function fileNameOf(id) {
+    return (id.indexOf('|') > 0 ? id.slice(id.indexOf('|') + 1) : id) + '.json';
+  }
+
+  /**
+   * 写回本机那一份。
+   * sha 优先级：目录列表里已经带了这个文件的 sha（最常见，第二次同步起）就直接用，
+   * 不再多发一次 GET —— 那次 GET 对「本机首次写回」必然 404，DevTools 里红得吓人但没有问题。
+   * 只有文件不在列表里时才探测一次（真的不存在 → 404 属正常，PUT 不带 sha 即为新建）。
+   */
+  async function pushOne(id, snapshot, branch, s, knownSha) {
+    var url = API + deviceDir(s) + '/' + encodeURIComponent(fileNameOf(id));
+    var sha = knownSha || null;
+    if (!sha) {
+      var cur = await fetch(url, { headers: headers() });
+      if (cur.ok) { var cj = await cur.json(); sha = cj.sha; }
+    }
+    var body = {
+      message: 'sync ' + id + ' ' + new Date().toISOString(),
+      content: btoa(unescape(encodeURIComponent(JSON.stringify(snapshot, null, 2)))),
+      branch: branch || 'main'
+    };
+    if (sha) body.sha = sha;
+    var r = await fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers()), body: JSON.stringify(body) });
+    if (r.status === 409) return false;   // 冲突：交给上层重拉重并重写
+    if (!r.ok) {
+      var e = await r.json().catch(function () { return {}; });
+      throw new Error('写回失败 ' + r.status + (e.message ? '：' + e.message : ''));
+    }
+    return true;
+  }
+
+  window.__ltSyncUI = {
+    init: function (host) { HOST = host; },
+    setPAT: function (pat) { return lsSet(PAT_KEY, String(pat || '').trim()); },
+    hasPAT: function () { return !!lsGet(PAT_KEY); },
+    patHelp: PAT_HELP,
+    deviceId: deviceId,
+    subject: subject,
+    run: async function () {
+      if (!HOST) throw new Error('同步未初始化');
+      if (!lsGet(PAT_KEY)) { HOST.notify('请先填入 PAT（个人访问令牌）'); return; }
+      var s = subject();
+      var branch = await detectBranch();
+      for (var attempt = 1; attempt <= CONFLICT_RETRY; attempt++) {
+        HOST.notify('正在同步…' + (attempt > 1 ? '（冲突重试 ' + attempt + '/' + CONFLICT_RETRY + '）' : ''));
+        try {
+          var pulled = await pullAll(s);
+          var id = deviceId();
+          var plan = window.__ltSync.syncPlan(HOST.getDB(), pulled.snaps, id, s);
+          HOST.setDB(plan.db);                   // 合并结果先写回本机：即使云端失败，本机记录也不丢（ADR 决定 6）
+          var known = pulled.shas[fileNameOf(id)] || null;
+          var wrote = await pushOne(id, plan.snapshot, branch, s, known);
+          if (!wrote) continue;                  // 409：重拉→重并→重写（setDB 幂等，安全）
+          HOST.notify('同步完成：' + (s ? s + ' ' : '') + '本机共 ' + plan.db.recs.length + ' 条记录');
+          return;
+        } catch (e) {
+          HOST.notify('同步失败：' + (e && e.message ? e.message : e));
+          return;
+        }
+      }
+      HOST.notify('同步失败：连续 ' + CONFLICT_RETRY + ' 次写回冲突，请稍后再试');
+    }
+  };
+})();
+</script>
+
+<script id="ui">
+/* 英语单词闪练卡 · UI 层（scaffold 族，函数式 h() 渲染）
+ * 三方向四选一：英→中 / 中→英 / 音→中；年级→单元选题；1/3/7/14 错题回炉。
+ * 记录结构与 merge.mjs 兼容（recs 带 kn/prompt，键取 prompt[:40]||kn）。
+ */
+(function () {
+  'use strict';
+  var KEY = 'enwordflash_v1';
+  var app = document.getElementById('app');
+  var tabs = document.getElementById('tabs');
+
+  /* ---------- 存储 ---------- */
+  function devId() { return window.__ltSyncUI ? window.__ltSyncUI.deviceId() : undefined; }
+  function blankDB() { return { v: EW.VERSION, deviceId: devId(), recs: [], wrong: {}, meta: { created: Date.now() } }; }
+  var DB = (function () {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return blankDB();
+      var o = JSON.parse(raw);
+      if (!o || o.v !== EW.VERSION) return blankDB();
+      if (!o.deviceId && window.__ltSyncUI) o.deviceId = devId();
+      o.recs = o.recs || []; o.wrong = o.wrong || {}; o.meta = o.meta || {};
+      return o;
+    } catch (e) { return blankDB(); }
+  })();
+  var SAVE_FAIL = false;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(DB)); SAVE_FAIL = false; }
+    catch (e) { SAVE_FAIL = true; }
+  }
+  function dayKey(ts) { var t = new Date(ts); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); }
+  function today() { return dayKey(Date.now()); }
+  function todayRecs() { var t = today(); return DB.recs.filter(function (r) { return dayKey(r.ts) === t; }); }
+
+  /* ---------- 小工具 ---------- */
+  function h(tag, attrs) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === 'class') e.className = attrs[k];
+      else if (k === 'html') e.innerHTML = attrs[k];
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
+      else if (k === 'value') e.value = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var kid = arguments[i];
+      if (kid == null || kid === false) continue;
+      if (Array.isArray(kid)) {
+        kid.forEach(function (x) {
+          if (x != null && x !== false) e.appendChild(typeof x === 'string' || typeof x === 'number' ? document.createTextNode(String(x)) : x);
+        });
+      } else e.appendChild(typeof kid === 'string' || typeof kid === 'number' ? document.createTextNode(String(kid)) : kid);
+    }
+    return e;
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+  function statCard(label, val) { return h('div', { class: 'stat' }, h('span', null, label), h('b', null, String(val))); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* 旧错题/旧记录里的 tip 是「hang out phrase · 常去某处」，phrase 看着像短语里的词。
+     新题已改存「hang out（phrase） · 常去某处」，这里只做显示层归一，不改历史记录。 */
+  function tipText(x) {
+    var s = String((x && (x.tip || x.kn || x.prompt)) || '');
+    var w = String((x && x.word) || '').trim();
+    if (w && s.indexOf(w + ' phrase · ') === 0) return w + '（phrase）' + s.slice(w.length + ' phrase'.length);
+    return s.replace(/^(.+?) phrase( · )/, '$1（phrase）$2');
+  }
+
+  /* ---------- 发音（浏览器 TTS，无音频文件） ---------- */
+  /* quiet=true 用于提交后自动朗读：不支持 TTS 时静默跳过，别弹窗打断做题 */
+  function speak(text, rate, quiet) {
+    if (!text) return;
+    try {
+      if (typeof speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') {
+        if (!quiet) alert('这个浏览器不支持朗读。可以只看音标和文字练。');
+        return;
+      }
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US'; u.rate = rate || 0.82;
+      speechSynthesis.speak(u);
+    } catch (e) { /* 朗读失败不影响答题 */ }
+  }
+  /* 要读的英文目标词：三方向都取 q.word（中→英的 speak 字段故意留空以防泄题），
+     旧记录/兜底题没有 word 时退回 speak 或英→中的题干。 */
+  function spokenWord(q) {
+    if (!q) return '';
+    return q.word || q.speak || (q.kind === 'e2c' ? q.prompt : '') || '';
+  }
+  /* 课文原句取数：
+     - 新错题快照存 tsText，避免与共享回炉内核的「入库时间戳 w.ts」同名；
+     - 老错题的 ts 已被内核 migrate 成数字，按词回词库找原句；找不到就不显示，
+       绝不把时间戳当句子念/高亮。 */
+  function isTimestamp(s) { return /^\d{10,17}$/.test(String(s || '')); }
+  function vocabSentence(q) {
+    var word = String((q && q.word) || '').trim();
+    if (!word) return null;
+    var mods = EW.modules || [];
+    var pool = (q && q.mod) ? mods.filter(function (m) { return m.id === q.mod; }) : mods;
+    if (!pool.length) pool = mods;
+    var hits = [];
+    pool.forEach(function (m) {
+      (m.words || []).forEach(function (w) { if (w.en === word && w.ts) hits.push(w); });
+    });
+    return hits.length === 1 ? hits[0] : null;
+  }
+  function textbookInfo(q) {
+    if (!q) return null;
+    var ts = q.tsText;
+    var src = q.tsSrc;
+    if ((!ts || isTimestamp(ts)) && typeof q.ts === 'string' && !isTimestamp(q.ts)) ts = q.ts;
+    if (!ts || isTimestamp(ts)) {
+      var v = vocabSentence(q);
+      if (v && v.ts) { ts = v.ts; src = src || v.tsSrc; }
+    }
+    return (ts && !isTimestamp(ts)) ? { ts: ts, tsSrc: src || '' } : null;
+  }
+
+  /* ---------- 状态 ----------
+     两区各自持有会话与配置：unit=按单元练习，random=全库随机练习，wrong=错题回炉。
+     S.sess 永远是「当前正在练」的那个会话；切回上一区时从 S.sessions 取回，互不覆盖。 */
+  var S = {
+    view: 'today', sess: null, q: null, res: null, answered: false,
+    choice: {}, t0: 0, mode: 'new', area: 'unit',
+    sessions: { unit: null, random: null, wrong: null },
+    selSource: '', selGrade: '', selUnit: '', selKind: 'mix2',
+    randCount: 20, randKinds: 'mix2'
+  };
+  var VIEWS = { today: renderToday, wrong: renderWrong, report: renderReport,
+    practice: renderPractice, summary: renderSummary, random: renderRandom };
+  function go(view) { S.view = view; render(); try { window.scrollTo(0, 0); } catch (e) { } }
+  function render() {
+    clear(app);
+    (VIEWS[S.view] || renderToday)();
+    if (SAVE_FAIL) app.appendChild(h('div', { class: 'fb bad', style: 'margin-top:10px' },
+      '⚠ 记录没能存进本机（隐私模式或空间满）：刷新后会丢，请先「报告 → 导出 JSON」。'));
+    var activeGo = S.view === 'summary' || S.view === 'practice'
+      ? (S.area === 'random' ? 'random' : (S.area === 'wrong' ? 'wrong' : 'today'))
+      : S.view;
+    Array.prototype.forEach.call(tabs.children, function (b) {
+      b.classList.toggle('active', b.getAttribute('data-go') === activeGo);
+    });
+  }
+
+  /* ---------- 选题数据 ---------- */
+  function sources() { return (typeof EW_VOCAB !== 'undefined' && EW_VOCAB.sources) ? EW_VOCAB.sources : []; }
+
+  /* ---------- 今日 ---------- */
+  function renderToday() {
+    var tr = todayRecs();
+    var ok = tr.filter(function (r) { return r.ok; }).length;
+    var due = window.__ltReview.dueList(DB.wrong).length;
+    app.appendChild(h('div', { class: 'grid' },
+      statCard('今日题数', tr.length), statCard('今日正确率', pct(ok, tr.length) + '%'), statCard('错题待回炉', due)
+    ));
+
+    var srcs = sources();
+    if (!srcs.length) { app.appendChild(h('div', { class: 'card' }, '词库没加载出来：请确认「词库.js」和本页面在同一个文件夹里（两个文件要一起复制或搬家）。')); return; }
+
+    /* 不再单列「教材来源」一层：把两个来源的 14 个年级册拍平成一行
+       （小学 8 + 初中 6），默认九上；selSource 只在内部用于拼模块 id。 */
+    var grades = [];
+    srcs.forEach(function (s) {
+      (s.grades || []).forEach(function (g) { grades.push({ srcId: s.id, srcName: s.name, g: g }); });
+    });
+    function gradeEntry(id) {
+      for (var i = 0; i < grades.length; i++) if (grades[i].g.id === id) return grades[i];
+      return null;
+    }
+    var entry = S.selGrade ? gradeEntry(S.selGrade) : null;
+    if (!entry) {
+      for (var gi = 0; gi < grades.length; gi++) if (grades[gi].g.name === '九上') { entry = grades[gi]; break; }
+      if (!entry) entry = grades[0];
+      S.selGrade = entry ? entry.g.id : '';
+      S.selUnit = '';
+    }
+    S.selSource = entry ? entry.srcId : '';
+    var grade = entry ? entry.g : null;
+    var units = (grade && grade.units) || [];
+    if (!S.selUnit || !units.filter(function (u) { return u.id === S.selUnit; }).length) S.selUnit = (units[0] || {}).id || '';
+    var unit = units.filter(function (u) { return u.id === S.selUnit; })[0] || null;
+
+    // 年级册
+    var card = h('div', { class: 'card', style: 'margin-top:12px' });
+    card.appendChild(h('div', { class: 'small muted', style: 'margin-bottom:6px' }, '① 选年级（册）'));
+    card.appendChild(h('div', { class: 'row wrap' }, grades.map(function (e) {
+      return h('button', { class: 'btn btn-sm' + (e.g.id === S.selGrade ? ' btn-primary' : ''), onclick: function () {
+        S.selSource = e.srcId; S.selGrade = e.g.id; S.selUnit = (e.g.units[0] || {}).id || ''; render();
+      } }, e.g.name);
+    })));
+    // 单元
+    card.appendChild(h('div', { class: 'small muted', style: 'margin:14px 0 6px' }, '② 选单元'));
+    card.appendChild(h('div', { class: 'row wrap' }, units.map(function (u) {
+      return h('button', { class: 'btn btn-sm' + (u.id === S.selUnit ? ' btn-primary' : ''), onclick: function () {
+        S.selUnit = u.id; render();
+      } }, u.name);
+    })));
+    app.appendChild(card);
+
+    // 方向与开练（按单元练习区）
+    var nWords = unit ? unit.words.length : 0;
+    var scope = unit ? (grade.name + ' · ' + unit.name + ' · ' + nWords + ' 词') : '未选单元';
+    var play = h('div', { class: 'card', style: 'margin-top:12px' },
+      h('div', { class: 'row' }, h('b', null, '③ 按单元练习'), h('span', { class: 'grow' }), h('span', { class: 'small muted' }, scope)),
+      h('p', { class: 'small muted' }, '「整单元」把本单元每个词都练到、不遗漏，可反复完整循环；「快练」每轮 10 题（词不够时才重复）。先选再提交（回车也行），答错自动进错题本按 1/3/7/14 天回炉，到期连对两次才移出。')
+    );
+    var dirs = [{ id: '', n: '三方向混合' }, { id: 'mix2', n: '双向混合（英↔中）' }].concat(
+      EW.KINDS.map(function (k) { return { id: k.id, n: k.name }; }));
+    play.appendChild(h('div', { class: 'small muted', style: 'margin-top:10px' }, '练习方向'));
+    play.appendChild(h('div', { class: 'row wrap', style: 'margin-top:6px' }, dirs.map(function (d) {
+      return h('button', { class: 'btn btn-sm' + (S.selKind === d.id ? ' btn-primary' : ''),
+        onclick: (function (v) { return function () { S.selKind = v; render(); }; })(d.id) }, d.n);
+    })));
+    var kindsOf = function () { return S.selKind === 'mix2' ? ['e2c', 'c2e'] : (S.selKind || null); };
+    var mod0 = S.selSource + '.' + S.selGrade + '.' + S.selUnit;
+    play.appendChild(h('div', { class: 'row wrap', style: 'margin-top:14px' },
+      h('button', { class: 'btn btn-primary', onclick: function () { startUnitAll(mod0, kindsOf()); } }, '整单元全词（' + nWords + ' 词）'),
+      h('button', { class: 'btn', onclick: function () { startSession(mod0, kindsOf(), 10); } }, '快练 10 题'),
+      h('button', { class: 'btn btn-ghost', onclick: startWrong }, '错题回炉' + (due ? '（' + due + '）' : ''))
+    ));
+    app.appendChild(play);
+  }
+
+  /* ---------- 随机练习（独立区，与按单元练习互不读写配置/会话） ---------- */
+  function renderRandom() {
+    var total = EW.uniqueWordRefs().length;
+    app.appendChild(h('div', { class: 'card' },
+      h('div', { class: 'row' }, h('b', null, '随机练习 · 全词库'), h('span', { class: 'grow' }),
+        h('span', { class: 'pill' }, total + ' 词可选')),
+      h('p', { class: 'small muted' }, '从全部词库随机抽词，与「今日」的单元选择、练习进度互不影响；这里「再来一轮」重新抽一组。')
+    ));
+    var pick = h('div', { class: 'card', style: 'margin-top:12px' },
+      h('div', { class: 'small muted' }, '① 每次练多少个词'),
+      h('div', { class: 'row wrap', style: 'margin-top:6px' }, [20, 30, 50].map(function (n) {
+        return h('button', { class: 'btn btn-sm' + (S.randCount === n ? ' btn-primary' : ''),
+          onclick: (function (v) { return function () { S.randCount = v; render(); }; })(n) }, n + ' 词');
+      })),
+      h('div', { class: 'small muted', style: 'margin-top:14px' }, '② 练习方向'),
+      h('div', { class: 'row wrap', style: 'margin-top:6px' }, [
+        { id: null, n: '三方向混合' }, { id: 'mix2', n: '双向混合（英↔中）' }
+      ].concat(EW.KINDS.map(function (k) { return { id: k.id, n: k.name }; })).map(function (d) {
+        return h('button', { class: 'btn btn-sm' + (S.randKinds === d.id ? ' btn-primary' : ''),
+          onclick: (function (v) { return function () { S.randKinds = v; render(); }; })(d.id) }, d.n);
+      })),
+      h('div', { class: 'row wrap', style: 'margin-top:16px' },
+        h('button', { class: 'btn btn-primary', onclick: function () {
+          startRandom(S.randCount, S.randKinds === 'mix2' ? ['e2c', 'c2e'] : S.randKinds);
+        } }, '开始随机练习（' + S.randCount + ' 词）'),
+        h('button', { class: 'btn btn-ghost', onclick: function () { go('today'); } }, '回单元练习')
+      )
+    );
+    app.appendChild(pick);
+    var last = S.sessions.random;
+    if (last) app.appendChild(h('div', { class: 'card', style: 'margin-top:12px' },
+      h('div', { class: 'small muted' }, '上次随机练习'),
+      h('div', { class: 'row', style: 'margin-top:4px' },
+        h('span', null, last.right + ' / ' + last.total + ' 正确'),
+        h('span', { class: 'grow' }),
+        h('button', { class: 'btn btn-sm', onclick: function () {
+          S.sess = S.sessions.random; restart();
+        } }, '按同样设置再练')
+      )
+    ));
+  }
+
+  /* ---------- 出题会话 ---------- */
+  /* kind 参数三种形态：
+     单 kind 字符串（'e2c'）        → 只练这一方向
+     数组（如 ['e2c','c2e']）       → 按给定方向轮换（双向混合：英↔中，不练音）
+     null                          → 三方向混合（e2c/c2e/p2c）
+     注：sess.kind 原样存下，供「再来一轮」保持同一种混合方式。
+     快练队列由 EW.genSession 一次生成：同一轮内词不重复，单元词不够才循环。 */
+  /* 会话按区存放：S.sessions[area] 保存该区最近一次会话，S.sess 指向当前正在练的。
+     builder 记录「再来一轮」所需的重建参数；随机区重建会重新抽词。 */
+  function setSession(area, sess) {
+    S.area = area;
+    sess.area = area;
+    S.mode = sess.mode;
+    S.sess = sess;
+    S.sessions[area] = sess;
+    S.view = 'practice';
+    nextQuestion();
+  }
+  function startSession(mod, kind, count) {
+    var m = EW.moduleById(mod);
+    if (!m) { alert('这个单元词库没加载。'); return; }
+    if (Array.isArray(kind) && kind.length === 1) kind = kind[0];
+    var n = Math.max(1, Math.min(count || 10, 30));
+    var qs = EW.genSession(mod, kind, Date.now() >>> 0, n);
+    if (!qs.length) { alert('这个单元暂时出不了题。'); return; }
+    setSession('unit', {
+      mode: 'new', mod: mod, kind: kind, total: qs.length, done: 0, right: 0, t0: Date.now(), queue: qs,
+      builder: { type: 'session', mod: mod, kind: kind, count: n }
+    });
+  }
+  /* 整单元：每个词恰好一题，乱序不遗漏；「再来一轮」用新 seed 重建，可完整循环。 */
+  function startUnitAll(mod, kinds) {
+    var m = EW.moduleById(mod);
+    if (!m || !m.words.length) { alert('这个单元词库没加载。'); return; }
+    if (Array.isArray(kinds) && kinds.length === 1) kinds = kinds[0];
+    var qs = EW.genUnitAll(mod, kinds, Date.now() >>> 0);
+    if (!qs.length) { alert('这个单元暂时出不了题。'); return; }
+    setSession('unit', {
+      mode: 'new', mod: mod, kind: kinds, total: qs.length, done: 0, right: 0, t0: Date.now(), queue: qs,
+      builder: { type: 'unitAll', mod: mod, kinds: kinds }
+    });
+  }
+  /* 随机练习：从全库去重抽 count 词；与单元区不共享配置或会话。 */
+  function startRandom(count, kinds) {
+    if (Array.isArray(kinds) && kinds.length === 1) kinds = kinds[0];
+    var qs = EW.genRandom(count, Date.now() >>> 0, kinds);
+    if (!qs.length) { alert('词库没加载出来：请确认「词库.js」和本页面在同一个文件夹里。'); return; }
+    setSession('random', {
+      mode: 'new', mod: 'random', kind: kinds, total: qs.length, done: 0, right: 0, t0: Date.now(), queue: qs,
+      builder: { type: 'random', count: count, kinds: kinds }
+    });
+  }
+  function restart() {
+    var b = S.sess && S.sess.builder;
+    if (!b) { go('today'); return; }
+    switch (b.type) {
+      case 'session': startSession(b.mod, b.kind, b.count); break;
+      case 'unitAll': startUnitAll(b.mod, b.kinds); break;
+      case 'random': startRandom(b.count, b.kinds); break;
+      case 'wrong': startWrong(); break;
+      default: go('today');
+    }
+  }
+  function startWrong() {
+    var now = Date.now();
+    var due = window.__ltReview.dueList(DB.wrong, now);
+    if (!due.length) { alert(Object.keys(DB.wrong).length ? '错题还没到期（1/3/7/14 天回炉）。今天先练新的。' : '错题本是空的，先练一组词吧。'); return; }
+    /* 全部到期词一轮过完（2026-12-05）：不再截前 8 题，按 due 升序排队 */
+    setSession('wrong', {
+      mode: 'wrong', mod: 'wrong', kind: null, total: due.length, done: 0, right: 0, t0: now, queue: due,
+      builder: { type: 'wrong' }
+    });
+  }
+  function startOneWrong(w) {
+    setSession('wrong', {
+      mode: 'wrong', mod: 'wrong', kind: null, total: 1, done: 0, right: 0, t0: Date.now(), queue: [w],
+      builder: { type: 'wrong' }
+    });
+  }
+  function nextQuestion() {
+    var s = S.sess;
+    if (!s) { go('today'); return; }
+    if (!s.queue || s.done >= s.total || !s.queue[s.done]) { S.view = 'summary'; render(); return; }
+    S.q = s.queue[s.done];
+    S.res = null; S.answered = false; S.choice = {}; S.t0 = Date.now();
+    render();
+    if (S.q.speak && S.q.kind === 'p2c') speak(S.q.speak);
+  }
+
+  /* ---------- 练习 ---------- */
+  function renderPractice() {
+    var s = S.sess, q = S.q;
+    if (!s || !q) { go('today'); return; }
+    var modName = s.area === 'wrong' ? '错题回炉' : (s.area === 'random' ? '随机练习' : ((EW.moduleById(s.mod) || {}).name || '练习'));
+    var backView = function () { go(s.area === 'random' ? 'random' : (s.area === 'wrong' ? 'wrong' : 'today')); };
+    app.appendChild(h('div', { class: 'row', style: 'margin-bottom:8px' },
+      h('span', { class: 'pill' }, modName),
+      h('span', { class: 'small muted' }, EW.nameOf(q.kind) || ''),
+      h('span', { class: 'grow' }),
+      h('span', { class: 'small muted' }, (s.done + 1) + ' / ' + s.total)
+    ));
+    app.appendChild(h('div', { class: 'progress' }, h('i', { style: 'width:' + Math.min(100, (s.done + (S.answered ? 1 : 0)) / s.total * 100) + '%' })));
+
+    var card = h('div', { class: 'card', style: 'margin-top:12px' });
+    var head = h('div', { class: 'qhead' }, h('span', { class: 'pill' }, EW.nameOf(q.kind) || '新题'));
+    if (q.kp) head.appendChild(h('span', { class: 'small muted' }, q.kp.join(' · ')));
+    card.appendChild(head);
+
+    /* 题干：音→中显示音标；有 speak 就给喇叭按钮；英→中也可点喇叭听英文 */
+    var qbody = h('div', { class: 'qbody' });
+    if (q.kind === 'p2c') {
+      if (q.ipa) qbody.appendChild(h('div', { class: 'wordipa' }, esc(q.ipa)));
+      else qbody.appendChild(h('div', { class: 'small muted' }, '听发音，选出对应的中文'));
+    } else {
+      qbody.appendChild(h('div', { class: 'wordprompt' }, esc(q.prompt)));
+    }
+    card.appendChild(qbody);
+    if (q.speak) {
+      card.appendChild(h('button', { class: 'speakbtn', onclick: function () { speak(q.speak); } }, '🔊 听发音'));
+    }
+
+    var f = q.fields[0];
+    if (f && f.type === 'choice') {
+      f.options.forEach(function (opt, oi) {
+        var cls = 'opt';
+        if (S.answered) { if (oi === f.ans) cls += ' ok'; else if (S.choice[0] === oi) cls += ' bad'; }
+        else if (S.choice[0] === oi) cls += ' sel';
+        card.appendChild(h('button', {
+          class: cls, onclick: (function (i) { return function () { if (S.answered) return; S.choice[0] = i; render(); }; })(oi)
+        }, String.fromCharCode(65 + oi) + '. ' + opt));
+      });
+    }
+
+    if (!S.answered) {
+      card.appendChild(h('div', { class: 'row', style: 'margin-top:16px' },
+        h('button', { class: 'btn btn-primary', onclick: submit }, '提交'),
+        h('span', { class: 'grow' }),
+        h('span', { class: 'small muted' }, '回车提交')
+      ));
+    } else {
+      var fb = h('div', { class: 'fb ' + (S.res.ok ? 'good' : 'bad') });
+      fb.appendChild(h('div', { class: 'ftitle' }, S.res.ok ? '✓ 答对了' : '✗ 答错了'));
+      fb.appendChild(h('div', { class: 'small', style: 'margin-top:4px' },
+        '正确答案：' + EW.ansText(f),
+        spokenWord(q) ? h('button', {
+          class: 'speakbtn',
+          style: 'margin:0 0 0 10px;padding:2px 10px;font-size:12px',
+          onclick: (function (text) { return function () { speak(text); }; })(spokenWord(q))
+        }, '🔊 再听') : null
+      ));
+      fb.appendChild(h('div', { class: 'small', style: 'margin-top:4px' }, tipText(q)));
+      // 课文原句：提交后才显示（中→英/音→中提前显示英文句子等于泄题）；来自教材课文，标出处。
+      var tb = textbookInfo(q);
+      if (tb) {
+        var tsBox = h('div', { class: 'exbox tsbox' },
+          h('div', { class: 'exlabel' }, '课文原句 · ' + (tb.tsSrc || '课文') + '（‹' + esc(q.word || q.prompt) + '› 已标出）',
+            h('button', {
+              class: 'speakbtn',
+              style: 'margin:0 0 0 8px;padding:1px 9px;font-size:12px',
+              onclick: (function (text) { return function () { speak(text, 0.95); }; })(tb.ts)
+            }, '🔊 读原句')),
+          h('div', { class: 'exen', html: EW.highlightExample(tb.ts, q.word || q.prompt) })
+        );
+        fb.appendChild(tsBox);
+      }
+      // 用法例句：粤学词词典语料，非课文原文；只在没有课文原句时不抢位置，但与课文原句并存可对照。
+      if (q.ex) {
+        var exBox = h('div', { class: 'exbox' },
+          h('div', { class: 'exlabel' }, '用法例句（‹' + esc(q.word || q.prompt) + '› 已标出）'),
+          h('div', { class: 'exen', html: EW.highlightExample(q.ex, q.word || q.prompt) }),
+          q.exZh ? h('div', { class: 'exzh small muted' }, esc(q.exZh)) : null
+        );
+        fb.appendChild(exBox);
+      }
+      card.appendChild(fb);
+      card.appendChild(h('div', { class: 'row', style: 'margin-top:14px' },
+        h('button', { class: 'btn btn-primary', onclick: next }, (s.done + 1) >= s.total ? '看本轮报告' : '下一题'),
+        h('button', { class: 'btn btn-ghost', onclick: backView }, '退出')
+      ));
+    }
+    app.appendChild(card);
+  }
+
+  function submit() {
+    if (S.answered) return;
+    var q = S.q, f = q.fields[0];
+    if (S.choice[0] == null) { alert('先选一个答案再提交'); return; }
+    var res = EW.judge(q, [S.choice[0]]);
+    S.res = res; S.answered = true;
+    var s = S.sess;
+    if (res.ok) s.right++;
+    var recMod = s.mod === 'wrong' ? (q.mod || 'primary') : s.mod;
+    var qid = recMod + '.' + q.kind + '.' + String(q.prompt).slice(0, 40);
+    DB.recs.push({
+      ts: Date.now(), mod: recMod, kind: q.kind, kn: tipText(q) || q.prompt,
+      ok: res.ok, got: res.got, total: res.total, sec: Math.max(1, Math.round((Date.now() - S.t0) / 1000)),
+      hint: false, mode: S.mode, qid: qid
+    });
+    reviewAnswer(q, res.ok, qid);   /* 统一错题回炉（ADR-0010）：连对2次+行为约束才算掌握 */
+    save(); render();
+    /* 提交后朗读目标词，三个方向都读（含中→英，答案才是英文）；慢速便于熟悉发音。
+       静默降级：浏览器不支持时不弹窗，答题照常进行。 */
+    speak(spokenWord(q), 0.72, true);
+  }
+  function next() {
+    var s = S.sess;
+    // 只有「已答完当前题」才推进；同时挡住双击下一题把两题一起跳掉
+    if (!s || S.view !== 'practice' || !S.answered) return;
+    // 计数在这里推进，而不是在 submit 时——否则同一道题的解析页会显示成下一题
+    s.done++;
+    if (s.done >= s.total) { S.view = 'summary'; render(); return; }
+    nextQuestion();
+  }
+
+  /* ---------- 错题本（共享回炉内核 ADR-0010，规则只在 工具/trainer/review.js） ---------- */
+  function wrongKey(q) { return q.id + '|' + String(q.prompt).slice(0, 60); }
+  function reviewAnswer(q, ok, qid) {
+    var R = window.__ltReview, k = wrongKey(q), w = DB.wrong[k], now = Date.now();
+    if (R.migrate(w, now)) save();
+    if (!ok) {
+      if (!w) {
+        w = {
+          id: q.id, qid: qid, mod: q.mod, kind: q.kind, prompt: q.prompt, speak: q.speak, ipa: q.ipa,
+          fields: q.fields, tip: tipText(q), answerText: q.answerText, kp: q.kp,
+          word: q.word, ex: q.ex, exZh: q.exZh, tsText: q.ts, tsSrc: q.tsSrc, kn: tipText(q) || q.prompt
+        };
+        DB.wrong[k] = w;
+      }
+      if (qid && !w.qid) w.qid = qid;   /* 旧条目补 qid，供历史错题清单匹配 */
+      R.onWrong(w, now);
+      return;
+    }
+    var sec = Math.max(1, Math.round((now - (S.t0 || now)) / 1000));
+    var act = R.onPass(w, { sec: sec, minSec: 1.5, hint: false, fixed: false }, now);
+    if (act === 'mastered') delete DB.wrong[k];
+  }
+  /* 「跳过本次」：不删除错题，只把到期推到一天后；仍须连对 2 次才移出（ADR-0010）。 */
+  function skipWrong(w) {
+    if (!w) return;
+    var k = wrongKey(w);
+    if (!DB.wrong[k]) return;
+    if (!confirm('跳过本次：把「' + (w.word || w.prompt) + '」推迟到明天再练，仍要连对 2 次才算掌握。确定？')) return;
+    window.__ltReview.skip(DB.wrong[k]);
+    save(); render();
+  }
+  function renderWrong() {
+    var now = Date.now();
+    var dueN = window.__ltReview.dueList(DB.wrong, now).length;
+    var ws = Object.keys(DB.wrong).map(function (k) { return DB.wrong[k]; }).sort(function (a, b) { return a.due - b.due; });
+    app.appendChild(h('div', { class: 'card' },
+      h('div', { class: 'row' }, h('h2', { style: 'margin:0;font-size:19px' }, '错题本'), h('span', { class: 'pill' }, ws.length + ' 道')),
+      h('p', { class: 'muted small', style: 'margin:6px 0 0' }, '答错的词自动进本，按 1 / 3 / 7 / 14 天档位回炉。点「回炉到期的」会把所有到期词一轮过完；到期后要连续 2 次答对才算掌握（秒答不算），答错清零；没到期时答对不算数。急用可「跳过本次」推到明天，但仍要连对 2 次才移出。'),
+      h('div', { class: 'row', style: 'margin-top:12px' },
+        h('button', { class: 'btn btn-primary', onclick: startWrong }, '回炉到期的' + (dueN ? '（' + dueN + ' 题）' : '')),
+        h('button', { class: 'btn', onclick: function () { go('report'); } }, '看报告'))
+    ));
+    var card = h('div', { class: 'card' });
+    if (!ws.length) card.appendChild(h('div', { class: 'empty' }, '还没有错题，先练一组词吧。'));
+    ws.forEach(function (w) {
+      var dueTxt = window.__ltReview.statusText(w);
+      var passTxt = w.okStreak ? ' · 已确认 ' + w.okStreak + '/2' : '';
+      card.appendChild(h('div', { class: 'wrongitem' },
+        h('div', { class: 'wt' }, tipText(w).slice(0, 90)),
+        h('div', { class: 'small muted' }, dueTxt + passTxt + ' · 错过 ' + (w.n || 1) + ' 次'),
+        h('button', { class: 'btn btn-sm', onclick: (function (ww) { return function () { startOneWrong(ww); }; })(w) }, '重做'),
+        h('button', { class: 'btn btn-sm btn-ghost', onclick: (function (ww) { return function () { skipWrong(ww); }; })(w) }, '跳过本次')
+      ));
+    });
+    app.appendChild(card);
+  }
+
+  /* ---------- 本轮总结 ---------- */
+  function renderSummary() {
+    var s = S.sess;
+    app.appendChild(h('div', { class: 'card', style: 'text-align:center;padding:28px 18px' },
+      h('div', { style: 'font-size:44px;line-height:1.1' }, s.right === s.total ? '🎉' : (s.right / s.total >= .6 ? '👍' : '💪')),
+      h('h2', { style: 'margin:8px 0 4px' }, s.right + ' / ' + s.total + ' 全对'),
+      h('p', { class: 'muted' }, '正确率 ' + pct(s.right, s.total) + '%'),
+      h('div', { class: 'row', style: 'justify-content:center;margin-top:16px' },
+        h('button', { class: 'btn btn-primary', onclick: restart }, '再来一轮'),
+        h('button', { class: 'btn', onclick: function () { go(S.area === 'random' ? 'random' : (S.area === 'wrong' ? 'wrong' : 'today')); } },
+          S.area === 'random' ? '回随机练习' : (S.area === 'wrong' ? '回错题本' : '回今日')))
+    ));
+  }
+
+  /* ---------- 报告 ---------- */
+  function renderReport() {
+    var recs = DB.recs;
+    var ok = recs.filter(function (r) { return r.ok; }).length;
+    var secs = recs.reduce(function (a, r) { return a + (r.sec || 0); }, 0);
+    app.appendChild(h('div', { class: 'grid' },
+      statCard('累计题数', recs.length), statCard('总正确率', pct(ok, recs.length) + '%'),
+      statCard('累计用时', Math.round(secs / 60) + ' 分'), statCard('错题本', Object.keys(DB.wrong).length)
+    ));
+    // 按方向
+    var byKind = {};
+    recs.forEach(function (r) { var k = r.kind || '?'; byKind[k] = byKind[k] || { n: 0, ok: 0 }; byKind[k].n++; if (r.ok) byKind[k].ok++; });
+    var kcard = h('div', { class: 'card', style: 'margin-top:12px' }, h('b', null, '按方向'));
+    Object.keys(byKind).forEach(function (k) {
+      kcard.appendChild(h('div', { class: 'row', style: 'margin-top:6px' },
+        h('span', null, EW.nameOf(k) || k), h('span', { class: 'grow' }),
+        h('span', { class: 'small muted' }, byKind[k].ok + '/' + byKind[k].n + ' · ' + pct(byKind[k].ok, byKind[k].n) + '%')));
+    });
+    app.appendChild(kcard);
+
+    // 历史错题清单：从 recs 聚合整学期曾错过的词（掌握后移出错题本仍留档）
+    var hist = window.__ltReview.everWrong(DB.recs, DB.wrong);
+    var hc = h('div', { class: 'card', style: 'margin-top:12px' },
+      h('b', null, '曾经错过的词（期末复盘 · ' + hist.length + ' 个）'),
+      h('p', { class: 'small muted', style: 'margin:4px 0 8px' }, '按错次排序。已掌握的词仍留档；错题库已清的浏览器无历史，导出 JSON 可长期保存。'));
+    if (!hist.length) hc.appendChild(h('div', { class: 'small muted' }, '还没有答错的记录'));
+    else {
+      var ht = h('table', { class: 'tb', style: 'margin-top:6px' }, h('tr', null,
+        h('th', null, '词 / 方向'), h('th', { class: 'n' }, '错/对'), h('th', null, '首错'), h('th', null, '末错'), h('th', null, '状态')));
+      hist.forEach(function (e) {
+        ht.appendChild(h('tr', null,
+          h('td', null, e.label.slice(0, 28) + (e.kind ? ' · ' + (EW.nameOf(e.kind) || e.kind) : '')),
+          h('td', { class: 'n' }, e.wrong + '/' + e.okCount),
+          h('td', null, window.__ltReview.dayText(e.firstWrongAt)),
+          h('td', null, window.__ltReview.dayText(e.lastWrongAt)),
+          h('td', null, e.inBook ? '在错题本' : '已掌握')));
+      });
+      hc.appendChild(ht);
+    }
+    app.appendChild(hc);
+
+    app.appendChild(h('div', { class: 'card', style: 'margin-top:12px' },
+      h('b', null, '记录管理'),
+      h('p', { class: 'small muted' }, '记录只存本机。换设备或清缓存前先导出，到新设备再导入（重复的会自动跳过）。'),
+      h('div', { class: 'row wrap', style: 'margin-top:8px' },
+        h('button', { class: 'btn', onclick: exportJSON }, '导出记录 JSON'),
+        h('button', { class: 'btn', onclick: importJSON }, '导入记录 JSON'),
+        h('button', { class: 'btn btn-ghost', onclick: selfCheck }, '自检出题'),
+        h('button', { class: 'btn btn-ghost', onclick: clearAll }, '清空记录')),
+      h('div', { class: 'row', style: 'margin-top:12px' },
+        h('input', { id: 'syncPat', type: 'password', placeholder: '云同步 PAT（可选）', class: 'txt' }),
+        h('button', { class: 'btn', onclick: runSync }, '云同步')),
+      h('div', { id: 'syncMsg', class: 'small muted', style: 'margin-top:6px' })
+    ));
+  }
+
+  function exportJSON() {
+    var blob = new Blob([JSON.stringify(DB, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    var t = new Date();
+    a.href = URL.createObjectURL(blob);
+    a.download = '英语单词闪练记录-' + t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+  }
+  function importJSON() {
+    var inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = '.json,application/json';
+    inp.onchange = function () {
+      var f = inp.files && inp.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var o = JSON.parse(String(fr.result));
+          if (!o || o.v !== EW.VERSION || !Array.isArray(o.recs)) throw new Error('格式不对');
+          var before = DB.recs.length;
+          var merged = window.__ltMerge.mergeRecords(DB, o);
+          DB.recs = merged.recs;
+          Object.keys(merged.wrong || {}).forEach(function (k) {
+            var w = merged.wrong[k];
+            if (!w || !Array.isArray(w.fields) || !w.fields.length || typeof w.due !== 'number') return;
+            DB.wrong[k] = w;
+          });
+          var added = DB.recs.length - before;
+          save(); render(); alert('已导入 ' + added + ' 条记录（重复的已跳过）');
+        } catch (e) { alert('导入失败：' + e.message); }
+      };
+      fr.readAsText(f);
+    };
+    inp.click();
+  }
+  function runSync() {
+    if (!window.__ltSyncUI) { alert('云同步组件未加载'); return; }
+    var patEl = document.getElementById('syncPat');
+    if (patEl && patEl.value) window.__ltSyncUI.setPAT(patEl.value);
+    window.__ltSyncUI.run();
+  }
+  function selfCheck() {
+    var t0 = Date.now();
+    var r = EW.selfTest(200);
+    alert('自检：' + r.count + ' 题 + ' + r.cases + ' 项判分用例，' +
+      (r.fails.length ? r.fails.length + ' 处失败\n' + r.fails.slice(0, 8).join('\n') : '全部通过') +
+      '\n用时 ' + (Date.now() - t0) + ' ms');
+  }
+  function clearAll() {
+    if (!confirm('清空所有记录和错题？建议先导出。')) return;
+    DB = blankDB(); save(); render();
+  }
+
+  /* ---------- 启动 ---------- */
+  Array.prototype.forEach.call(tabs.children, function (b) {
+    b.addEventListener('click', function () { go(b.getAttribute('data-go')); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || S.view !== 'practice') return;
+    // 焦点在按钮/输入控件上时，回车交给控件自己的行为（选选项、退出），
+    // 否则全局 submit/next 会把按钮点击劫持掉。
+    var t = e.target;
+    if (t && (t.tagName === 'BUTTON' || t.tagName === 'A' || t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    e.preventDefault();
+    if (!S.answered) submit();
+    else next();
+  });
+  if (window.__ltSyncUI) window.__ltSyncUI.init({
+    getDB: function () { return DB; },
+    setDB: function (d) { DB = d; save(); render(); },
+    notify: function (msg) { var el = document.getElementById('syncMsg'); if (el) el.textContent = msg; }
+  });
+  (function boot() {
+    var m = (location.hash || '').match(/view=([a-z]+)/);
+    var v = m && m[1];
+    var allowed = { today: 1, random: 1, wrong: 1, report: 1 };
+    go(allowed[v] ? v : 'today');
+  })();
+
+  window.__ew = {
+    S: S, db: function () { return DB; }, EW: EW,
+    startSession: startSession, startUnitAll: startUnitAll, startRandom: startRandom,
+    startWrong: startWrong, startOneWrong: startOneWrong, restart: restart,
+    skipWrong: skipWrong,
+    importJSON: importJSON, clearAll: clearAll, submit: submit, next: next,
+    go: go, render: render, exportJSON: exportJSON, selfCheck: selfCheck, speak: speak
+  };
+})();
+</script>
+</body>
+</html>

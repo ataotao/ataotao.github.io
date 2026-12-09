@@ -380,6 +380,17 @@ const btn = await $(`(() => { const b=document.querySelector('[data-act="next"]'
   if(!b) return null; const r=b.getBoundingClientRect(); return {h:Math.round(r.height), w:Math.round(r.width), bottom:Math.round(r.bottom), vh:innerHeight}; })()`);
 ok("主按钮 ≥44px 且可见", btn && btn.h >= 44 && btn.bottom <= btn.vh + 1, JSON.stringify(btn));
 await shot("mobile-practice", 390);
+// 专项单元手机可用：切到 U6B 短文卡，确认无横向滚动且输入框可点
+await $(`document.querySelector('[data-unit="U6B"]').click()`);
+await sleep(300);
+await $(`document.querySelector('[data-act="cards"]').click()`);
+await sleep(180);
+await $(`document.querySelector('#cardsheet .cell[data-id="U6B-g1"]').click()`);
+await sleep(320);
+ok("手机能打开 U6B 短文卡", !!(await $(`document.querySelector('#view-practice .qcard.passage-card')`)));
+ok("手机专项卷无横向滚动", (await $(`document.documentElement.scrollWidth <= window.innerWidth + 1`)));
+ok("手机短文行内空可输入", (await $(`document.querySelectorAll('#view-practice .qcard.passage-card .field.inline-blank').length`)) === 10);
+await shot("mobile-u6b", 390);
 await send("Emulation.clearDeviceMetricsOverride");
 
 /* ── 9. 深链 ─────────────────────────────────── */
