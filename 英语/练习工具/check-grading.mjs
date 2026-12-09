@@ -1,6 +1,6 @@
 // 离线核对：按 app 相同规则给「原卷手写」判分，打印清单，便于人工复核
 // 用法：node check-grading.mjs [--only-wrong]
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -39,18 +39,20 @@ const counts = { right: 0, wrong: 0, close: 0, unknown: 0 };
 const mcWrong = [];
 const fieldIssues = [];
 
-// 单元列表从 data/ 自动发现（原来写死 [1,2,3,4]，U5/U6 那 122 题从来没被这条离线核对覆盖过）
-const unitNums = readdirSync(join(here, "data"))
-  .map((f) => /^u(\d+)\.json$/.exec(f))
+// 单元列表从 data/ 自动发现（数字 + 可选小写后缀，专项卷 u5b/u6b 同样覆盖）
+const unitSlugs = readdirSync(join(here, "data"))
+  .map((f) => /^u(\d+[a-z]*)\.json$/.exec(f))
   .filter(Boolean)
-  .map((m) => Number(m[1]))
-  .sort((a, b) => a - b);
-if (!unitNums.length) { console.error("data/ 下没有 u<N>.json"); process.exit(1); }
+  .map((m) => m[1])
+  .sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || a.localeCompare(b));
+if (!unitSlugs.length) { console.error("data/ 下没有 u<N>.json"); process.exit(1); }
 
-for (const n of unitNums) {
-  const data = load(`u${n}.json`);
-  const key = load(`u${n}.key.json`);
-  console.log(`\n══ ${data.unit || "U" + n} ══  ${data.title || ""}`);
+for (const slug of unitSlugs) {
+  const data = load(`u${slug}.json`);
+  // 占位阶段的空单元可以还没有 key 文件
+  const keyPath = join(here, "data", `u${slug}.key.json`);
+  const key = existsSync(keyPath) ? load(`u${slug}.key.json`) : { items: {} };
+  console.log(`\n══ ${data.unit || "U" + slug.toUpperCase()} ══  ${data.title || ""}`);
   for (const it of data.items) {
     const rawId = it.id != null && it.id !== "" ? String(it.id) : String(it.no);
     const k = key.items[rawId] || {};

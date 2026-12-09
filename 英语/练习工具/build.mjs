@@ -19,34 +19,37 @@ const readJson = (p) => JSON.parse(strip(readFileSync(p, "utf8")));
 const units = [];
 const problems = [];
 
-// 单元列表从 data/ 里的 u<N>.json 自动发现（新增单元只需放文件，不用改这里）
-const unitNums = readdirSync(dataDir)
-  .map((f) => /^u(\d+)\.json$/.exec(f))
+// 单元列表从 data/ 里的 u<N>[a-z]*.json 自动发现（新增单元只需放文件，不用改这里）
+// 小写字母后缀用于专项卷（如 u5b / u6b），与期中卷同单元号但不同记录空间。
+const unitSlugs = readdirSync(dataDir)
+  .map((f) => /^u(\d+[a-z]*)\.json$/.exec(f))
   .filter(Boolean)
-  .map((m) => Number(m[1]))
-  .sort((a, b) => a - b);
+  .map((m) => m[1])
+  .sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || a.localeCompare(b));
 
-for (const n of unitNums) {
-  const dataPath = join(dataDir, `u${n}.json`);
+for (const slug of unitSlugs) {
+  const code = `U${slug.toUpperCase()}`;
+  const dataPath = join(dataDir, `u${slug}.json`);
   if (!existsSync(dataPath)) {
-    console.warn(`! 缺少 ${dataPath}，跳过 U${n}`);
+    console.warn(`! 缺少 ${dataPath}，跳过 ${code}`);
     continue;
   }
   const data = readJson(dataPath);
-  const keyPath = join(dataDir, `u${n}.key.json`);
-  const explainPath = join(dataDir, `u${n}.explain.json`);
-  const key = existsSync(keyPath) ? readJson(keyPath) : null;
-  const explain = existsSync(explainPath) ? readJson(explainPath) : null;
-  if (!key) problems.push(`U${n} 缺少 key 文件`);
-  if (!explain) problems.push(`U${n} 缺少 explain 文件`);
-
-  const unitName = data.unit || `U${n}`;
   const items = (data.items || []).slice().sort((a, b) => {
     const sa = a.section || "",
       sb = b.section || "";
     if (sa !== sb) return 0; // 保持文件里的顺序（= 卷面顺序）
     return a.no - b.no;
   });
+  const keyPath = join(dataDir, `u${slug}.key.json`);
+  const explainPath = join(dataDir, `u${slug}.explain.json`);
+  const key = existsSync(keyPath) ? readJson(keyPath) : null;
+  const explain = existsSync(explainPath) ? readJson(explainPath) : null;
+  // 占位阶段允许只放题目文件；一旦有题，key / explain 必须齐备
+  if (items.length && !key) problems.push(`${code} 缺少 key 文件`);
+  if (items.length && !explain) problems.push(`${code} 缺少 explain 文件`);
+
+  const unitName = data.unit || code;
 
   // 校验
   const seen = new Set();
@@ -73,7 +76,7 @@ for (const n of unitNums) {
     header: data.header || {},
     note: data.note || "",
     passages: data.passages || {},
-    // 原卷图（题库内文件名）；数据里没有就按老约定「九上_U{n}.jpg」，显式 null 表示没有收录
+    // 原卷图（题库内文件名）；数据里没有就按老约定「九上_U单元码.jpg」，显式 null 表示没有收录
     scan: data.scan === undefined ? `九上_${unitName}.jpg` : data.scan,
     items,
     key: key || { items: {} },
