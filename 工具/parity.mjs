@@ -74,8 +74,9 @@ const TARGETS = [
   {
     name: '英语 · 增强英语专项训练',
     cmd: ['node', ['英语/增强英语专项/build.mjs']],
-    watch: ['英语/增强英语专项训练.html', '英语/增强英语专项/data/bundle.js', '工具/trainer/review.js'],
-    note: '单文件内联共享回炉内核，改 review.js 后须重建本产物',
+    watch: ['英语/增强英语专项训练.html', '英语/增强英语专项/data/bundle.js', '工具/trainer/review.js',
+      '工具/trainer/merge.mjs', '工具/trainer/sync.mjs', '工具/trainer/sync-adapter.mjs'],
+    note: '单文件内联回炉内核 + 云同步三件（review/merge/sync），改任一内核文件后须重建本产物',
   },
   {
     name: '英语 · 词库提取（apps/english + textbook.js → train.data.js）',

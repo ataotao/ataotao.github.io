@@ -122,7 +122,8 @@ function load(){
     recs: Array.isArray(raw.recs)?raw.recs:[],
     wrong: obj(raw.wrong),
     done: obj(raw.done),
-    lastAt: obj(raw.lastAt)
+    lastAt: obj(raw.lastAt),
+    meta: obj(raw.meta)
   };
   Object.keys(db.wrong).forEach(function(k){ if(R) R.migrate(db.wrong[k]); });
   return db;
@@ -216,7 +217,8 @@ function judge(c, vals){
 /* ---------- 排期：接共享内核 ---------- */
 function reviewAnswer(c, ok, sec, hint){
   var k=c.id, now=Date.now();
-  var rec={ts:now,qid:k,mod:c.source&&c.source.unit||"",kind:c.kind,kn:(c.source&&c.source.section)||c.stem.slice(0,30),ok:ok,sec:Math.round(sec*100)/100};
+  var rec={ts:now,qid:k,mod:c.source&&c.source.unit||"",kind:c.kind,kn:(c.source&&c.source.section)||c.stem.slice(0,30),
+    prompt:String(c.stem||"").slice(0,60),ok:ok,sec:Math.round(sec*100)/100};
   DB.recs.push(rec);
   if(ok!==false && !DB.wrong[k]){ save(); return "none"; }
   var w=DB.wrong[k];
@@ -416,25 +418,47 @@ function renderNotes(){
   el("main").innerHTML=h; el("bar").innerHTML="";
 }
 function renderRecord(){
-  var h='<div class="card"><h2 style="margin:0 0 6px">记录</h2><div class="small muted">作答流水与错题库分开保存，可导出备份。</div>'+
+  var h='<div class="card"><h2 style="margin:0 0 6px">记录</h2><div class="small muted">作答流水与错题库分开保存；导出可备份，云同步走私有仓（和四科闪练卡同一套）。</div>'+
     statBoxes([["累计作答",DB.recs.length],["在册错题",Object.keys(DB.wrong).length]])+
     '<div class="row"><button class="btn" data-act="export">导出记录</button><button class="btn" data-act="import">导入记录</button>'+
     '<button class="btn ghost" data-act="clear">清空记录</button></div>'+
     '<input type="file" id="fileIn" accept="application/json" style="display:none"></div>';
+  h+='<div class="card"><h3 style="margin:0 0 4px">云同步（跨设备）</h3>'+
+    '<div class="small muted">手机和电脑各填一次 PAT 即可：拉全部设备快照并集合并，再写回本机那一份。'+
+    '记录以本机浏览器为准，云端只存 recs / 错题（不含今日任务等设备态）。</div>'+
+    '<div class="row" style="margin-top:10px"><button class="btn" data-act="sync">云同步</button>'+
+    '<input id="syncPat" type="password" placeholder="GitHub PAT（只填一次，存本机）" '+
+    'style="flex:1;min-width:180px;padding:8px;border:1px solid var(--line);border-radius:8px">'+
+    '<button class="btn ghost" data-act="pathelp">怎么弄 PAT</button></div>'+
+    '<div id="syncMsg" class="small muted" style="margin-top:6px"></div></div>';
   el("main").innerHTML=h; el("bar").innerHTML="";
   el("main").querySelector('[data-act="export"]').onclick=function(){
     var blob=new Blob([JSON.stringify(DB,null,1)],{type:"application/json"});
     var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="增强英语专项-记录.json"; a.click();
   };
   el("main").querySelector('[data-act="import"]').onclick=function(){ el("fileIn").click(); };
+  /* 导入与云同步走同一份并集合并（merge.mjs）：重复导入不翻倍，跨设备取并集 */
   el("fileIn").onchange=function(e){
     var f=e.target.files[0]; if(!f) return; var rd=new FileReader();
-    rd.onload=function(){ try{ var x=JSON.parse(rd.result); DB={recs:Array.isArray(x.recs)?x.recs:[],wrong:obj(x.wrong),done:obj(x.done),lastAt:obj(x.lastAt)}; save(); render(); }catch(err){ alert("导入失败：文件格式不对"); } };
+    rd.onload=function(){
+      try{
+        var x=JSON.parse(rd.result);
+        var m=window.__ltMerge.mergeRecords(DB,x);
+        DB={recs:m.recs,wrong:m.wrong,meta:m.meta,done:obj(DB.done),lastAt:obj(DB.lastAt)};
+        save(); render();
+      }catch(err){ alert("导入失败：文件格式不对"); }
+    };
     rd.readAsText(f);
   };
+  el("main").querySelector('[data-act="sync"]').onclick=function(){
+    var p=document.getElementById("syncPat");
+    if(p&&p.value) window.__ltSyncUI.setPAT(p.value);
+    window.__ltSyncUI.run();
+  };
+  el("main").querySelector('[data-act="pathelp"]').onclick=function(){ alert(window.__ltSyncUI.patHelp); };
   el("main").querySelector('[data-act="clear"]').onclick=function(){
     if(!confirm("清空全部作答与错题记录？不可撤销。")) return;
-    DB={recs:[],wrong:{},done:{},lastAt:{}}; save(); clearSession(); S=freshSession(); render();
+    DB={recs:[],wrong:{},done:{},lastAt:{},meta:{}}; save(); clearSession(); S=freshSession(); render();
   };
 }
 function render(){
@@ -511,6 +535,12 @@ document.getElementById("main").addEventListener("click",function(e){
   if(act==="start"||act==="reset-sess"||act==="submit"||act==="next") return;
   if(act==="hint"){ S.hint=true; render(); return; }
   if(act==="skip"){ var w=DB.wrong[b.dataset.id]; if(w&&R){ R.skip(w); save(); render(); } }
+});
+/* 云同步：把本机 DB 的读写接到共享适配层（按钮语义与四科闪练卡一致，代码不另写一套） */
+if(window.__ltSyncUI) window.__ltSyncUI.init({
+  getDB: function(){ return DB; },
+  setDB: function(d){ DB=d; save(); render(); },
+  notify: function(msg){ var el=document.getElementById("syncMsg"); if(el) el.textContent=msg; }
 });
 window.addEventListener("DOMContentLoaded",function(){ restoreSession(); render(); });
 if(document.readyState!=="loading"){ restoreSession(); render(); }

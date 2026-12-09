@@ -127,6 +127,17 @@ ok("短文作答写 10 条流水", (await $(`(() => { const d=JSON.parse(localSt
 ok("短文全对不入错题本", (await $(`(() => { const d=JSON.parse(localStorage.getItem('eng-boost-v1')||'{}'); return Object.keys(d.wrong||{}).length })()`)) === 0);
 await shot("passage-card");
 
+group("云同步（与四科闪练卡同一套）");
+await click('[data-view="record"]');
+ok("记录页有云同步按钮与 PAT 输入框", (await $(`!!document.querySelector('[data-act="sync"]') && !!document.getElementById('syncPat')`)) === true);
+ok("合并函数已挂载（merge.mjs）", (await $(`typeof window.__ltMerge==='object' && typeof window.__ltMerge.mergeRecords==='function'`)) === true);
+ok("编排与适配层已挂载（sync.mjs / sync-adapter.mjs）", (await $(`typeof window.__ltSync==='object' && typeof window.__ltSync.syncPlan==='function' && typeof window.__ltSyncUI.run==='function'`)) === true);
+ok("同步科目是「增强英语」（快照按科隔离）", (await $(`window.__ltSyncUI.subject()`)) === "增强英语");
+await click('[data-act="sync"]');
+await sleep(250);
+ok("没填 PAT 时提示先填", /请先填入 PAT/.test((await $(`(document.getElementById('syncMsg')||{}).textContent||''`)) || ""));
+await shot("record");
+
 group("手机布局");
 await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await click('[data-view="today"]');
@@ -134,6 +145,11 @@ await sleep(250);
 ok("手机下无横向滚动", (await $(`document.documentElement.scrollWidth <= window.innerWidth + 1`)) === true);
 ok("手机下按钮 ≥44px", (await $(`(() => { const b=document.querySelector('#main .btn.primary'); return b && b.getBoundingClientRect().height>=44 })()`)) === true);
 await shot("mobile", 390);
+await click('[data-view="record"]');
+await sleep(200);
+ok("手机下记录页（PAT + 云同步）无横向滚动", (await $(`document.documentElement.scrollWidth <= window.innerWidth + 1`)) === true);
+ok("手机下 PAT 输入框在屏内", (await $(`(() => { const i=document.getElementById('syncPat'); if(!i) return false; const r=i.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth + 1 })()`)) === true);
+await shot("mobile-record", 390);
 await send("Emulation.clearDeviceMetricsOverride");
 
 group("运行时报错");

@@ -41,6 +41,13 @@ for (const b of index.batches) {
 const weak = readJson(join(dataDir, "weak-points.json"));
 const notes = readJson(join(dataDir, "notes.json"));
 const reviewSrc = readFileSync(join(here, "..", "..", "工具", "trainer", "review.js"), "utf8").trim();
+// 云同步：合并 / 编排 / 网络适配三份与闪练卡同源（ADR-0007），去 import/export 后内联，
+// 行为与四科闪练卡完全一致 —— 改同步逻辑只改 工具/trainer/ 那一处。
+const trainerSrc = (f) => readFileSync(join(here, "..", "..", "工具", "trainer", f), "utf8");
+const mergeSrc = trainerSrc("merge.mjs").replace(/^export\s+/gm, "");
+const syncSrc = trainerSrc("sync.mjs").replace(/^import[^\n]*\n/gm, "").replace(/^export\s+/gm, "");
+const syncAdapterSrc = trainerSrc("sync-adapter.mjs");
+const SUBJECT = "增强英语";
 
 // 不带时间戳：ADR-0003 要求同一源重建两次产物字节一致
 const payload = {
@@ -54,7 +61,15 @@ const payload = {
 const dataScript =
   `window.CARD_DATA = ${JSON.stringify(payload, null, 1)};\n` +
   `/* 共享错题回炉内核 工具/trainer/review.js（ADR-0010，逐字节内联） */\n` +
-  reviewSrc + "\n";
+  reviewSrc + "\n" +
+  `/* 事件并集合并 工具/trainer/merge.mjs（去 export；导入与云同步共用同一份，ADR-0007） */\n` +
+  mergeSrc + "\n" +
+  `window.__ltMerge = { pickIdent: pickIdent, recSig: recSig, mergeRecords: mergeRecords };\n` +
+  `/* 云同步：编排 sync.mjs（去 import/export）+ 网络适配 sync-adapter.mjs；科目常量按科隔离快照目录 */\n` +
+  `var LT_SUBJECT = ${JSON.stringify(SUBJECT)};\n` +
+  syncSrc + "\n" +
+  `window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjectFromId: subjectFromId };\n` +
+  syncAdapterSrc + "\n";
 writeFileSync(join(dataDir, "bundle.js"), dataScript, "utf8");
 
 const htmlPath = join(here, "index.html");
