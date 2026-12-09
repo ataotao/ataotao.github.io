@@ -13,8 +13,11 @@ const tool = join(root, "tools", "练习工具");
 const data = join(tool, "data");
 mkdirSync(data, { recursive: true });
 for (const f of ["build.mjs", "check-grading.mjs", "unit-files.mjs", "index.html"]) copyFileSync(join(here, f), join(tool, f));
+// 基线里剔除专项卷：本测试要验证「从零加空单元」，不能受仓库里已录入的 u5b/u6b 影响
 for (const f of readdirSync(join(here, "data"))) {
-  if (f.endsWith(".json") && f !== "bundle.js") copyFileSync(join(here, "data", f), join(data, f));
+  if (f.endsWith(".json") && f !== "bundle.js" && !/^u\d+[a-z]+\./.test(f)) {
+    copyFileSync(join(here, "data", f), join(data, f));
+  }
 }
 
 const run = (script) => {

@@ -116,8 +116,12 @@ ok("底部条存在且显示进度", /1\s*\/\s*27/.test((await $(`document.query
 ok("未作答时不显示解析与答案", !(await $(`document.querySelector('#view-practice .qcard .verify')?.textContent`)));
 ok("宽屏答题卡常驻", (await $(`(() => { const a = document.querySelector('.sidecards');
   return !!a && getComputedStyle(a).display !== 'none' && a.querySelectorAll('.cell').length > 0; })()`)));
-ok("顶栏有答题卡/原卷/只看填空", (await $(`(() => { const b = document.querySelector('#view-practice .bar');
-  return !!b.querySelector('[data-act="cards"]') && !!b.querySelector('a[href*="题库"]') && !!b.querySelector('[data-act="only-fills"]'); })()`)));
+// 原卷链接只在 file:// 本地模式渲染（index.html: ONLINE = http/https）；在线模式必须没有
+ok("顶栏有答题卡/只看填空，原卷链接随协议", (await $(`(() => { const b = document.querySelector('#view-practice .bar');
+  if (!b) return false;
+  const online = location.protocol === 'http:' || location.protocol === 'https:';
+  return !!b.querySelector('[data-act="cards"]') && !!b.querySelector('[data-act="only-fills"]') &&
+    (!!b.querySelector('a[href*="题库"]')) !== online; })()`)));
 ok("页面没有错误条", !(await $(`document.getElementById('errbar').classList.contains('show')`)));
 
 /* ── 2. 先选后交（选择题） ───────────────────── */
@@ -213,6 +217,68 @@ ok("无参考答案的空标「待核对」", /待核对/.test((await $(`[...doc
 await $(`document.querySelector('[data-act="redo-passage"]').click()`);
 await sleep(300);
 ok("整篇重做回到未作答", (await $(`document.querySelector('#view-practice .qcard.passage-card')?.dataset.state`)) === "unanswered");
+await $(`document.querySelector('[data-unit="U1"]').click()`);
+await sleep(300);
+
+/* ── 5c. 专项卷 U5B / U6B ────────────────────── */
+group("专项卷 U5B / U6B");
+await $(`document.querySelector('[data-unit="U5B"]').click()`);
+await sleep(300);
+ok("U5B 一题一屏", (await $(`document.querySelectorAll('#view-practice .qcard').length`)) === 1);
+ok("U5B 首题来自专项卷", /^U5B-/.test((await $(`document.querySelector('#view-practice .qcard').dataset.id`)) || ""));
+await $(`document.querySelector('[data-act="cards"]').click()`);
+await sleep(200);
+await $(`document.querySelector('#cardsheet .cell[data-id="U5B-f1"]').click()`);
+await sleep(300);
+ok("首字母题保留首字母（blank 前有首字母）", (await $(`(() => { const s = document.querySelector('#view-practice .qcard .stem');
+  return !!s && s.querySelectorAll('.blank').length === 1 && /TV\\s+s\\./.test(s.textContent); })()`)) === true);
+ok("首字母题保留中文提示", /演播室/.test((await $(`document.querySelector('#view-practice .qcard .stem .cn')?.textContent`)) || ""));
+ok("U5B 提交前看不到解析", !(await $(`document.querySelector('#view-practice .qcard .verify')?.textContent`)));
+const f1ans = await $(`(() => { const u = window.QUIZ_DATA.units.find(x => x.unit === 'U5B'); return u.key.items['f1'].answer; })()`);
+await $(`(() => { const f = document.querySelector('#view-practice .qcard .field');
+  if (!f) return false; f.value = ${JSON.stringify(f1ans)}; f.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+ok("U5B 填完仍未判分", (await $(`document.querySelector('#view-practice .qcard').dataset.state`)) === "unanswered");
+await $(`document.querySelector('[data-act="submit"]').click()`);
+await sleep(300);
+ok("U5B 提交后按空判绿", (await $(`document.querySelector('#view-practice .qcard .field').dataset.state`)) === "right");
+ok("U5B 整题全对才算对", (await $(`document.querySelector('#view-practice .qcard').dataset.state`)) === "right");
+const f1verify = (await $(`document.querySelector('#view-practice .qcard .verify')?.textContent`)) || "";
+ok("U5B 四段式解析展开", /考点/.test(f1verify) && /规则/.test(f1verify) && /解析/.test(f1verify) && /易错点/.test(f1verify), f1verify.slice(0, 90));
+await $(`document.querySelector('[data-act="cards"]').click()`);
+await sleep(200);
+await $(`document.querySelector('#cardsheet .cell[data-id="U5B-c1"]').click()`);
+await sleep(280);
+ok("中文提示题提示在题干上方", /演播室/.test((await $(`document.querySelector('#view-practice .qcard .stem .cn')?.textContent`)) || ""));
+await $(`(() => { const f = document.querySelector('#view-practice .qcard .field');
+  f.value = 'wrongword'; f.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+await $(`document.querySelector('[data-act="submit"]').click()`);
+await sleep(280);
+ok("U5B 填错按空标红", (await $(`document.querySelector('#view-practice .qcard .field').dataset.state`)) === "wrong");
+ok("U5B 错一空整题判错", (await $(`document.querySelector('#view-practice .qcard').dataset.state`)) === "wrong");
+
+await $(`document.querySelector('[data-unit="U6B"]').click()`);
+await sleep(300);
+await $(`document.querySelector('[data-act="cards"]').click()`);
+await sleep(200);
+await $(`document.querySelector('#cardsheet .cell[data-id="U6B-g1"]').click()`);
+await sleep(350);
+ok("U6B 短文是一张整篇卡", !!(await $(`document.querySelector('#view-practice .qcard.passage-card')`)));
+ok("U6B 短文有 10 个行内空", (await $(`document.querySelectorAll('#view-practice .qcard.passage-card .field.inline-blank').length`)) === 10);
+ok("U6B 短文正文在卡里", /balanced diet/.test((await $(`document.querySelector('#view-practice .passage-text')?.textContent`)) || ""));
+const gAns = await $(`(() => { const u = window.QUIZ_DATA.units.find(x => x.unit === 'U6B');
+  return u.items.filter(i => i.section === '短文语法填空').map(i => (u.key.items[i.id] || {}).answer); })()`);
+await $(`(() => { const ans = ${JSON.stringify(gAns)};
+  const fs = [...document.querySelectorAll('#view-practice .qcard.passage-card .field.inline-blank')];
+  fs.forEach((f, i) => { f.value = i === 3 ? 'wrongword' : (ans[i] || ''); f.dispatchEvent(new Event('input', { bubbles: true })); });
+  return fs.length; })()`);
+ok("U6B 短文提交前无解析", !(await $(`document.querySelector('#view-practice .qcard .blank-row')`)));
+await $(`document.querySelector('[data-act="submit"]').click()`);
+await sleep(450);
+ok("U6B 短文按空判分（9 对 1 错）", (await $(`(() => { const fs = [...document.querySelectorAll('#view-practice .qcard.passage-card .field.inline-blank')];
+  return fs.filter(f => f.dataset.state === 'right').length === 9 && fs.filter(f => f.dataset.state === 'wrong').length === 1; })()`)) === true);
+ok("U6B 错一空整篇判错", (await $(`document.querySelector('#view-practice .qcard.passage-card').dataset.state`)) === "wrong");
+ok("U6B 逐空讲评列出 10 空", (await $(`document.querySelectorAll('#view-practice .blank-row').length`)) === 10);
+ok("U6B 四段式解析在逐空讲评里", /易错点/.test((await $(`document.querySelector('#view-practice .blank-list')?.textContent`)) || ""));
 await $(`document.querySelector('[data-unit="U1"]').click()`);
 await sleep(300);
 

@@ -1,0 +1,665 @@
+{
+ "unit": "U6B",
+ "items": {
+  "a1": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，biscuits 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a2": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，cucumbers 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a3": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，carrots 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a4": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，cabbages 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a5": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，menus 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a6": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，waiters 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a7": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，preferences 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a8": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，products 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a9": {
+   "topic": "过去式 / 过去分词",
+   "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+   "why": "句中有过去时间状语，boiled 是过去式。",
+   "trap": "先找时间状语再定时态；别把过去式写成原形。"
+  },
+  "a10": {
+   "topic": "动名词 / 现在分词",
+   "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+   "why": "这里的结构要求动名词，boiling 是 -ing 形式。",
+   "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+  },
+  "a11": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 sugary。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a12": {
+   "topic": "动名词 / 现在分词",
+   "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+   "why": "这里的结构要求动名词，welcoming 是 -ing 形式。",
+   "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+  },
+  "a13": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 gently。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a14": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 preference。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a15": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 unhealthy。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a16": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 healthy。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a17": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，scores 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a18": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，boils 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a19": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 brought。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a20": {
+   "topic": "过去式 / 过去分词",
+   "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+   "why": "句中有过去时间状语，ordered 是过去式。",
+   "trap": "先找时间状语再定时态；别把过去式写成原形。"
+  },
+  "a21": {
+   "topic": "过去式 / 过去分词",
+   "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+   "why": "句中有过去时间状语，decided 是过去式。",
+   "trap": "先找时间状语再定时态；别把过去式写成原形。"
+  },
+  "a22": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 ate。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a23": {
+   "topic": "过去式 / 过去分词",
+   "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+   "why": "句中有过去时间状语，needed 是过去式。",
+   "trap": "先找时间状语再定时态；别把过去式写成原形。"
+  },
+  "a24": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，shows 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a25": {
+   "topic": "动名词 / 现在分词",
+   "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+   "why": "这里的结构要求动名词，are whispering 是 -ing 形式。",
+   "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+  },
+  "a26": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，tends 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a27": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，tastes 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a28": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 are。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a29": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，Is 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a30": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，needs 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a31": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 grew。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a32": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 hasn't brought。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a33": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 stuff。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a34": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，was 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a35": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 lives。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a36": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 opens。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a37": {
+   "topic": "过去式 / 过去分词",
+   "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+   "why": "句中有过去时间状语，liked 是过去式。",
+   "trap": "先找时间状语再定时态；别把过去式写成原形。"
+  },
+  "a38": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 refused。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a39": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 is。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a40": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，moves 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a41": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 would。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a42": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 had。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a43": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 were。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a44": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，is 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a45": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，takes 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a46": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 won。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a47": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 ate。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a48": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 bought。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a49": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，costs 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a50": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，is 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a51": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 could。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a52": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 is。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a53": {
+   "topic": "过去式 / 过去分词",
+   "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+   "why": "句中有过去时间状语，joined 是过去式。",
+   "trap": "先找时间状语再定时态；别把过去式写成原形。"
+  },
+  "a54": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 is。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a55": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，prefers 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a56": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 will come。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a57": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 didn't like。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a58": {
+   "topic": "疑问词从句",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 had。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a59": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，is 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a60": {
+   "topic": "名词复数 / 三单",
+   "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+   "why": "空前有数量或泛指词，is 是复数形式。",
+   "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+  },
+  "a61": {
+   "topic": "动词不定式",
+   "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+   "why": "前面的动词或句型要求不定式，to stay 是 to do 形式。",
+   "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+  },
+  "a62": {
+   "topic": "动词不定式",
+   "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+   "why": "前面的动词或句型要求不定式，to lose 是 to do 形式。",
+   "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+  },
+  "a63": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 have。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a64": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 take。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a65": {
+   "topic": "动名词 / 现在分词",
+   "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+   "why": "这里的结构要求动名词，watching 是 -ing 形式。",
+   "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+  },
+  "a66": {
+   "topic": "词形变化",
+   "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+   "why": "括号词按句法应变为 herself。",
+   "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+  },
+  "a67": {
+   "topic": "动词不定式",
+   "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+   "why": "前面的动词或句型要求不定式，to have 是 to do 形式。",
+   "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+  },
+  "a68": {
+   "topic": "动词不定式",
+   "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+   "why": "前面的动词或句型要求不定式，to avoid 是 to do 形式。",
+   "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+  },
+  "a69": {
+   "topic": "动名词 / 现在分词",
+   "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+   "why": "这里的结构要求动名词，choosing 是 -ing 形式。",
+   "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+  },
+  "a70": {
+   "topic": "动名词 / 现在分词",
+   "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+   "why": "这里的结构要求动名词，eating 是 -ing 形式。",
+   "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+  },
+  "a71": {
+   "topic": "动词不定式",
+   "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+   "why": "前面的动词或句型要求不定式，to drink 是 to do 形式。",
+   "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+  },
+  "a72": {
+   "topic": "动词不定式",
+   "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+   "why": "前面的动词或句型要求不定式，to boil 是 to do 形式。",
+   "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+  },
+  "a73": {
+   "topic": "动词不定式",
+   "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+   "why": "前面的动词或句型要求不定式，to order 是 to do 形式。",
+   "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+  },
+  "a74": {
+   "topic": "动词不定式",
+   "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+   "why": "前面的动词或句型要求不定式，to try 是 to do 形式。",
+   "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+  },
+  "a75": {
+   "topic": "动名词 / 现在分词",
+   "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+   "why": "这里的结构要求动名词，tasting 是 -ing 形式。",
+   "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+  },
+  "a76": {
+   "topic": "动名词 / 现在分词",
+   "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+   "why": "这里的结构要求动名词，Keeping 是 -ing 形式。",
+   "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+  },
+  "a77": {
+   "topic": "动词不定式",
+   "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+   "why": "前面的动词或句型要求不定式，to take 是 to do 形式。",
+   "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+  },
+  "a78": {
+   "topic": "动词不定式",
+   "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+   "why": "前面的动词或句型要求不定式，to eat 是 to do 形式。",
+   "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+  },
+  "a79": {
+   "topic": "动名词 / 现在分词",
+   "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+   "why": "这里的结构要求动名词，cooking 是 -ing 形式。",
+   "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+  },
+  "a80": {
+   "topic": "动名词 / 现在分词",
+   "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+   "why": "这里的结构要求动名词，drinking 是 -ing 形式。",
+   "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+  },
+  "b81": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，that 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b82": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，whether 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b83": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，if 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b84": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，how 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b85": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，when 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b86": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，who 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b87": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，why 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b88": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，which 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b89": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，whose 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b90": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，what 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b91": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，for 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b92": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，from 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b93": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，of 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b94": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，through 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b95": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，in 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b96": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，In 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b97": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，sweat 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b98": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，less 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b99": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，of 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "b100": {
+   "topic": "宾语从句引导词",
+   "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+   "why": "按从句本身的句式，than 是正确的引导词。",
+   "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+  },
+  "g1": {
+   "topic": "语篇语法填空",
+   "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+   "why": "know 后是宾语从句，陈述句用 that 引导；that 在从句中不充当成分。",
+   "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+  },
+  "g2": {
+   "topic": "语篇语法填空",
+   "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+   "why": "in general 是固定短语，意为「一般而言」；句首首字母要大写。",
+   "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+  },
+  "g3": {
+   "topic": "语篇语法填空",
+   "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+   "why": "told me that 后的从句随主句过去时，be 动词用 was。",
+   "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+  },
+  "g4": {
+   "topic": "语篇语法填空",
+   "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+   "why": "advise sb to do 是固定结构，「建议我减肥」用 to lose。",
+   "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+  },
+  "g5": {
+   "topic": "语篇语法填空",
+   "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+   "why": "asked me 后是一般疑问句变来的宾语从句，用 if / whether 表「是否」。",
+   "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+  },
+  "g6": {
+   "topic": "语篇语法填空",
+   "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+   "why": "said that 后的宾语从句与主句过去时一致，drink 用过去式 drank。",
+   "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+  },
+  "g7": {
+   "topic": "语篇语法填空",
+   "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+   "why": "explained that 后的宾语从句陈述客观影响，sugar 不可数用 is。",
+   "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+  },
+  "g8": {
+   "topic": "语篇语法填空",
+   "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+   "why": "stay away from 是固定搭配，意为「远离」含糖汽水。",
+   "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+  },
+  "g9": {
+   "topic": "语篇语法填空",
+   "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+   "why": "vegetable 是可数名词，泛指每天吃的蔬菜要用复数 vegetables。",
+   "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+  },
+  "g10": {
+   "topic": "语篇语法填空",
+   "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+   "why": "much 修饰比较级，feel much better 表示「感觉好多了」。",
+   "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+  }
+ }
+}

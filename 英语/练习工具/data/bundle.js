@@ -5612,6 +5612,3147 @@ window.QUIZ_DATA = {
    }
   },
   {
+   "unit": "U5B",
+   "title": "九上 U5B 词汇变形专项",
+   "header": {
+    "class": null,
+    "name": null,
+    "id": null
+   },
+   "note": "增强英语班第一节课专项卷；无原卷扫描图，按卷面四个大题录入。",
+   "passages": {},
+   "scan": null,
+   "items": [
+    {
+     "id": "p1",
+     "no": 1,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "direct (v. 导演；指导) → ______ (n. 导演)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p2",
+     "no": 2,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "director (n. 导演) → ______ (n. 方向；指导)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p3",
+     "no": 3,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "contest (n. 比赛；竞赛) → ______ (n. 比赛者；竞争者)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p4",
+     "no": 4,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "contestant (n. 比赛者) → ______ (复数形式)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p5",
+     "no": 5,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "conduct (v. 实施) → ______ (n. 指挥；(乐队) 指挥)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p6",
+     "no": 6,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "conduct (v. 实施) → ______ (过去式)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p7",
+     "no": 7,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "recommend (v. 推荐) → ______ (n. 推荐；介绍)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p8",
+     "no": 8,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "recommendation (n. 推荐；介绍) → ______ (v. 推荐)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p9",
+     "no": 9,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "outdoors (adv. 在户外) → ______ (adj. 户外的)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p10",
+     "no": 10,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "zone (n. 区域) → ______ (复数形式)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p11",
+     "no": 11,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "studio (n. 演播室) → ______ (复数形式)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p12",
+     "no": 12,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "calm (v. 使平静) → ______ (adv. 平静地)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p13",
+     "no": 13,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "challenge (v. 向……挑战) → ______ (adj. 挑战性的)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p14",
+     "no": 14,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "challenging (adj. 挑战性的) → ______ (n./v. 挑战)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p15",
+     "no": 15,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "various (adj. 各种不同的) → ______ (n. 多样性；种类)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p16",
+     "no": 16,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "snowboard (n. 滑雪板) → ______ (n. 滑雪板运动)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p17",
+     "no": 17,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "gain (v. 获得) → ______ (过去式)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p18",
+     "no": 18,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "plot (n. 故事情节) → ______ (复数形式)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p19",
+     "no": 19,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "aim (n. 目的；目标) → ______ (复数形式)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "p20",
+     "no": 20,
+     "section": "重点单词词性转换",
+     "kind": "fill",
+     "stem": "concert (n. 音乐会) → ______ (复数形式)",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b1",
+     "no": 1,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "The quiz show was recorded in a TV ______ (studio).",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b2",
+     "no": 2,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "The ______ (direct) hurried down from the control room above.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b3",
+     "no": 3,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "One of the ______ (contestant) passed out before the show began.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b4",
+     "no": 4,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "Angela answered all the questions ______ (calm).",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b5",
+     "no": 5,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "Her quiet voice ______ (calm) the nervous girl on the stage.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b6",
+     "no": 6,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "The hot lights were ______ (shine) down upon the three contestants.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b7",
+     "no": 7,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "The job was quite ______ (challenge) for a girl of her age.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b8",
+     "no": 8,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "She ______ (gain) a lot of experience from the show.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b9",
+     "no": 9,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "China covers five time ______ (zone) but has only one official time.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b10",
+     "no": 10,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "The programme is about travelling to ______ (vary) places around the world.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b11",
+     "no": 11,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "The ______ (plot) of these two TV dramas are quite different.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b12",
+     "no": 12,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "The ______ (aim) of the show is to help people learn about the world.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b13",
+     "no": 13,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "Our school had a ______ (talent) show last week.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b14",
+     "no": 14,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "A make-up ______ (art) rushed forward to help Angela.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b15",
+     "no": 15,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "The sound ______ (operate) made everything clear.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b16",
+     "no": 16,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "The ______ (light) operator turned on the hot lights.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b17",
+     "no": 17,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "My father enjoys watching ______ (talk) shows after dinner.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b18",
+     "no": 18,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "Have you ever seen a ______ (reality) show about cooking?",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b19",
+     "no": 19,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "I read a ______ (film) review of the new cartoon yesterday.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b20",
+     "no": 20,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "We played a ______ (board) game at the weekend.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b21",
+     "no": 21,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "Teenagers like to ______ (hang) out with friends at the mall.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b22",
+     "no": 22,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "The old man ______ (pass) out suddenly on the stage.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b23",
+     "no": 23,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "I would like to make a ______ (recommend) about a good travel show.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b24",
+     "no": 24,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "He ______ (conduct) a survey of students’ free-time activities last week.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b25",
+     "no": 25,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "She goes ______ (outdoor) every Sunday morning.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b26",
+     "no": 26,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "We went to a ______ (concert) in the city hall last night.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b27",
+     "no": 27,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "______ (snowboard) is a popular winter sport.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b28",
+     "no": 28,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "I have two ______ (recommendation) for you.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b29",
+     "no": 29,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "The director gave the actors clear ______ (direct).",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b30",
+     "no": 30,
+     "section": "用括号内单词的正确形式填空",
+     "kind": "fill",
+     "stem": "There are three ______ (studio) in this building.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f1",
+     "no": 1,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "The quiz show was recorded in a TV s______.",
+     "cn": "演播室",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f2",
+     "no": 2,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "The d______ hurried down from the control room.",
+     "cn": "导演",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f3",
+     "no": 3,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "Three c______ were sitting at their desks on the stage.",
+     "cn": "比赛者",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f4",
+     "no": 4,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "The hot lights were shining down u______ them.",
+     "cn": "在……上",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f5",
+     "no": 5,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "One of the contestants p______ out and fell across her desk.",
+     "cn": "昏迷",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f6",
+     "no": 6,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "Angela kept c______ and answered the questions with no problems.",
+     "cn": "平静",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f7",
+     "no": 7,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "Different countries are in different time z______.",
+     "cn": "区域",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f8",
+     "no": 8,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "A time z______ is a large area with the same time.",
+     "cn": "区域",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f9",
+     "no": 9,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "The children like to play o______ at weekends.",
+     "cn": "在户外",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f10",
+     "no": 10,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "The school c______ a survey on hobbies last month.",
+     "cn": "实施",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f11",
+     "no": 11,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "We went to a c______ in the city hall last Sunday.",
+     "cn": "音乐会",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f12",
+     "no": 12,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "She g______ a lot of experience from the trip.",
+     "cn": "获得",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f13",
+     "no": 13,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "I would like to give you a r______ about this show.",
+     "cn": "推荐",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f14",
+     "no": 14,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "The p______ of the film is easy to follow.",
+     "cn": "故事情节",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f15",
+     "no": 15,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "S______ is a popular winter sport.",
+     "cn": "滑雪板运动",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f16",
+     "no": 16,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "The job is c______ but interesting.",
+     "cn": "挑战性的",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f17",
+     "no": 17,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "The a______ of the programme is to teach children about nature.",
+     "cn": "目的",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f18",
+     "no": 18,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "The shop sells v______ kinds of TV guides.",
+     "cn": "各种不同的",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f19",
+     "no": 19,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "My mother watches a r______ show every Friday.",
+     "cn": "真人秀",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f20",
+     "no": 20,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "The l______ operator turned on the hot lights.",
+     "cn": "灯光",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f21",
+     "no": 21,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "A m______ artist quickly put make-up on her face.",
+     "cn": "化妆",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f22",
+     "no": 22,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "The s______ operator fixed the sound before the show.",
+     "cn": "音响",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f23",
+     "no": 23,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "We watched an exciting q______ show together.",
+     "cn": "智力竞赛",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f24",
+     "no": 24,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "She took part in a t______ show and sang a song.",
+     "cn": "才艺",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f25",
+     "no": 25,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "My grandfather likes watching TV d______ in the evening.",
+     "cn": "电视连续剧",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f26",
+     "no": 26,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "He watches a t______ show every night.",
+     "cn": "脱口秀",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f27",
+     "no": 27,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "I read a f______ review of the new film.",
+     "cn": "影评",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f28",
+     "no": 28,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "We played a b______ game after dinner.",
+     "cn": "棋类",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f29",
+     "no": 29,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "Teenagers like to h______ out with friends at the mall.",
+     "cn": "常去某处",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "f30",
+     "no": 30,
+     "section": "根据首字母提示完成单词填空",
+     "kind": "fill",
+     "stem": "This t______ show takes us to different countries.",
+     "cn": "旅游",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c1",
+     "no": 1,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The quiz show was recorded in a TV ______.",
+     "cn": "演播室",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c2",
+     "no": 2,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The ______ hurried down from the control room.",
+     "cn": "导演",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c3",
+     "no": 3,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "Three ______ were sitting at their desks on the stage.",
+     "cn": "比赛者",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c4",
+     "no": 4,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The hot lights were shining down ______ them.",
+     "cn": "在……上",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c5",
+     "no": 5,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "Different countries are in different time ______.",
+     "cn": "区域",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c6",
+     "no": 6,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The children like to play ______ at weekends.",
+     "cn": "在户外",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c7",
+     "no": 7,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The school ______ a survey on hobbies last month.",
+     "cn": "实施",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c8",
+     "no": 8,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "We went to a ______ in the city hall last Sunday.",
+     "cn": "音乐会",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c9",
+     "no": 9,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "She ______ a lot of experience from the trip.",
+     "cn": "获得",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c10",
+     "no": 10,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "I would like to give you a ______ about this show.",
+     "cn": "推荐；介绍",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c11",
+     "no": 11,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The ______ of the film is easy to follow.",
+     "cn": "故事情节",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c12",
+     "no": 12,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "Her quiet voice ______ the nervous girl.",
+     "cn": "使平静",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c13",
+     "no": 13,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "______ is a popular winter sport.",
+     "cn": "滑雪板运动",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c14",
+     "no": 14,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The job is ______ but interesting.",
+     "cn": "挑战性的",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c15",
+     "no": 15,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The ______ of the programme is to teach children about nature.",
+     "cn": "目的；目标",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c16",
+     "no": 16,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The shop sells ______ kinds of TV guides.",
+     "cn": "各种不同的",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c17",
+     "no": 17,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "My mother watches a ______ every Friday.",
+     "cn": "真人秀节目",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c18",
+     "no": 18,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The ______ turned on the hot lights.",
+     "cn": "灯光师",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c19",
+     "no": 19,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "We watched an exciting ______ together.",
+     "cn": "智力竞赛节目",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c20",
+     "no": 20,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "We played a ______ after dinner.",
+     "cn": "棋类游戏",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c21",
+     "no": 21,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "My grandfather likes watching ______ in the evening.",
+     "cn": "电视连续剧",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c22",
+     "no": 22,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "One of the contestants ______ before the show began.",
+     "cn": "昏迷",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c23",
+     "no": 23,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "This ______ takes us to different countries.",
+     "cn": "旅游节目",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c24",
+     "no": 24,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "I read a ______ of the new film yesterday.",
+     "cn": "影评",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c25",
+     "no": 25,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "Our school had a ______ last week.",
+     "cn": "才艺表演",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c26",
+     "no": 26,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "A ______ quickly put make-up on her face.",
+     "cn": "化妆师",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c27",
+     "no": 27,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The ______ fixed the sound before the show.",
+     "cn": "音响师",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c28",
+     "no": 28,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "Teenagers like to ______ with friends at the mall.",
+     "cn": "常去某处",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c29",
+     "no": 29,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "China covers five ______ but has only one official time.",
+     "cn": "时区",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c30",
+     "no": 30,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The hot lights were ______ the three contestants.",
+     "cn": "照在某人身上",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c31",
+     "no": 31,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "He watches a ______ every night.",
+     "cn": "脱口秀",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c32",
+     "no": 32,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "Three ______ took part in the final.",
+     "cn": "比赛者",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c33",
+     "no": 33,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "She answered all the questions ______.",
+     "cn": "平静地",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c34",
+     "no": 34,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "Can you ______ a good travel show to me?",
+     "cn": "推荐",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c35",
+     "no": 35,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "Learning to ski was a real ______ for me.",
+     "cn": "挑战",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c36",
+     "no": 36,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "There are three ______ in this building.",
+     "cn": "演播室",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c37",
+     "no": 37,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "China and France are in different ______.",
+     "cn": "时区",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c38",
+     "no": 38,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "We went to two ______ last month.",
+     "cn": "音乐会",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c39",
+     "no": 39,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "______ activities are good for our health.",
+     "cn": "户外的",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "c40",
+     "no": 40,
+     "section": "用括号里汉语提示完成单词填空",
+     "kind": "fill",
+     "stem": "The shop sells a ______ of TV programmes.",
+     "cn": "多样性",
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    }
+   ],
+   "key": {
+    "unit": "U5B",
+    "items": {
+     "p1": {
+      "answer": "director",
+      "topic": "名词后缀 -or",
+      "why": "题干要「n. 导演」指人，director 才是表示人的名词。",
+      "alt": [],
+      "doubt": false
+     },
+     "p2": {
+      "answer": "direction",
+      "topic": "名词后缀 -tion",
+      "why": "题干要名词，direction 是由动词派生出的名词，符合词性要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "p3": {
+      "answer": "contestant",
+      "topic": "词性转换",
+      "why": "题干要求转换成另一词性，contestant 才是符合要求的派生词。",
+      "alt": [],
+      "doubt": false
+     },
+     "p4": {
+      "answer": "contestants",
+      "topic": "名词复数",
+      "why": "题干明确要求「复数形式」，contestants 是复数；单数形式不满足数量要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "p5": {
+      "answer": "conductor",
+      "topic": "名词后缀 -or",
+      "why": "题干要「n. 导演」指人，conductor 才是表示人的名词。",
+      "alt": [],
+      "doubt": false
+     },
+     "p6": {
+      "answer": "conducted",
+      "topic": "动词过去式",
+      "why": "题干要求「过去式」，conducted 由原词加 -ed 构成。",
+      "alt": [],
+      "doubt": false
+     },
+     "p7": {
+      "answer": "recommendation",
+      "topic": "名词后缀 -tion",
+      "why": "题干要名词，recommendation 是由动词派生出的名词，符合词性要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "p8": {
+      "answer": "recommend",
+      "topic": "词性转换",
+      "why": "题干要求转换成另一词性，recommend 才是符合要求的派生词。",
+      "alt": [],
+      "doubt": false
+     },
+     "p9": {
+      "answer": "outdoor",
+      "topic": "名词后缀 -or",
+      "why": "题干要「n. 导演」指人，outdoor 才是表示人的名词。",
+      "alt": [],
+      "doubt": false
+     },
+     "p10": {
+      "answer": "zones",
+      "topic": "名词复数",
+      "why": "题干明确要求「复数形式」，zones 是复数；单数形式不满足数量要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "p11": {
+      "answer": "studios",
+      "topic": "名词复数",
+      "why": "题干明确要求「复数形式」，studios 是复数；单数形式不满足数量要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "p12": {
+      "answer": "calmly",
+      "topic": "形容词变副词",
+      "why": "这里要副词修饰动作，calmly 是 -ly 结尾的副词。",
+      "alt": [],
+      "doubt": false
+     },
+     "p13": {
+      "answer": "challenging",
+      "topic": "词性转换",
+      "why": "题干要求转换成另一词性，challenging 才是符合要求的派生词。",
+      "alt": [],
+      "doubt": false
+     },
+     "p14": {
+      "answer": "challenge",
+      "topic": "词性转换",
+      "why": "题干要求转换成另一词性，challenge 才是符合要求的派生词。",
+      "alt": [],
+      "doubt": false
+     },
+     "p15": {
+      "answer": "variety",
+      "topic": "词性转换",
+      "why": "题干要求转换成另一词性，variety 才是符合要求的派生词。",
+      "alt": [],
+      "doubt": false
+     },
+     "p16": {
+      "answer": "snowboarding",
+      "topic": "词性转换",
+      "why": "题干要求转换成另一词性，snowboarding 才是符合要求的派生词。",
+      "alt": [],
+      "doubt": false
+     },
+     "p17": {
+      "answer": "gained",
+      "topic": "动词过去式",
+      "why": "题干要求「过去式」，gained 由原词加 -ed 构成。",
+      "alt": [],
+      "doubt": false
+     },
+     "p18": {
+      "answer": "plots",
+      "topic": "名词复数",
+      "why": "题干明确要求「复数形式」，plots 是复数；单数形式不满足数量要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "p19": {
+      "answer": "aims",
+      "topic": "名词复数",
+      "why": "题干明确要求「复数形式」，aims 是复数；单数形式不满足数量要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "p20": {
+      "answer": "concerts",
+      "topic": "名词复数",
+      "why": "题干明确要求「复数形式」，concerts 是复数；单数形式不满足数量要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "b1": {
+      "answer": "studio",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 studio。",
+      "alt": [],
+      "doubt": false
+     },
+     "b2": {
+      "answer": "director",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 director。",
+      "alt": [],
+      "doubt": false
+     },
+     "b3": {
+      "answer": "contestants",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量词或主语是三单，contestants 符合复数/三单要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "b4": {
+      "answer": "calmly",
+      "topic": "副词形式",
+      "why": "这里需要副词修饰动作，calmly 是 -ly 结尾的副词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b5": {
+      "answer": "calmed",
+      "topic": "过去式 / 过去分词",
+      "why": "句中有过去时间标志，calmed 是括号动词的过去式。",
+      "alt": [],
+      "doubt": false
+     },
+     "b6": {
+      "answer": "shining",
+      "topic": "现在分词 -ing",
+      "why": "句子里已有 be 动词/进行语境，括号动词要用 -ing 形式 shining。",
+      "alt": [],
+      "doubt": false
+     },
+     "b7": {
+      "answer": "challenging",
+      "topic": "现在分词 -ing",
+      "why": "句子里已有 be 动词/进行语境，括号动词要用 -ing 形式 challenging。",
+      "alt": [],
+      "doubt": false
+     },
+     "b8": {
+      "answer": "gained",
+      "topic": "过去式 / 过去分词",
+      "why": "句中有过去时间标志，gained 是括号动词的过去式。",
+      "alt": [],
+      "doubt": false
+     },
+     "b9": {
+      "answer": "zones",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量词或主语是三单，zones 符合复数/三单要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "b10": {
+      "answer": "various",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量词或主语是三单，various 符合复数/三单要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "b11": {
+      "answer": "plots",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量词或主语是三单，plots 符合复数/三单要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "b12": {
+      "answer": "aim",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 aim。",
+      "alt": [],
+      "doubt": false
+     },
+     "b13": {
+      "answer": "talent",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 talent。",
+      "alt": [],
+      "doubt": false
+     },
+     "b14": {
+      "answer": "artist",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 artist。",
+      "alt": [],
+      "doubt": false
+     },
+     "b15": {
+      "answer": "operator",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 operator。",
+      "alt": [],
+      "doubt": false
+     },
+     "b16": {
+      "answer": "lighting",
+      "topic": "现在分词 -ing",
+      "why": "句子里已有 be 动词/进行语境，括号动词要用 -ing 形式 lighting。",
+      "alt": [],
+      "doubt": false
+     },
+     "b17": {
+      "answer": "talk",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 talk。",
+      "alt": [],
+      "doubt": false
+     },
+     "b18": {
+      "answer": "reality",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 reality。",
+      "alt": [],
+      "doubt": false
+     },
+     "b19": {
+      "answer": "film",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 film。",
+      "alt": [],
+      "doubt": false
+     },
+     "b20": {
+      "answer": "board",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 board。",
+      "alt": [],
+      "doubt": false
+     },
+     "b21": {
+      "answer": "hang",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 hang。",
+      "alt": [],
+      "doubt": false
+     },
+     "b22": {
+      "answer": "passed",
+      "topic": "过去式 / 过去分词",
+      "why": "句中有过去时间标志，passed 是括号动词的过去式。",
+      "alt": [],
+      "doubt": false
+     },
+     "b23": {
+      "answer": "recommendation",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 recommendation。",
+      "alt": [],
+      "doubt": false
+     },
+     "b24": {
+      "answer": "conducted",
+      "topic": "过去式 / 过去分词",
+      "why": "句中有过去时间标志，conducted 是括号动词的过去式。",
+      "alt": [],
+      "doubt": false
+     },
+     "b25": {
+      "answer": "outdoors",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量词或主语是三单，outdoors 符合复数/三单要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "b26": {
+      "answer": "concert",
+      "topic": "词形变化",
+      "why": "按句意和句子结构，括号词应变为 concert。",
+      "alt": [],
+      "doubt": false
+     },
+     "b27": {
+      "answer": "Snowboarding",
+      "topic": "现在分词 -ing",
+      "why": "句子里已有 be 动词/进行语境，括号动词要用 -ing 形式 Snowboarding。",
+      "alt": [],
+      "doubt": false
+     },
+     "b28": {
+      "answer": "recommendations",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量词或主语是三单，recommendations 符合复数/三单要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "b29": {
+      "answer": "directions",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量词或主语是三单，directions 符合复数/三单要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "b30": {
+      "answer": "studios",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量词或主语是三单，studios 符合复数/三单要求。",
+      "alt": [],
+      "doubt": false
+     },
+     "f1": {
+      "answer": "studio",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 studio。",
+      "alt": [],
+      "doubt": false
+     },
+     "f2": {
+      "answer": "director",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 director。",
+      "alt": [],
+      "doubt": false
+     },
+     "f3": {
+      "answer": "contestants",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 contestants。",
+      "alt": [],
+      "doubt": false
+     },
+     "f4": {
+      "answer": "upon",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 upon。",
+      "alt": [],
+      "doubt": false
+     },
+     "f5": {
+      "answer": "passed",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 passed。",
+      "alt": [],
+      "doubt": false
+     },
+     "f6": {
+      "answer": "calm",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 calm。",
+      "alt": [],
+      "doubt": false
+     },
+     "f7": {
+      "answer": "zones",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 zones。",
+      "alt": [],
+      "doubt": false
+     },
+     "f8": {
+      "answer": "zone",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 zone。",
+      "alt": [],
+      "doubt": false
+     },
+     "f9": {
+      "answer": "outdoors",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 outdoors。",
+      "alt": [],
+      "doubt": false
+     },
+     "f10": {
+      "answer": "conducted",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 conducted。",
+      "alt": [],
+      "doubt": false
+     },
+     "f11": {
+      "answer": "concert",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 concert。",
+      "alt": [],
+      "doubt": false
+     },
+     "f12": {
+      "answer": "gained",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 gained。",
+      "alt": [],
+      "doubt": false
+     },
+     "f13": {
+      "answer": "recommendation",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 recommendation。",
+      "alt": [],
+      "doubt": false
+     },
+     "f14": {
+      "answer": "plot",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 plot。",
+      "alt": [],
+      "doubt": false
+     },
+     "f15": {
+      "answer": "Snowboarding",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 Snowboarding。",
+      "alt": [],
+      "doubt": false
+     },
+     "f16": {
+      "answer": "challenging",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 challenging。",
+      "alt": [],
+      "doubt": false
+     },
+     "f17": {
+      "answer": "aim",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 aim。",
+      "alt": [],
+      "doubt": false
+     },
+     "f18": {
+      "answer": "various",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 various。",
+      "alt": [],
+      "doubt": false
+     },
+     "f19": {
+      "answer": "reality",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 reality。",
+      "alt": [],
+      "doubt": false
+     },
+     "f20": {
+      "answer": "lighting",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 lighting。",
+      "alt": [],
+      "doubt": false
+     },
+     "f21": {
+      "answer": "make-up",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 make-up。",
+      "alt": [],
+      "doubt": false
+     },
+     "f22": {
+      "answer": "sound",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 sound。",
+      "alt": [],
+      "doubt": false
+     },
+     "f23": {
+      "answer": "quiz",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 quiz。",
+      "alt": [],
+      "doubt": false
+     },
+     "f24": {
+      "answer": "talent",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 talent。",
+      "alt": [],
+      "doubt": false
+     },
+     "f25": {
+      "answer": "dramas",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 dramas。",
+      "alt": [],
+      "doubt": false
+     },
+     "f26": {
+      "answer": "talk",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 talk。",
+      "alt": [],
+      "doubt": false
+     },
+     "f27": {
+      "answer": "film",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 film。",
+      "alt": [],
+      "doubt": false
+     },
+     "f28": {
+      "answer": "board",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 board。",
+      "alt": [],
+      "doubt": false
+     },
+     "f29": {
+      "answer": "hang",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 hang。",
+      "alt": [],
+      "doubt": false
+     },
+     "f30": {
+      "answer": "travel",
+      "topic": "首字母词义",
+      "why": "首字母与中文提示共同锁定这个词，答案是 travel。",
+      "alt": [],
+      "doubt": false
+     },
+     "c1": {
+      "answer": "studio",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 studio，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c2": {
+      "answer": "director",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 director，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c3": {
+      "answer": "contestants",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 contestants，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c4": {
+      "answer": "upon",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 upon，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c5": {
+      "answer": "zones",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 zones，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c6": {
+      "answer": "outdoors",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 outdoors，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c7": {
+      "answer": "conducted",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 conducted，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c8": {
+      "answer": "concert",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 concert，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c9": {
+      "answer": "gained",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 gained，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c10": {
+      "answer": "recommendation",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 recommendation，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c11": {
+      "answer": "plot",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 plot，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c12": {
+      "answer": "calmed",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 calmed，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c13": {
+      "answer": "Snowboarding",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 Snowboarding，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c14": {
+      "answer": "challenging",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 challenging，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c15": {
+      "answer": "aim",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 aim，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c16": {
+      "answer": "various",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 various，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c17": {
+      "answer": "reality show",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 reality show，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c18": {
+      "answer": "lighting operator",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 lighting operator，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c19": {
+      "answer": "quiz show",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 quiz show，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c20": {
+      "answer": "board game",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 board game，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c21": {
+      "answer": "TV dramas",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 TV dramas，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c22": {
+      "answer": "passed out",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 passed out，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c23": {
+      "answer": "travel show",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 travel show，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c24": {
+      "answer": "film review",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 film review，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c25": {
+      "answer": "talent show",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 talent show，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c26": {
+      "answer": "make-up artist",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 make-up artist，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c27": {
+      "answer": "sound operator",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 sound operator，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c28": {
+      "answer": "hang out",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 hang out，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c29": {
+      "answer": "time zones",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 time zones，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c30": {
+      "answer": "shining down upon",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 shining down upon，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c31": {
+      "answer": "talk show",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 talk show，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c32": {
+      "answer": "contestants",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 contestants，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c33": {
+      "answer": "calmly",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 calmly，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c34": {
+      "answer": "recommend",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 recommend，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c35": {
+      "answer": "challenge",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 challenge，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c36": {
+      "answer": "studios",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 studios，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c37": {
+      "answer": "time zones",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 time zones，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c38": {
+      "answer": "concerts",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 concerts，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c39": {
+      "answer": "Outdoor",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 Outdoor，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     },
+     "c40": {
+      "answer": "variety",
+      "topic": "中文提示词义",
+      "why": "括号里的中文对应 variety，填入后句意和结构都成立。",
+      "alt": [],
+      "doubt": false
+     }
+    }
+   },
+   "explain": {
+    "p1": {
+     "topic": "名词后缀 -or",
+     "point": "动词后加 -or 可表示「做这件事的人」，指人的名词常这样构成。",
+     "why": "题干要「n. 导演」指人，director 才是表示人的名词。",
+     "trap": "同一词根加 -tion 往往指「行为/方向」而不是人，看清中文提示是「人」还是「事」。"
+    },
+    "p2": {
+     "topic": "名词后缀 -tion",
+     "point": "动词变名词表示行为、过程或结果时，常用 -tion / -ation 后缀。",
+     "why": "题干要名词，direction 是由动词派生出的名词，符合词性要求。",
+     "trap": "别把动词原形直接填入名词空；词性不对，句子结构不成立。"
+    },
+    "p3": {
+     "topic": "词性转换",
+     "point": "词性转换要先看括号里要求的词性和中文，再加对应后缀，不能照抄原词。",
+     "why": "题干要求转换成另一词性，contestant 才是符合要求的派生词。",
+     "trap": "同一词根的不同派生词意思不同（如 direct / direction / director），按中文提示选。"
+    },
+    "p4": {
+     "topic": "名词复数",
+     "point": "可数名词表示两个以上时用复数，一般在词尾加 -s，以 o/s/x/ch/sh 结尾多加 -es。",
+     "why": "题干明确要求「复数形式」，contestants 是复数；单数形式不满足数量要求。",
+     "trap": "别照抄原词：题目要求变形，写成单数就没有得分。"
+    },
+    "p5": {
+     "topic": "名词后缀 -or",
+     "point": "动词后加 -or 可表示「做这件事的人」，指人的名词常这样构成。",
+     "why": "题干要「n. 导演」指人，conductor 才是表示人的名词。",
+     "trap": "同一词根加 -tion 往往指「行为/方向」而不是人，看清中文提示是「人」还是「事」。"
+    },
+    "p6": {
+     "topic": "动词过去式",
+     "point": "规则动词过去式一般在词尾加 -ed；题干要求过去式就按规则变化，不按现在时。",
+     "why": "题干要求「过去式」，conducted 由原词加 -ed 构成。",
+     "trap": "别写成原形或过去分词以外的形式；先看题干写的是过去式还是过去分词。"
+    },
+    "p7": {
+     "topic": "名词后缀 -tion",
+     "point": "动词变名词表示行为、过程或结果时，常用 -tion / -ation 后缀。",
+     "why": "题干要名词，recommendation 是由动词派生出的名词，符合词性要求。",
+     "trap": "别把动词原形直接填入名词空；词性不对，句子结构不成立。"
+    },
+    "p8": {
+     "topic": "词性转换",
+     "point": "词性转换要先看括号里要求的词性和中文，再加对应后缀，不能照抄原词。",
+     "why": "题干要求转换成另一词性，recommend 才是符合要求的派生词。",
+     "trap": "同一词根的不同派生词意思不同（如 direct / direction / director），按中文提示选。"
+    },
+    "p9": {
+     "topic": "名词后缀 -or",
+     "point": "动词后加 -or 可表示「做这件事的人」，指人的名词常这样构成。",
+     "why": "题干要「n. 导演」指人，outdoor 才是表示人的名词。",
+     "trap": "同一词根加 -tion 往往指「行为/方向」而不是人，看清中文提示是「人」还是「事」。"
+    },
+    "p10": {
+     "topic": "名词复数",
+     "point": "可数名词表示两个以上时用复数，一般在词尾加 -s，以 o/s/x/ch/sh 结尾多加 -es。",
+     "why": "题干明确要求「复数形式」，zones 是复数；单数形式不满足数量要求。",
+     "trap": "别照抄原词：题目要求变形，写成单数就没有得分。"
+    },
+    "p11": {
+     "topic": "名词复数",
+     "point": "可数名词表示两个以上时用复数，一般在词尾加 -s，以 o/s/x/ch/sh 结尾多加 -es。",
+     "why": "题干明确要求「复数形式」，studios 是复数；单数形式不满足数量要求。",
+     "trap": "别照抄原词：题目要求变形，写成单数就没有得分。"
+    },
+    "p12": {
+     "topic": "形容词变副词",
+     "point": "形容词加 -ly 变副词，用来修饰动词或全句。",
+     "why": "这里要副词修饰动作，calmly 是 -ly 结尾的副词。",
+     "trap": "形容词不能直接修饰动词；看到空格在动词前后、中文是「……地」，就用副词。"
+    },
+    "p13": {
+     "topic": "词性转换",
+     "point": "词性转换要先看括号里要求的词性和中文，再加对应后缀，不能照抄原词。",
+     "why": "题干要求转换成另一词性，challenging 才是符合要求的派生词。",
+     "trap": "同一词根的不同派生词意思不同（如 direct / direction / director），按中文提示选。"
+    },
+    "p14": {
+     "topic": "词性转换",
+     "point": "词性转换要先看括号里要求的词性和中文，再加对应后缀，不能照抄原词。",
+     "why": "题干要求转换成另一词性，challenge 才是符合要求的派生词。",
+     "trap": "同一词根的不同派生词意思不同（如 direct / direction / director），按中文提示选。"
+    },
+    "p15": {
+     "topic": "词性转换",
+     "point": "词性转换要先看括号里要求的词性和中文，再加对应后缀，不能照抄原词。",
+     "why": "题干要求转换成另一词性，variety 才是符合要求的派生词。",
+     "trap": "同一词根的不同派生词意思不同（如 direct / direction / director），按中文提示选。"
+    },
+    "p16": {
+     "topic": "词性转换",
+     "point": "词性转换要先看括号里要求的词性和中文，再加对应后缀，不能照抄原词。",
+     "why": "题干要求转换成另一词性，snowboarding 才是符合要求的派生词。",
+     "trap": "同一词根的不同派生词意思不同（如 direct / direction / director），按中文提示选。"
+    },
+    "p17": {
+     "topic": "动词过去式",
+     "point": "规则动词过去式一般在词尾加 -ed；题干要求过去式就按规则变化，不按现在时。",
+     "why": "题干要求「过去式」，gained 由原词加 -ed 构成。",
+     "trap": "别写成原形或过去分词以外的形式；先看题干写的是过去式还是过去分词。"
+    },
+    "p18": {
+     "topic": "名词复数",
+     "point": "可数名词表示两个以上时用复数，一般在词尾加 -s，以 o/s/x/ch/sh 结尾多加 -es。",
+     "why": "题干明确要求「复数形式」，plots 是复数；单数形式不满足数量要求。",
+     "trap": "别照抄原词：题目要求变形，写成单数就没有得分。"
+    },
+    "p19": {
+     "topic": "名词复数",
+     "point": "可数名词表示两个以上时用复数，一般在词尾加 -s，以 o/s/x/ch/sh 结尾多加 -es。",
+     "why": "题干明确要求「复数形式」，aims 是复数；单数形式不满足数量要求。",
+     "trap": "别照抄原词：题目要求变形，写成单数就没有得分。"
+    },
+    "p20": {
+     "topic": "名词复数",
+     "point": "可数名词表示两个以上时用复数，一般在词尾加 -s，以 o/s/x/ch/sh 结尾多加 -es。",
+     "why": "题干明确要求「复数形式」，concerts 是复数；单数形式不满足数量要求。",
+     "trap": "别照抄原词：题目要求变形，写成单数就没有得分。"
+    },
+    "b1": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 studio。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b2": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 director。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b3": {
+     "topic": "名词复数 / 三单",
+     "point": "one of / two / three / many 后接可数名词复数；主语为第三人称单数且是一般现在时，动词加 -s。",
+     "why": "空前有数量词或主语是三单，contestants 符合复数/三单要求。",
+     "trap": "one of 后最容易漏复数；三单则要看主语是不是 he/she/it。"
+    },
+    "b4": {
+     "topic": "副词形式",
+     "point": "修饰动词、形容词或全句要用副词，形容词加 -ly 是常见变化。",
+     "why": "这里需要副词修饰动作，calmly 是 -ly 结尾的副词。",
+     "trap": "形容词不能修饰动词；中文是「……地」时优先想到副词。"
+    },
+    "b5": {
+     "topic": "过去式 / 过去分词",
+     "point": "看到 last week / yesterday / a moment ago 等过去时间状语，谓语动词用一般过去时。",
+     "why": "句中有过去时间标志，calmed 是括号动词的过去式。",
+     "trap": "别用原形；先找时间状语，确定是过去再变 -ed。"
+    },
+    "b6": {
+     "topic": "现在分词 -ing",
+     "point": "-ing 形式作表语或分词，表示「正在……」或「令人……的」；前面有 be 动词时常用进行时。",
+     "why": "句子里已有 be 动词/进行语境，括号动词要用 -ing 形式 shining。",
+     "trap": "别写成 -ed：-ed 表示「感到……」或已完成，和这里的进行/主动含义不同。"
+    },
+    "b7": {
+     "topic": "现在分词 -ing",
+     "point": "-ing 形式作表语或分词，表示「正在……」或「令人……的」；前面有 be 动词时常用进行时。",
+     "why": "句子里已有 be 动词/进行语境，括号动词要用 -ing 形式 challenging。",
+     "trap": "别写成 -ed：-ed 表示「感到……」或已完成，和这里的进行/主动含义不同。"
+    },
+    "b8": {
+     "topic": "过去式 / 过去分词",
+     "point": "看到 last week / yesterday / a moment ago 等过去时间状语，谓语动词用一般过去时。",
+     "why": "句中有过去时间标志，gained 是括号动词的过去式。",
+     "trap": "别用原形；先找时间状语，确定是过去再变 -ed。"
+    },
+    "b9": {
+     "topic": "名词复数 / 三单",
+     "point": "one of / two / three / many 后接可数名词复数；主语为第三人称单数且是一般现在时，动词加 -s。",
+     "why": "空前有数量词或主语是三单，zones 符合复数/三单要求。",
+     "trap": "one of 后最容易漏复数；三单则要看主语是不是 he/she/it。"
+    },
+    "b10": {
+     "topic": "名词复数 / 三单",
+     "point": "one of / two / three / many 后接可数名词复数；主语为第三人称单数且是一般现在时，动词加 -s。",
+     "why": "空前有数量词或主语是三单，various 符合复数/三单要求。",
+     "trap": "one of 后最容易漏复数；三单则要看主语是不是 he/she/it。"
+    },
+    "b11": {
+     "topic": "名词复数 / 三单",
+     "point": "one of / two / three / many 后接可数名词复数；主语为第三人称单数且是一般现在时，动词加 -s。",
+     "why": "空前有数量词或主语是三单，plots 符合复数/三单要求。",
+     "trap": "one of 后最容易漏复数；三单则要看主语是不是 he/she/it。"
+    },
+    "b12": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 aim。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b13": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 talent。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b14": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 artist。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b15": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 operator。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b16": {
+     "topic": "现在分词 -ing",
+     "point": "-ing 形式作表语或分词，表示「正在……」或「令人……的」；前面有 be 动词时常用进行时。",
+     "why": "句子里已有 be 动词/进行语境，括号动词要用 -ing 形式 lighting。",
+     "trap": "别写成 -ed：-ed 表示「感到……」或已完成，和这里的进行/主动含义不同。"
+    },
+    "b17": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 talk。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b18": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 reality。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b19": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 film。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b20": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 board。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b21": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 hang。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b22": {
+     "topic": "过去式 / 过去分词",
+     "point": "看到 last week / yesterday / a moment ago 等过去时间状语，谓语动词用一般过去时。",
+     "why": "句中有过去时间标志，passed 是括号动词的过去式。",
+     "trap": "别用原形；先找时间状语，确定是过去再变 -ed。"
+    },
+    "b23": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 recommendation。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b24": {
+     "topic": "过去式 / 过去分词",
+     "point": "看到 last week / yesterday / a moment ago 等过去时间状语，谓语动词用一般过去时。",
+     "why": "句中有过去时间标志，conducted 是括号动词的过去式。",
+     "trap": "别用原形；先找时间状语，确定是过去再变 -ed。"
+    },
+    "b25": {
+     "topic": "名词复数 / 三单",
+     "point": "one of / two / three / many 后接可数名词复数；主语为第三人称单数且是一般现在时，动词加 -s。",
+     "why": "空前有数量词或主语是三单，outdoors 符合复数/三单要求。",
+     "trap": "one of 后最容易漏复数；三单则要看主语是不是 he/she/it。"
+    },
+    "b26": {
+     "topic": "词形变化",
+     "point": "括号内给词根时，先判定空的词性：名词前用形容词，动词后用副词，谓语看时态。",
+     "why": "按句意和句子结构，括号词应变为 concert。",
+     "trap": "别照抄括号里的原词；词性不符时整句都不成立。"
+    },
+    "b27": {
+     "topic": "现在分词 -ing",
+     "point": "-ing 形式作表语或分词，表示「正在……」或「令人……的」；前面有 be 动词时常用进行时。",
+     "why": "句子里已有 be 动词/进行语境，括号动词要用 -ing 形式 Snowboarding。",
+     "trap": "别写成 -ed：-ed 表示「感到……」或已完成，和这里的进行/主动含义不同。"
+    },
+    "b28": {
+     "topic": "名词复数 / 三单",
+     "point": "one of / two / three / many 后接可数名词复数；主语为第三人称单数且是一般现在时，动词加 -s。",
+     "why": "空前有数量词或主语是三单，recommendations 符合复数/三单要求。",
+     "trap": "one of 后最容易漏复数；三单则要看主语是不是 he/she/it。"
+    },
+    "b29": {
+     "topic": "名词复数 / 三单",
+     "point": "one of / two / three / many 后接可数名词复数；主语为第三人称单数且是一般现在时，动词加 -s。",
+     "why": "空前有数量词或主语是三单，directions 符合复数/三单要求。",
+     "trap": "one of 后最容易漏复数；三单则要看主语是不是 he/she/it。"
+    },
+    "b30": {
+     "topic": "名词复数 / 三单",
+     "point": "one of / two / three / many 后接可数名词复数；主语为第三人称单数且是一般现在时，动词加 -s。",
+     "why": "空前有数量词或主语是三单，studios 符合复数/三单要求。",
+     "trap": "one of 后最容易漏复数；三单则要看主语是不是 he/she/it。"
+    },
+    "f1": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 studio。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f2": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 director。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f3": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 contestants。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f4": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 upon。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f5": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 passed。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f6": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 calm。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f7": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 zones。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f8": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 zone。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f9": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 outdoors。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f10": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 conducted。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f11": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 concert。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f12": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 gained。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f13": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 recommendation。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f14": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 plot。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f15": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 Snowboarding。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f16": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 challenging。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f17": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 aim。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f18": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 various。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f19": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 reality。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f20": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 lighting。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f21": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 make-up。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f22": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 sound。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f23": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 quiz。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f24": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 talent。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f25": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 dramas。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f26": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 talk。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f27": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 film。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f28": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 board。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f29": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 hang。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "f30": {
+     "topic": "首字母词义",
+     "point": "首字母题先按中文提示确定词义，再按给出的首字母补全拼写，并核对单复数和时态。",
+     "why": "首字母与中文提示共同锁定这个词，答案是 travel。",
+     "trap": "只写中文意思或写错单复数都不算对；首字母提示必须和拼写一致。"
+    },
+    "c1": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 studio，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c2": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 director，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c3": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 contestants，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c4": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 upon，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c5": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 zones，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c6": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 outdoors，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c7": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 conducted，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c8": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 concert，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c9": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 gained，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c10": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 recommendation，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c11": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 plot，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c12": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 calmed，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c13": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 Snowboarding，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c14": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 challenging，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c15": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 aim，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c16": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 various，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c17": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 reality show，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c18": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 lighting operator，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c19": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 quiz show，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c20": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 board game，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c21": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 TV dramas，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c22": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 passed out，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c23": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 travel show，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c24": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 film review，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c25": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 talent show，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c26": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 make-up artist，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c27": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 sound operator，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c28": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 hang out，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c29": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 time zones，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c30": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 shining down upon，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c31": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 talk show，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c32": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 contestants，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c33": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 calmly，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c34": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 recommend，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c35": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 challenge，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c36": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 studios，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c37": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 time zones，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c38": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 concerts，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c39": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 Outdoor，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    },
+    "c40": {
+     "topic": "中文提示词义",
+     "point": "中文提示题要把中文换成英文单词或短语，同时按句子结构决定单复数、时态和大小写。",
+     "why": "括号里的中文对应 variety，填入后句意和结构都成立。",
+     "trap": "注意短语要写全（如「棋类游戏」是 board game），别只写中心词。"
+    }
+   }
+  },
+  {
    "unit": "U6",
    "title": "九上 中考卷练习（2026-11-13）",
    "header": {
@@ -7888,7 +11029,2892 @@ window.QUIZ_DATA = {
      "trap": "常见失分：全篇用过去时讲故事（讲剧情用现在时即可）、只写剧情不写评价、忘记「不得透露学校姓名」的要求。"
     }
    }
+  },
+  {
+   "unit": "U6B",
+   "title": "九上 U6B 语法填空专项",
+   "header": {
+    "class": null,
+    "name": null,
+    "id": null
+   },
+   "note": "增强英语班第一节课专项卷；无原卷扫描图，第三节短文整篇一张卡。",
+   "passages": {
+    "短文语法填空": "Everyone knows {{1}} a balanced diet is important. {{2}} general, we should eat plenty of fruit and vegetables, and fewer dairy products and less meat. Last week, my doctor told me that I {{3}} (be) a bit overweight and advised me {{4}} (lose) some weight. He asked me {{5}} I often drank sugary drinks. I said that I {{6}} (drink) a large cola every day. He explained that too much sugar {{7}} (be) bad for my health. Now I have decided to stay away {{8}} fizzy drinks. I eat boiled {{9}} (vegetable) every day, and I feel much {{10}} (good) now."
+   },
+   "scan": null,
+   "items": [
+    {
+     "id": "a1",
+     "no": 1,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I would like two ______ (biscuit) with my tea.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a2",
+     "no": 2,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "She put some ______ (cucumber) in the salad.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a3",
+     "no": 3,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "There are three ______ (carrot) in the basket.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a4",
+     "no": 4,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "My mother bought two ______ (cabbage) at the market.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a5",
+     "no": 5,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "There are two ______ (menu) on the table.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a6",
+     "no": 6,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "There are two ______ (waiter) in this small restaurant.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a7",
+     "no": 7,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Different people have different ______ (preference).",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a8",
+     "no": 8,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Dairy ______ (product) are good for our health.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a9",
+     "no": 9,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "We should drink ______ (boil) water every day.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a10",
+     "no": 10,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Look! The water is ______ (boil) in the pot.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a11",
+     "no": 11,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Too many ______ (sugar) drinks are bad for your teeth.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a12",
+     "no": 12,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The waiter gave us a ______ (welcome) smile.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a13",
+     "no": 13,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "She touched the baby's face ______ (gentle).",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a14",
+     "no": 14,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "My ______ (prefer) is fish rather than meat.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a15",
+     "no": 15,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Fried food is ______ (healthy).",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a16",
+     "no": 16,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Vegetables are ______ (health) and delicious.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a17",
+     "no": 17,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The ______ (score) of the two teams were 3 and 2.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a18",
+     "no": 18,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "My mother often ______ (boil) eggs for breakfast.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a19",
+     "no": 19,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The waiter ______ (bring) us the menu a moment ago.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a20",
+     "no": 20,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "He ______ (order) a hamburger and a cola just now.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a21",
+     "no": 21,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Doris ______ (decide) to stay away from fried food last week.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a22",
+     "no": 22,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Samuel ______ (eat) six chicken wings for lunch yesterday.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a23",
+     "no": 23,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The doctor said that I ______ (need) to lose some weight.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a24",
+     "no": 24,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Research ______ (show) that we should eat plenty of vegetables.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a25",
+     "no": 25,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The children ______ (whisper) in the corner now.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a26",
+     "no": 26,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "My father ______ (tend) his garden every Sunday.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a27",
+     "no": 27,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "This soup ______ (taste) a little salty.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a28",
+     "no": 28,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "There ______ (be) some dairy products in the fridge.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a29",
+     "no": 29,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "______ (be) there any tofu in the bowl?",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a30",
+     "no": 30,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Everyone ______ (need) a balanced diet.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a31",
+     "no": 31,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The vegetables ______ (grow) well in the rich soil last year.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a32",
+     "no": 32,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The waiter ______ (not bring) us any water yet.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a33",
+     "no": 33,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "There is a lot of ______ (stuff) in the fridge.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a34",
+     "no": 34,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The soil ______ (be) rich, so the vegetables grew well.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a35",
+     "no": 35,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I don't know where he ______ (live).",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a36",
+     "no": 36,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Can you tell me when the restaurant ______ (open)?",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a37",
+     "no": 37,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "She asked me if I ______ (like) fried food.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a38",
+     "no": 38,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I wonder why he ______ (refuse) to eat vegetables yesterday.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a39",
+     "no": 39,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Do you know what ______ (be) in the box?",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a40",
+     "no": 40,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The teacher told us that the earth ______ (move) around the sun.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a41",
+     "no": 41,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "He said that he ______ (will) come to dinner tomorrow.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a42",
+     "no": 42,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I didn't know whether she ______ (have) finished her homework.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a43",
+     "no": 43,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Please explain why you ______ (be) late this morning.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a44",
+     "no": 44,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I don't think he ______ (be) right.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a45",
+     "no": 45,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "She wants to know how long it ______ (take) to cook the soup.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a46",
+     "no": 46,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Nobody knows who ______ (win) the cooking competition last week.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a47",
+     "no": 47,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I can't remember what I ______ (eat) for breakfast yesterday.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a48",
+     "no": 48,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "He asked me where I ______ (buy) the fresh vegetables.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a49",
+     "no": 49,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The menu shows how much the meal ______ (cost).",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a50",
+     "no": 50,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I believe that a healthy body ______ (be) the most important thing.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a51",
+     "no": 51,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "She wondered if the waiter ______ (can) bring some water.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a52",
+     "no": 52,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Do you know whose bag ______ (be) on the chair?",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a53",
+     "no": 53,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I heard that he ______ (join) the cooking club last term.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a54",
+     "no": 54,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Could you tell me which dish ______ (be) the most popular?",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a55",
+     "no": 55,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "My mother says that she ______ (prefer) fish to meat.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a56",
+     "no": 56,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I don't know whether he ______ (come) or not tomorrow.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a57",
+     "no": 57,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "He explained that he ______ (not like) fried food.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a58",
+     "no": 58,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The doctor asked me what I ______ (have) for lunch today.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a59",
+     "no": 59,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I wonder if it ______ (be) going to rain.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a60",
+     "no": 60,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "We all know that too much sugar ______ (be) bad for us.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a61",
+     "no": 61,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I have decided ______ (stay) away from fried food.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a62",
+     "no": 62,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The doctor advised me ______ (lose) a bit of weight.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a63",
+     "no": 63,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Would you rather ______ (have) tea or coffee?",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a64",
+     "no": 64,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "He would rather walk than ______ (take) a bus.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a65",
+     "no": 65,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "She prefers reading books to ______ (watch) TV.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a66",
+     "no": 66,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "She treated ______ (she) to a piece of cake.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a67",
+     "no": 67,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "It is necessary for us ______ (have) breakfast every day.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a68",
+     "no": 68,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Try ______ (avoid) fat, oil and sugar.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a69",
+     "no": 69,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The doctor suggested ______ (choose) more healthy food.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a70",
+     "no": 70,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "You should keep ______ (eat) different kinds of healthy food.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a71",
+     "no": 71,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Remember ______ (drink) plenty of water every day.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a72",
+     "no": 72,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "Don't forget ______ (boil) the water before drinking it.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a73",
+     "no": 73,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "He refused ______ (order) any fizzy drinks.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a74",
+     "no": 74,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "She is prepared ______ (try) a new diet.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a75",
+     "no": 75,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "I'm looking forward to ______ (taste) the tofu soup.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a76",
+     "no": 76,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "______ (keep) a balanced diet is important for everyone.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a77",
+     "no": 77,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "The waiter came over ______ (take) our order.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a78",
+     "no": 78,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "My parents don't allow me ______ (eat) too much junk food.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a79",
+     "no": 79,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "We should spend more time ______ (cook) at home.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "a80",
+     "no": 80,
+     "section": "用括号内所给单词的适当形式填空",
+     "kind": "fill",
+     "stem": "He stopped ______ (drink) cola last month.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b81",
+     "no": 81,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "I think ______ a balanced diet is very important.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b82",
+     "no": 82,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "Do you know ______ the restaurant is open or not?",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b83",
+     "no": 83,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "She asked me ______ I had had breakfast.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b84",
+     "no": 84,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "Can you tell me ______ I can get to the supermarket?",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b85",
+     "no": 85,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "I wonder ______ the waiter is coming with our food.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b86",
+     "no": 86,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "Do you know ______ the man in the blue coat is?",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b87",
+     "no": 87,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "I don't understand ______ he refused such a good job.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b88",
+     "no": 88,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "Please tell me ______ dish you would like to order.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b89",
+     "no": 89,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "I don't know ______ bag this is.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b90",
+     "no": 90,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "I can't remember ______ I ate for breakfast.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b91",
+     "no": 91,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "Fried food is bad ______ our health.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b92",
+     "no": 92,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "She decided to stay away ______ sugary drinks.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b93",
+     "no": 93,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "The smell of the soup reminded me ______ my grandmother.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b94",
+     "no": 94,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "It is not easy to get ______ the winter without fresh vegetables.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b95",
+     "no": 95,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "He is interested ______ cooking healthy meals.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b96",
+     "no": 96,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "______ general, we should eat less meat.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b97",
+     "no": 97,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "He wiped the ______ from his forehead after the long walk.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b98",
+     "no": 98,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "A balanced diet includes fewer dairy products and ______ meat.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b99",
+     "no": 99,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "You should eat plenty ______ fruit and vegetables.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "b100",
+     "no": 100,
+     "section": "根据句意填入一个适当的单词",
+     "kind": "fill",
+     "stem": "I would rather have fish ______ meat.",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "g1",
+     "no": 1,
+     "section": "短文语法填空",
+     "kind": "fill",
+     "stem": "（见短文第 1 空） ",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "g2",
+     "no": 2,
+     "section": "短文语法填空",
+     "kind": "fill",
+     "stem": "（见短文第 2 空） ",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "g3",
+     "no": 3,
+     "section": "短文语法填空",
+     "kind": "fill",
+     "stem": "（见短文第 3 空） ",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "g4",
+     "no": 4,
+     "section": "短文语法填空",
+     "kind": "fill",
+     "stem": "（见短文第 4 空） ",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "g5",
+     "no": 5,
+     "section": "短文语法填空",
+     "kind": "fill",
+     "stem": "（见短文第 5 空） ",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "g6",
+     "no": 6,
+     "section": "短文语法填空",
+     "kind": "fill",
+     "stem": "（见短文第 6 空） ",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "g7",
+     "no": 7,
+     "section": "短文语法填空",
+     "kind": "fill",
+     "stem": "（见短文第 7 空） ",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "g8",
+     "no": 8,
+     "section": "短文语法填空",
+     "kind": "fill",
+     "stem": "（见短文第 8 空） ",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "g9",
+     "no": 9,
+     "section": "短文语法填空",
+     "kind": "fill",
+     "stem": "（见短文第 9 空） ",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    },
+    {
+     "id": "g10",
+     "no": 10,
+     "section": "短文语法填空",
+     "kind": "fill",
+     "stem": "（见短文第 10 空） ",
+     "cn": null,
+     "options": null,
+     "marked": null,
+     "handwriting": null,
+     "fields": 1,
+     "note": null
+    }
+   ],
+   "key": {
+    "unit": "U6B",
+    "items": {
+     "a1": {
+      "answer": "biscuits",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，biscuits 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a2": {
+      "answer": "cucumbers",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，cucumbers 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a3": {
+      "answer": "carrots",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，carrots 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a4": {
+      "answer": "cabbages",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，cabbages 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a5": {
+      "answer": "menus",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，menus 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a6": {
+      "answer": "waiters",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，waiters 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a7": {
+      "answer": "preferences",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，preferences 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a8": {
+      "answer": "products",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，products 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a9": {
+      "answer": "boiled",
+      "topic": "过去式 / 过去分词",
+      "why": "句中有过去时间状语，boiled 是过去式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a10": {
+      "answer": "boiling",
+      "topic": "动名词 / 现在分词",
+      "why": "这里的结构要求动名词，boiling 是 -ing 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a11": {
+      "answer": "sugary",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 sugary。",
+      "alt": [],
+      "doubt": false
+     },
+     "a12": {
+      "answer": "welcoming",
+      "topic": "动名词 / 现在分词",
+      "why": "这里的结构要求动名词，welcoming 是 -ing 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a13": {
+      "answer": "gently",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 gently。",
+      "alt": [],
+      "doubt": false
+     },
+     "a14": {
+      "answer": "preference",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 preference。",
+      "alt": [],
+      "doubt": false
+     },
+     "a15": {
+      "answer": "unhealthy",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 unhealthy。",
+      "alt": [],
+      "doubt": false
+     },
+     "a16": {
+      "answer": "healthy",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 healthy。",
+      "alt": [],
+      "doubt": false
+     },
+     "a17": {
+      "answer": "scores",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，scores 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a18": {
+      "answer": "boils",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，boils 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a19": {
+      "answer": "brought",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 brought。",
+      "alt": [],
+      "doubt": false
+     },
+     "a20": {
+      "answer": "ordered",
+      "topic": "过去式 / 过去分词",
+      "why": "句中有过去时间状语，ordered 是过去式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a21": {
+      "answer": "decided",
+      "topic": "过去式 / 过去分词",
+      "why": "句中有过去时间状语，decided 是过去式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a22": {
+      "answer": "ate",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 ate。",
+      "alt": [],
+      "doubt": false
+     },
+     "a23": {
+      "answer": "needed",
+      "topic": "过去式 / 过去分词",
+      "why": "句中有过去时间状语，needed 是过去式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a24": {
+      "answer": "shows",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，shows 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a25": {
+      "answer": "are whispering",
+      "topic": "动名词 / 现在分词",
+      "why": "这里的结构要求动名词，are whispering 是 -ing 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a26": {
+      "answer": "tends",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，tends 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a27": {
+      "answer": "tastes",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，tastes 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a28": {
+      "answer": "are",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 are。",
+      "alt": [],
+      "doubt": false
+     },
+     "a29": {
+      "answer": "Is",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，Is 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a30": {
+      "answer": "needs",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，needs 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a31": {
+      "answer": "grew",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 grew。",
+      "alt": [],
+      "doubt": false
+     },
+     "a32": {
+      "answer": "hasn't brought",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 hasn't brought。",
+      "alt": [],
+      "doubt": false
+     },
+     "a33": {
+      "answer": "stuff",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 stuff。",
+      "alt": [],
+      "doubt": false
+     },
+     "a34": {
+      "answer": "was",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，was 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a35": {
+      "answer": "lives",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 lives。",
+      "alt": [],
+      "doubt": false
+     },
+     "a36": {
+      "answer": "opens",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 opens。",
+      "alt": [],
+      "doubt": false
+     },
+     "a37": {
+      "answer": "liked",
+      "topic": "过去式 / 过去分词",
+      "why": "句中有过去时间状语，liked 是过去式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a38": {
+      "answer": "refused",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 refused。",
+      "alt": [],
+      "doubt": false
+     },
+     "a39": {
+      "answer": "is",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 is。",
+      "alt": [],
+      "doubt": false
+     },
+     "a40": {
+      "answer": "moves",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，moves 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a41": {
+      "answer": "would",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 would。",
+      "alt": [],
+      "doubt": false
+     },
+     "a42": {
+      "answer": "had",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 had。",
+      "alt": [],
+      "doubt": false
+     },
+     "a43": {
+      "answer": "were",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 were。",
+      "alt": [],
+      "doubt": false
+     },
+     "a44": {
+      "answer": "is",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，is 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a45": {
+      "answer": "takes",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，takes 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a46": {
+      "answer": "won",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 won。",
+      "alt": [],
+      "doubt": false
+     },
+     "a47": {
+      "answer": "ate",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 ate。",
+      "alt": [],
+      "doubt": false
+     },
+     "a48": {
+      "answer": "bought",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 bought。",
+      "alt": [],
+      "doubt": false
+     },
+     "a49": {
+      "answer": "costs",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，costs 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a50": {
+      "answer": "is",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，is 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a51": {
+      "answer": "could",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 could。",
+      "alt": [],
+      "doubt": false
+     },
+     "a52": {
+      "answer": "is",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 is。",
+      "alt": [],
+      "doubt": false
+     },
+     "a53": {
+      "answer": "joined",
+      "topic": "过去式 / 过去分词",
+      "why": "句中有过去时间状语，joined 是过去式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a54": {
+      "answer": "is",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 is。",
+      "alt": [],
+      "doubt": false
+     },
+     "a55": {
+      "answer": "prefers",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，prefers 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a56": {
+      "answer": "will come",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 will come。",
+      "alt": [],
+      "doubt": false
+     },
+     "a57": {
+      "answer": "didn't like",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 didn't like。",
+      "alt": [],
+      "doubt": false
+     },
+     "a58": {
+      "answer": "had",
+      "topic": "疑问词从句",
+      "why": "括号词按句法应变为 had。",
+      "alt": [],
+      "doubt": false
+     },
+     "a59": {
+      "answer": "is",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，is 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a60": {
+      "answer": "is",
+      "topic": "名词复数 / 三单",
+      "why": "空前有数量或泛指词，is 是复数形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a61": {
+      "answer": "to stay",
+      "topic": "动词不定式",
+      "why": "前面的动词或句型要求不定式，to stay 是 to do 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a62": {
+      "answer": "to lose",
+      "topic": "动词不定式",
+      "why": "前面的动词或句型要求不定式，to lose 是 to do 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a63": {
+      "answer": "have",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 have。",
+      "alt": [],
+      "doubt": false
+     },
+     "a64": {
+      "answer": "take",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 take。",
+      "alt": [],
+      "doubt": false
+     },
+     "a65": {
+      "answer": "watching",
+      "topic": "动名词 / 现在分词",
+      "why": "这里的结构要求动名词，watching 是 -ing 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a66": {
+      "answer": "herself",
+      "topic": "词形变化",
+      "why": "括号词按句法应变为 herself。",
+      "alt": [],
+      "doubt": false
+     },
+     "a67": {
+      "answer": "to have",
+      "topic": "动词不定式",
+      "why": "前面的动词或句型要求不定式，to have 是 to do 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a68": {
+      "answer": "to avoid",
+      "topic": "动词不定式",
+      "why": "前面的动词或句型要求不定式，to avoid 是 to do 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a69": {
+      "answer": "choosing",
+      "topic": "动名词 / 现在分词",
+      "why": "这里的结构要求动名词，choosing 是 -ing 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a70": {
+      "answer": "eating",
+      "topic": "动名词 / 现在分词",
+      "why": "这里的结构要求动名词，eating 是 -ing 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a71": {
+      "answer": "to drink",
+      "topic": "动词不定式",
+      "why": "前面的动词或句型要求不定式，to drink 是 to do 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a72": {
+      "answer": "to boil",
+      "topic": "动词不定式",
+      "why": "前面的动词或句型要求不定式，to boil 是 to do 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a73": {
+      "answer": "to order",
+      "topic": "动词不定式",
+      "why": "前面的动词或句型要求不定式，to order 是 to do 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a74": {
+      "answer": "to try",
+      "topic": "动词不定式",
+      "why": "前面的动词或句型要求不定式，to try 是 to do 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a75": {
+      "answer": "tasting",
+      "topic": "动名词 / 现在分词",
+      "why": "这里的结构要求动名词，tasting 是 -ing 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a76": {
+      "answer": "Keeping",
+      "topic": "动名词 / 现在分词",
+      "why": "这里的结构要求动名词，Keeping 是 -ing 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a77": {
+      "answer": "to take",
+      "topic": "动词不定式",
+      "why": "前面的动词或句型要求不定式，to take 是 to do 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a78": {
+      "answer": "to eat",
+      "topic": "动词不定式",
+      "why": "前面的动词或句型要求不定式，to eat 是 to do 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a79": {
+      "answer": "cooking",
+      "topic": "动名词 / 现在分词",
+      "why": "这里的结构要求动名词，cooking 是 -ing 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "a80": {
+      "answer": "drinking",
+      "topic": "动名词 / 现在分词",
+      "why": "这里的结构要求动名词，drinking 是 -ing 形式。",
+      "alt": [],
+      "doubt": false
+     },
+     "b81": {
+      "answer": "that",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，that 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b82": {
+      "answer": "whether",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，whether 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b83": {
+      "answer": "if",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，if 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b84": {
+      "answer": "how",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，how 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b85": {
+      "answer": "when",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，when 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b86": {
+      "answer": "who",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，who 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b87": {
+      "answer": "why",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，why 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b88": {
+      "answer": "which",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，which 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b89": {
+      "answer": "whose",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，whose 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b90": {
+      "answer": "what",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，what 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b91": {
+      "answer": "for",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，for 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b92": {
+      "answer": "from",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，from 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b93": {
+      "answer": "of",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，of 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b94": {
+      "answer": "through",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，through 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b95": {
+      "answer": "in",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，in 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b96": {
+      "answer": "In",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，In 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b97": {
+      "answer": "sweat",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，sweat 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b98": {
+      "answer": "less",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，less 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b99": {
+      "answer": "of",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，of 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "b100": {
+      "answer": "than",
+      "topic": "宾语从句引导词",
+      "why": "按从句本身的句式，than 是正确的引导词。",
+      "alt": [],
+      "doubt": false
+     },
+     "g1": {
+      "answer": "that",
+      "topic": "语篇语法填空",
+      "why": "know 后是宾语从句，陈述句用 that 引导；that 在从句中不充当成分。",
+      "alt": [],
+      "doubt": false
+     },
+     "g2": {
+      "answer": "In",
+      "topic": "语篇语法填空",
+      "why": "in general 是固定短语，意为「一般而言」；句首首字母要大写。",
+      "alt": [],
+      "doubt": false
+     },
+     "g3": {
+      "answer": "was",
+      "topic": "语篇语法填空",
+      "why": "told me that 后的从句随主句过去时，be 动词用 was。",
+      "alt": [],
+      "doubt": false
+     },
+     "g4": {
+      "answer": "to lose",
+      "topic": "语篇语法填空",
+      "why": "advise sb to do 是固定结构，「建议我减肥」用 to lose。",
+      "alt": [],
+      "doubt": false
+     },
+     "g5": {
+      "answer": "if",
+      "topic": "语篇语法填空",
+      "why": "asked me 后是一般疑问句变来的宾语从句，用 if / whether 表「是否」。",
+      "alt": [
+       "whether"
+      ],
+      "doubt": false
+     },
+     "g6": {
+      "answer": "drank",
+      "topic": "语篇语法填空",
+      "why": "said that 后的宾语从句与主句过去时一致，drink 用过去式 drank。",
+      "alt": [],
+      "doubt": false
+     },
+     "g7": {
+      "answer": "is",
+      "topic": "语篇语法填空",
+      "why": "explained that 后的宾语从句陈述客观影响，sugar 不可数用 is。",
+      "alt": [],
+      "doubt": false
+     },
+     "g8": {
+      "answer": "from",
+      "topic": "语篇语法填空",
+      "why": "stay away from 是固定搭配，意为「远离」含糖汽水。",
+      "alt": [],
+      "doubt": false
+     },
+     "g9": {
+      "answer": "vegetables",
+      "topic": "语篇语法填空",
+      "why": "vegetable 是可数名词，泛指每天吃的蔬菜要用复数 vegetables。",
+      "alt": [],
+      "doubt": false
+     },
+     "g10": {
+      "answer": "better",
+      "topic": "语篇语法填空",
+      "why": "much 修饰比较级，feel much better 表示「感觉好多了」。",
+      "alt": [],
+      "doubt": false
+     }
+    }
+   },
+   "explain": {
+    "a1": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，biscuits 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a2": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，cucumbers 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a3": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，carrots 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a4": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，cabbages 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a5": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，menus 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a6": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，waiters 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a7": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，preferences 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a8": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，products 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a9": {
+     "topic": "过去式 / 过去分词",
+     "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+     "why": "句中有过去时间状语，boiled 是过去式。",
+     "trap": "先找时间状语再定时态；别把过去式写成原形。"
+    },
+    "a10": {
+     "topic": "动名词 / 现在分词",
+     "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+     "why": "这里的结构要求动名词，boiling 是 -ing 形式。",
+     "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+    },
+    "a11": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 sugary。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a12": {
+     "topic": "动名词 / 现在分词",
+     "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+     "why": "这里的结构要求动名词，welcoming 是 -ing 形式。",
+     "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+    },
+    "a13": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 gently。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a14": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 preference。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a15": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 unhealthy。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a16": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 healthy。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a17": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，scores 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a18": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，boils 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a19": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 brought。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a20": {
+     "topic": "过去式 / 过去分词",
+     "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+     "why": "句中有过去时间状语，ordered 是过去式。",
+     "trap": "先找时间状语再定时态；别把过去式写成原形。"
+    },
+    "a21": {
+     "topic": "过去式 / 过去分词",
+     "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+     "why": "句中有过去时间状语，decided 是过去式。",
+     "trap": "先找时间状语再定时态；别把过去式写成原形。"
+    },
+    "a22": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 ate。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a23": {
+     "topic": "过去式 / 过去分词",
+     "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+     "why": "句中有过去时间状语，needed 是过去式。",
+     "trap": "先找时间状语再定时态；别把过去式写成原形。"
+    },
+    "a24": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，shows 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a25": {
+     "topic": "动名词 / 现在分词",
+     "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+     "why": "这里的结构要求动名词，are whispering 是 -ing 形式。",
+     "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+    },
+    "a26": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，tends 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a27": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，tastes 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a28": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 are。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a29": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，Is 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a30": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，needs 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a31": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 grew。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a32": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 hasn't brought。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a33": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 stuff。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a34": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，was 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a35": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 lives。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a36": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 opens。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a37": {
+     "topic": "过去式 / 过去分词",
+     "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+     "why": "句中有过去时间状语，liked 是过去式。",
+     "trap": "先找时间状语再定时态；别把过去式写成原形。"
+    },
+    "a38": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 refused。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a39": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 is。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a40": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，moves 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a41": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 would。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a42": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 had。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a43": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 were。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a44": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，is 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a45": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，takes 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a46": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 won。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a47": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 ate。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a48": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 bought。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a49": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，costs 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a50": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，is 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a51": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 could。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a52": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 is。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a53": {
+     "topic": "过去式 / 过去分词",
+     "point": "yesterday / last week / a moment ago 提示一般过去时，动词用过去式。",
+     "why": "句中有过去时间状语，joined 是过去式。",
+     "trap": "先找时间状语再定时态；别把过去式写成原形。"
+    },
+    "a54": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 is。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a55": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，prefers 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a56": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 will come。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a57": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 didn't like。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a58": {
+     "topic": "疑问词从句",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 had。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a59": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，is 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a60": {
+     "topic": "名词复数 / 三单",
+     "point": "two / three / many / different 等后接可数名词复数，一般加 -s，辅音字母+y 变 -ies。",
+     "why": "空前有数量或泛指词，is 是复数形式。",
+     "trap": "别漏掉复数词尾；不可数名词（如 sugar/info）不能加 -s。"
+    },
+    "a61": {
+     "topic": "动词不定式",
+     "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+     "why": "前面的动词或句型要求不定式，to stay 是 to do 形式。",
+     "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+    },
+    "a62": {
+     "topic": "动词不定式",
+     "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+     "why": "前面的动词或句型要求不定式，to lose 是 to do 形式。",
+     "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+    },
+    "a63": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 have。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a64": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 take。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a65": {
+     "topic": "动名词 / 现在分词",
+     "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+     "why": "这里的结构要求动名词，watching 是 -ing 形式。",
+     "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+    },
+    "a66": {
+     "topic": "词形变化",
+     "point": "先判断空在句中的作用：名词前用形容词，动词后用副词，谓语要看时态和主谓一致。",
+     "why": "括号词按句法应变为 herself。",
+     "trap": "别照抄括号里的词；词性或时态错，句意就不通。"
+    },
+    "a67": {
+     "topic": "动词不定式",
+     "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+     "why": "前面的动词或句型要求不定式，to have 是 to do 形式。",
+     "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+    },
+    "a68": {
+     "topic": "动词不定式",
+     "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+     "why": "前面的动词或句型要求不定式，to avoid 是 to do 形式。",
+     "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+    },
+    "a69": {
+     "topic": "动名词 / 现在分词",
+     "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+     "why": "这里的结构要求动名词，choosing 是 -ing 形式。",
+     "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+    },
+    "a70": {
+     "topic": "动名词 / 现在分词",
+     "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+     "why": "这里的结构要求动名词，eating 是 -ing 形式。",
+     "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+    },
+    "a71": {
+     "topic": "动词不定式",
+     "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+     "why": "前面的动词或句型要求不定式，to drink 是 to do 形式。",
+     "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+    },
+    "a72": {
+     "topic": "动词不定式",
+     "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+     "why": "前面的动词或句型要求不定式，to boil 是 to do 形式。",
+     "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+    },
+    "a73": {
+     "topic": "动词不定式",
+     "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+     "why": "前面的动词或句型要求不定式，to order 是 to do 形式。",
+     "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+    },
+    "a74": {
+     "topic": "动词不定式",
+     "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+     "why": "前面的动词或句型要求不定式，to try 是 to do 形式。",
+     "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+    },
+    "a75": {
+     "topic": "动名词 / 现在分词",
+     "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+     "why": "这里的结构要求动名词，tasting 是 -ing 形式。",
+     "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+    },
+    "a76": {
+     "topic": "动名词 / 现在分词",
+     "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+     "why": "这里的结构要求动名词，Keeping 是 -ing 形式。",
+     "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+    },
+    "a77": {
+     "topic": "动词不定式",
+     "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+     "why": "前面的动词或句型要求不定式，to take 是 to do 形式。",
+     "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+    },
+    "a78": {
+     "topic": "动词不定式",
+     "point": "decide / advise / advise sb / it is necessary for sb 等结构后常接 to do；would rather 后接动词原形。",
+     "why": "前面的动词或句型要求不定式，to eat 是 to do 形式。",
+     "trap": "would rather / had better 后接原形，不加 to；介词后则要接 doing。"
+    },
+    "a79": {
+     "topic": "动名词 / 现在分词",
+     "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+     "why": "这里的结构要求动名词，cooking 是 -ing 形式。",
+     "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+    },
+    "a80": {
+     "topic": "动名词 / 现在分词",
+     "point": "介词后、某些动词（enjoy / suggest / keep / avoid / look forward to）后用动名词 doing。",
+     "why": "这里的结构要求动名词，drinking 是 -ing 形式。",
+     "trap": "look forward to 的 to 是介词，后面接 doing，不是动词原形。"
+    },
+    "b81": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，that 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b82": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，whether 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b83": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，if 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b84": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，how 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b85": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，when 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b86": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，who 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b87": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，why 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b88": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，which 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b89": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，whose 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b90": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，what 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b91": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，for 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b92": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，from 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b93": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，of 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b94": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，through 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b95": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，in 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b96": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，In 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b97": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，sweat 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b98": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，less 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b99": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，of 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "b100": {
+     "topic": "宾语从句引导词",
+     "point": "从句是陈述句用 that，一般疑问句用 if/whether，特殊疑问句保留 wh- 词；or not 只用 whether。",
+     "why": "按从句本身的句式，than 是正确的引导词。",
+     "trap": "有 or not 时只能用 whether；从句必须用陈述语序，不能倒装。"
+    },
+    "g1": {
+     "topic": "语篇语法填空",
+     "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+     "why": "know 后是宾语从句，陈述句用 that 引导；that 在从句中不充当成分。",
+     "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+    },
+    "g2": {
+     "topic": "语篇语法填空",
+     "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+     "why": "in general 是固定短语，意为「一般而言」；句首首字母要大写。",
+     "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+    },
+    "g3": {
+     "topic": "语篇语法填空",
+     "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+     "why": "told me that 后的从句随主句过去时，be 动词用 was。",
+     "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+    },
+    "g4": {
+     "topic": "语篇语法填空",
+     "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+     "why": "advise sb to do 是固定结构，「建议我减肥」用 to lose。",
+     "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+    },
+    "g5": {
+     "topic": "语篇语法填空",
+     "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+     "why": "asked me 后是一般疑问句变来的宾语从句，用 if / whether 表「是否」。",
+     "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+    },
+    "g6": {
+     "topic": "语篇语法填空",
+     "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+     "why": "said that 后的宾语从句与主句过去时一致，drink 用过去式 drank。",
+     "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+    },
+    "g7": {
+     "topic": "语篇语法填空",
+     "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+     "why": "explained that 后的宾语从句陈述客观影响，sugar 不可数用 is。",
+     "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+    },
+    "g8": {
+     "topic": "语篇语法填空",
+     "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+     "why": "stay away from 是固定搭配，意为「远离」含糖汽水。",
+     "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+    },
+    "g9": {
+     "topic": "语篇语法填空",
+     "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+     "why": "vegetable 是可数名词，泛指每天吃的蔬菜要用复数 vegetables。",
+     "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+    },
+    "g10": {
+     "topic": "语篇语法填空",
+     "point": "语篇填空要先读懂上下文，再判断是填引导词、介词还是括号内词的变形。",
+     "why": "much 修饰比较级，feel much better 表示「感觉好多了」。",
+     "trap": "别只看空所在的一句；宾语从句看从句句式，时态看时间状语。"
+    }
+   }
   }
  ]
 };
-window.PRACTICE_GLOSS = {"words":{"abilities":"n. 能力，能耐","ability":"n. 能力，能耐","able":"adj. 能","abridged":"删节版的","access":"访问；使用权","accident":"n. 事故","according":"according to 根据","accurate":"准确的","achieve":"实现；取得","achievements":"成就","achieves":"实现；取得","achieving":"实现；取得","across":"prep. 穿过；adv. 横过","acting":"表演；行动","activities":"活动","activity":"活动","actor":"演员","actors":"演员","acts":"表演；行动","actually":"实际上","adapted":"改编；适应","added":"n. 加法，加法运算；vi. 加","addicted":"上瘾的","addictive":"让人上瘾的","addition":"增加；in addition 另外","addresses":"n. 地址；vt. 演说","adds":"n. 加法，加法运算；vi. 加","adventure":"冒险","advice":"建议","advisor":"顾问","affect":"影响","afraid":"adj. 害怕的","african":"非洲的","after":"在……之后","after-school":"课外的；放学后的","against":"prep. 反对，违反；adj. 不利的","age":"年龄；时代","aged":"年龄；时代","agony":"极度痛苦；Agony Aunt 知心姐姐","agree":"vi. vi. 同意，意见一致；vt. 同意，赞成","agrees":"vi. vi. 同意，意见一致；vt. 同意，赞成","ahead":"在前面；ahead of 领先","ai":"人工智能（AI）","aichi-nagoya":"爱知—名古屋（日本）","air":"n. 空气，大气；vt. 使通风，晾干","alice":"爱丽丝（人名）","alien":"外星人；外星的","allowed":"vi. 容许；vt. 允许","allows":"vi. 容许；vt. 允许","almost":"adv. 差不多，几乎","alone":"adj. 独自的；adv. 独自地","alongside":"与……一起","already":"adv. 已经，早已","always":"adv. 永远，一直","amazed":"vt. 使吃惊","amazing":"adj. 令人惊异的","ambitions":"志向；抱负","america":"美国","among":"prep. 在…中间","amy":"艾米（人名）","ancient":"n. 古代人；adj. 古代的","angel":"n. 天使；vt. 出钱支持","angela":"安吉拉（人名）","anger":"愤怒","animated":"动画的","annoying":"令人恼火的","answer":"n. 回答；vt. 回答","anxious":"焦虑的","anymore":"（不）再","anyone":"pron. 任何人","anything":"pron. 任何事","anywhere":"n. 任何地方；adv. 在任何地方","app":"手机应用","appear":"vi. 出现","appears":"vi. 出现","apply":"申请；应用","appreciate":"欣赏；感激","apps":"手机应用","april":"n. 四月","archimedes":"阿基米德（古希腊科学家）","area":"地区；领域","argue":"争论；主张","around":"在……周围","arrived":"vi. 到达","art":"n. 艺术；adj. 艺术的","article":"n. 文章；vt. 订约将…收为学徒或见习生","artist":"n. 艺术家","artists":"n. 艺术家","ashamed":"羞愧的","asian":"亚洲的","ask":"问","asked":"问","asking":"问","asks":"问","asleep":"adj. 睡着的；adv. 熟睡地","aspects":"方面","astronaut":"宇航员","ate":"vt. 吃，喝；vi. 进食","atlantic":"大西洋（the Atlantic）","atmosphere":"大气；气氛","attacked":"n. 攻击；vt. 攻击","attackers":"攻击者","attacks":"n. 攻击；vt. 攻击","attend":"参加；出席","attended":"参加；出席","attending":"参加；出席","attention":"注意力","attitude":"态度","attract":"vt. 吸引；vi. 吸引","attracted":"vt. 吸引；vi. 吸引","audience":"n. 观众","audiences":"n. 观众","august":"n. 八月（简写为Aug）；adj. 威严的","aunt":"n. 阿姨","australia":"n. 澳大利亚，澳洲","author":"作者","author's":"作者","avengers":"《复仇者联盟》","avoid":"vt. 避免","awareness":"意识","away":"离开","awkward":"尴尬的","back":"后面；回来","bad":"n. 坏事；adj. 坏的","bai":"李白（Li Bai）","bake":"烘烤","baked":"烘烤","baker":"n. 面包师","bakeries":"面包店","baking":"烘烤","balanced":"均衡的","ban":"禁止","banned":"禁止","banning":"禁止","bans":"禁止","bar":"条；块","barely":"几乎不","barriers":"障碍","bars":"条；块","based":"基础；以……为基础","basic":"n. 基础；adj. 基本的","basketball":"n. 篮球","bathing":"洗澡","beaches":"n. 海滩；vt. 将…拖上岸","beat":"n. 拍子；adj. 筋疲力尽的","beautiful":"adj. 美丽的","beautifully":"adj. 美丽的","beauty":"美；美景","became":"成为","become":"成为","becomes":"成为","becoming":"成为","bed":"n. 床；vt. 使睡觉","bedroom":"n. 卧室；adj. 两性关系的","before":"在……之前","began":"vi. 开始；vt. 开始","begins":"vi. 开始；vt. 开始","begun":"vi. 开始；vt. 开始","behind":"prep. 落后于；n. 屁股","belief":"信念；信仰","believe":"相信","believed":"相信","believes":"相信","believing":"相信","ben":"本（Big Ben 大本钟）","benefit":"好处；受益","besides":"prep. 在旁边","best":"n. 最好的人，最好的事物；adj. 最好的","best-known":"最著名的","better":"更好的","between":"在……之间","bicycles":"自行车","big":"大的","bigger":"大的","billion":"n. um. 十亿；adj. 十亿的","birth":"出生","birthday":"生日","birthplace":"出生地","blog":"博客","blow":"n. 吹；vt. 风吹","blue":"adj. 蓝色的；n. 蓝色","boa":"博阿（Boa Vista 博阿维斯塔岛）","board":"n. 董事会；vt. 上（飞机、车、船等）","boat":"n. 小船；vi. 划船","bodies":"n. 身体；vt. 赋以形体","bombs":"炸弹；轰炸","book":"n. 书籍；vt. 预订","books":"n. 书籍；vt. 预订","bored":"感到无聊的","boring":"n. 钻孔；adj. 无聊的","born":"adj. 天生的","boss":"n. 老板；vt. 指挥，调遣","bottle":"n. 瓶子；vt. 控制","bottom":"n. 底部；adj. 底部的","box":"n. 箱，盒子；vt. 拳击","boy":"男孩","brave":"n. 勇士；adj. 勇敢的","break":"vi. 打破；vt. （使）破","breaks":"vi. 打破；vt. （使）破","breathing":"n. 呼吸，气息","bring":"带来","bringing":"带来","brings":"带来","britain":"n. 英国","broke":"vi. 打破；vt. （使）破","broken":"adj. 破碎的","brother":"n. 兄弟；int. 我的老兄！","brought":"带来","brt":"快速公交系统（BRT）","bucket":"桶（Charlie Bucket 人名）","buddy":"伙伴","build":"n. 构造；vi. 建筑","building":"n. 建筑","buildings":"n. 建筑","built":"n. 构造；vi. 建筑","buoyancy":"浮力","burning":"n. 灼伤，烧伤；vt. 燃烧","bus":"n. 公共汽车","business":"n. 商业","busy":"adj. 忙碌的；vt. 使忙于","butter":"n. 黄油；vt. 涂黄油于","buzz":"嗡嗡声（Buzz 巴斯，人名）","cabo":"佛得角（Cabo Verde）","cafeteria":"自助餐厅","cake":"n. 蛋糕；vt. 使结块","calculations":"计算","call":"n. 电话；vi. 呼叫","calling":"n. 电话；vi. 呼叫","calm":"平静的","came":"来","cameron":"卡梅隆（导演 James Cameron）","campaign":"活动；运动","campus":"校园","can't":"不能（cannot）","candles":"n. 蜡烛；vt. 对着光检查","candy":"糖果","cape":"佛得角（Cape Verde）","capital":"n. 首都，省会；adj. 首都的","captain":"n. 队长，首领；vt. 指挥","card":"n. 卡片；vt. 记于卡片上","career":"职业","careers":"职业","careful":"adj. 仔细的，小心的","carefully":"adv. 小心地","caring":"n. 汽车","carries":"n. 运载；vi. 能达到","case":"情况；案例","cattle":"牛","caught":"抓住","cause":"n. 原因；vt. 引起","celebrate":"vt. 庆祝；vi. 庆祝","center":"n. 分","centimeters":"厘米","century":"n. 世纪，百年","certain":"确定的；某些","chair":"n. 椅子；vt. 担任（会议的）主席","challenge":"n. 挑战；vt. 向…挑战","challenges":"n. 挑战；vt. 向…挑战","challenging":"n. 挑战；vt. 向…挑战","chance":"n. 机会，际遇；vt. 偶然发生","chances":"n. 机会，际遇；vt. 偶然发生","chang":"长安（电影 Chang'an）","change":"改变","changed":"长安（电影 Chang'an）","changes":"长安（电影 Chang'an）","changing":"长安（电影 Chang'an）","chao":"沈超（教练 Shen Chao）","chao's":"沈超（教练 Shen Chao）","characters":"人物；性格","charlie":"查理（Charlie Bucket）","chatting":"聊天","cheaters":"作弊者","check":"n. <美>支票；vi. 核实，查核","chen":"陈（陈校长）","child":"n. 儿童，小孩，孩子","childhood":"童年","children":"n. 孩子们（child的复数）","china":"中国","china's":"中国","chinese":"n. 中文，汉语；adj. 中国的，中国人的","chocolate":"巧克力","choose":"选择","chose":"选择","chosen":"选择","cinemas":"n. 电影","city":"n. 城市，都市；adj. 城市的","civilization":"文明","cixin's":"刘慈欣（Liu Cixin）","class":"n. 阶级；adj. 极好的","classes":"n. 阶级；adj. 极好的","classmates":"n. 同班同学","classrooms":"n. 教室","climate":"气候","close":"n. 结束；adj. 紧密的","closely":"n. 结束；adj. 紧密的","closer":"n. 结束；adj. 紧密的","club":"俱乐部","clubs":"俱乐部","clue":"线索","clues":"线索","coaches":"n. 教练；vt. 训练","coding":"n. 代码，密码；vt. 编码","coffee":"n. 咖啡","cold":"n. 寒冷；adj. 寒冷的","cole":"科尔（Nat King Cole）","college":"n. 大学","colleges":"n. 大学","colour":"颜色","column":"专栏；栏目","come":"来","comedy":"喜剧","comes":"来","coming":"来","common":"n. 普通；adj. 共同的","commonly":"n. 普通；adj. 共同的","communicate":"交流","companies":"n. 公司；vt. 陪伴","compare":"vi. 相比，匹敌；vt. 比拟，喻为","competitions":"n. 竞争","complete":"adj. 完整的；vt. 完成","completed":"adj. 完整的；vt. 完成","completely":"adj. 完整的；vt. 完成","complex":"复杂的","complicated":"复杂的","compromise":"妥协","computer":"n. 计算机","computer-animated":"电脑动画的","computers":"n. 计算机","concentrate":"集中（注意力）","concentrated":"集中（注意力）","concern":"担忧；关切","condition":"n. 条件；vt. 决定","conferences":"n. 会议；vi. 举行或参加（系列）会议","conflicts":"冲突","confused":"困惑的","consciousness":"意识","considered":"vi. 考虑；vt. 考虑","considers":"vi. 考虑；vt. 考虑","contact":"联系","contest":"比赛","contestants":"参赛者","continent":"大陆；洲","continued":"vt. 继续说…；vi. 继续，延续","contributions":"n. 贡献","control":"n. 控制；vt. 控制","convenience":"便利","conversation":"n. 交谈，会话","convinced":"确信的","cooker":"n. 厨师，厨子；vt. 烹调，煮","cookie":"n. 饼干","cooks":"n. 厨师，厨子；vt. 烹调，煮","cool":"n. 凉爽；adj. 凉爽的","coolest":"n. 凉爽；adj. 凉爽的","corner":"n. 角落，拐角处；vt. 垄断","correct":"adj. 正确的；vt. 改正","couldn't":"不能（cannot 的过去式）","countless":"无数的","countries":"n. 国家，国土；adj. 祖国的，故乡的","country's":"n. 国家，国土；adj. 祖国的，故乡的","courage":"n. 勇气","course":"n. 科目；vt. 追赶","covered":"n. 封面，封皮；vt. 包括","cow":"n. 奶牛，母牛；vt. 威胁，恐吓","cowboy":"牛仔","cows":"n. 奶牛，母牛；vt. 威胁，恐吓","cp":"荧幕情侣（couple 的缩写）","crashes":"n. 撞碎；vi. 摔碎","crashing":"n. 撞碎；vi. 摔碎","crazy":"adj. 疯狂的","create":"vt. 创造，创作","creating":"vt. 创造，创作","creative":"有创造力的","creole":"克里奥尔语","criminals":"罪犯；犯罪的","crisis":"危机","crown":"王冠","cultural":"文化的","culture":"文化","cup":"杯子","curie":"居里（Marie Curie 居里夫人）","curious":"好奇的","customer":"顾客","customers":"顾客","customs":"海关；习俗","cut":"n. 伤口；adj. 割下的","cyber":"网络的","cyber-attack":"网络攻击","cybercrime":"网络犯罪","cybercrimes":"网络犯罪","cybercriminals":"网络罪犯","cybersecurity":"网络安全","daily":"每天的","damage":"损害；破坏","damaged":"损害；破坏","danger":"n. 危险","dangerous":"adj. 危险的","darkest":"n. 黑暗；adj. 黑暗的，深色的","data":"数据","daughter":"n. 女儿；adj. 女儿的","day":"天","days":"天","daytime":"n. 日间，白天","dead":"n. 死者；adj. 无生命的","deal":"n. 交易；vi. 处理","dean":"迪恩（人名）","dear":"亲爱的","debated":"辩论","decide":"决定","decided":"决定","decision":"n. 决定，决心","deeper":"n. 深处；adj. 深的","deeply":"n. 深处；adj. 深的","degree":"n. 程度，等级","deleted":"删除","depending":"vi. 依赖，依靠","depth":"深度","describe":"vt. 描述，形容","described":"vt. 描述，形容","describing":"vt. 描述，形容","design":"设计","designed":"设计","designer":"设计师","designing":"设计","desks":"n. 办公桌；adj. 书桌的","desserts":"甜点","destination":"目的地","destiny":"命运","destroy":"摧毁","destruction":"破坏","details":"细节","detective":"n. 侦探；adj. 侦探的","detectives":"n. 侦探；adj. 侦探的","determination":"决心","determined":"坚定的","develop":"vi. 发育；vt. 开发","developed":"vi. 发育；vt. 开发","development":"n. 发展","devices":"设备；装置","diameter":"直径","didn't":"没有（did not）","die":"n. 冲模，钢模；vi. 死亡","died":"n. 冲模，钢模；vi. 死亡","dies":"n. 冲模，钢模；vi. 死亡","difference":"n. 差异","different":"不同的","difficult":"困难的","difficulties":"困难","digging":"n. 戳，刺；vi. 挖掘","digital":"数字的","directed":"导演；直接的","direction":"n. 方向","director":"n. 主任，主管","disagree":"不同意","disappear":"vi. 消失；vt. 使…不存在","disaster":"灾难","disasters":"灾难","discover":"发现","discovered":"发现","discovers":"发现","discuss":"vt. 讨论","disease":"n. 病，[医] 疾病；vt. 传染","disneyland":"迪士尼乐园","disorder":"混乱；失调","distracted":"分心的","doctors":"vt. 修理；n. 医生","doesn't":"不（does not）","doing":"做","doll":"洋娃娃","dolls":"洋娃娃","don't":"不（do not）","donation":"捐赠","door":"n. 门","dosage":"剂量","douban":"豆瓣（影评网站）","doubt":"n. 怀疑","doubtful":"怀疑的","downstairs":"n. 楼下；adj. 楼下的","dozen":"n. 十二个，一打；adj. 一打的","dr":"博士；医生（Dr）","dragon":"龙","drama":"戏剧","draw":"n. 平局；vi. 拉","drawn":"n. 平局；vi. 拉","dream":"n. 梦想，愿望；adj. 梦的","dreamed":"n. 梦想，愿望；adj. 梦的","dreaming":"n. 梦想，愿望；adj. 梦的","dreams":"n. 梦想，愿望；adj. 梦的","drifting":"漂流","drink":"n. 酒，饮料；vt. 喝，饮","drive":"n. 驱动器；vi. 开车","drives":"n. 驱动器；vi. 开车","dry":"n. 干涸；adj. 干的","du":"杜（杜丽娘 Du Liniang）","due":"到期的；due to 由于","during":"在……期间","dynasty":"朝代","earlier":"adj. 早的；adv. 早地","earliest":"最早的","early":"adj. 早期的；adv. 提早","earn":"赚得；赢得","earned":"赚得；赢得","earth":"地球","easier":"adj. 容易的；vt. 发出停划命令","easiest":"adj. 容易的；vt. 发出停划命令","easily":"adj. 容易的；vt. 发出停划命令","easternmost":"最东端的","easy":"adj. 容易的；vt. 发出停划命令","eclipse":"（日/月）食","eclipses":"（日/月）食","economic":"经济的","economics":"经济的","education":"教育","educator":"教育工作者","educators":"教育工作者","effect":"效果；影响","efficient":"高效的","effort":"n. 努力","efforts":"n. 努力","egg":"n. 蛋；vt. 煽动","eggs":"n. 蛋；vt. 煽动","elders":"长辈；年长的","else":"adj. 别的；adv. 其他","email":"电子邮件","emergencies":"紧急情况","emotional":"情感的","encounter":"偶遇；遭遇","encourage":"vt. 鼓励，怂恿","encouraged":"vt. 鼓励，怂恿","end":"n. 结束；vi. 结束，终止","ending":"n. 结束；vi. 结束，终止","enforce":"执行；强制","engineer":"n. 工程师；vt. 设计","engines":"发动机","england":"n. 英格兰","english":"英语","enjoy":"vt. 欣赏，享受","enjoying":"vt. 欣赏，享受","enjoys":"vt. 欣赏，享受","enough":"n. 很多；adj. 充足的","entertainers":"表演者","entertainment":"娱乐","environment":"n. 环境，外界","erin":"艾琳（人名）","especially":"尤其","ethical":"合乎道德的","eureka":"尤里卡（Eureka 科学剧场）","europeans":"欧洲人","even":"甚至","event":"n. 事件，大事","events":"n. 事件，大事","ever":"曾经","everyday":"日常的","everyone":"n. 每个人；pron. 每个人","everyone's":"n. 每个人；pron. 每个人","everything":"pron. 每件事物","everywhere":"n. 每个地方；adv. 到处","exactly":"adv. 恰好地","examine":"vt. 检查；vi. 检查","example":"n. 例子；vt. 作为…的例子","examples":"n. 例子；vt. 作为…的例子","exams":"n. 考试","excellent":"优秀的","except":"conj. 除了；prep. 除…之外","excitement":"vt. 激起；vi. 激动","excuses":"n. 借口；vt. 原谅","exercises":"锻炼；练习","expand":"扩大；扩展","expect":"vi. 期待；vt. 期望","expected":"vi. 期待；vt. 期望","expensive":"adj. 昂贵的","experience":"经验；经历","experienced":"经验；经历","experiments":"实验","expert":"n. 专家；adj. 熟练的","experts":"n. 专家；adj. 熟练的","explain":"v. 说明；解释","explaining":"v. 说明；解释","explains":"v. 说明；解释","explore":"vi. 探索；vt. 探索","explorers":"n. 探险家","expression":"表达；表情","extra":"额外的","extra-long":"超长的","eye":"眼睛","eyes":"眼睛","face":"n. 脸；vi. 向","facing":"n. 脸；vi. 向","factories":"工厂","factory":"工厂","fails":"n. 不及格；vi. 失败，不及格","fair":"公平的；展览会","fall":"n. 下降；adj. 秋天的","family":"家庭","famous":"著名的","fan":"n. 迷；vt. 煽动","fans":"n. 迷；vt. 煽动","fantasy":"幻想；奇幻作品","far":"远的","farmer":"n. 农夫，农民","farmers":"n. 农夫，农民","farming":"n. 农业，耕作","fast":"n. 斋戒；adj. 快速的，迅速的","faster":"n. 斋戒；adj. 快速的，迅速的","father":"父亲","favourite":"n. 特别喜爱的人（或物）；adj. 特别受喜爱的","feature":"特点；以……为特色","features":"特点；以……为特色","featuring":"特点；以……为特色","feel":"感觉","feeling":"n. 感觉，触觉；adj. 有感觉的","feels":"感觉","felt":"感觉","festival":"节日","fevers":"n. 发烧，发热；vt. 使发烧","fiction":"虚构作品；小说","field":"n. 领域；adj. 扫描场","fields":"n. 领域；adj. 扫描场","fifa":"国际足联（FIFA）","fifth":"n. um. 第五；adj. 第五的","fight":"n. 打架；vi. 打架","files":"文件","fill":"n. 满足；vt. 装满，使充满","filled":"n. 满足；vt. 装满，使充满","film":"电影","final":"n. 决赛；adj. 最终的","finally":"最后","find":"找到","finding":"找到","finds":"找到","finish":"n. 结束；vt. 完成","firmly":"坚定地","first":"第一","fish":"n. 鱼，鱼类；vt. 钓鱼，捕鱼","fitting":"n. 合身；adj. 健康的","five":"五","fix":"n. 困境；vt. 使固定","fixing":"n. 困境；vt. 使固定","flag":"旗","flour":"面粉","flower":"n. 花；vt. 使开花","focus":"集中；焦点","follow":"n. 跟随；vi. 跟随","followed":"n. 跟随；vi. 跟随","following":"n. 跟随；vi. 跟随","follows":"n. 跟随；vi. 跟随","food":"食物","fooled":"愚弄；傻瓜","foolish":"愚蠢的","foot":"n. 脚；vt. 支付","forced":"n. 力量；vt. 促使，推动","forces":"n. 力量；vt. 促使，推动","forensics":"法医鉴定；取证","forever":"adv. 永远","forget":"vi. 忘记；vt. 忘记","forgetting":"vi. 忘记；vt. 忘记","forgot":"vi. 忘记；vt. 忘记","form":"形式","forms":"形式","forty-eight":"四十八","forward":"n. 前锋；adj. 向前的","found":"vt. 创立，建立","founded":"vt. 创立，建立","four":"n. um. 四；adj. 四的","france":"n. 法国","free":"adj. 免费的；vt. 使自由，解放","fresh":"新鲜的","friend":"朋友","friends":"朋友","friendship":"n. 友谊","frightened":"adj. 害怕的","frodo":"佛罗多（《指环王》人物）","front":"n. 前面；adj. 前面的","fruits":"n. 水果；vt. 使……结果实","full":"满的；完整的","fun":"n. 乐趣；adj. 供娱乐用的","fund":"基金；资金","funny":"n. 滑稽人物；adj. 有趣的，好笑的，滑稽的","fusion":"融合","future":"n. 未来；adj. 将来的，未来的","game":"游戏；比赛","gameboy":"游戏男孩（笔名）","games":"游戏；比赛","gaming":"游戏；比赛","gao":"高适（唐代诗人 Gao Shi）","garden":"n. 花园；vt. 栽培花木","gave":"给","gender":"性别","genius":"天才","geography":"n. 地理","george":"乔治（George VI 乔治六世）","get":"得到；变得","getting":"得到；变得","giant":"巨大的；巨人","gift":"礼物","gifts":"礼物","girl":"女孩","girls":"女孩","give":"给","given":"给","gives":"给","giving":"给","glad":"adj. 高兴的；vt. 使高兴","glass":"n. 玻璃；vt. 反映","glasses":"n. 玻璃；vt. 反映","global":"全球的","go":"去","goal":"目标","going":"去","gold":"黄金","golden":"金色的","good":"好的","got":"得到；变得","government":"n. 政府","gradually":"逐渐地","grammar":"n. 语法","grandma":"奶奶","grapes":"n. 葡萄","grass":"草","grasses":"草","gray":"灰色的","great":"伟大的；很棒的","green":"n. 绿色；adj. 绿色的","grew":"vi. 发展；vt. 使生长","group":"小组","guangzhou":"广州","guard":"n. 守卫；vi. 警惕","guide":"n. 指南；vt. 引导","gunman":"持枪歹徒","guo":"郭帆（导演 Guo Fan）","guy":"家伙；人","hacker":"黑客","hackers":"黑客","hair":"n. 头发；adj. 毛发的","half":"n. 一半；adj. 一半的","hall":"n. 过道，门厅，走廊","hallways":"走廊","hand":"n. 手，手艺；vt. 传递，交给","hands-on":"动手实践的","happen":"vi. 发生","happened":"vi. 发生","happens":"vi. 发生","happier":"adj. 幸福的","happiest":"adj. 幸福的","happily":"adv. 快乐地","happiness":"幸福；快乐","happy":"adj. 幸福的","hard":"困难的；努力地","harder":"困难的；努力地","hardest":"困难的；努力地","harm":"n. 伤害；vt. 伤害","harmless":"无害的","harry":"哈利（Harry Potter）","hasn't":"还没有（has not）","heads":"n. 头；adj. 头的","health":"n. 健康","healthy":"adj. 健康的，健全的","hear":"听见","heard":"听见","hearing":"听见","heart":"n. 心脏；vt. 鼓励","heat":"热；加热","heaven":"n. 天堂","heavy":"n. 重物；adj. 沉重的","held":"n. 控制；vi. 支持","helen":"海伦（人名）","help":"帮助","helped":"帮助","helping":"帮助","helps":"帮助","hengyu":"图恒宇（《流浪地球2》人物）","here's":"n. 这里；adv. 在这里","heritage":"遗产","heroes":"英雄","herself":"pron. 她自己（she的反身代词）","hesitant":"犹豫的","hey":"嘿","hidden":"n. 躲藏；vt. 隐藏","high":"n. 高水平；adj. 高的","high-quality":"高质量的","high-ranking":"高级别的","higher":"n. 高水平；adj. 高的","highest":"n. 高水平；adj. 高的","himself":"pron. 他自己","hire":"雇用","historical":"历史的","history":"历史","hits":"n. 打；vt. 打击","hobbies":"n. 嗜好","hobbit":"霍比特人","hogwarts":"霍格沃茨（魔法学校）","holidays":"n. 假日；vi. 外出度假","home":"n. 家，住宅；adj. 国内的，家庭的","hometown":"n. 家乡","homework":"n. 家庭作业，课外作业","hope":"n. 希望；vi. 希望","hoped":"n. 希望；vi. 希望","hopes":"n. 希望；vi. 希望","hospital":"n. 医院","hospital's":"n. 医院","hot":"热的","hottest":"热的","house":"n. 住宅；vt. 覆盖","however":"然而","hsien-yung":"白先勇（作家 Pai Hsien-yung）","hua":"李华（Li Hua）","huge":"adj. 巨大的","hulk":"绿巨人（Hulk）","human":"n. 人；adj. 人的","humans":"n. 人；adj. 人的","hundreds":"n. um. 百；adj. 一百的","hungry":"adj. 饥饿的","hunt":"打猎；搜寻","hurt":"n. 痛苦；vt. 使受伤","i'm":"我是（I am）","iceberg":"n. [地理] 冰山","idea":"想法","ideas":"想法","identity":"身份","impolitely":"不礼貌地","importance":"重要性","important":"重要的","impress":"给……留下深刻印象","improve":"vt. 改善，增进；vi. 增加","improved":"vt. 改善，增进；vi. 增加","improvement":"vt. 改善，增进；vi. 增加","include":"包括","including":"包括","industry":"工业；行业","information":"信息","innermost":"最深处的","inside":"prep. 少于；n. 里面","insisted":"vi. 坚持，强调；vt. 坚持，强调","inspired":"激励；启发","instead":"代替","intangible":"非物质的","interest":"n. 兴趣，爱好；vt. 使……感兴趣","interested":"adj. 感兴趣的","interesting":"adj. 有趣的","interestingly":"adj. 有趣的","internet":"n. 因特网","interview":"n. 接见，采访；vt. 采访","interviews":"n. 接见，采访；vt. 采访","introduce":"vt. 介绍","introduced":"vt. 介绍","invasion":"入侵","invention":"发明","inventions":"发明","inventors":"n. 发明家","investigator":"调查员","investigators":"调查员","invisible":"看不见的","io":"间接宾语（IO）","ip":"IP 地址","iron":"n. 熨斗；adj. 铁的","island":"岛","islands":"岛","it's":"pron. 它","itself":"它自己","james":"詹姆斯（James Cameron）","january":"n. 一月","japan":"n. 日本（东亚国家名）","job":"n. 工作；vt. 承包","jobs":"n. 工作；vt. 承包","jody":"乔迪（人名）","join":"加入","joined":"加入","jokes":"n. 玩笑，笑话；vt. 开…的玩笑","journey":"旅程","joy":"n. 欢乐，快乐；vi. 欣喜，欢喜","judge":"判断；裁判","juice":"n. （水果）汁，液","kate":"凯特（Kate 女演员）","keep":"保持","keeps":"保持","kevin":"凯文（人名）","kind":"n. 种类；adj. 和蔼的","kinds":"n. 种类；adj. 和蔼的","king":"金（Nat King Cole）；国王","king's":"金（Nat King Cole）；国王","kitchen":"n. 厨房","knew":"知道","know":"知道","knowledge":"n. 知识，学问","known":"知道","knows":"知道","kriolu":"克里奥尔语（Kriolu）","kunqu":"昆曲","lakes":"湖","language":"语言","languages":"语言","laptops":"笔记本电脑","large":"adj. 大的；adv. 大大地","last":"最后的","late":"adj. 晚的；adv. 晚","lateness":"adj. 晚的；adv. 晚","later":"adv. 后来；adj. 更迟的","latest":"最新的","laugh":"n. 笑；vi. 笑","laughed":"n. 笑；vi. 笑","laureate":"获奖者","laying":"vt. 躺下；adj. 世俗的","lead":"n. 领导；vt. 领导","leaders":"领导者","leading":"n. 领导；vt. 领导","leads":"n. 领导；vt. 领导","learn":"学习","learning":"学习","leave":"vt. 离开；vi. 离开，出发","lecture":"讲座","left":"adj. 左边的；adv. 在左面","legally":"合法地","leisure":"闲暇","leonardo":"莱昂纳多（Leonardo 男演员）","less":"adv. 较少地；adj. 较少的","lesson":"n. 教训；vt. 教训","lester":"莱斯特（Lester Li）","let":"vt. 允许，让；vi. 出租","let's":"vt. 允许，让；vi. 出租","letters":"n. 信；vt. 写字母于","li":"李（Li Bai 李白 / Li Hua 李华）","library":"n. 图书馆，藏书室","lie":"vi. 躺；vt. 谎骗","life":"生活；生命","lifetime":"n. 一生；adj. 一生的","light":"n. 光；adj. 轻的","lights":"n. 光；adj. 轻的","lihao":"盛李豪（射击运动员）","like":"喜欢；像","liked":"喜欢；像","likely":"喜欢；像","lily":"莉莉（人名）","linda":"琳达（人名）","linda's":"琳达（人名）","lines":"n. 路线，航线；vt. 排成一行","liniang":"杜丽娘（《牡丹亭》女主角）","lisa":"丽莎（Mona Lisa 蒙娜丽莎）","list":"n. [计] 列表；vi. 列于表上","listen":"听","listening":"听","literary":"文学的","little":"小的；几乎没有","liu":"柳（柳梦梅 Liu Mengmei）","lived":"adj. 活的；vt. 经历","lives":"adj. 活的；vt. 经历","living":"adj. 活的；vt. 经历","local":"当地的；本地的","locally":"当地的；本地的","located":"位于；定位","lock":"vt. 锁，锁上；vi. 锁","lockers":"储物柜","login":"登录","logs":"日志；记录","london":"n. 伦敦","lonely":"adj. 寂寞的；n. 孤独者","long":"长的","look":"看","looked":"看","looking":"看","looks":"看","lord":"《指环王》（The Lord of the Rings）","lose":"vt. 浪费；vi. 失败","lot":"n. 份额；adv. （与形容词和副词连用）很，非常","lots":"n. 份额；adv. （与形容词和副词连用）很，非常","louder":"大声的","love":"爱","loved":"爱","lovely":"adj. 可爱的；n. 美女","lover":"爱","lower":"降低；较低的","lowering":"降低；较低的","lowers":"降低；较低的","lucky":"adj. 幸运的","lucy":"露西（人名）","lunar":"月球的；农历的","lunch":"n. 午餐；vt. 吃午餐","machines":"n. 机械，机器；vt. 用机器制造","made":"制作；使得","magical":"adj. 魔术的","main":"主要的","mainly":"主要的","major":"主要的；重大的","make":"制作；使得","maker":"制作；使得","makes":"制作；使得","making":"制作；使得","malala":"马拉拉（Malala 诺贝尔和平奖得主）","malala's":"马拉拉（Malala 诺贝尔和平奖得主）","male":"男性的；雄性","mall":"购物中心","man":"男人","managed":"vt. 管理；vi. 处理","management":"vt. 管理；vi. 处理","manager":"n. 经理","marie":"玛丽（Marie Curie 居里夫人）","marks":"n. 标志；vi. 作记号","marvel":"漫威","mary":"玛丽（人名）","master":"vt. 控制；n. 硕士","mastering":"vt. 控制；n. 硕士","masterpiece":"杰作","masterpieces":"杰作","matched":"vt. 使比赛；vi. 比赛","math":"数学","maths":"n. 数学（等于mathematics）","matter":"n. 物质；vi. 有关系","matters":"n. 物质；vi. 有关系","mean":"adj. 平均的；vt. 意味","meaningful":"有意义的","means":"adj. 平均的；vt. 意味","measure":"测量；措施","medal":"奖牌","medals":"奖牌","medicine":"n. 药；vt. 用药物治疗","meeting":"n. 会议","members":"成员","mengmei":"柳梦梅（《牡丹亭》男主角）","mention":"vt. 提到，谈到；n. 提及，说起","mentioned":"vt. 提到，谈到；n. 提及，说起","message":"n. 消息；vi. 报信，报告","meter":"米；仪表","meters":"米；仪表","methods":"n. 方法；adj. 使用体验派表演方法的","middle":"adj. 中间的，中部的；n. 中间，中央","middle-earth":"中土世界","milestone":"里程碑","milk":"n. 牛奶；vt. 榨取","millimeter":"毫米","millimeters":"毫米","millions":"n. 百万；adj. 百万的","mind":"头脑；介意","minds":"头脑；介意","ming":"李明（Li Ming）","minute":"分钟","minutes":"分钟","miss":"n. 女士，小姐，年轻未婚女子；vt. 错过，想念，缺（勤）","mistake":"n. 错误；vt. 弄错","mistakes":"n. 错误；vt. 弄错","mixes":"混合","model":"n. 模型；vt. 模拟","models":"n. 模型；vt. 模拟","moment":"n. 片刻，瞬间，时刻","moments":"n. 片刻，瞬间，时刻","mona":"蒙娜（Mona Lisa 蒙娜丽莎）","money":"n. 钱","monitor":"n. 监视器；vt. 监控","monologue":"独白","month":"月","months":"月","moon":"n. 月亮；vi. 闲荡","moon's":"n. 月亮；vi. 闲荡","morning":"n. 早晨","mother":"n. 母亲；vt. 生下","mountain":"n. 山","move":"移动","movie":"电影","movies":"电影","moving":"adj. 移动的","mr":"先生（Mr）","ms":"女士（Ms）","mum":"adj. 沉默的；n. 妈妈（口语）","music":"n. 音乐，乐曲","musical":"音乐的；音乐剧","musician":"音乐家","myself":"pron. 我自己","mysterious":"神秘的","mystery":"谜；神秘事物","name":"名字；命名","named":"名字；命名","nancy":"南希（人名）","nat":"纳特（Nat King Cole）","nation":"国家；民族","national":"adj. 国家的；n. 国民","nature":"n. 自然","nearest":"adj. 近的；adv. 近","nearly":"adv. 差不多，几乎","necessary":"adj. 必要的；n. 必需品","need":"需要","needed":"需要","needs":"需要","nervous":"adj. 神经的","never":"从不","never-received":"从未收到的","new":"新的","news":"n. 新闻，消息","next":"adv. 然后；adj. 下一个的","night":"夜晚","nine":"n. 九，九个；adj. 九的，九个的","nine-hour":"九小时的","nobel":"诺贝尔","nobody":"pron. 无人，没有人；n. 无名小卒","noise":"n. [环境] 噪音；vt. 谣传","northern":"adj. 北部的；n. 北部方言","nothing":"n. eg. 没什么；adv. 毫不","notice":"n. 通知，布告；vt. 通知","noticed":"n. 通知，布告；vt. 通知","notification":"通知","novel":"adj. 新奇的；n. 小说","nowadays":"如今","nuclear":"核的","nutritious":"有营养的","o'neill":"奥尼尔（Erin O'Neill）","objective":"目标；客观的","objects":"n. 目标；vt. 提出…作为反对的理由","ocean":"n. 海洋","offered":"vt. 提供；n. 提议","office":"n. 办公室","official":"官方的；正式的","officially":"官方的；正式的","often":"经常","old":"adj. 陈旧的，古老的；n. 古时","oldest":"adj. 陈旧的，古老的；n. 古时","once":"一次；曾经","one-chi-long":"一尺长的","one-minute":"一分钟的","ones":"adv. 向前地；prep. 向，朝……","online":"在线的","only":"只有","opened":"打开；开放的","opening":"打开；开放的","opera":"歌剧","operate":"操作；运转","opinions":"看法；意见","opposed":"反对","opposite":"adj. 相反的；n. 对立面","orbit":"轨道；环绕","order":"n. 命令；vt. 命令","others":"其他的","ourselves":"pron. 我们自己","outside":"adj. 外面的，外部的；n. 外部","outsmart":"智取；比……更聪明","oven":"烤箱","overnight":"一夜之间","own":"自己的；拥有","owned":"自己的；拥有","owner":"n. [经] 所有者","oxford":"牛津（大学）","package":"n. 包，包裹；adj. 一揽子的","paddleboard":"桨板","paddleboarding":"桨板运动","pai":"白先勇（Pai Hsien-yung）","pai's":"白先勇（Pai Hsien-yung）","paid":"n. 工资，薪水；vt. 支付，付","painful":"adj. 痛苦的","painted":"vt. 油漆；vi. 油漆","painting":"n. 绘画","pair":"n. 一对，一双，一副；vt. 把…组成一对","pairing":"n. 一对，一双，一副；vt. 把…组成一对","pakistan":"巴基斯坦","panorama":"全景","paper":"n. 纸；adj. 纸做的","paragraph":"段落","parents":"父母","paris":"巴黎","park":"n. 公园；vt. 停放","part":"n. 部分；adj. 部分的","part-time":"adj. 兼职的；adv. 兼职地","particularly":"尤其","parties":"n. 政党，党派；vi. 参加社交聚会","parts":"n. 部分；adj. 部分的","party":"n. 政党，党派；vi. 参加社交聚会","passage":"n. 一段（文章）","passed":"n. 及格；vt. 通过","passwords":"密码","past":"n. 过去；prep. 越过","path":"n. 道路","patience":"耐心","patient":"n. 病人；adj. 有耐心的，能容忍的","patron":"资助人；老主顾","patrons":"资助人；老主顾","pavilion":"亭；《牡丹亭》（The Peony Pavilion）","pay":"n. 工资，薪水；vt. 支付，付","paying":"n. 工资，薪水；vt. 支付，付","payment":"n. 工资，薪水；vt. 支付，付","peace":"n. 和平","peaceful":"平静的","peers":"同龄人；同辈","peiqiang":"刘培强（《流浪地球2》人物）","pen":"n. 钢笔；vt. 写","peony":"牡丹（The Peony Pavilion）","people":"人们；人民","people's":"人们；人民","perfect":"n. 完成式；adj. 完美的","performance":"表演","performed":"表演；执行","performer":"表演者","performers":"表演者","period":"n. 周期，期间；adj. 某一时代的","persistence":"坚持","person":"人","peter":"n. 宠物；adj. 宠爱的","phishing":"网络钓鱼","phone":"电话","phone-free":"禁用手机的","phones":"电话","photos":"照片","phrase":"短语","physics":"n. 物理学","pianist":"钢琴家","piano":"钢琴","picked":"n. 选择；vi. 挑选","piece":"n. 块；vt. 修补","plan":"n. 计划；vt. 计划","plane":"n. 飞机；adj. 平的","planet":"n. 行星","plant":"n. 工厂，车间；vt. 种植","plants":"n. 工厂，车间；vt. 种植","play":"玩；播放","played":"玩；播放","player":"n. 运动员，比赛者","playing":"玩；播放","pleasantly":"adj. 令人愉快的，舒适的","please":"int. 请（礼貌用语）；vt. 使喜欢","pleased":"adj. 高兴的","plenty":"n. 丰富，大量；adj. 足够的，很多的","poems":"诗","poet":"诗人","poets":"诗人","point":"n. 要点；vt. 指向","points":"n. 要点；vt. 指向","polar":"极地的","politely":"adv. 有礼貌地","poor":"贫穷的","pop":"abbr. 卖点广告（Point of Purchase）","popular":"受欢迎的","population":"n. 人口","portuguese":"葡萄牙语；葡萄牙的","positive":"积极的；正面的","possible":"n. 可能性；adj. 可能的","potter":"波特（Harry Potter）","power":"力量；电力","powered":"由……驱动的","powerful":"强大的","powers":"力量；电力","practical":"实际的；实用的","practice":"练习；实践","practices":"练习；实践","practised":"练习（英式动词）","practises":"练习（英式动词）","praia":"普拉亚（佛得角首都）","praise":"n. 赞扬；vt. 赞美，歌颂","precious":"珍贵的","prefers":"vt. 更喜欢；vi. 喜欢","prepared":"vt. 准备；vi. 预备","preparing":"vt. 准备；vi. 预备","prequel":"前传","present":"n. 现在；adj. 现在的","preservation":"保护；保存","pressure":"压力","pride":"n. 自豪；vt. 使得意，以…自豪","primary":"n. 原色；adj. 主要的","principal":"校长；主要的","private":"n. 列兵；adj. 私人的","prize":"n. 奖品；adj. 获奖的","probably":"adv. 大概","problem":"问题","problems":"问题","process":"过程；处理","professional":"专业的；职业选手","progress":"n. 进步，发展；vi. 前进，进步","project":"项目；工程","promise":"n. 许诺，允诺；vt. 允诺，许诺","promised":"n. 许诺，允诺；vt. 允诺，许诺","promises":"n. 许诺，允诺；vt. 允诺，许诺","protect":"vt. 保护，防卫","protecting":"vt. 保护，防卫","prove":"vi. 证明是；vt. 证明","proves":"vi. 证明是；vt. 证明","provides":"vt. 提供；vi. 规定","province":"n. 省","public":"n. 公众；adj. 公众的","pulls":"n. 拉，拉绳；vt. 拉","punished":"vt. 惩罚；vi. 惩罚","purpose":"n. 目的；vt. 决心","push":"n. 推，决心；vi. 推进","put":"n. 掷；adj. 固定不动的","puzzle":"谜；使困惑","quality":"质量；品质","quantum":"量子","question":"问题","questions":"问题","quick":"n. 核心；adj. 快的","quickly":"n. 核心；adj. 快的","quietly":"adv. 安静地","quite":"adv. 很","quiz":"测验","rain":"n. 雨；vt. 大量地给","rainy":"adj. 下雨的","raise":"n. 高地；vt. 提高","raises":"n. 高地；vt. 提高","raising":"n. 高地；vt. 提高","ran":"n. 奔跑；vt. 管理，经营","range":"范围；系列","ranger":"护林员；巡逻员","rarely":"很少","rather":"adv. 宁可，宁愿；int. 当然啦（回答问题时用）","reach":"到达","read":"n. 阅读；adj. 有学问的","readers":"读者","reading":"n. 阅读；adj. 有学问的","ready":"n. 现款；adj. 准备好","real":"真实的","real-life":"现实生活中的","realized":"vt. 实现","really":"真正地","reason":"n. 理由；vt. 说服","receive":"vt. 收到；vi. 接收","received":"vt. 收到；vi. 接收","recently":"adj. 最近的","record":"记录","recording":"记录","records":"记录","recover":"恢复；康复","recovering":"恢复；康复","recovery":"恢复","red":"红色的","refused":"n. 垃圾；vi. 拒绝","regard":"n. 注意；vi. 注意，注重","regions":"地区","regular":"定期的；规则的","regularly":"定期地","relatively":"n. 亲戚；adj. 相对的","relax":"vi. 放松，休息；vt. 放松","relaxed":"vi. 放松，休息；vt. 放松","relaxing":"vi. 放松，休息；vt. 放松","rely":"vi. 依靠","remained":"n. 遗迹；vi. 保持","remaining":"n. 遗迹；vi. 保持","remembered":"vi. 记得，记起；vt. 记得","reminder":"提醒；提示","reminds":"提醒","removed":"移除","replied":"n. 回答；vt. 回答","represents":"代表；象征","republic":"共和国","requires":"vt. 需要","researcher":"研究者","researchers":"研究者","researching":"n. 研究；vt. 研究","responsibility":"责任","responsibly":"负责任地","rest":"n. 休息，静止；vt. 使休息，使轻松","results":"n. 结果；vi. 结果","returned":"vi. 返回；adj. 报答的","rice":"n. 稻；vt. 把…捣成米糊状","riding":"n. 骑；vi. 骑马","rifle":"步枪","right":"n. 正确；adj. 正确的","rights":"n. 正确；adj. 正确的","ring":"戒指；铃声","rings":"戒指；铃声","rising":"n. 上升；vt. 使…飞起","risking":"n. 风险；vt. 冒…的危险","rita":"丽塔（人名）","rita's":"丽塔（人名）","rms":"皇家邮轮（RMS Titanic）","roast":"烤；Rock Roast 摇滚烧烤","robot":"n. 机器人","robotics":"机器人技术","rock":"n. 岩石；vt. 摇动","romantic":"浪漫的","room":"n. 房间；vt. 为…提供住处","ruining":"毁坏","rule":"n. 统治；vt. 统治","rules":"n. 统治；vt. 统治","rumour":"谣言","running":"n. 奔跑；vt. 管理，经营","sad":"adj. 难过的","sadder":"adj. 难过的","sadly":"adv. 悲哀地","sadness":"adj. 难过的","safe":"安全的","safety":"n. 安全","said":"说","salad":"n. 色拉","sam":"萨姆（人名）","same":"adj. 相同的；adv. 同样地（通常与the连用）","sang":"唱","saturday":"n. 星期六","save":"救；节省","saving":"节省；savings 积蓄","savings":"节省；savings 积蓄","saw":"看见","say":"说","says":"说","scams":"诈骗","scene":"场景","scholar":"学者","school":"学校","schools":"学校","schoolwork":"学业；功课","sci-fi":"科幻","science":"科学","science-fiction":"科幻小说","scientific":"科学的","scientist":"科学家","scientist's":"科学家","scientists":"科学家","score":"n. 分数；vt. 获得","scores":"n. 分数；vt. 获得","scoring":"n. 分数；vt. 获得","screen":"n. 屏，幕；vt. 筛","script":"剧本；脚本","seas":"n. 海","season":"季节","seasons":"季节","seat":"n. 座位；vt. 使…坐下","second":"n. um. 第二；adj. 第二的","secondary":"中学的；次要的","secret":"n. 秘密；adj. 秘密的","secretly":"n. 秘密；adj. 秘密的","section":"部分；板块","secure":"安全的；获得","security":"安全","see":"看见","seed":"看见","seeing":"看见","seem":"vi. 似乎","seemed":"vi. 似乎","seems":"vi. 似乎","seen":"看见","self-control":"自我控制","semester":"学期","send":"n. 上升运动；vi. 派人","sense":"n. 感觉，功能；vt. 感觉到","sensors":"传感器","sent":"n. 上升运动；vi. 派人","sentence":"n. [语][计] 句子，命题；vt. 判决，宣判","separated":"n. .分开；adj. 单独的","september":"n. 九月","series":"系列；连续剧","serious":"adj. 严肃的，严重的","seriously":"adj. 严肃的，严重的","serve":"n. 发球，轮到发球；vi. 服役，服务","served":"n. 发球，轮到发球；vi. 服役，服务","server":"n. 发球，轮到发球；vi. 服役，服务","set":"n. [数] 集合；adj. 固定的","several":"adj. 几个的；pron. 几个","shaanxi":"陕西","shame":"n. 羞耻，羞愧；vt. 使丢脸，使羞愧","shameful":"可耻的","shamefully":"可耻的","shanghai":"上海","share":"分享","shared":"分享","sharing":"分享","sharpening":"削尖；提高","shen":"沈（Shen Chao 沈超）","sheng":"盛（Sheng Lihao 盛李豪）","shi":"高适（Gao Shi）","shining":"vt. 照射，擦亮；vi. 发出光","ship":"n. 船；vt. 运送，乘船","shooter":"射手","shooters":"射手","shooting":"n. 射击；vt. 射击，射中","shop":"n. 商店；vt. 购物","shopping":"n. 购物，买东西","shops":"n. 商店；vt. 购物","short":"短的","shot":"n. 发射；adj. 用尽的","shots":"n. 发射；adj. 用尽的","shouted":"n. 呼喊；vi. 呼喊","show":"展示；节目","showed":"展示；节目","showing":"展示；节目","shown":"展示；节目","shows":"展示；节目","sign":"n. 迹象；vt. 签署","signed":"n. 迹象；vt. 签署","silent":"n. 无声电影；adj. 沉默的","similar":"n. 类似物；adj. 相似的","simple":"简单的","simply":"仅仅；简单地","sing":"唱","singer":"n. 歌手，歌唱家","singing":"唱","single":"n. 一个；adj. 单一的","sinking":"n. 水槽；vi. 下沉","sinks":"n. 水槽；vi. 下沉","sit":"vi. 坐；vt. 使就座","sitting":"vi. 坐；vt. 使就座","six":"n. um. 六，六个","sixties":"六十","sixtieth":"第六十","sixty":"六十","skilfully":"熟练的","skill":"技能","skillful":"熟练的","skills":"技能","sky":"n. 天空；vt. 把…投向空中","sleep":"n. 睡眠；vi. 睡，睡觉","slight":"轻微的","slowly":"adv. 缓慢地，慢慢地","small":"小的","smart":"adj. 聪明的","smartphones":"智能手机","smelled":"n. 气味，嗅觉；vt. 嗅，闻","smile":"n. 微笑；vt. 微笑着表示","so-called":"adj. 所谓的","soccer":"n. 英式足球，足球","society":"n. 社会","software":"n. 软件","soil":"n. 土地；vt. 弄脏","solar":"太阳的","solution":"解决办法","solutions":"解决办法","solve":"解决","something":"某事","sometimes":"adv. 有时，间或","song":"n. 歌曲","songs":"n. 歌曲","soon":"很快","sophia":"索菲娅（人名）","sorcerer's":"魔法师（Sorcerer's Stone 魔法石）","sorry":"adj. 遗憾的；int. 对不起，抱歉（表示委婉的拒绝等）","sort":"n. 种类；vt. 将…分类","sounds":"n. 声音，语音；adj. 健全的，健康的","space":"空间；太空","spain":"西班牙","spare":"n. 剩余；vt. 节约，吝惜","speak":"vi. 说话；vt. 讲话","speaker":"n. 演讲者","speaks":"vi. 说话；vt. 讲话","special":"特别的","specially":"特别的","speech":"演讲","speeches":"演讲","spend":"n. 预算；vt. 度过，消磨（时光）","spending":"n. 预算；vt. 度过，消磨（时光）","spends":"n. 预算；vt. 度过，消磨（时光）","spent":"n. 预算；vt. 度过，消磨（时光）","spirit":"n. 精神；vt. 鼓励","spirits":"n. 精神；vt. 鼓励","spoke":"vi. 说话；vt. 讲话","spoken":"vi. 说话；vt. 讲话","sport":"运动","sports":"运动","spot":"发现；地点","sprout":"发芽；嫩芽","stage":"舞台；阶段","staged":"上演","stand":"站；忍受","stand-up":"站立的（stand-up paddleboarding 桨板…","stands":"站；忍受","starring":"n. 星，恒星；adj. 明星的，主角的","stars":"n. 星，恒星；adj. 明星的，主角的","start":"开始","started":"开始","starting":"开始","statement":"n. 国家；adj. 国家的","station":"n. 车站；vt. 配置","stay":"停留","stayed":"停留","stays":"停留","steal":"n. 偷窃；vt. 剽窃","stepped":"n. 步，脚步；vt. 走，迈步","steps":"n. 步，脚步；vt. 走，迈步","stick":"n. 棍；vi. 坚持","still":"仍然","stone":"石头（Sorcerer's Stone 魔法石）","stop":"n. 停止；vi. 停止","stopped":"n. 停止；vi. 停止","stopping":"n. 停止；vi. 停止","store":"n. 商店；vt. 贮藏，储存","stories":"故事","storm":"n. 暴风雨；vt. 猛攻","stormy":"暴风雨的","story":"故事","storylines":"故事情节","strange":"adj. 奇怪的；adv. 奇怪地","street":"n. 街道；adj. 街道的","strength":"力量；长处","strengthen":"加强","stress":"压力；强调","stressed":"有压力的","strong":"adj. 坚强的；adv. 强劲地","strongly":"adj. 坚强的；adv. 强劲地","struggles":"挣扎；奋斗","struggling":"挣扎；奋斗","student":"学生","students":"学生","studies":"学习；研究","study":"学习；研究","stuff":"东西；材料","succeeds":"vi. 成功；vt. 继承","success":"成功","successful":"adj. 成功的","successfully":"adv. 成功地","such":"这样的","suddenly":"突然","suggest":"vt. 提议，建议","suggestions":"n. 建议","suggests":"vt. 提议，建议","sun":"n. 太阳；vt. 使晒","sunflower":"向日葵","sung":"唱","sup":"SUP＝stand-up paddleboarding 桨板","super":"超级的","superhero":"超级英雄","superheroes":"超级英雄","supermarket":"n. 超级市场","superpower":"超能力","superpowers":"超能力","support":"支持","supported":"支持","supportive":"支持的","supports":"支持","sure":"adj. 确信的；adv. 当然","surf":"vi. 作冲浪运动；vt. 在…冲浪","surprise":"n. 惊奇，诧异；adj. 令人惊讶的","surprised":"n. 惊奇，诧异；adj. 令人惊讶的","surprising":"n. 惊奇，诧异；adj. 令人惊讶的","survived":"幸存","suzhou":"苏州（昆曲发源地）","swagbot":"放牧机器人（SwagBot）","swallow":"吞下；燕子","switched-off":"关机的","symbolize":"象征","system":"系统；体系","systems":"系统；体系","table":"n. 桌子；vt. 制表","taipei":"台北","taiwan":"中国台湾","take":"拿；花费","takes":"拿；花费","taking":"拿；花费","talent":"天赋；人才","talented":"有天赋的","talk":"谈话","tang":"唐（唐朝 the Tang dynasty）","target":"目标；瞄准","tarts":"果馅饼","task":"n. 工作，作业；vt. 分派任务","taught":"vt. 教；vi. 教授","taxi":"n. 出租汽车；vt. 使滑行","teach":"vt. 教；vi. 教授","teacher":"n. 教师","teachers":"n. 教师","teaches":"vt. 教；vi. 教授","teaching":"vt. 教；vi. 教授","team":"队","teams":"队","tear":"vi. 流泪, 撕破；n. 眼泪, （撕破的）洞或裂缝, 撕…","tears":"vi. 流泪, 撕破；n. 眼泪, （撕破的）洞或裂缝, 撕…","technological":"技术的","technology":"n. 技术","teenagers":"青少年","tell":"告诉","tells":"告诉","temperature":"温度","temperatures":"温度","ten":"n. um. 十个，十","tense":"紧张的；时态","terrible":"adj. 可怕的；adv. 很，非常","terrorists":"恐怖分子","test":"n. 试验；vt. 试验","testing":"n. 试验；vt. 试验","text":"文本；发短信","that's":"conj. 因为；adj. 那","themselves":"pron. 他们自己","therapist":"治疗师","thermometer":"温度计","thing":"东西；事情","things":"东西；事情","think":"想；认为","third":"第三","third-smallest":"第三小的","thirty":"n. um. 三十；adj. 三十个的","thor":"雷神（Thor）","thought":"n. 思想","thousands":"n. 一千；adj. 成千的","threats":"威胁","through":"通过","ticket":"vt. 加标签于","tightly":"紧紧地","time":"时间；次数","times":"时间；次数","timestamp":"时间戳","tiny":"adj. 微小的","tips":"建议；小费","tired":"累的","titanic":"adj. 巨大的；n. 泰坦尼克号","title":"标题；头衔","today":"n. 今天；adv. 今天","together":"一起","told":"告诉","tomorrow":"n. 明天；adv. 明天","tonight's":"n. 今晚；adv. 在今晚","tony":"托尼（人名）","took":"拿；花费","tool":"n. 工具，用具；vt. 用工具给……加工","tools":"n. 工具，用具；vt. 用工具给……加工","top":"n. 顶部，顶端；adj. 最高的，顶上的","topics":"话题","torres":"托雷斯（Mr Torres）","totally":"n. 总数，合计；adj. 全部的","touch":"n. 接触；vt. 接触","touching":"n. 接触；vt. 接触","tour":"n. 旅游，旅行；vt. 旅行，在……旅游","toward":"朝向；对于","towards":"prep. 朝，向","toy":"玩具","toys":"玩具","trace":"追踪；痕迹","track":"n. 轨道；vt. 追踪","trade":"n. 贸易，交易；vt. 用…进行交换","tradition":"传统","traditional":"传统的","traditions":"传统","traffic":"n. 交通；vt. 用…作交换","tragic":"悲惨的","trained":"n. 火车","training":"n. 训练","trains":"n. 火车","translates":"vt. 翻译；vi. 翻译","travels":"n. 旅行；vt. 经过","treasure":"n. 财富，财产；vt. 珍爱","treasures":"n. 财富，财产；vt. 珍爱","treatment":"n. 治疗，疗法","tried":"尝试","tries":"尝试","trip":"n. 旅行；vt. 绊倒","trouble":"n. 麻烦；vt. 麻烦","troublesome":"麻烦的","truly":"真正地","try":"尝试","trying":"尝试","tu":"图（Tu Hengyu 图恒宇）","turn":"n. 转弯；vi. 转向","turned":"n. 转弯；vi. 转向","turns":"n. 转弯；vi. 转向","turtles":"乌龟","tutorials":"教程","tv":"电视","twenty-five":"二十五","twenty-two":"二十二","twice":"adv. 两次","type":"n. 类型，品种；vt. 打字","uk":"n. 英国；abbr. 联合王国（United Kingdo…","unbroken":"未被打断的","unchanged":"未改变的","underlined":"画了下划线的","understand":"vi. 理解；vt. 理解","understanding":"vi. 理解；vt. 理解","unesco's":"联合国教科文组织（UNESCO）","unexpected":"意外的","unexpectedly":"出人意料地","unfair":"不公平的","unfamiliar":"不熟悉的","unforgettable":"难忘的","uninterested":"不感兴趣的","united":"n. 单位，单元","unity":"团结","universe":"n. 宇宙","universities":"n. 大学","university":"n. 大学","unknown":"未知的","unlike":"prep. 和…不同，不像；adj. 不同的，不相似的","unlock":"解锁","unnecessary":"不必要的","unorthodox":"非正统的","unsafe":"不安全的","unstable":"不稳定的","unsure":"不确定的","untrained":"未受训练的","uploading":"上传","uploads":"上传","upright":"直立的","upset":"难过的；使心烦","use":"使用","used":"adj. 习惯的","useful":"有用的","useless":"无用的","uses":"pron. 我们","using":"pron. 我们","usually":"通常","variety":"多样性；种类","various":"各种各样的","variously":"各种各样的","vegetables":"n. 蔬菜；adj. 蔬菜的","verde":"佛得角（Cabo Verde）","verde's":"佛得角（Cabo Verde）","verdean":"佛得角的（Cape Verdean）","version":"版本","versions":"版本","vi":"六（George VI 乔治六世）","video":"n. [电子] 视频；adj. 视频的","videos":"n. [电子] 视频；adj. 视频的","view":"看法；景色","visitors":"n. 访问者，参观者","visits":"n. 访问；vt. 访问","vista":"维斯塔（Boa Vista 博阿维斯塔）","visual":"视觉的","voice":"n. 声音；vt. 表达","waited":"n. 等待；vi. 等待","waiter":"n. 服务员，侍者","waiting":"n. 等待；vi. 等待","walk":"走路；散步","walked":"走路；散步","walking":"走路；散步","wall":"n. 墙壁，围墙；adj. 墙壁的","wandering":"漫游的（片名《流浪地球》）","wang":"王（Wang Zhenyi 王贞仪）","want":"想要","wanted":"想要","wants":"想要","warm":"温暖的","wasn't":"不是（was not）","waste":"n. 浪费；adj. 废弃的","watch":"观看；手表","watched":"观看；手表","watching":"观看；手表","water":"n. 水；vt. 使湿","way":"方式；路","ways":"方式；路","we're":"我们是（we are）","weak":"adj. [经] 疲软的","weaknesses":"弱点","wealthy":"富有的","website":"n. 网站（全球资讯网的主机站）","websites":"n. 网站（全球资讯网的主机站）","weekend":"n. 周末，周末休假；adj. 周末的，周末用的","weekends":"n. 周末，周末休假；adj. 周末的，周末用的","weeks":"n. 周，星期","weight":"n. 重量，重力；vt. 加重量于，使变重","welcome":"n. 欢迎；vt. 欢迎","well":"好；健康的","well-known":"著名的","went":"去","west":"n. 西；adj. 西方的","western":"n. 西方人；adj. 西方的，西部的","whatever":"conj. 无论什么；adj. 不管什么样的","wheels":"n. 车轮；vt. 转动","where's":"conj. 在…的地方；n. 地点","whether":"是否","white":"n. 白色；adj. 白色的","whole":"n. 整体；adj. 完整的","wide":"n. 大千世界；adj. 广泛的","willy":"威利（Willy Wonka）","win":"n. 赢；vt. 赢得","winner":"n. 胜利者","winning":"n. 赢；vt. 赢得","wins":"n. 赢；vt. 赢得","winter":"n. 冬季；adj. 冬天的","wise":"adj. 明智的；vt. 使知道","wish":"n. 希望；vt. 祝愿","witchcraft":"魔法","without":"prep. 没有；n. 外部","wizard":"巫师","wizardry":"巫术","woman":"妇女","women":"妇女","won":"n. 赢；vt. 赢得","wonderful":"adj. 极好的，精彩的，绝妙的","wonka":"旺卡（Willy Wonka）","wood":"n. 木材；vt. 植林于","woody":"胡迪（《玩具总动员》人物）","word":"单词","words":"单词","work":"工作；作品","worked":"工作；作品","works":"工作；作品","workshop":"工作坊；车间","world":"世界","world's":"世界","worldwide":"全世界的","worried":"adj. 担心的","worries":"担心","worry":"担心","worrying":"担心","worse":"n. 更坏的事；adj. 更坏的","wouldn't":"不会（would not）","write":"写","writing":"写","written":"写","wrong":"n. 坏事；adj. 错误的","wrote":"写","xi'an":"西安","xianzu":"汤显祖（Tang Xianzu）","yang":"杨（Ms Yang 杨老师）","yaya":"丫丫（图恒宇的女儿）","year":"年","year-old":"……岁的","years":"年","yellow":"黄色的","yes":"是的","yesterday":"n. 昨天；adv. 昨天","yet":"conj. 但是；adv. 还","you'll":"你将会（you will）","you're":"你是（you are）","you've":"你已经（you have）","young":"年轻的","younger":"更年轻的","youngest-ever":"史上最年轻的","yours":"pron. 你（们）的东西；adj. 你（们）的（东西）","yourself":"pron. 你自己","yousafzai":"优素福扎伊（Malala 的姓）","youth":"青年；青春","yuan":"元（人民币）","zhang":"张（Mr Zhang 张先生）","zhenyi":"王贞仪（清代女科学家）","zhuangzi":"《庄子》","zone":"地带；区域","zongzi":"粽子"},"phrases":{"all over the world":"遍及全世界","for the first time":"第一次","as long as":"只要","as well as":"和…一样","be able to":"能够","come to life":"苏醒过来","come up with":"想出(一个主意或计划)","day after day":"天天","hand in hand":"手拉手","in front of":"在…的前面","in order to":"为了","in the future":"今后","in the past":"在过去","more and more":"越来越…","no matter how":"不管怎样","pay attention to":"注意","play the piano":"弹钢琴","sing a song":"唱歌","stay away from":"回避","would like to":"将乐意","year after year":"年复一年","a few":"几个","a little":"一点","according to":"根据","after all":"毕竟","agree to":"承认(提议","all day":"一天到晚","all over":"满；n. 全花织物","as if":"彷佛","as well":"也","ask for":"要(价)","at night":"在黄昏时候","because of":"因","break into":"闯进","break out":"起","communicate with":"联络","deal with":"办理","die of":"因…而死","due to":"亏","end up":"结束","even if":"即使…也","fight for":"争取","find out":"查出","for example":"例如","get together":"聚集","give up":"放弃","go out":"出去","hand in":"交进","have to":"必须","hear about":"得知；听到关于","how far":"(离…)多远","how long":"多长时间","how many":"多少","how often":"多长时间一次","how soon":"多久","hundreds of":"好几百","in addition":"加之","in english":"用英语","in order":"整整齐齐","in public":"公然","instead of":"代替","join in":"参加","just now":"刚才","kind of":"有点儿","lead to":"通向","learn about":"得知关于；学习关于","listen to":"听","look around":"看起来好像","look at":"看","lose weight":"体重减轻","lots of":"许多","make it":"赶到","millions of":"数百万","more than":"…以上","most of":"大多数","on foot":"步行","on weekends":"在周末","or so":"与其说…不如说…；大约","plenty of":"很多的","rely on":"依靠；信赖","so that":"因此","stand for":"〈口〉忍耐","stick to":"忠于","take away":"买回去的","talk about":"讲(某事)","think about":"思考","think of":"想起","too much":"太过份","write down":"记下来"}};
+window.PRACTICE_GLOSS = {"words":{"abilities":"n. 能力，能耐","ability":"n. 能力，能耐","able":"adj. 能","above":"prep. 超过；n. 上文","abridged":"删节版的","access":"访问；使用权","accident":"n. 事故","according":"according to 根据","accurate":"准确的","achieve":"实现；取得","achievements":"成就","achieves":"实现；取得","achieving":"实现；取得","across":"prep. 穿过；adv. 横过","acting":"表演；行动","activities":"活动","activity":"活动","actor":"演员","actors":"演员","acts":"表演；行动","actually":"实际上","adapted":"改编；适应","added":"n. 加法，加法运算；vi. 加","addicted":"上瘾的","addictive":"让人上瘾的","addition":"增加；in addition 另外","addresses":"n. 地址；vt. 演说","adds":"n. 加法，加法运算；vi. 加","adventure":"冒险","advice":"建议","advised":"vt. 建议；vi. 建议","advisor":"顾问","affect":"影响","afraid":"adj. 害怕的","african":"非洲的","after":"在……之后","after-school":"课外的；放学后的","against":"prep. 反对，违反；adj. 不利的","age":"年龄；时代","aged":"年龄；时代","ago":"adj. 以前的；adv. 以前，以往","agony":"极度痛苦；Agony Aunt 知心姐姐","agree":"vi. vi. 同意，意见一致；vt. 同意，赞成","agrees":"vi. vi. 同意，意见一致；vt. 同意，赞成","ahead":"在前面；ahead of 领先","ai":"人工智能（AI）","aichi-nagoya":"爱知—名古屋（日本）","air":"n. 空气，大气；vt. 使通风，晾干","alice":"爱丽丝（人名）","alien":"外星人；外星的","allow":"vi. 容许；vt. 允许","allowed":"vi. 容许；vt. 允许","allows":"vi. 容许；vt. 允许","almost":"adv. 差不多，几乎","alone":"adj. 独自的；adv. 独自地","alongside":"与……一起","already":"adv. 已经，早已","always":"adv. 永远，一直","amazed":"vt. 使吃惊","amazing":"adj. 令人惊异的","ambitions":"志向；抱负","america":"美国","among":"prep. 在…中间","amy":"艾米（人名）","ancient":"n. 古代人；adj. 古代的","angel":"n. 天使；vt. 出钱支持","angela":"安吉拉（人名）","anger":"愤怒","animated":"动画的","annoying":"令人恼火的","answer":"n. 回答；vt. 回答","answered":"n. 回答；vt. 回答","anxious":"焦虑的","anymore":"（不）再","anyone":"pron. 任何人","anything":"pron. 任何事","anywhere":"n. 任何地方；adv. 在任何地方","app":"手机应用","appear":"vi. 出现","appears":"vi. 出现","apply":"申请；应用","appreciate":"欣赏；感激","apps":"手机应用","april":"n. 四月","archimedes":"阿基米德（古希腊科学家）","area":"地区；领域","argue":"争论；主张","around":"在……周围","arrived":"vi. 到达","art":"n. 艺术；adj. 艺术的","article":"n. 文章；vt. 订约将…收为学徒或见习生","artist":"n. 艺术家","artists":"n. 艺术家","ashamed":"羞愧的","asian":"亚洲的","ask":"问","asked":"问","asking":"问","asks":"问","asleep":"adj. 睡着的；adv. 熟睡地","aspects":"方面","astronaut":"宇航员","ate":"vt. 吃，喝；vi. 进食","atlantic":"大西洋（the Atlantic）","atmosphere":"大气；气氛","attacked":"n. 攻击；vt. 攻击","attackers":"攻击者","attacks":"n. 攻击；vt. 攻击","attend":"参加；出席","attended":"参加；出席","attending":"参加；出席","attention":"注意力","attitude":"态度","attract":"vt. 吸引；vi. 吸引","attracted":"vt. 吸引；vi. 吸引","audience":"n. 观众","audiences":"n. 观众","august":"n. 八月（简写为Aug）；adj. 威严的","aunt":"n. 阿姨","australia":"n. 澳大利亚，澳洲","author":"作者","author's":"作者","avengers":"《复仇者联盟》","avoid":"vt. 避免","awareness":"意识","away":"离开","awkward":"尴尬的","baby's":"n. 婴儿，婴孩；adj. 婴儿的","back":"后面；回来","bad":"n. 坏事；adj. 坏的","bag":"n. 袋；vt. 猎获","bai":"李白（Li Bai）","bake":"烘烤","baked":"烘烤","baker":"n. 面包师","bakeries":"面包店","baking":"烘烤","balanced":"均衡的","ban":"禁止","banned":"禁止","banning":"禁止","bans":"禁止","bar":"条；块","barely":"几乎不","barriers":"障碍","bars":"条；块","based":"基础；以……为基础","basic":"n. 基础；adj. 基本的","basket":"n. 篮子；vt. 装入篮","basketball":"n. 篮球","bathing":"洗澡","beaches":"n. 海滩；vt. 将…拖上岸","beat":"n. 拍子；adj. 筋疲力尽的","beautiful":"adj. 美丽的","beautifully":"adj. 美丽的","beauty":"美；美景","became":"成为","become":"成为","becomes":"成为","becoming":"成为","bed":"n. 床；vt. 使睡觉","bedroom":"n. 卧室；adj. 两性关系的","before":"在……之前","began":"vi. 开始；vt. 开始","begins":"vi. 开始；vt. 开始","begun":"vi. 开始；vt. 开始","behind":"prep. 落后于；n. 屁股","belief":"信念；信仰","believe":"相信","believed":"相信","believes":"相信","believing":"相信","ben":"本（Big Ben 大本钟）","benefit":"好处；受益","besides":"prep. 在旁边","best":"n. 最好的人，最好的事物；adj. 最好的","best-known":"最著名的","better":"更好的","between":"在……之间","bicycles":"自行车","big":"大的","bigger":"大的","billion":"n. um. 十亿；adj. 十亿的","birth":"出生","birthday":"生日","birthplace":"出生地","biscuit":"n. 小点心，饼干","bit":"n. [计] 比特（二进位制信息单位）；adj. 很小的","blog":"博客","blow":"n. 吹；vt. 风吹","blue":"adj. 蓝色的；n. 蓝色","boa":"博阿（Boa Vista 博阿维斯塔岛）","board":"n. 董事会；vt. 上（飞机、车、船等）","boat":"n. 小船；vi. 划船","bodies":"n. 身体；vt. 赋以形体","body":"n. 身体；vt. 赋以形体","bombs":"炸弹；轰炸","book":"n. 书籍；vt. 预订","books":"n. 书籍；vt. 预订","bored":"感到无聊的","boring":"n. 钻孔；adj. 无聊的","born":"adj. 天生的","boss":"n. 老板；vt. 指挥，调遣","bottle":"n. 瓶子；vt. 控制","bottom":"n. 底部；adj. 底部的","bought":"n. 购买，买卖；vi. 买，采购","bowl":"n. 碗；vt. 投球","box":"n. 箱，盒子；vt. 拳击","boy":"男孩","brave":"n. 勇士；adj. 勇敢的","break":"vi. 打破；vt. （使）破","breakfast":"n. 早餐；vt. 为…供应早餐","breaks":"vi. 打破；vt. （使）破","breathing":"n. 呼吸，气息","bring":"带来","bringing":"带来","brings":"带来","britain":"n. 英国","broke":"vi. 打破；vt. （使）破","broken":"adj. 破碎的","brother":"n. 兄弟；int. 我的老兄！","brought":"带来","brt":"快速公交系统（BRT）","bucket":"桶（Charlie Bucket 人名）","buddy":"伙伴","build":"n. 构造；vi. 建筑","building":"n. 建筑","buildings":"n. 建筑","built":"n. 构造；vi. 建筑","buoyancy":"浮力","burning":"n. 灼伤，烧伤；vt. 燃烧","bus":"n. 公共汽车","business":"n. 商业","busy":"adj. 忙碌的；vt. 使忙于","butter":"n. 黄油；vt. 涂黄油于","buy":"n. 购买，买卖；vi. 买，采购","buzz":"嗡嗡声（Buzz 巴斯，人名）","cabbage":"n. 卷心菜，甘蓝菜，洋白菜","cabo":"佛得角（Cabo Verde）","cafeteria":"自助餐厅","cake":"n. 蛋糕；vt. 使结块","calculations":"计算","call":"n. 电话；vi. 呼叫","calling":"n. 电话；vi. 呼叫","calm":"平静的","came":"来","cameron":"卡梅隆（导演 James Cameron）","campaign":"活动；运动","campus":"校园","can't":"不能（cannot）","candles":"n. 蜡烛；vt. 对着光检查","candy":"糖果","cape":"佛得角（Cape Verde）","capital":"n. 首都，省会；adj. 首都的","captain":"n. 队长，首领；vt. 指挥","card":"n. 卡片；vt. 记于卡片上","career":"职业","careers":"职业","careful":"adj. 仔细的，小心的","carefully":"adv. 小心地","caring":"n. 汽车","carries":"n. 运载；vi. 能达到","carrot":"n. 胡萝卜","case":"情况；案例","cattle":"牛","caught":"抓住","cause":"n. 原因；vt. 引起","celebrate":"vt. 庆祝；vi. 庆祝","center":"n. 分","centimeters":"厘米","century":"n. 世纪，百年","certain":"确定的；某些","chair":"n. 椅子；vt. 担任（会议的）主席","challenge":"n. 挑战；vt. 向…挑战","challenges":"n. 挑战；vt. 向…挑战","challenging":"n. 挑战；vt. 向…挑战","chance":"n. 机会，际遇；vt. 偶然发生","chances":"n. 机会，际遇；vt. 偶然发生","chang":"长安（电影 Chang'an）","change":"改变","changed":"长安（电影 Chang'an）","changes":"长安（电影 Chang'an）","changing":"长安（电影 Chang'an）","chao":"沈超（教练 Shen Chao）","chao's":"沈超（教练 Shen Chao）","characters":"人物；性格","charlie":"查理（Charlie Bucket）","chatting":"聊天","cheaters":"作弊者","check":"n. <美>支票；vi. 核实，查核","chen":"陈（陈校长）","chicken":"n. 鸡肉；adj. 鸡肉的","child":"n. 儿童，小孩，孩子","childhood":"童年","children":"n. 孩子们（child的复数）","china":"中国","china's":"中国","chinese":"n. 中文，汉语；adj. 中国的，中国人的","chocolate":"巧克力","choose":"选择","chose":"选择","chosen":"选择","cinemas":"n. 电影","city":"n. 城市，都市；adj. 城市的","civilization":"文明","cixin's":"刘慈欣（Liu Cixin）","class":"n. 阶级；adj. 极好的","classes":"n. 阶级；adj. 极好的","classmates":"n. 同班同学","classrooms":"n. 教室","clear":"n. 清除；adj. 清楚的","climate":"气候","close":"n. 结束；adj. 紧密的","closely":"n. 结束；adj. 紧密的","closer":"n. 结束；adj. 紧密的","club":"俱乐部","clubs":"俱乐部","clue":"线索","clues":"线索","coaches":"n. 教练；vt. 训练","coat":"n. 外套；vt. 覆盖…的表面","coding":"n. 代码，密码；vt. 编码","coffee":"n. 咖啡","cold":"n. 寒冷；adj. 寒冷的","cole":"科尔（Nat King Cole）","college":"n. 大学","colleges":"n. 大学","colour":"颜色","column":"专栏；栏目","come":"来","comedy":"喜剧","comes":"来","coming":"来","common":"n. 普通；adj. 共同的","commonly":"n. 普通；adj. 共同的","communicate":"交流","companies":"n. 公司；vt. 陪伴","compare":"vi. 相比，匹敌；vt. 比拟，喻为","competition":"n. 竞争","competitions":"n. 竞争","complete":"adj. 完整的；vt. 完成","completed":"adj. 完整的；vt. 完成","completely":"adj. 完整的；vt. 完成","complex":"复杂的","complicated":"复杂的","compromise":"妥协","computer":"n. 计算机","computer-animated":"电脑动画的","computers":"n. 计算机","concentrate":"集中（注意力）","concentrated":"集中（注意力）","concern":"担忧；关切","concert":"n. 音乐会；adj. 音乐会用的","condition":"n. 条件；vt. 决定","conferences":"n. 会议；vi. 举行或参加（系列）会议","conflicts":"冲突","confused":"困惑的","consciousness":"意识","considered":"vi. 考虑；vt. 考虑","considers":"vi. 考虑；vt. 考虑","contact":"联系","contest":"比赛","contestant":"参赛者","contestants":"参赛者","continent":"大陆；洲","continued":"vt. 继续说…；vi. 继续，延续","contributions":"n. 贡献","control":"n. 控制；vt. 控制","convenience":"便利","conversation":"n. 交谈，会话","convinced":"确信的","cook":"n. 厨师，厨子；vt. 烹调，煮","cooker":"n. 厨师，厨子；vt. 烹调，煮","cookie":"n. 饼干","cooking":"n. 厨师，厨子；vt. 烹调，煮","cooks":"n. 厨师，厨子；vt. 烹调，煮","cool":"n. 凉爽；adj. 凉爽的","coolest":"n. 凉爽；adj. 凉爽的","corner":"n. 角落，拐角处；vt. 垄断","correct":"adj. 正确的；vt. 改正","cost":"n. 费用，代价，成本；vt. 花费","couldn't":"不能（cannot 的过去式）","countless":"无数的","countries":"n. 国家，国土；adj. 祖国的，故乡的","country's":"n. 国家，国土；adj. 祖国的，故乡的","courage":"n. 勇气","course":"n. 科目；vt. 追赶","covered":"n. 封面，封皮；vt. 包括","covers":"n. 封面，封皮；vt. 包括","cow":"n. 奶牛，母牛；vt. 威胁，恐吓","cowboy":"牛仔","cows":"n. 奶牛，母牛；vt. 威胁，恐吓","cp":"荧幕情侣（couple 的缩写）","crashes":"n. 撞碎；vi. 摔碎","crashing":"n. 撞碎；vi. 摔碎","crazy":"adj. 疯狂的","create":"vt. 创造，创作","creating":"vt. 创造，创作","creative":"有创造力的","creole":"克里奥尔语","criminals":"罪犯；犯罪的","crisis":"危机","crown":"王冠","cultural":"文化的","culture":"文化","cup":"杯子","curie":"居里（Marie Curie 居里夫人）","curious":"好奇的","customer":"顾客","customers":"顾客","customs":"海关；习俗","cut":"n. 伤口；adj. 割下的","cyber":"网络的","cyber-attack":"网络攻击","cybercrime":"网络犯罪","cybercrimes":"网络犯罪","cybercriminals":"网络罪犯","cybersecurity":"网络安全","daily":"每天的","damage":"损害；破坏","damaged":"损害；破坏","danger":"n. 危险","dangerous":"adj. 危险的","darkest":"n. 黑暗；adj. 黑暗的，深色的","data":"数据","daughter":"n. 女儿；adj. 女儿的","day":"天","days":"天","daytime":"n. 日间，白天","dead":"n. 死者；adj. 无生命的","deal":"n. 交易；vi. 处理","dean":"迪恩（人名）","dear":"亲爱的","debated":"辩论","decide":"决定","decided":"决定","decision":"n. 决定，决心","deeper":"n. 深处；adj. 深的","deeply":"n. 深处；adj. 深的","degree":"n. 程度，等级","deleted":"删除","delicious":"adj. 美味的","depending":"vi. 依赖，依靠","depth":"深度","describe":"vt. 描述，形容","described":"vt. 描述，形容","describing":"vt. 描述，形容","design":"设计","designed":"设计","designer":"设计师","designing":"设计","desk":"n. 办公桌；adj. 书桌的","desks":"n. 办公桌；adj. 书桌的","desserts":"甜点","destination":"目的地","destiny":"命运","destroy":"摧毁","destruction":"破坏","details":"细节","detective":"n. 侦探；adj. 侦探的","detectives":"n. 侦探；adj. 侦探的","determination":"决心","determined":"坚定的","develop":"vi. 发育；vt. 开发","developed":"vi. 发育；vt. 开发","development":"n. 发展","devices":"设备；装置","diameter":"直径","didn't":"没有（did not）","die":"n. 冲模，钢模；vi. 死亡","died":"n. 冲模，钢模；vi. 死亡","dies":"n. 冲模，钢模；vi. 死亡","difference":"n. 差异","different":"不同的","difficult":"困难的","difficulties":"困难","digging":"n. 戳，刺；vi. 挖掘","digital":"数字的","dinner":"n. 晚餐，晚宴","direct":"导演；直接的","directed":"导演；直接的","direction":"n. 方向","director":"n. 主任，主管","disagree":"不同意","disappear":"vi. 消失；vt. 使…不存在","disaster":"灾难","disasters":"灾难","discover":"发现","discovered":"发现","discovers":"发现","discuss":"vt. 讨论","disease":"n. 病，[医] 疾病；vt. 传染","dish":"n. 盘；vt. 盛于碟盘中","disneyland":"迪士尼乐园","disorder":"混乱；失调","distracted":"分心的","doctor":"vt. 修理；n. 医生","doctors":"vt. 修理；n. 医生","doesn't":"不（does not）","doing":"做","doll":"洋娃娃","dolls":"洋娃娃","don't":"不（do not）","donation":"捐赠","door":"n. 门","dosage":"剂量","douban":"豆瓣（影评网站）","doubt":"n. 怀疑","doubtful":"怀疑的","downstairs":"n. 楼下；adj. 楼下的","dozen":"n. 十二个，一打；adj. 一打的","dr":"博士；医生（Dr）","dragon":"龙","drama":"戏剧","dramas":"戏剧","drank":"n. 酒，饮料；vt. 喝，饮","draw":"n. 平局；vi. 拉","drawn":"n. 平局；vi. 拉","dream":"n. 梦想，愿望；adj. 梦的","dreamed":"n. 梦想，愿望；adj. 梦的","dreaming":"n. 梦想，愿望；adj. 梦的","dreams":"n. 梦想，愿望；adj. 梦的","drifting":"漂流","drink":"n. 酒，饮料；vt. 喝，饮","drinking":"n. 酒，饮料；vt. 喝，饮","drinks":"n. 酒，饮料；vt. 喝，饮","drive":"n. 驱动器；vi. 开车","drives":"n. 驱动器；vi. 开车","dry":"n. 干涸；adj. 干的","du":"杜（杜丽娘 Du Liniang）","due":"到期的；due to 由于","during":"在……期间","dynasty":"朝代","earlier":"adj. 早的；adv. 早地","earliest":"最早的","early":"adj. 早期的；adv. 提早","earn":"赚得；赢得","earned":"赚得；赢得","earth":"地球","easier":"adj. 容易的；vt. 发出停划命令","easiest":"adj. 容易的；vt. 发出停划命令","easily":"adj. 容易的；vt. 发出停划命令","easternmost":"最东端的","easy":"adj. 容易的；vt. 发出停划命令","eat":"vt. 吃，喝；vi. 进食","eclipse":"（日/月）食","eclipses":"（日/月）食","economic":"经济的","economics":"经济的","education":"教育","educator":"教育工作者","educators":"教育工作者","effect":"效果；影响","efficient":"高效的","effort":"n. 努力","efforts":"n. 努力","egg":"n. 蛋；vt. 煽动","eggs":"n. 蛋；vt. 煽动","elders":"长辈；年长的","else":"adj. 别的；adv. 其他","email":"电子邮件","emergencies":"紧急情况","emotional":"情感的","encounter":"偶遇；遭遇","encourage":"vt. 鼓励，怂恿","encouraged":"vt. 鼓励，怂恿","end":"n. 结束；vi. 结束，终止","ending":"n. 结束；vi. 结束，终止","enforce":"执行；强制","engineer":"n. 工程师；vt. 设计","engines":"发动机","england":"n. 英格兰","english":"英语","enjoy":"vt. 欣赏，享受","enjoying":"vt. 欣赏，享受","enjoys":"vt. 欣赏，享受","enough":"n. 很多；adj. 充足的","entertainers":"表演者","entertainment":"娱乐","environment":"n. 环境，外界","erin":"艾琳（人名）","especially":"尤其","ethical":"合乎道德的","eureka":"尤里卡（Eureka 科学剧场）","europeans":"欧洲人","even":"甚至","evening":"n. 晚上；adj. 在晚上的","event":"n. 事件，大事","events":"n. 事件，大事","ever":"曾经","everyday":"日常的","everyone":"n. 每个人；pron. 每个人","everyone's":"n. 每个人；pron. 每个人","everything":"pron. 每件事物","everywhere":"n. 每个地方；adv. 到处","exactly":"adv. 恰好地","examine":"vt. 检查；vi. 检查","example":"n. 例子；vt. 作为…的例子","examples":"n. 例子；vt. 作为…的例子","exams":"n. 考试","excellent":"优秀的","except":"conj. 除了；prep. 除…之外","excitement":"vt. 激起；vi. 激动","exciting":"adj. 令人兴奋的","excuses":"n. 借口；vt. 原谅","exercises":"锻炼；练习","expand":"扩大；扩展","expect":"vi. 期待；vt. 期望","expected":"vi. 期待；vt. 期望","expensive":"adj. 昂贵的","experience":"经验；经历","experienced":"经验；经历","experiments":"实验","expert":"n. 专家；adj. 熟练的","experts":"n. 专家；adj. 熟练的","explain":"v. 说明；解释","explained":"v. 说明；解释","explaining":"v. 说明；解释","explains":"v. 说明；解释","explore":"vi. 探索；vt. 探索","explorers":"n. 探险家","expression":"表达；表情","extra":"额外的","extra-long":"超长的","eye":"眼睛","eyes":"眼睛","face":"n. 脸；vi. 向","facing":"n. 脸；vi. 向","factories":"工厂","factory":"工厂","fails":"n. 不及格；vi. 失败，不及格","fair":"公平的；展览会","fall":"n. 下降；adj. 秋天的","family":"家庭","famous":"著名的","fan":"n. 迷；vt. 煽动","fans":"n. 迷；vt. 煽动","fantasy":"幻想；奇幻作品","far":"远的","farmer":"n. 农夫，农民","farmers":"n. 农夫，农民","farming":"n. 农业，耕作","fast":"n. 斋戒；adj. 快速的，迅速的","faster":"n. 斋戒；adj. 快速的，迅速的","fat":"n. 脂肪，肥肉；adj. 肥的，胖的","father":"父亲","favourite":"n. 特别喜爱的人（或物）；adj. 特别受喜爱的","feature":"特点；以……为特色","features":"特点；以……为特色","featuring":"特点；以……为特色","feel":"感觉","feeling":"n. 感觉，触觉；adj. 有感觉的","feels":"感觉","fell":"n. 下降；adj. 秋天的","felt":"感觉","festival":"节日","fevers":"n. 发烧，发热；vt. 使发烧","fewer":"n. 很少数；adj. 很少的","fiction":"虚构作品；小说","field":"n. 领域；adj. 扫描场","fields":"n. 领域；adj. 扫描场","fifa":"国际足联（FIFA）","fifth":"n. um. 第五；adj. 第五的","fight":"n. 打架；vi. 打架","files":"文件","fill":"n. 满足；vt. 装满，使充满","filled":"n. 满足；vt. 装满，使充满","film":"电影","final":"n. 决赛；adj. 最终的","finally":"最后","find":"找到","finding":"找到","finds":"找到","finish":"n. 结束；vt. 完成","finished":"n. 结束；vt. 完成","firmly":"坚定地","first":"第一","fish":"n. 鱼，鱼类；vt. 钓鱼，捕鱼","fitting":"n. 合身；adj. 健康的","five":"五","fix":"n. 困境；vt. 使固定","fixed":"n. 困境；vt. 使固定","fixing":"n. 困境；vt. 使固定","flag":"旗","flour":"面粉","flower":"n. 花；vt. 使开花","focus":"集中；焦点","follow":"n. 跟随；vi. 跟随","followed":"n. 跟随；vi. 跟随","following":"n. 跟随；vi. 跟随","follows":"n. 跟随；vi. 跟随","food":"食物","fooled":"愚弄；傻瓜","foolish":"愚蠢的","foot":"n. 脚；vt. 支付","forced":"n. 力量；vt. 促使，推动","forces":"n. 力量；vt. 促使，推动","forensics":"法医鉴定；取证","forever":"adv. 永远","forget":"vi. 忘记；vt. 忘记","forgetting":"vi. 忘记；vt. 忘记","forgot":"vi. 忘记；vt. 忘记","form":"形式","forms":"形式","forty-eight":"四十八","forward":"n. 前锋；adj. 向前的","found":"vt. 创立，建立","founded":"vt. 创立，建立","four":"n. um. 四；adj. 四的","france":"n. 法国","free":"adj. 免费的；vt. 使自由，解放","fresh":"新鲜的","friday":"n. 星期五","fridge":"n. 电冰箱","friend":"朋友","friends":"朋友","friendship":"n. 友谊","frightened":"adj. 害怕的","frodo":"佛罗多（《指环王》人物）","front":"n. 前面；adj. 前面的","fruit":"n. 水果；vt. 使……结果实","fruits":"n. 水果；vt. 使……结果实","full":"满的；完整的","fun":"n. 乐趣；adj. 供娱乐用的","fund":"基金；资金","funny":"n. 滑稽人物；adj. 有趣的，好笑的，滑稽的","fusion":"融合","future":"n. 未来；adj. 将来的，未来的","game":"游戏；比赛","gameboy":"游戏男孩（笔名）","games":"游戏；比赛","gaming":"游戏；比赛","gao":"高适（唐代诗人 Gao Shi）","garden":"n. 花园；vt. 栽培花木","gave":"给","gender":"性别","general":"n. 一般；adj. 一般的，普通的","genius":"天才","geography":"n. 地理","george":"乔治（George VI 乔治六世）","get":"得到；变得","getting":"得到；变得","giant":"巨大的；巨人","gift":"礼物","gifts":"礼物","girl":"女孩","girls":"女孩","give":"给","given":"给","gives":"给","giving":"给","glad":"adj. 高兴的；vt. 使高兴","glass":"n. 玻璃；vt. 反映","glasses":"n. 玻璃；vt. 反映","global":"全球的","go":"去","goal":"目标","goes":"去","going":"去","gold":"黄金","golden":"金色的","good":"好的","got":"得到；变得","government":"n. 政府","gradually":"逐渐地","grammar":"n. 语法","grandfather":"n. 祖父；vt. 不受新规定限制","grandma":"奶奶","grandmother":"n. 祖母；vt. 当…的祖母","grapes":"n. 葡萄","grass":"草","grasses":"草","gray":"灰色的","great":"伟大的；很棒的","green":"n. 绿色；adj. 绿色的","grew":"vi. 发展；vt. 使生长","group":"小组","grow":"vi. 发展；vt. 使生长","guangzhou":"广州","guard":"n. 守卫；vi. 警惕","guide":"n. 指南；vt. 引导","guides":"n. 指南；vt. 引导","gunman":"持枪歹徒","guo":"郭帆（导演 Guo Fan）","guy":"家伙；人","hacker":"黑客","hackers":"黑客","hair":"n. 头发；adj. 毛发的","half":"n. 一半；adj. 一半的","hall":"n. 过道，门厅，走廊","hallways":"走廊","hamburger":"n. 汉堡包，火腿汉堡","hand":"n. 手，手艺；vt. 传递，交给","hands-on":"动手实践的","hang":"n. 悬挂；vt. 悬挂，垂下","happen":"vi. 发生","happened":"vi. 发生","happens":"vi. 发生","happier":"adj. 幸福的","happiest":"adj. 幸福的","happily":"adv. 快乐地","happiness":"幸福；快乐","happy":"adj. 幸福的","hard":"困难的；努力地","harder":"困难的；努力地","hardest":"困难的；努力地","harm":"n. 伤害；vt. 伤害","harmless":"无害的","harry":"哈利（Harry Potter）","hasn't":"还没有（has not）","heads":"n. 头；adj. 头的","health":"n. 健康","healthy":"adj. 健康的，健全的","hear":"听见","heard":"听见","hearing":"听见","heart":"n. 心脏；vt. 鼓励","heat":"热；加热","heaven":"n. 天堂","heavy":"n. 重物；adj. 沉重的","held":"n. 控制；vi. 支持","helen":"海伦（人名）","help":"帮助","helped":"帮助","helping":"帮助","helps":"帮助","hengyu":"图恒宇（《流浪地球2》人物）","here's":"n. 这里；adv. 在这里","heritage":"遗产","heroes":"英雄","herself":"pron. 她自己（she的反身代词）","hesitant":"犹豫的","hey":"嘿","hidden":"n. 躲藏；vt. 隐藏","high":"n. 高水平；adj. 高的","high-quality":"高质量的","high-ranking":"高级别的","higher":"n. 高水平；adj. 高的","highest":"n. 高水平；adj. 高的","himself":"pron. 他自己","hire":"雇用","historical":"历史的","history":"历史","hits":"n. 打；vt. 打击","hobbies":"n. 嗜好","hobbit":"霍比特人","hogwarts":"霍格沃茨（魔法学校）","holidays":"n. 假日；vi. 外出度假","home":"n. 家，住宅；adj. 国内的，家庭的","hometown":"n. 家乡","homework":"n. 家庭作业，课外作业","hope":"n. 希望；vi. 希望","hoped":"n. 希望；vi. 希望","hopes":"n. 希望；vi. 希望","hospital":"n. 医院","hospital's":"n. 医院","hot":"热的","hottest":"热的","house":"n. 住宅；vt. 覆盖","however":"然而","hsien-yung":"白先勇（作家 Pai Hsien-yung）","hua":"李华（Li Hua）","huge":"adj. 巨大的","hulk":"绿巨人（Hulk）","human":"n. 人；adj. 人的","humans":"n. 人；adj. 人的","hundreds":"n. um. 百；adj. 一百的","hungry":"adj. 饥饿的","hunt":"打猎；搜寻","hurried":"n. 匆忙，急忙","hurt":"n. 痛苦；vt. 使受伤","i'm":"我是（I am）","iceberg":"n. [地理] 冰山","idea":"想法","ideas":"想法","identity":"身份","impolitely":"不礼貌地","importance":"重要性","important":"重要的","impress":"给……留下深刻印象","improve":"vt. 改善，增进；vi. 增加","improved":"vt. 改善，增进；vi. 增加","improvement":"vt. 改善，增进；vi. 增加","include":"包括","includes":"包括","including":"包括","industry":"工业；行业","information":"信息","innermost":"最深处的","inside":"prep. 少于；n. 里面","insisted":"vi. 坚持，强调；vt. 坚持，强调","inspired":"激励；启发","instead":"代替","intangible":"非物质的","interest":"n. 兴趣，爱好；vt. 使……感兴趣","interested":"adj. 感兴趣的","interesting":"adj. 有趣的","interestingly":"adj. 有趣的","internet":"n. 因特网","interview":"n. 接见，采访；vt. 采访","interviews":"n. 接见，采访；vt. 采访","introduce":"vt. 介绍","introduced":"vt. 介绍","invasion":"入侵","invention":"发明","inventions":"发明","inventors":"n. 发明家","investigator":"调查员","investigators":"调查员","invisible":"看不见的","io":"间接宾语（IO）","ip":"IP 地址","iron":"n. 熨斗；adj. 铁的","island":"岛","islands":"岛","it's":"pron. 它","itself":"它自己","james":"詹姆斯（James Cameron）","january":"n. 一月","japan":"n. 日本（东亚国家名）","job":"n. 工作；vt. 承包","jobs":"n. 工作；vt. 承包","jody":"乔迪（人名）","join":"加入","joined":"加入","jokes":"n. 玩笑，笑话；vt. 开…的玩笑","journey":"旅程","joy":"n. 欢乐，快乐；vi. 欣喜，欢喜","judge":"判断；裁判","juice":"n. （水果）汁，液","kate":"凯特（Kate 女演员）","keep":"保持","keeps":"保持","kept":"保持","kevin":"凯文（人名）","kind":"n. 种类；adj. 和蔼的","kinds":"n. 种类；adj. 和蔼的","king":"金（Nat King Cole）；国王","king's":"金（Nat King Cole）；国王","kitchen":"n. 厨房","knew":"知道","know":"知道","knowledge":"n. 知识，学问","known":"知道","knows":"知道","kriolu":"克里奥尔语（Kriolu）","kunqu":"昆曲","lakes":"湖","language":"语言","languages":"语言","laptops":"笔记本电脑","large":"adj. 大的；adv. 大大地","last":"最后的","late":"adj. 晚的；adv. 晚","lateness":"adj. 晚的；adv. 晚","later":"adv. 后来；adj. 更迟的","latest":"最新的","laugh":"n. 笑；vi. 笑","laughed":"n. 笑；vi. 笑","laureate":"获奖者","laying":"vt. 躺下；adj. 世俗的","lead":"n. 领导；vt. 领导","leaders":"领导者","leading":"n. 领导；vt. 领导","leads":"n. 领导；vt. 领导","learn":"学习","learning":"学习","leave":"vt. 离开；vi. 离开，出发","lecture":"讲座","left":"adj. 左边的；adv. 在左面","legally":"合法地","leisure":"闲暇","leonardo":"莱昂纳多（Leonardo 男演员）","less":"adv. 较少地；adj. 较少的","lesson":"n. 教训；vt. 教训","lester":"莱斯特（Lester Li）","let":"vt. 允许，让；vi. 出租","let's":"vt. 允许，让；vi. 出租","letters":"n. 信；vt. 写字母于","li":"李（Li Bai 李白 / Li Hua 李华）","library":"n. 图书馆，藏书室","lie":"vi. 躺；vt. 谎骗","life":"生活；生命","lifetime":"n. 一生；adj. 一生的","light":"n. 光；adj. 轻的","lights":"n. 光；adj. 轻的","lihao":"盛李豪（射击运动员）","like":"喜欢；像","liked":"喜欢；像","likely":"喜欢；像","likes":"喜欢；像","lily":"莉莉（人名）","linda":"琳达（人名）","linda's":"琳达（人名）","lines":"n. 路线，航线；vt. 排成一行","liniang":"杜丽娘（《牡丹亭》女主角）","lisa":"丽莎（Mona Lisa 蒙娜丽莎）","list":"n. [计] 列表；vi. 列于表上","listen":"听","listening":"听","literary":"文学的","little":"小的；几乎没有","liu":"柳（柳梦梅 Liu Mengmei）","live":"adj. 活的；vt. 经历","lived":"adj. 活的；vt. 经历","lives":"adj. 活的；vt. 经历","living":"adj. 活的；vt. 经历","local":"当地的；本地的","locally":"当地的；本地的","located":"位于；定位","lock":"vt. 锁，锁上；vi. 锁","lockers":"储物柜","login":"登录","logs":"日志；记录","london":"n. 伦敦","lonely":"adj. 寂寞的；n. 孤独者","long":"长的","look":"看","looked":"看","looking":"看","looks":"看","lord":"《指环王》（The Lord of the Rings）","lose":"vt. 浪费；vi. 失败","lot":"n. 份额；adv. （与形容词和副词连用）很，非常","lots":"n. 份额；adv. （与形容词和副词连用）很，非常","louder":"大声的","love":"爱","loved":"爱","lovely":"adj. 可爱的；n. 美女","lover":"爱","lower":"降低；较低的","lowering":"降低；较低的","lowers":"降低；较低的","lucky":"adj. 幸运的","lucy":"露西（人名）","lunar":"月球的；农历的","lunch":"n. 午餐；vt. 吃午餐","machines":"n. 机械，机器；vt. 用机器制造","made":"制作；使得","magical":"adj. 魔术的","main":"主要的","mainly":"主要的","major":"主要的；重大的","make":"制作；使得","maker":"制作；使得","makes":"制作；使得","making":"制作；使得","malala":"马拉拉（Malala 诺贝尔和平奖得主）","malala's":"马拉拉（Malala 诺贝尔和平奖得主）","male":"男性的；雄性","mall":"购物中心","man":"男人","managed":"vt. 管理；vi. 处理","management":"vt. 管理；vi. 处理","manager":"n. 经理","marie":"玛丽（Marie Curie 居里夫人）","market":"n. 市场；vt. 在市场上出售","marks":"n. 标志；vi. 作记号","marvel":"漫威","mary":"玛丽（人名）","master":"vt. 控制；n. 硕士","mastering":"vt. 控制；n. 硕士","masterpiece":"杰作","masterpieces":"杰作","matched":"vt. 使比赛；vi. 比赛","math":"数学","maths":"n. 数学（等于mathematics）","matter":"n. 物质；vi. 有关系","matters":"n. 物质；vi. 有关系","meal":"n. 一餐，一顿饭；vi. 进餐","meals":"n. 一餐，一顿饭；vi. 进餐","mean":"adj. 平均的；vt. 意味","meaningful":"有意义的","means":"adj. 平均的；vt. 意味","measure":"测量；措施","meat":"n. 肉，肉类（食用）","medal":"奖牌","medals":"奖牌","medicine":"n. 药；vt. 用药物治疗","meeting":"n. 会议","members":"成员","mengmei":"柳梦梅（《牡丹亭》男主角）","mention":"vt. 提到，谈到；n. 提及，说起","mentioned":"vt. 提到，谈到；n. 提及，说起","menu":"n. 菜单","message":"n. 消息；vi. 报信，报告","meter":"米；仪表","meters":"米；仪表","methods":"n. 方法；adj. 使用体验派表演方法的","middle":"adj. 中间的，中部的；n. 中间，中央","middle-earth":"中土世界","milestone":"里程碑","milk":"n. 牛奶；vt. 榨取","millimeter":"毫米","millimeters":"毫米","millions":"n. 百万；adj. 百万的","mind":"头脑；介意","minds":"头脑；介意","ming":"李明（Li Ming）","minute":"分钟","minutes":"分钟","miss":"n. 女士，小姐，年轻未婚女子；vt. 错过，想念，缺（勤）","mistake":"n. 错误；vt. 弄错","mistakes":"n. 错误；vt. 弄错","mixes":"混合","model":"n. 模型；vt. 模拟","models":"n. 模型；vt. 模拟","moment":"n. 片刻，瞬间，时刻","moments":"n. 片刻，瞬间，时刻","mona":"蒙娜（Mona Lisa 蒙娜丽莎）","money":"n. 钱","monitor":"n. 监视器；vt. 监控","monologue":"独白","month":"月","months":"月","moon":"n. 月亮；vi. 闲荡","moon's":"n. 月亮；vi. 闲荡","morning":"n. 早晨","mother":"n. 母亲；vt. 生下","mountain":"n. 山","move":"移动","movie":"电影","movies":"电影","moving":"adj. 移动的","mr":"先生（Mr）","ms":"女士（Ms）","mum":"adj. 沉默的；n. 妈妈（口语）","music":"n. 音乐，乐曲","musical":"音乐的；音乐剧","musician":"音乐家","myself":"pron. 我自己","mysterious":"神秘的","mystery":"谜；神秘事物","name":"名字；命名","named":"名字；命名","nancy":"南希（人名）","nat":"纳特（Nat King Cole）","nation":"国家；民族","national":"adj. 国家的；n. 国民","nature":"n. 自然","nearest":"adj. 近的；adv. 近","nearly":"adv. 差不多，几乎","necessary":"adj. 必要的；n. 必需品","need":"需要","needed":"需要","needs":"需要","nervous":"adj. 神经的","never":"从不","never-received":"从未收到的","new":"新的","news":"n. 新闻，消息","next":"adv. 然后；adj. 下一个的","night":"夜晚","nine":"n. 九，九个；adj. 九的，九个的","nine-hour":"九小时的","nobel":"诺贝尔","nobody":"pron. 无人，没有人；n. 无名小卒","noise":"n. [环境] 噪音；vt. 谣传","northern":"adj. 北部的；n. 北部方言","nothing":"n. eg. 没什么；adv. 毫不","notice":"n. 通知，布告；vt. 通知","noticed":"n. 通知，布告；vt. 通知","notification":"通知","novel":"adj. 新奇的；n. 小说","nowadays":"如今","nuclear":"核的","nutritious":"有营养的","o'neill":"奥尼尔（Erin O'Neill）","objective":"目标；客观的","objects":"n. 目标；vt. 提出…作为反对的理由","ocean":"n. 海洋","offered":"vt. 提供；n. 提议","office":"n. 办公室","official":"官方的；正式的","officially":"官方的；正式的","often":"经常","oil":"n. 油；vt. 加油","old":"adj. 陈旧的，古老的；n. 古时","oldest":"adj. 陈旧的，古老的；n. 古时","once":"一次；曾经","one-chi-long":"一尺长的","one-minute":"一分钟的","ones":"adv. 向前地；prep. 向，朝……","online":"在线的","only":"只有","open":"打开；开放的","opened":"打开；开放的","opening":"打开；开放的","opera":"歌剧","operate":"操作；运转","opinions":"看法；意见","opposed":"反对","opposite":"adj. 相反的；n. 对立面","orbit":"轨道；环绕","order":"n. 命令；vt. 命令","others":"其他的","ourselves":"pron. 我们自己","outdoor":"adj. 户外的","outdoors":"adj. 户外的","outside":"adj. 外面的，外部的；n. 外部","outsmart":"智取；比……更聪明","oven":"烤箱","overnight":"一夜之间","own":"自己的；拥有","owned":"自己的；拥有","owner":"n. [经] 所有者","oxford":"牛津（大学）","package":"n. 包，包裹；adj. 一揽子的","paddleboard":"桨板","paddleboarding":"桨板运动","pai":"白先勇（Pai Hsien-yung）","pai's":"白先勇（Pai Hsien-yung）","paid":"n. 工资，薪水；vt. 支付，付","painful":"adj. 痛苦的","painted":"vt. 油漆；vi. 油漆","painting":"n. 绘画","pair":"n. 一对，一双，一副；vt. 把…组成一对","pairing":"n. 一对，一双，一副；vt. 把…组成一对","pakistan":"巴基斯坦","panorama":"全景","paper":"n. 纸；adj. 纸做的","paragraph":"段落","parents":"父母","paris":"巴黎","park":"n. 公园；vt. 停放","part":"n. 部分；adj. 部分的","part-time":"adj. 兼职的；adv. 兼职地","particularly":"尤其","parties":"n. 政党，党派；vi. 参加社交聚会","parts":"n. 部分；adj. 部分的","party":"n. 政党，党派；vi. 参加社交聚会","pass":"n. 及格；vt. 通过","passage":"n. 一段（文章）","passed":"n. 及格；vt. 通过","passwords":"密码","past":"n. 过去；prep. 越过","path":"n. 道路","patience":"耐心","patient":"n. 病人；adj. 有耐心的，能容忍的","patron":"资助人；老主顾","patrons":"资助人；老主顾","pavilion":"亭；《牡丹亭》（The Peony Pavilion）","pay":"n. 工资，薪水；vt. 支付，付","paying":"n. 工资，薪水；vt. 支付，付","payment":"n. 工资，薪水；vt. 支付，付","peace":"n. 和平","peaceful":"平静的","peers":"同龄人；同辈","peiqiang":"刘培强（《流浪地球2》人物）","pen":"n. 钢笔；vt. 写","peony":"牡丹（The Peony Pavilion）","people":"人们；人民","people's":"人们；人民","perfect":"n. 完成式；adj. 完美的","performance":"表演","performed":"表演；执行","performer":"表演者","performers":"表演者","period":"n. 周期，期间；adj. 某一时代的","persistence":"坚持","person":"人","peter":"n. 宠物；adj. 宠爱的","phishing":"网络钓鱼","phone":"电话","phone-free":"禁用手机的","phones":"电话","photos":"照片","phrase":"短语","physics":"n. 物理学","pianist":"钢琴家","piano":"钢琴","picked":"n. 选择；vi. 挑选","piece":"n. 块；vt. 修补","places":"n. 地方；vt. 放置","plan":"n. 计划；vt. 计划","plane":"n. 飞机；adj. 平的","planet":"n. 行星","plant":"n. 工厂，车间；vt. 种植","plants":"n. 工厂，车间；vt. 种植","play":"玩；播放","played":"玩；播放","player":"n. 运动员，比赛者","playing":"玩；播放","pleasantly":"adj. 令人愉快的，舒适的","please":"int. 请（礼貌用语）；vt. 使喜欢","pleased":"adj. 高兴的","plenty":"n. 丰富，大量；adj. 足够的，很多的","poems":"诗","poet":"诗人","poets":"诗人","point":"n. 要点；vt. 指向","points":"n. 要点；vt. 指向","polar":"极地的","politely":"adv. 有礼貌地","poor":"贫穷的","pop":"abbr. 卖点广告（Point of Purchase）","popular":"受欢迎的","population":"n. 人口","portuguese":"葡萄牙语；葡萄牙的","positive":"积极的；正面的","possible":"n. 可能性；adj. 可能的","potter":"波特（Harry Potter）","power":"力量；电力","powered":"由……驱动的","powerful":"强大的","powers":"力量；电力","practical":"实际的；实用的","practice":"练习；实践","practices":"练习；实践","practised":"练习（英式动词）","practises":"练习（英式动词）","praia":"普拉亚（佛得角首都）","praise":"n. 赞扬；vt. 赞美，歌颂","precious":"珍贵的","prefer":"vt. 更喜欢；vi. 喜欢","prefers":"vt. 更喜欢；vi. 喜欢","prepared":"vt. 准备；vi. 预备","preparing":"vt. 准备；vi. 预备","prequel":"前传","present":"n. 现在；adj. 现在的","preservation":"保护；保存","pressure":"压力","pride":"n. 自豪；vt. 使得意，以…自豪","primary":"n. 原色；adj. 主要的","principal":"校长；主要的","private":"n. 列兵；adj. 私人的","prize":"n. 奖品；adj. 获奖的","probably":"adv. 大概","problem":"问题","problems":"问题","process":"过程；处理","professional":"专业的；职业选手","programme":"n. 计划，规划；vt. 规划","programmes":"n. 程序；vt. 用程序指令","progress":"n. 进步，发展；vi. 前进，进步","project":"项目；工程","promise":"n. 许诺，允诺；vt. 允诺，许诺","promised":"n. 许诺，允诺；vt. 允诺，许诺","promises":"n. 许诺，允诺；vt. 允诺，许诺","protect":"vt. 保护，防卫","protecting":"vt. 保护，防卫","prove":"vi. 证明是；vt. 证明","proves":"vi. 证明是；vt. 证明","provides":"vt. 提供；vi. 规定","province":"n. 省","public":"n. 公众；adj. 公众的","pulls":"n. 拉，拉绳；vt. 拉","punished":"vt. 惩罚；vi. 惩罚","purpose":"n. 目的；vt. 决心","push":"n. 推，决心；vi. 推进","put":"n. 掷；adj. 固定不动的","puzzle":"谜；使困惑","quality":"质量；品质","quantum":"量子","question":"问题","questions":"问题","quick":"n. 核心；adj. 快的","quickly":"n. 核心；adj. 快的","quiet":"n. 安静；adj. 安静的","quietly":"adv. 安静地","quite":"adv. 很","quiz":"测验","rain":"n. 雨；vt. 大量地给","rainy":"adj. 下雨的","raise":"n. 高地；vt. 提高","raises":"n. 高地；vt. 提高","raising":"n. 高地；vt. 提高","ran":"n. 奔跑；vt. 管理，经营","range":"范围；系列","ranger":"护林员；巡逻员","rarely":"很少","rather":"adv. 宁可，宁愿；int. 当然啦（回答问题时用）","reach":"到达","read":"n. 阅读；adj. 有学问的","readers":"读者","reading":"n. 阅读；adj. 有学问的","ready":"n. 现款；adj. 准备好","real":"真实的","real-life":"现实生活中的","realized":"vt. 实现","really":"真正地","reason":"n. 理由；vt. 说服","receive":"vt. 收到；vi. 接收","received":"vt. 收到；vi. 接收","recently":"adj. 最近的","record":"记录","recorded":"记录","recording":"记录","records":"记录","recover":"恢复；康复","recovering":"恢复；康复","recovery":"恢复","red":"红色的","refuse":"n. 垃圾；vi. 拒绝","refused":"n. 垃圾；vi. 拒绝","regard":"n. 注意；vi. 注意，注重","regions":"地区","regular":"定期的；规则的","regularly":"定期地","relatively":"n. 亲戚；adj. 相对的","relax":"vi. 放松，休息；vt. 放松","relaxed":"vi. 放松，休息；vt. 放松","relaxing":"vi. 放松，休息；vt. 放松","rely":"vi. 依靠","remained":"n. 遗迹；vi. 保持","remaining":"n. 遗迹；vi. 保持","remember":"vi. 记得，记起；vt. 记得","remembered":"vi. 记得，记起；vt. 记得","reminded":"提醒","reminder":"提醒；提示","reminds":"提醒","removed":"移除","replied":"n. 回答；vt. 回答","represents":"代表；象征","republic":"共和国","requires":"vt. 需要","research":"n. 研究；vt. 研究","researcher":"研究者","researchers":"研究者","researching":"n. 研究；vt. 研究","responsibility":"责任","responsibly":"负责任地","rest":"n. 休息，静止；vt. 使休息，使轻松","restaurant":"n. 餐馆","results":"n. 结果；vi. 结果","returned":"vi. 返回；adj. 报答的","review":"n. 回顾；vt. 回顾","rice":"n. 稻；vt. 把…捣成米糊状","rich":"adj. 富有的","riding":"n. 骑；vi. 骑马","rifle":"步枪","right":"n. 正确；adj. 正确的","rights":"n. 正确；adj. 正确的","ring":"戒指；铃声","rings":"戒指；铃声","rising":"n. 上升；vt. 使…飞起","risking":"n. 风险；vt. 冒…的危险","rita":"丽塔（人名）","rita's":"丽塔（人名）","rms":"皇家邮轮（RMS Titanic）","roast":"烤；Rock Roast 摇滚烧烤","robot":"n. 机器人","robotics":"机器人技术","rock":"n. 岩石；vt. 摇动","romantic":"浪漫的","room":"n. 房间；vt. 为…提供住处","ruining":"毁坏","rule":"n. 统治；vt. 统治","rules":"n. 统治；vt. 统治","rumour":"谣言","running":"n. 奔跑；vt. 管理，经营","rushed":"n. 冲进；adj. 急需的","sad":"adj. 难过的","sadder":"adj. 难过的","sadly":"adv. 悲哀地","sadness":"adj. 难过的","safe":"安全的","safety":"n. 安全","said":"说","salad":"n. 色拉","sam":"萨姆（人名）","same":"adj. 相同的；adv. 同样地（通常与the连用）","sang":"唱","saturday":"n. 星期六","save":"救；节省","saving":"节省；savings 积蓄","savings":"节省；savings 积蓄","saw":"看见","say":"说","says":"说","scams":"诈骗","scene":"场景","scholar":"学者","school":"学校","schools":"学校","schoolwork":"学业；功课","sci-fi":"科幻","science":"科学","science-fiction":"科幻小说","scientific":"科学的","scientist":"科学家","scientist's":"科学家","scientists":"科学家","score":"n. 分数；vt. 获得","scores":"n. 分数；vt. 获得","scoring":"n. 分数；vt. 获得","screen":"n. 屏，幕；vt. 筛","script":"剧本；脚本","seas":"n. 海","season":"季节","seasons":"季节","seat":"n. 座位；vt. 使…坐下","second":"n. um. 第二；adj. 第二的","secondary":"中学的；次要的","secret":"n. 秘密；adj. 秘密的","secretly":"n. 秘密；adj. 秘密的","section":"部分；板块","secure":"安全的；获得","security":"安全","see":"看见","seed":"看见","seeing":"看见","seem":"vi. 似乎","seemed":"vi. 似乎","seems":"vi. 似乎","seen":"看见","self-control":"自我控制","sells":"n. 销售；vt. 销售","semester":"学期","send":"n. 上升运动；vi. 派人","sense":"n. 感觉，功能；vt. 感觉到","sensors":"传感器","sent":"n. 上升运动；vi. 派人","sentence":"n. [语][计] 句子，命题；vt. 判决，宣判","separated":"n. .分开；adj. 单独的","september":"n. 九月","series":"系列；连续剧","serious":"adj. 严肃的，严重的","seriously":"adj. 严肃的，严重的","serve":"n. 发球，轮到发球；vi. 服役，服务","served":"n. 发球，轮到发球；vi. 服役，服务","server":"n. 发球，轮到发球；vi. 服役，服务","set":"n. [数] 集合；adj. 固定的","several":"adj. 几个的；pron. 几个","shaanxi":"陕西","shame":"n. 羞耻，羞愧；vt. 使丢脸，使羞愧","shameful":"可耻的","shamefully":"可耻的","shanghai":"上海","share":"分享","shared":"分享","sharing":"分享","sharpening":"削尖；提高","shen":"沈（Shen Chao 沈超）","sheng":"盛（Sheng Lihao 盛李豪）","shi":"高适（Gao Shi）","shine":"vt. 照射，擦亮；vi. 发出光","shining":"vt. 照射，擦亮；vi. 发出光","ship":"n. 船；vt. 运送，乘船","shooter":"射手","shooters":"射手","shooting":"n. 射击；vt. 射击，射中","shop":"n. 商店；vt. 购物","shopping":"n. 购物，买东西","shops":"n. 商店；vt. 购物","short":"短的","shot":"n. 发射；adj. 用尽的","shots":"n. 发射；adj. 用尽的","shouted":"n. 呼喊；vi. 呼喊","show":"展示；节目","showed":"展示；节目","showing":"展示；节目","shown":"展示；节目","shows":"展示；节目","sign":"n. 迹象；vt. 签署","signed":"n. 迹象；vt. 签署","silent":"n. 无声电影；adj. 沉默的","similar":"n. 类似物；adj. 相似的","simple":"简单的","simply":"仅仅；简单地","sing":"唱","singer":"n. 歌手，歌唱家","singing":"唱","single":"n. 一个；adj. 单一的","sinking":"n. 水槽；vi. 下沉","sinks":"n. 水槽；vi. 下沉","sit":"vi. 坐；vt. 使就座","sitting":"vi. 坐；vt. 使就座","six":"n. um. 六，六个","sixties":"六十","sixtieth":"第六十","sixty":"六十","ski":"n. 滑雪橇；vi. 滑雪","skilfully":"熟练的","skill":"技能","skillful":"熟练的","skills":"技能","sky":"n. 天空；vt. 把…投向空中","sleep":"n. 睡眠；vi. 睡，睡觉","slight":"轻微的","slowly":"adv. 缓慢地，慢慢地","small":"小的","smart":"adj. 聪明的","smartphones":"智能手机","smell":"n. 气味，嗅觉；vt. 嗅，闻","smelled":"n. 气味，嗅觉；vt. 嗅，闻","smile":"n. 微笑；vt. 微笑着表示","so-called":"adj. 所谓的","soccer":"n. 英式足球，足球","society":"n. 社会","software":"n. 软件","soil":"n. 土地；vt. 弄脏","solar":"太阳的","solution":"解决办法","solutions":"解决办法","solve":"解决","something":"某事","sometimes":"adv. 有时，间或","song":"n. 歌曲","songs":"n. 歌曲","soon":"很快","sophia":"索菲娅（人名）","sorcerer's":"魔法师（Sorcerer's Stone 魔法石）","sorry":"adj. 遗憾的；int. 对不起，抱歉（表示委婉的拒绝等）","sort":"n. 种类；vt. 将…分类","sound":"n. 声音，语音；adj. 健全的，健康的","sounds":"n. 声音，语音；adj. 健全的，健康的","soup":"n. 汤，羹；vt. 加速","space":"空间；太空","spain":"西班牙","spare":"n. 剩余；vt. 节约，吝惜","speak":"vi. 说话；vt. 讲话","speaker":"n. 演讲者","speaks":"vi. 说话；vt. 讲话","special":"特别的","specially":"特别的","speech":"演讲","speeches":"演讲","spend":"n. 预算；vt. 度过，消磨（时光）","spending":"n. 预算；vt. 度过，消磨（时光）","spends":"n. 预算；vt. 度过，消磨（时光）","spent":"n. 预算；vt. 度过，消磨（时光）","spirit":"n. 精神；vt. 鼓励","spirits":"n. 精神；vt. 鼓励","spoke":"vi. 说话；vt. 讲话","spoken":"vi. 说话；vt. 讲话","sport":"运动","sports":"运动","spot":"发现；地点","sprout":"发芽；嫩芽","stage":"舞台；阶段","staged":"上演","stand":"站；忍受","stand-up":"站立的（stand-up paddleboarding 桨板…","stands":"站；忍受","starring":"n. 星，恒星；adj. 明星的，主角的","stars":"n. 星，恒星；adj. 明星的，主角的","start":"开始","started":"开始","starting":"开始","statement":"n. 国家；adj. 国家的","station":"n. 车站；vt. 配置","stay":"停留","stayed":"停留","stays":"停留","steal":"n. 偷窃；vt. 剽窃","stepped":"n. 步，脚步；vt. 走，迈步","steps":"n. 步，脚步；vt. 走，迈步","stick":"n. 棍；vi. 坚持","still":"仍然","stone":"石头（Sorcerer's Stone 魔法石）","stop":"n. 停止；vi. 停止","stopped":"n. 停止；vi. 停止","stopping":"n. 停止；vi. 停止","store":"n. 商店；vt. 贮藏，储存","stories":"故事","storm":"n. 暴风雨；vt. 猛攻","stormy":"暴风雨的","story":"故事","storylines":"故事情节","strange":"adj. 奇怪的；adv. 奇怪地","street":"n. 街道；adj. 街道的","strength":"力量；长处","strengthen":"加强","stress":"压力；强调","stressed":"有压力的","strong":"adj. 坚强的；adv. 强劲地","strongly":"adj. 坚强的；adv. 强劲地","struggles":"挣扎；奋斗","struggling":"挣扎；奋斗","student":"学生","students":"学生","studies":"学习；研究","study":"学习；研究","stuff":"东西；材料","succeeds":"vi. 成功；vt. 继承","success":"成功","successful":"adj. 成功的","successfully":"adv. 成功地","such":"这样的","suddenly":"突然","sugar":"n. 糖；vt. 加糖于","suggest":"vt. 提议，建议","suggested":"vt. 提议，建议","suggestions":"n. 建议","suggests":"vt. 提议，建议","sun":"n. 太阳；vt. 使晒","sunday":"n. 星期日","sunflower":"向日葵","sung":"唱","sup":"SUP＝stand-up paddleboarding 桨板","super":"超级的","superhero":"超级英雄","superheroes":"超级英雄","supermarket":"n. 超级市场","superpower":"超能力","superpowers":"超能力","support":"支持","supported":"支持","supportive":"支持的","supports":"支持","sure":"adj. 确信的；adv. 当然","surf":"vi. 作冲浪运动；vt. 在…冲浪","surprise":"n. 惊奇，诧异；adj. 令人惊讶的","surprised":"n. 惊奇，诧异；adj. 令人惊讶的","surprising":"n. 惊奇，诧异；adj. 令人惊讶的","survived":"幸存","suzhou":"苏州（昆曲发源地）","swagbot":"放牧机器人（SwagBot）","swallow":"吞下；燕子","switched-off":"关机的","symbolize":"象征","system":"系统；体系","systems":"系统；体系","table":"n. 桌子；vt. 制表","taipei":"台北","taiwan":"中国台湾","take":"拿；花费","takes":"拿；花费","taking":"拿；花费","talent":"天赋；人才","talented":"有天赋的","talk":"谈话","tang":"唐（唐朝 the Tang dynasty）","target":"目标；瞄准","tarts":"果馅饼","task":"n. 工作，作业；vt. 分派任务","taste":"n. 味道；vt. 尝","taught":"vt. 教；vi. 教授","taxi":"n. 出租汽车；vt. 使滑行","tea":"n. 茶叶；vt. 给…沏茶","teach":"vt. 教；vi. 教授","teacher":"n. 教师","teachers":"n. 教师","teaches":"vt. 教；vi. 教授","teaching":"vt. 教；vi. 教授","team":"队","teams":"队","tear":"vi. 流泪, 撕破；n. 眼泪, （撕破的）洞或裂缝, 撕…","tears":"vi. 流泪, 撕破；n. 眼泪, （撕破的）洞或裂缝, 撕…","technological":"技术的","technology":"n. 技术","teenagers":"青少年","teeth":"n. 牙齿；vt. 给……装齿","tell":"告诉","tells":"告诉","temperature":"温度","temperatures":"温度","ten":"n. um. 十个，十","tense":"紧张的；时态","term":"n. 术语；vt. 把…叫做","terrible":"adj. 可怕的；adv. 很，非常","terrorists":"恐怖分子","test":"n. 试验；vt. 试验","testing":"n. 试验；vt. 试验","text":"文本；发短信","that's":"conj. 因为；adj. 那","themselves":"pron. 他们自己","therapist":"治疗师","thermometer":"温度计","thing":"东西；事情","things":"东西；事情","think":"想；认为","third":"第三","third-smallest":"第三小的","thirty":"n. um. 三十；adj. 三十个的","thor":"雷神（Thor）","thought":"n. 思想","thousands":"n. 一千；adj. 成千的","threats":"威胁","through":"通过","ticket":"vt. 加标签于","tightly":"紧紧地","time":"时间；次数","times":"时间；次数","timestamp":"时间戳","tiny":"adj. 微小的","tips":"建议；小费","tired":"累的","titanic":"adj. 巨大的；n. 泰坦尼克号","title":"标题；头衔","today":"n. 今天；adv. 今天","tofu":"n. 豆腐","together":"一起","told":"告诉","tomorrow":"n. 明天；adv. 明天","tonight's":"n. 今晚；adv. 在今晚","tony":"托尼（人名）","took":"拿；花费","tool":"n. 工具，用具；vt. 用工具给……加工","tools":"n. 工具，用具；vt. 用工具给……加工","top":"n. 顶部，顶端；adj. 最高的，顶上的","topics":"话题","torres":"托雷斯（Mr Torres）","totally":"n. 总数，合计；adj. 全部的","touch":"n. 接触；vt. 接触","touched":"n. 接触；vt. 接触","touching":"n. 接触；vt. 接触","tour":"n. 旅游，旅行；vt. 旅行，在……旅游","toward":"朝向；对于","towards":"prep. 朝，向","toy":"玩具","toys":"玩具","trace":"追踪；痕迹","track":"n. 轨道；vt. 追踪","trade":"n. 贸易，交易；vt. 用…进行交换","tradition":"传统","traditional":"传统的","traditions":"传统","traffic":"n. 交通；vt. 用…作交换","tragic":"悲惨的","trained":"n. 火车","training":"n. 训练","trains":"n. 火车","translates":"vt. 翻译；vi. 翻译","travel":"n. 旅行；vt. 经过","travelling":"n. 旅行；vt. 经过","travels":"n. 旅行；vt. 经过","treasure":"n. 财富，财产；vt. 珍爱","treasures":"n. 财富，财产；vt. 珍爱","treated":"n. 请客；vi. 探讨","treatment":"n. 治疗，疗法","tried":"尝试","tries":"尝试","trip":"n. 旅行；vt. 绊倒","trouble":"n. 麻烦；vt. 麻烦","troublesome":"麻烦的","truly":"真正地","try":"尝试","trying":"尝试","tu":"图（Tu Hengyu 图恒宇）","turn":"n. 转弯；vi. 转向","turned":"n. 转弯；vi. 转向","turns":"n. 转弯；vi. 转向","turtles":"乌龟","tutorials":"教程","tv":"电视","twenty-five":"二十五","twenty-two":"二十二","twice":"adv. 两次","type":"n. 类型，品种；vt. 打字","uk":"n. 英国；abbr. 联合王国（United Kingdo…","unbroken":"未被打断的","unchanged":"未改变的","underlined":"画了下划线的","understand":"vi. 理解；vt. 理解","understanding":"vi. 理解；vt. 理解","unesco's":"联合国教科文组织（UNESCO）","unexpected":"意外的","unexpectedly":"出人意料地","unfair":"不公平的","unfamiliar":"不熟悉的","unforgettable":"难忘的","uninterested":"不感兴趣的","united":"n. 单位，单元","unity":"团结","universe":"n. 宇宙","universities":"n. 大学","university":"n. 大学","unknown":"未知的","unlike":"prep. 和…不同，不像；adj. 不同的，不相似的","unlock":"解锁","unnecessary":"不必要的","unorthodox":"非正统的","unsafe":"不安全的","unstable":"不稳定的","unsure":"不确定的","untrained":"未受训练的","uploading":"上传","uploads":"上传","upright":"直立的","upset":"难过的；使心烦","use":"使用","used":"adj. 习惯的","useful":"有用的","useless":"无用的","uses":"pron. 我们","using":"pron. 我们","usually":"通常","variety":"多样性；种类","various":"各种各样的","variously":"各种各样的","vegetable":"n. 蔬菜；adj. 蔬菜的","vegetables":"n. 蔬菜；adj. 蔬菜的","verde":"佛得角（Cabo Verde）","verde's":"佛得角（Cabo Verde）","verdean":"佛得角的（Cape Verdean）","version":"版本","versions":"版本","vi":"六（George VI 乔治六世）","video":"n. [电子] 视频；adj. 视频的","videos":"n. [电子] 视频；adj. 视频的","view":"看法；景色","visitors":"n. 访问者，参观者","visits":"n. 访问；vt. 访问","vista":"维斯塔（Boa Vista 博阿维斯塔）","visual":"视觉的","voice":"n. 声音；vt. 表达","waited":"n. 等待；vi. 等待","waiter":"n. 服务员，侍者","waiting":"n. 等待；vi. 等待","walk":"走路；散步","walked":"走路；散步","walking":"走路；散步","wall":"n. 墙壁，围墙；adj. 墙壁的","wandering":"漫游的（片名《流浪地球》）","wang":"王（Wang Zhenyi 王贞仪）","want":"想要","wanted":"想要","wants":"想要","warm":"温暖的","wasn't":"不是（was not）","waste":"n. 浪费；adj. 废弃的","watch":"观看；手表","watched":"观看；手表","watches":"观看；手表","watching":"观看；手表","water":"n. 水；vt. 使湿","way":"方式；路","ways":"方式；路","we're":"我们是（we are）","weak":"adj. [经] 疲软的","weaknesses":"弱点","wealthy":"富有的","website":"n. 网站（全球资讯网的主机站）","websites":"n. 网站（全球资讯网的主机站）","week":"n. 周，星期","weekend":"n. 周末，周末休假；adj. 周末的，周末用的","weekends":"n. 周末，周末休假；adj. 周末的，周末用的","weeks":"n. 周，星期","weight":"n. 重量，重力；vt. 加重量于，使变重","welcome":"n. 欢迎；vt. 欢迎","well":"好；健康的","well-known":"著名的","went":"去","west":"n. 西；adj. 西方的","western":"n. 西方人；adj. 西方的，西部的","whatever":"conj. 无论什么；adj. 不管什么样的","wheels":"n. 车轮；vt. 转动","where's":"conj. 在…的地方；n. 地点","whether":"是否","white":"n. 白色；adj. 白色的","whole":"n. 整体；adj. 完整的","wide":"n. 大千世界；adj. 广泛的","willy":"威利（Willy Wonka）","win":"n. 赢；vt. 赢得","wings":"n. 翼；vt. 使飞","winner":"n. 胜利者","winning":"n. 赢；vt. 赢得","wins":"n. 赢；vt. 赢得","winter":"n. 冬季；adj. 冬天的","wise":"adj. 明智的；vt. 使知道","wish":"n. 希望；vt. 祝愿","witchcraft":"魔法","without":"prep. 没有；n. 外部","wizard":"巫师","wizardry":"巫术","woman":"妇女","women":"妇女","won":"n. 赢；vt. 赢得","wonder":"n. 惊奇；adj. 奇妙的","wondered":"n. 惊奇；adj. 奇妙的","wonderful":"adj. 极好的，精彩的，绝妙的","wonka":"旺卡（Willy Wonka）","wood":"n. 木材；vt. 植林于","woody":"胡迪（《玩具总动员》人物）","word":"单词","words":"单词","work":"工作；作品","worked":"工作；作品","works":"工作；作品","workshop":"工作坊；车间","world":"世界","world's":"世界","worldwide":"全世界的","worried":"adj. 担心的","worries":"担心","worry":"担心","worrying":"担心","worse":"n. 更坏的事；adj. 更坏的","wouldn't":"不会（would not）","write":"写","writing":"写","written":"写","wrong":"n. 坏事；adj. 错误的","wrote":"写","xi'an":"西安","xianzu":"汤显祖（Tang Xianzu）","yang":"杨（Ms Yang 杨老师）","yaya":"丫丫（图恒宇的女儿）","year":"年","year-old":"……岁的","years":"年","yellow":"黄色的","yes":"是的","yesterday":"n. 昨天；adv. 昨天","yet":"conj. 但是；adv. 还","you'll":"你将会（you will）","you're":"你是（you are）","you've":"你已经（you have）","young":"年轻的","younger":"更年轻的","youngest-ever":"史上最年轻的","yours":"pron. 你（们）的东西；adj. 你（们）的（东西）","yourself":"pron. 你自己","yousafzai":"优素福扎伊（Malala 的姓）","youth":"青年；青春","yuan":"元（人民币）","zhang":"张（Mr Zhang 张先生）","zhenyi":"王贞仪（清代女科学家）","zhuangzi":"《庄子》","zone":"地带；区域","zongzi":"粽子"},"phrases":{"all over the world":"遍及全世界","for the first time":"第一次","as long as":"只要","as well as":"和…一样","be able to":"能够","come to life":"苏醒过来","come up with":"想出(一个主意或计划)","day after day":"天天","hand in hand":"手拉手","in front of":"在…的前面","in order to":"为了","in the corner":"山穷水尽；私下里","in the future":"今后","in the past":"在过去","more and more":"越来越…","no matter how":"不管怎样","pay attention to":"注意","play the piano":"弹钢琴","sing a song":"唱歌","stay away from":"回避","would like to":"将乐意","year after year":"年复一年","a few":"几个","a little":"一点","according to":"根据","after all":"毕竟","agree to":"承认(提议","all day":"一天到晚","all over":"满；n. 全花织物","as if":"彷佛","as well":"也","ask for":"要(价)","at night":"在黄昏时候","at weekends":"在周末","because of":"因","break into":"闯进","break out":"起","communicate with":"联络","deal with":"办理","die of":"因…而死","due to":"亏","end up":"结束","even if":"即使…也","fight for":"争取","find out":"查出","for example":"例如","get to":"接触到","get together":"聚集","give up":"放弃","go out":"出去","hand in":"交进","have to":"必须","hear about":"得知；听到关于","how far":"(离…)多远","how long":"多长时间","how many":"多少","how much":"多少","how often":"多长时间一次","how soon":"多久","hundreds of":"好几百","in addition":"加之","in english":"用英语","in order":"整整齐齐","in public":"公然","instead of":"代替","join in":"参加","just now":"刚才","kind of":"有点儿","lead to":"通向","learn about":"得知关于；学习关于","listen to":"听","look around":"看起来好像","look at":"看","lose weight":"体重减轻","lots of":"许多","make it":"赶到","millions of":"数百万","more than":"…以上","most of":"大多数","on foot":"步行","on weekends":"在周末","or so":"与其说…不如说…；大约","plenty of":"很多的","rather than":"而不","rely on":"依靠；信赖","so that":"因此","stand for":"〈口〉忍耐","stick to":"忠于","take away":"买回去的","talk about":"讲(某事)","think about":"思考","think of":"想起","too much":"太过份","write down":"记下来"}};
