@@ -424,13 +424,86 @@ await send("Page.reload", { ignoreCache: false });
 await sleep(1100);
 ok("迁移后旧错题仍在复盘里", await $(`[...document.querySelectorAll('#view-review .mcard')].some(c => /阅读/.test(c.textContent))`));
 ok("迁移后累计错次数跟着走", await $(`[...document.querySelectorAll('#view-review .mcard')].some(c => /阅读/.test(c.textContent) && /累计错 1 次/.test(c.textContent))`));
-await $(`(() => { const c = [...document.querySelectorAll('#view-review .mcard')].find(x => /阅读/.test(x.textContent));
-  if (c) c.querySelector('[data-clear-item]').click(); return !!c; })()`);
-await sleep(300);
 const mig = await $(`(() => { const s = JSON.parse(localStorage.getItem('eng9a-practice-v1') || '{}');
-  return { stat: Object.keys(s.stat || {}), cleared: Object.keys(s.cleared || {}) }; })()`);
+  return { stat: Object.keys(s.stat || {}), wrong: Object.keys(s.wrong || {}), recs: (s.recs||[]).length,
+    due: s.wrong && s.wrong['U3-r1'] && s.wrong['U3-r1'].due }; })()`);
 ok("迁移写回新 id（stat）", mig && mig.stat.length === 1 && mig.stat[0] === "U3-r1", JSON.stringify(mig && mig.stat));
-ok("迁移写回新 id（cleared）", mig && mig.cleared.length === 1 && mig.cleared[0] === "U3-r1", JSON.stringify(mig && mig.cleared));
+ok("老错题按错次迁移到错题库", mig && mig.wrong.length === 1 && mig.wrong[0] === "U3-r1" && mig.due > Date.now(), JSON.stringify(mig));
+
+/* ── 10b. 错题回炉：两层 / 连对 / 跳过 / 历史 ─── */
+group("错题回炉");
+await $(`localStorage.removeItem('eng9a-practice-v1')`);
+await send("Page.navigate", { url: url + "#view=practice&unit=U5B" });
+await sleep(300);
+await send("Page.reload", { ignoreCache: false });
+await sleep(900);
+ok("内核已挂载", await $(`typeof window.__ltReview === 'object' && typeof window.__ltReview.onPass === 'function'`));
+// 答错一题（首字母题故意填错）
+await $(`document.querySelector('[data-act="cards"]').click()`);
+await sleep(180);
+await $(`document.querySelector('#cardsheet .cell[data-id="U5B-f1"]').click()`);
+await sleep(260);
+await $(`(() => { const f = document.querySelector('#view-practice .qcard .field');
+  f.value = 'zzz'; f.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+await $(`document.querySelector('[data-act="submit"]').click()`);
+await sleep(300);
+const recLayer = await $(`(() => { const s = JSON.parse(localStorage.getItem('eng9a-practice-v1') || '{}');
+  return { recs: (s.recs||[]).length, wrong: Object.keys(s.wrong||{}).length, hasEntry: !!(s.wrong||{})['U5B-f1'],
+    stat: !!(s.stat||{})['U5B-f1'] }; })()`);
+ok("作答流水与错题库两层独立", recLayer && recLayer.recs >= 1 && recLayer.wrong >= 1 && recLayer.hasEntry && recLayer.stat, JSON.stringify(recLayer));
+const ent = await $(`(() => { const s = JSON.parse(localStorage.getItem('eng9a-practice-v1')||'{}'); return s.wrong['U5B-f1']; })()`);
+ok("首次入库 n=1 / lvl=1 / 未到期", ent && ent.n === 1 && ent.lvl === 1 && ent.due > Date.now() && ent.okStreak === 0, `n=${ent && ent.n} lvl=${ent && ent.lvl} due=${ent && ent.due} streak=${ent && ent.okStreak}`);
+// 跳过本次：due 推到一天后，字段保留，错题不删
+const beforeSkip = await $(`(() => { const w = JSON.parse(localStorage.getItem('eng9a-practice-v1')).wrong['U5B-f1']; return {due:w.due, okStreak:w.okStreak, n:w.n}; })()`);
+await $(`document.querySelector('.tab[data-view="review"]').click()`);
+await sleep(350);
+ok("复盘有跳过本次按钮", !!(await $(`document.querySelector('#view-review [data-skip-item="U5B-f1"]')`)));
+await $(`document.querySelector('#view-review [data-skip-item="U5B-f1"]').click()`);
+await sleep(250);
+const afterSkip = await $(`(() => { const s = JSON.parse(localStorage.getItem('eng9a-practice-v1'));
+  const w = s.wrong['U5B-f1']; return { exists: !!w, due: w && w.due, okStreak: w && w.okStreak, n: w && w.n,
+    recs: (s.recs||[]).length }; })()`);
+ok("跳过本次不删错题且保留连对", afterSkip && afterSkip.exists && afterSkip.okStreak === beforeSkip.okStreak && afterSkip.n === beforeSkip.n && afterSkip.due > beforeSkip.due, JSON.stringify(afterSkip));
+ok("没有直接清掉错题的按钮", !(await $(`document.querySelector('#view-review [data-clear-item]')`)));
+ok("历史错题清单可见", /曾经错过/.test((await $(`document.querySelector('#view-review')?.textContent`)) || ""));
+// 内核层验证连对 2 次才掌握（用固定时间直接调内核，避开等一天）
+const kernel = await $(`(() => { const R = window.__ltReview, T = Date.now();
+  const w = R.newEntry(T); w.due = T - 1;
+  const a = R.onPass(w, { sec: 9, minSec: 3 }, T);
+  w.due = T - 1;   // 第二次确认模拟「又到了到期日」，否则被第一次重排的 due 挡住
+  const b = R.onPass(w, { sec: 9, minSec: 3 }, T);
+  const fast = R.newEntry(T); fast.due = T - 1; const c = R.onPass(fast, { sec: 1, minSec: 3 }, T);
+  return { a, b, c, streak: w.okStreak }; })()`);
+ok("内核连对 2 次才掌握，秒答不算", kernel && kernel.a === 'streak' && kernel.b === 'mastered' && kernel.c === 'invalid', JSON.stringify(kernel));
+// 页面层：把 f1 设成「已到期」，连答两次正确答案，第二次后移出错题本
+await $(`document.querySelector('.tab[data-view="practice"]').click()`);
+await sleep(250);
+await $(`(() => { const s = JSON.parse(localStorage.getItem('eng9a-practice-v1'));
+  s.wrong['U5B-f1'].due = Date.now() - 1; s.wrong['U5B-f1'].okStreak = 0;
+  localStorage.setItem('eng9a-practice-v1', JSON.stringify(s)); location.reload(); return true; })()`);
+await sleep(1200);
+const masterStep = async () => {
+  await $(`document.querySelector('[data-act="cards"]').click()`); await sleep(170);
+  await $(`document.querySelector('#cardsheet .cell[data-id="U5B-f1"]').click()`); await sleep(260);
+  await $(`(() => { const f = document.querySelector('#view-practice .qcard .field');
+    if (!f || f.readOnly) return false; f.value = 'studio'; f.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+  await sleep(3200);  // 越过 3 秒最短用时
+  await $(`document.querySelector('[data-act="submit"]').click()`); await sleep(280);
+};
+await masterStep();
+ok("第一次有效答对仍未移出", !!(await $(`JSON.parse(localStorage.getItem('eng9a-practice-v1')).wrong['U5B-f1']`)));
+await $(`(() => { const s = JSON.parse(localStorage.getItem('eng9a-practice-v1'));
+  if (s.wrong['U5B-f1']) { s.wrong['U5B-f1'].due = Date.now() - 1; localStorage.setItem('eng9a-practice-v1', JSON.stringify(s)); }
+  location.reload(); return true; })()`);
+await sleep(1200);
+await masterStep();
+ok("连对 2 次有效答对移出错题本", !(await $(`JSON.parse(localStorage.getItem('eng9a-practice-v1')).wrong['U5B-f1']`)));
+await $(`document.querySelector('.tab[data-view="review"]').click()`);
+await sleep(300);
+await $(`document.querySelector('#view-review [data-rtab="history"]').click()`);
+await sleep(250);
+ok("掌握后历史清单仍留这一行", /U5B-f1/.test((await $(`document.querySelector('#view-review .hrow')?.textContent`)) || ""));
+await sleep(250);
 
 /* ── 11. 清空 ────────────────────────────────── */
 group("清空记录");
