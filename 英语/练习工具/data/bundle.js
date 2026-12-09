@@ -5619,7 +5619,7 @@ window.QUIZ_DATA = {
     "name": null,
     "id": null
    },
-   "note": "增强英语班第一节课专项卷；无原卷扫描图，按卷面四个大题录入。",
+   "note": "增强英语班第一节课专项卷；无原卷扫描图，按卷面四个大题录入。辨析口诀：another + 单数（三者及以上另一个）；other + 复数（其他的）；the other 两者里另一个 / the other + 复数（剩下全部）；others = other + 名词复数；the others = 剩下全部那些。",
    "passages": {},
    "scan": null,
    "items": [
@@ -5634,7 +5634,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p2",
@@ -5647,7 +5648,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p3",
@@ -5660,7 +5662,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p4",
@@ -5673,7 +5676,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p5",
@@ -5686,7 +5690,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p6",
@@ -5699,7 +5704,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p7",
@@ -5712,7 +5718,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p8",
@@ -5725,7 +5732,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p9",
@@ -5738,7 +5746,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p10",
@@ -5751,7 +5760,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p11",
@@ -5764,7 +5774,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p12",
@@ -5777,7 +5788,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p13",
@@ -5790,7 +5802,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p14",
@@ -5803,7 +5816,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p15",
@@ -5816,7 +5830,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p16",
@@ -5829,7 +5844,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p17",
@@ -5842,7 +5858,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p18",
@@ -5855,7 +5872,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p19",
@@ -5868,7 +5886,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "p20",
@@ -5881,7 +5900,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b1",
@@ -5894,7 +5914,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b2",
@@ -5907,7 +5928,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b3",
@@ -5920,7 +5942,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b4",
@@ -5933,7 +5956,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b5",
@@ -5946,7 +5970,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "b6",
@@ -5959,7 +5986,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "b7",
@@ -5972,7 +6002,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "b8",
@@ -5985,7 +6018,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "b9",
@@ -5998,7 +6034,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b10",
@@ -6011,7 +6048,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b11",
@@ -6024,7 +6062,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b12",
@@ -6037,7 +6076,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b13",
@@ -6050,7 +6090,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b14",
@@ -6063,7 +6104,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b15",
@@ -6076,7 +6118,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b16",
@@ -6089,7 +6132,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "b17",
@@ -6102,7 +6148,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b18",
@@ -6115,7 +6162,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b19",
@@ -6128,7 +6176,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b20",
@@ -6141,7 +6190,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b21",
@@ -6154,7 +6204,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b22",
@@ -6167,7 +6218,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "b23",
@@ -6180,7 +6234,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b24",
@@ -6193,7 +6248,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "b25",
@@ -6206,7 +6264,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b26",
@@ -6219,7 +6278,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b27",
@@ -6232,7 +6292,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "b28",
@@ -6245,7 +6308,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b29",
@@ -6258,7 +6322,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b30",
@@ -6271,7 +6336,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f1",
@@ -6284,7 +6350,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f2",
@@ -6297,7 +6364,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f3",
@@ -6310,7 +6378,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f4",
@@ -6323,7 +6392,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f5",
@@ -6336,7 +6406,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f6",
@@ -6349,7 +6420,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f7",
@@ -6362,7 +6434,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f8",
@@ -6375,7 +6448,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f9",
@@ -6388,7 +6462,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f10",
@@ -6401,7 +6476,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f11",
@@ -6414,7 +6490,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f12",
@@ -6427,7 +6504,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f13",
@@ -6440,7 +6518,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f14",
@@ -6453,7 +6532,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f15",
@@ -6466,7 +6546,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f16",
@@ -6479,7 +6560,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f17",
@@ -6492,7 +6574,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f18",
@@ -6505,7 +6588,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f19",
@@ -6518,7 +6602,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f20",
@@ -6531,7 +6616,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f21",
@@ -6544,7 +6630,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f22",
@@ -6557,7 +6644,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f23",
@@ -6570,7 +6658,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f24",
@@ -6583,7 +6672,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f25",
@@ -6596,7 +6686,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f26",
@@ -6609,7 +6700,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f27",
@@ -6622,7 +6714,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f28",
@@ -6635,7 +6728,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f29",
@@ -6648,7 +6742,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "f30",
@@ -6661,7 +6756,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c1",
@@ -6674,7 +6770,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c2",
@@ -6687,7 +6784,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c3",
@@ -6700,7 +6798,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c4",
@@ -6713,7 +6812,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c5",
@@ -6726,7 +6826,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c6",
@@ -6739,7 +6840,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c7",
@@ -6752,7 +6854,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c8",
@@ -6765,7 +6868,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c9",
@@ -6778,7 +6882,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c10",
@@ -6791,7 +6896,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c11",
@@ -6804,7 +6910,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c12",
@@ -6817,7 +6924,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c13",
@@ -6830,7 +6938,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c14",
@@ -6843,7 +6952,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c15",
@@ -6856,7 +6966,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c16",
@@ -6869,7 +6980,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c17",
@@ -6882,7 +6994,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c18",
@@ -6895,7 +7008,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c19",
@@ -6908,7 +7022,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c20",
@@ -6921,7 +7036,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c21",
@@ -6934,7 +7050,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c22",
@@ -6947,7 +7064,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c23",
@@ -6960,7 +7078,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c24",
@@ -6973,7 +7092,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c25",
@@ -6986,7 +7106,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c26",
@@ -6999,7 +7120,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c27",
@@ -7012,7 +7134,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c28",
@@ -7025,7 +7148,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c29",
@@ -7038,7 +7162,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c30",
@@ -7051,7 +7176,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c31",
@@ -7064,7 +7190,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c32",
@@ -7077,7 +7204,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c33",
@@ -7090,7 +7218,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c34",
@@ -7103,7 +7232,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c35",
@@ -7116,7 +7246,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c36",
@@ -7129,7 +7260,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c37",
@@ -7142,7 +7274,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c38",
@@ -7155,7 +7288,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c39",
@@ -7168,7 +7302,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "c40",
@@ -7181,7 +7316,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     }
    ],
    "key": {
@@ -11055,7 +11191,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a2",
@@ -11068,7 +11205,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a3",
@@ -11081,7 +11219,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a4",
@@ -11094,7 +11233,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a5",
@@ -11107,7 +11247,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a6",
@@ -11120,7 +11261,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a7",
@@ -11133,7 +11275,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a8",
@@ -11146,7 +11289,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a9",
@@ -11159,7 +11303,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a10",
@@ -11172,7 +11319,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a11",
@@ -11185,7 +11335,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a12",
@@ -11198,7 +11349,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a13",
@@ -11211,7 +11365,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a14",
@@ -11224,7 +11379,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a15",
@@ -11237,7 +11393,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a16",
@@ -11250,7 +11407,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a17",
@@ -11263,7 +11421,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a18",
@@ -11276,7 +11435,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a19",
@@ -11289,7 +11449,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a20",
@@ -11302,7 +11463,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a21",
@@ -11315,7 +11479,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a22",
@@ -11328,7 +11495,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a23",
@@ -11341,7 +11509,12 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding",
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a24",
@@ -11354,7 +11527,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a25",
@@ -11367,7 +11541,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a26",
@@ -11380,7 +11557,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a27",
@@ -11393,7 +11571,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a28",
@@ -11406,7 +11585,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a29",
@@ -11419,7 +11599,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a30",
@@ -11432,7 +11613,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a31",
@@ -11445,7 +11627,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a32",
@@ -11458,7 +11641,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a33",
@@ -11471,7 +11655,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a34",
@@ -11484,7 +11669,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a35",
@@ -11497,7 +11683,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a36",
@@ -11510,7 +11700,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a37",
@@ -11523,7 +11717,12 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding",
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a38",
@@ -11536,7 +11735,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a39",
@@ -11549,7 +11752,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a40",
@@ -11562,7 +11769,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a41",
@@ -11575,7 +11786,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a42",
@@ -11588,7 +11803,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a43",
@@ -11601,7 +11820,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a44",
@@ -11614,7 +11837,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a45",
@@ -11627,7 +11851,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a46",
@@ -11640,7 +11868,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a47",
@@ -11653,7 +11885,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a48",
@@ -11666,7 +11902,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a49",
@@ -11679,7 +11919,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a50",
@@ -11692,7 +11933,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a51",
@@ -11705,7 +11950,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a52",
@@ -11718,7 +11967,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a53",
@@ -11731,7 +11984,12 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding",
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a54",
@@ -11744,7 +12002,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a55",
@@ -11757,7 +12019,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a56",
@@ -11770,7 +12036,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a57",
@@ -11783,7 +12053,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a58",
@@ -11796,7 +12070,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a59",
@@ -11809,7 +12087,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a60",
@@ -11822,7 +12104,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "a61",
@@ -11835,7 +12121,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a62",
@@ -11848,7 +12135,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a63",
@@ -11861,7 +12149,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a64",
@@ -11874,7 +12163,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a65",
@@ -11887,7 +12177,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a66",
@@ -11900,7 +12193,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a67",
@@ -11913,7 +12207,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a68",
@@ -11926,7 +12221,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a69",
@@ -11939,7 +12235,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a70",
@@ -11952,7 +12251,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a71",
@@ -11965,7 +12267,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a72",
@@ -11978,7 +12281,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a73",
@@ -11991,7 +12295,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a74",
@@ -12004,7 +12309,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a75",
@@ -12017,7 +12323,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a76",
@@ -12030,7 +12339,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a77",
@@ -12043,7 +12355,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a78",
@@ -12056,7 +12369,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "a79",
@@ -12069,7 +12383,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "a80",
@@ -12082,7 +12399,10 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "eding"
+     ]
     },
     {
      "id": "b81",
@@ -12095,7 +12415,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "b82",
@@ -12108,7 +12432,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "b83",
@@ -12121,7 +12449,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "b84",
@@ -12134,7 +12466,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "b85",
@@ -12147,7 +12483,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "b86",
@@ -12160,7 +12500,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "b87",
@@ -12173,7 +12517,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b88",
@@ -12186,7 +12531,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "b89",
@@ -12199,7 +12548,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "b90",
@@ -12212,7 +12565,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "b91",
@@ -12225,7 +12582,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b92",
@@ -12238,7 +12596,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b93",
@@ -12251,7 +12610,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b94",
@@ -12264,7 +12624,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b95",
@@ -12277,7 +12638,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b96",
@@ -12290,7 +12652,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b97",
@@ -12303,7 +12666,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b98",
@@ -12316,7 +12680,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b99",
@@ -12329,7 +12694,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "b100",
@@ -12342,7 +12708,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "g1",
@@ -12355,7 +12722,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "g2",
@@ -12368,7 +12739,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "g3",
@@ -12381,7 +12753,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "g4",
@@ -12394,7 +12767,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "g5",
@@ -12407,7 +12781,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "g6",
@@ -12420,7 +12798,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "g7",
@@ -12433,7 +12815,11 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": [
+      "conj",
+      "clause"
+     ]
     },
     {
      "id": "g8",
@@ -12446,7 +12832,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "g9",
@@ -12459,7 +12846,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     },
     {
      "id": "g10",
@@ -12472,7 +12860,8 @@ window.QUIZ_DATA = {
      "marked": null,
      "handwriting": null,
      "fields": 1,
-     "note": null
+     "note": null,
+     "tags": []
     }
    ],
    "key": {

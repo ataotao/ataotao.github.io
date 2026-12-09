@@ -20,7 +20,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a2",
@@ -33,7 +34,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a3",
@@ -46,7 +48,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a4",
@@ -59,7 +62,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a5",
@@ -72,7 +76,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a6",
@@ -85,7 +90,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a7",
@@ -98,7 +104,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a8",
@@ -111,7 +118,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a9",
@@ -124,7 +132,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a10",
@@ -137,7 +148,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a11",
@@ -150,7 +164,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a12",
@@ -163,7 +178,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a13",
@@ -176,7 +194,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a14",
@@ -189,7 +208,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a15",
@@ -202,7 +222,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a16",
@@ -215,7 +236,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a17",
@@ -228,7 +250,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a18",
@@ -241,7 +264,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a19",
@@ -254,7 +278,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a20",
@@ -267,7 +292,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a21",
@@ -280,7 +308,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a22",
@@ -293,7 +324,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a23",
@@ -306,7 +338,12 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding",
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a24",
@@ -319,7 +356,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a25",
@@ -332,7 +370,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a26",
@@ -345,7 +386,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a27",
@@ -358,7 +400,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a28",
@@ -371,7 +414,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a29",
@@ -384,7 +428,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a30",
@@ -397,7 +442,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a31",
@@ -410,7 +456,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a32",
@@ -423,7 +470,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a33",
@@ -436,7 +484,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a34",
@@ -449,7 +498,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a35",
@@ -462,7 +512,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a36",
@@ -475,7 +529,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a37",
@@ -488,7 +546,12 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding",
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a38",
@@ -501,7 +564,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a39",
@@ -514,7 +581,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a40",
@@ -527,7 +598,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a41",
@@ -540,7 +615,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a42",
@@ -553,7 +632,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a43",
@@ -566,7 +649,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a44",
@@ -579,7 +666,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a45",
@@ -592,7 +680,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a46",
@@ -605,7 +697,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a47",
@@ -618,7 +714,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a48",
@@ -631,7 +731,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a49",
@@ -644,7 +748,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a50",
@@ -657,7 +762,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a51",
@@ -670,7 +779,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a52",
@@ -683,7 +796,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a53",
@@ -696,7 +813,12 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding",
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a54",
@@ -709,7 +831,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a55",
@@ -722,7 +848,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a56",
@@ -735,7 +865,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a57",
@@ -748,7 +882,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a58",
@@ -761,7 +899,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a59",
@@ -774,7 +916,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a60",
@@ -787,7 +933,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "a61",
@@ -800,7 +950,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a62",
@@ -813,7 +964,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a63",
@@ -826,7 +978,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a64",
@@ -839,7 +992,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a65",
@@ -852,7 +1006,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a66",
@@ -865,7 +1022,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a67",
@@ -878,7 +1036,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a68",
@@ -891,7 +1050,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a69",
@@ -904,7 +1064,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a70",
@@ -917,7 +1080,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a71",
@@ -930,7 +1096,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a72",
@@ -943,7 +1110,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a73",
@@ -956,7 +1124,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a74",
@@ -969,7 +1138,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a75",
@@ -982,7 +1152,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a76",
@@ -995,7 +1168,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a77",
@@ -1008,7 +1184,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a78",
@@ -1021,7 +1198,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "a79",
@@ -1034,7 +1212,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "a80",
@@ -1047,7 +1228,10 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "eding"
+   ]
   },
   {
    "id": "b81",
@@ -1060,7 +1244,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "b82",
@@ -1073,7 +1261,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "b83",
@@ -1086,7 +1278,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "b84",
@@ -1099,7 +1295,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "b85",
@@ -1112,7 +1312,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "b86",
@@ -1125,7 +1329,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "b87",
@@ -1138,7 +1346,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "b88",
@@ -1151,7 +1360,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "b89",
@@ -1164,7 +1377,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "b90",
@@ -1177,7 +1394,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "b91",
@@ -1190,7 +1411,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "b92",
@@ -1203,7 +1425,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "b93",
@@ -1216,7 +1439,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "b94",
@@ -1229,7 +1453,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "b95",
@@ -1242,7 +1467,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "b96",
@@ -1255,7 +1481,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "b97",
@@ -1268,7 +1495,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "b98",
@@ -1281,7 +1509,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "b99",
@@ -1294,7 +1523,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "b100",
@@ -1307,7 +1537,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "g1",
@@ -1320,7 +1551,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "g2",
@@ -1333,7 +1568,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "g3",
@@ -1346,7 +1582,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "g4",
@@ -1359,7 +1596,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "g5",
@@ -1372,7 +1610,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "g6",
@@ -1385,7 +1627,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "g7",
@@ -1398,7 +1644,11 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": [
+    "conj",
+    "clause"
+   ]
   },
   {
    "id": "g8",
@@ -1411,7 +1661,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "g9",
@@ -1424,7 +1675,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   },
   {
    "id": "g10",
@@ -1437,7 +1689,8 @@
    "marked": null,
    "handwriting": null,
    "fields": 1,
-   "note": null
+   "note": null,
+   "tags": []
   }
  ],
  "passages": {

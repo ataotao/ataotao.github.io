@@ -79,6 +79,9 @@
   .qhead .type{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#f2ede2;color:var(--ink-2)}
   .stem{font-size:17.5px;line-height:1.75;margin:2px 0 14px;word-break:break-word}
   .stem .cn{display:block;font-size:14px;color:var(--ink-3);margin-bottom:4px}
+  .weak-tip{background:#fff8e8;border:1px solid #f0d9a0;border-radius:8px;padding:8px 12px;margin-bottom:10px;
+    font-size:13px;line-height:1.6;color:#7a5b1e}
+  .weak-tip b{color:#8a5a00}
   .blank{display:inline-block;min-width:64px;border-bottom:1.6px solid var(--ink-3);margin:0 3px;
     vertical-align:baseline;height:1.1em}
   /* 语篇填空：短文 + 行内输入框 + 逐空讲评 */
@@ -506,7 +509,7 @@
         fields: Math.max(it.fields || 1, 1),
         stem: it.stem || "", cn: it.cn || "",
         options: it.options || [], marked: (it.marked || "").toUpperCase() || null,
-        handwriting: it.handwriting || [], note: it.note || "",
+        handwriting: it.handwriting || [], note: it.note || "", tags: it.tags || [],
         passage: it.passage || "",
         answer: (k.answer || "").toUpperCase(), answerRaw: k.answer || "", alt: k.alt || [],
         topic: e.topic || k.topic || "", point: e.point || "",
@@ -668,6 +671,7 @@
     exam: null,
     settle: false,
     onlyFills: false,
+    weakFirst: true,
     gloss: true,
     reviewTab: "wrong",
     reviewUnit: "all"
@@ -684,7 +688,13 @@
   function unit() { return UNIT_BY[S.unit] || UNITS[0]; }
   function items() {
     var u = unit();
-    return S.onlyFills ? u.fills : u.items;
+    var list = S.onlyFills ? u.fills : u.items;
+    // 弱项优先：只重排题单顺序，不造题、不改卷面大题归属；关闭后回到卷面顺序。
+    // 老师反馈里本学员的弱项是 ed/ing、连词、宾语从句；冠词是同班同学的提醒，不在标签里。
+    if (!S.weakFirst) return list;
+    var weak = [], rest = [];
+    list.forEach(function (it) { ((it.tags || []).length ? weak : rest).push(it); });
+    return weak.length ? weak.concat(rest) : list;
   }
   /* 语篇题：一整段短文里的多个空算「一步」，像原卷那样一次看完整篇、一起作答。
      只有「本大题所有小题都是填空、且短文里带 {{n}} 空位」时才做成语篇卡；
@@ -823,6 +833,10 @@
     html += "</div>";
     html += '<button class="btn sm" data-act="cards">答题卡</button>';
     html += '<button class="btn sm ghost" data-act="only-fills" aria-pressed="' + (S.onlyFills ? "true" : "false") + '">只看填空</button>';
+    if ((u.items || []).some(function (x) { return (x.tags || []).length; })) {
+      html += '<button class="btn sm ghost" data-act="weak-first" aria-pressed="' + (S.weakFirst ? "true" : "false") +
+        '" title="老师点名的弱项（ed/ing、连词、从句）先练；关掉回到卷面顺序">弱项优先' + (S.weakFirst ? "·开" : "·关") + "</button>";
+    }
     if (GLOSS.size) {
       html += '<button class="btn sm ghost" data-act="gloss" aria-pressed="' + (S.gloss ? "true" : "false") +
         '" title="鼠标划过英文单词显示中文（触屏点一下也行）">词义' + (S.gloss ? "·开" : "·关") + "</button>";
@@ -861,6 +875,10 @@
     html += '<span class="unit">' + esc(u.title) + " · " + (isExam() ? "模拟考" : "过关") + "</span>";
     html += "</div>";
 
+    // U5B 的辨析口诀：挂在单元 note 上，作为考点提示展示；不额外造题
+    if (S.weakFirst && /辨析口诀/.test(u.note || "")) {
+      html += '<div class="weak-tip"><b>辨析口诀</b> ' + esc(u.note.replace(/^[^；]*；/, "")) + "</div>";
+    }
     html += itemPassageHTML(it);
     html += '<div class="stem">' + (it.cn ? '<span class="cn" lang="zh">' + esc(it.cn) + "</span>" : "") +
       enHTML(it.stem).replace(/_{3,}/g, '<span class="blank"></span>') + "</div>";
@@ -1195,6 +1213,11 @@
       cards: function () { openCards(); },
       "only-fills": function () {
         S.onlyFills = !S.onlyFills;
+        S.idx = 0; S.settle = false;
+        renderPractice();
+      },
+      "weak-first": function () {
+        S.weakFirst = !S.weakFirst;
         S.idx = 0; S.settle = false;
         renderPractice();
       },

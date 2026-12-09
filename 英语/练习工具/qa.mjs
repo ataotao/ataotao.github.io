@@ -220,6 +220,30 @@ ok("整篇重做回到未作答", (await $(`document.querySelector('#view-practi
 await $(`document.querySelector('[data-unit="U1"]').click()`);
 await sleep(300);
 
+/* ── 5b2. 弱项优先：默认开、可关、冠词不进 ───── */
+group("弱项优先");
+await send("Page.navigate", { url: url + "#view=practice&unit=U6B" });
+await sleep(300);
+await send("Page.reload", { ignoreCache: false });
+await sleep(900);
+ok("弱项优先默认开启", (await $(`document.querySelector('[data-act="weak-first"]')?.getAttribute('aria-pressed')`)) === "true");
+const weakOrder = await $(`(() => { const u = window.QUIZ_DATA.units.find(x => x.unit === 'U6B');
+  const tagged = u.items.filter(i => (i.tags||[]).length).map(i => 'U6B-' + i.id);
+  const card = document.querySelector('#view-practice .qcard'); return { first: card && card.dataset.id, taggedCount: tagged.length,
+    firstIsWeak: !!card && tagged.includes(card.dataset.id) }; })()`);
+ok("默认先推弱项题", weakOrder && weakOrder.firstIsWeak, JSON.stringify(weakOrder));
+ok("冠词题不进弱项标签", (await $(`(() => { const u = window.QUIZ_DATA.units.find(x => x.unit === 'U6B');
+  const b = u.items.find(i => i.id === 'b96'); const c = u.items.find(i => i.id === 'b98');
+  return !!b && !!c && !(b.tags||[]).length && !(c.tags||[]).length; })()`)) === true);
+await $(`document.querySelector('[data-act="weak-first"]').click()`);
+await sleep(300);
+ok("关闭弱项优先后按钮态变", (await $(`document.querySelector('[data-act="weak-first"]')?.getAttribute('aria-pressed')`)) === "false");
+ok("关闭后按卷面顺序从头开始", (await $(`document.querySelector('#view-practice .qcard').dataset.id`)) === "U6B-a1");
+await $(`document.querySelector('[data-act="weak-first"]').click()`);
+await sleep(250);
+await $(`document.querySelector('[data-unit="U1"]').click()`);
+await sleep(300);
+
 /* ── 5c. 专项卷 U5B / U6B ────────────────────── */
 group("专项卷 U5B / U6B");
 await $(`document.querySelector('[data-unit="U5B"]').click()`);

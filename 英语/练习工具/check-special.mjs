@@ -57,6 +57,29 @@ const hasFourParts = (e) => ["topic", "point", "why", "trap"].every((k) => Strin
   check("U6B 显式无原卷扫描图", d.scan === null);
 }
 
+// ---- 弱项标签：只含 ed/ing、连词、从句；冠词不进；口诀挂 U5B ----
+{
+  const u5 = load("u5b.json"), u6 = load("u6b.json");
+  const all = [...u5.items, ...u6.items];
+  const allowed = new Set(["eding", "conj", "clause"]);
+  const tagged = all.filter((i) => (i.tags || []).length);
+  check("弱项标签只含 ed/ing、连词、从句", tagged.every((i) => i.tags.every((t) => allowed.has(t))), JSON.stringify([...new Set(tagged.flatMap((i) => i.tags || []))]));
+  check("U5B/U6B 都有 ed/ing 弱项题", ["u5b", "u6b"].every((u) => all.filter((i) => (i.tags || []).includes("eding")).length > 0));
+  check("U6B 有连词/从句弱项题", u6.items.some((i) => (i.tags || []).includes("conj")));
+  // 冠词题：a96 "In general" 与 b91-100 的介词冠词题，不能进弱项
+  const articleIds = new Set(["b96", "g2"]);
+  check("冠词/介词题不进弱项标签", [...articleIds].every((id) => !(all.find((i) => i.id === id)?.tags || []).length));
+  check("辨析口诀挂在 U5B 单元提示", /another[\s\S]*other[\s\S]*the others/.test(u5.note || ""));
+  check("构建透传 tags 与口诀", (() => {
+    const s = readFileSync(join(dir, "bundle.js"), "utf8");
+    const m = /window\.QUIZ_DATA = ([\s\S]*?);\n/.exec(s);
+    if (!m) return false;
+    const d = JSON.parse(m[1]);
+    const b = d.units.find((x) => x.unit === "U5B"), c = d.units.find((x) => x.unit === "U6B");
+    return !!b && !!c && b.items.some((i) => (i.tags || []).length) && c.items.some((i) => (i.tags || []).length) && /another/.test(b.note || "");
+  })());
+}
+
 // ---- 跨卷杂项：版权行不入库、id 唯一 ----
 for (const u of ["u5b", "u6b"]) {
   const d = load(`${u}.json`);
