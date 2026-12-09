@@ -59,6 +59,16 @@
   （构建按 `dataFiles` 依次内联成 `<script id="data">`，重切用 `python 数学/题库工具/week-crops.py` / `week13-crops.py`，需 PyMuPDF））
   ＋ `错题本.html`（照片错题：原图内联 + 详细解析 + 1/3/7/14/30 天到期复习 + 打印重做卷，
   见 `docs/plans/数学错题本-2026-11-13.md`；记录键 `mathwrong_v1`））
+- `英语/` —— 四份：`九上英语过关练习.html`（构建产物，源在 `练习工具/`：`build.mjs` 内联题库 + 回炉内核
+  （`data/review.js` 每次构建从 `工具/trainer/review.js` 拷出，源页面只写 `<script src="data/review.js">`，
+  **不要手抄内核**）+ 弱项表 `data/weak-tags.json`（「弱项优先」只认这张表，别改回「有没有 tags」；
+  模拟考按 `isExam()` 保持卷面顺序）；单位 U1–U6 + 专项 U5B/U6B，改源后 `node 英语/练习工具/build.mjs`，
+  验收 `check-build` / `check-special` / `check-grading` / `qa.mjs <url>`）
+  ＋ `增强英语专项训练.html`（补习班资料的挖空卡，**源目录 `增强英语专项/` → 单文件产物**，产物不手改，
+  `parity 英语` 守着；`data/batches/<日期>.json` 每周一批、`weak-points.json` 弱项权重、`notes.json` 辨析口诀，
+  见 `增强英语专项/使用说明.md`；记录键 `eng-boost-v1`，已接 `开始.html` 与 `工具/dsh-plugin/records.js`；
+  短文题按「整篇一张卡」渲染，10 空各成一条流水；题库是 `练习工具/data` 的一次性快照，**改题要改主库再重建两处**）
+  ＋ `语法闪练.html` ＋ `英语单词闪练卡.html`（`词库.js` 由 `英语/题库工具/extract-vocab.mjs` 从 `apps/english` 提取）
 - `物理/` —— 两套：`物理思维脚手架.html`（构建产物：五步引导／概念闪练／原卷验收，真源在 `源/` + `题库/`）
   ＋ `物理闪练卡.html`（单文件 B 类：认模型／认量／算到底／作图判断／读数，参数化出题、纯 SVG、零图片，
   见 `docs/plans/物理训练脚手架-2026-11-12.md`；改出题/判分后跑 `node 物理/题库工具/check-training.mjs`）

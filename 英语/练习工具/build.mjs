@@ -204,15 +204,27 @@ const migPath = join(dataDir, "id-migration.json");
 const migration = existsSync(migPath) ? readJson(migPath).map || {} : {};
 const migJson = JSON.stringify(migration, null, 1);
 const glossJson = JSON.stringify(gloss);
+// 弱项标签的唯一真源：页面的「弱项优先」只认这张表，不认「有没有 tags」
+const weakTags = readJson(join(dataDir, "weak-tags.json")).tags || [];
+const weakJson = JSON.stringify(weakTags);
 const dataScript =
   `window.__ID_MIGRATION = ${migJson};\n` + `window.QUIZ_DATA = ${json};\n` +
-  `window.PRACTICE_GLOSS = ${glossJson};\n`;
+  `window.PRACTICE_GLOSS = ${glossJson};\n` + `window.PRACTICE_WEAK = ${weakJson};\n`;
 writeFileSync(join(dataDir, "bundle.js"), dataScript, "utf8");
 
 // 单文件版：把数据包内联进 index.html（顺带把原卷图的相对路径改到「英语/」这一层）
+// 回炉内核同样走「源引用、构建内联」：源页面只写 <script src="data/review.js">，
+// 正文由这里从 工具/trainer/review.js 拷出（ADR-0010 唯一真相源），改内核不必手抄到各页。
 const htmlPath = join(here, "index.html");
 const html = readFileSync(htmlPath, "utf8");
 const marker = '<script src="data/bundle.js"></script>';
+const REVIEW_TAG = '<script id="review" src="data/review.js"></script>';
+const reviewSrc = readFileSync(join(here, "..", "..", "工具", "trainer", "review.js"), "utf8").trim();
+writeFileSync(join(dataDir, "review.js"), reviewSrc + "\n", "utf8");
+if (!html.includes(REVIEW_TAG)) {
+  console.error("! index.html 里没有回炉内核引用 " + REVIEW_TAG);
+  process.exitCode = 1;
+}
 if (!html.includes(marker)) {
   console.error("! index.html 中没有找到数据包占位脚本，未生成单文件版");
   process.exitCode = 1;
@@ -220,6 +232,7 @@ if (!html.includes(marker)) {
   const inline = `<script>${dataScript}</script>`;
   const standalone = html
     .replace(marker, inline)
+    .replace(REVIEW_TAG, () => `<script id="review">\n${reviewSrc}\n</script>`)
     .replace('data-scan-base="../题库"', 'data-scan-base="题库"');
   writeFileSync(join(here, "..", "九上英语过关练习.html"), standalone, "utf8");
 }

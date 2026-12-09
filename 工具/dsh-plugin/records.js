@@ -201,6 +201,7 @@ const BACKUP_APPS = {
   'fn_scaffold_v1': { subject: '数学', tool: '函数思维脚手架', kind: 'fn' },
   'jjb-jiuzhong-shang-v1': { subject: '数学', tool: '今晚急救包', kind: 'jiji' },
   'eng9a-practice-v1': { subject: '英语', tool: '九上英语过关练习', kind: 'english' },
+  'eng-boost-v1': { subject: '英语', tool: '增强英语专项', kind: 'flash' },
   'chemfocus_v1': { subject: '化学', tool: '化学方程式专项', kind: 'flash' },
 }
 

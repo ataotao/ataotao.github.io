@@ -68,7 +68,8 @@ const TARGETS = [
   {
     name: '英语 · 九上过关练习',
     cmd: ['node', ['英语/练习工具/build.mjs']],
-    watch: ['英语/九上英语过关练习.html', '英语/练习工具/data/bundle.js'],
+    watch: ['英语/九上英语过关练习.html', '英语/练习工具/data/bundle.js', '工具/trainer/review.js'],
+    note: '回炉内核由 build 从 工具/trainer/review.js 注入，改内核后须重建',
   },
   {
     name: '英语 · 增强英语专项训练',

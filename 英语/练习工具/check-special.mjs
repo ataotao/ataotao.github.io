@@ -61,9 +61,15 @@ const hasFourParts = (e) => ["topic", "point", "why", "trap"].every((k) => Strin
 {
   const u5 = load("u5b.json"), u6 = load("u6b.json");
   const all = [...u5.items, ...u6.items];
-  const allowed = new Set(["eding", "conj", "clause"]);
+  // 弱项标签的唯一真源是 data/weak-tags.json（页面「弱项优先」也读它），这里不再另抄一份
+  const weakTags = JSON.parse(readFileSync(join(dir, "weak-tags.json"), "utf8")).tags || [];
+  const allowed = new Set(weakTags);
   const tagged = all.filter((i) => (i.tags || []).length);
   check("弱项标签只含 ed/ing、连词、从句", tagged.every((i) => i.tags.every((t) => allowed.has(t))), JSON.stringify([...new Set(tagged.flatMap((i) => i.tags || []))]));
+  check("弱项表已注入数据包", (() => {
+    const m = /window\.PRACTICE_WEAK = (\[[^\]]*\]);/.exec(readFileSync(join(dir, "bundle.js"), "utf8"));
+    return !!m && m[1] === JSON.stringify(weakTags);
+  })(), weakTags.join(","));
   check("U5B/U6B 都有 ed/ing 弱项题", ["u5b", "u6b"].every((u) => all.filter((i) => (i.tags || []).includes("eding")).length > 0));
   check("U6B 有连词/从句弱项题", u6.items.some((i) => (i.tags || []).includes("conj")));
   // 冠词题：a96 "In general" 与 b91-100 的介词冠词题，不能进弱项

@@ -98,6 +98,35 @@ await click('[data-view="notes"]');
 ok("锦囊页可独立翻阅口诀", (await $(`(document.querySelector('#main')?.textContent||'').includes('another + 单数')`)) === true);
 await shot("notes");
 
+group("短文卡（整篇一张）");
+// 把其余卡标成今天已做，组卷只剩那篇短文，才能稳定测到短文卡
+const seeded = await $(`(() => {
+  const d=new Date(), t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const done={}; done[t]=window.CARD_DATA.cards.filter(c=>!c.passages).map(c=>c.id);
+  localStorage.setItem('eng-boost-v1', JSON.stringify({recs:[],wrong:{},done:done,lastAt:{}}));
+  sessionStorage.removeItem('eng-boost-v1:sess');
+  return done[t].length;
+})()`);
+ok("铺底完成（只有短文空着）", typeof seeded === "number" && seeded > 0, seeded);
+await send("Page.reload", {});
+await sleep(900);
+await click('[data-view="today"]');
+await click('[data-act="start"]');
+ok("短文只占一个队列位置", (await $(`(document.querySelector('#bar').textContent.match(/\\/\\s*(\\d+)/)||[])[1]`)) === "1");
+ok("短文卡每空都有输入框（10 个）", (await $(`document.querySelectorAll('#qcard .passage .blank').length`)) === 10);
+ok("短文卡标注整篇空数", ((await $(`((document.querySelector('#qcard .qmeta')||{}).textContent||'')`)) || "").includes("整篇"));
+const filled = await $(`(() => {
+  const map={}; window.CARD_DATA.cards.forEach(c=>{ if(c.passages) map[c.id]=c.answer; });
+  document.querySelectorAll('#qcard .blank').forEach(i=>{ i.value=map[i.dataset.qid]||''; });
+  return document.querySelectorAll('#qcard .blank').length;
+})()`);
+ok("逐空填满 10 个", filled === 10, filled);
+await click('[data-act="submit"]');
+ok("短文提交后逐空判对", (await $(`(() => { const t=(document.querySelector('#qcard .reveal')||{}).textContent||''; return (t.match(/✓/g)||[]).length })()`)) === 10);
+ok("短文作答写 10 条流水", (await $(`(() => { const d=JSON.parse(localStorage.getItem('eng-boost-v1')||'{}'); return (d.recs||[]).length })()`)) === 10);
+ok("短文全对不入错题本", (await $(`(() => { const d=JSON.parse(localStorage.getItem('eng-boost-v1')||'{}'); return Object.keys(d.wrong||{}).length })()`)) === 0);
+await shot("passage-card");
+
 group("手机布局");
 await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await click('[data-view="today"]');

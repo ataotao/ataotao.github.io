@@ -13,6 +13,10 @@ const tool = join(root, "tools", "练习工具");
 const data = join(tool, "data");
 mkdirSync(data, { recursive: true });
 for (const f of ["build.mjs", "check-grading.mjs", "unit-files.mjs", "index.html"]) copyFileSync(join(here, f), join(tool, f));
+// build 会从 工具/trainer/review.js 拷内核（ADR-0010）：临时副本里要有同一个相对位置
+const trainer = join(root, "工具", "trainer");
+mkdirSync(trainer, { recursive: true });
+copyFileSync(join(here, "..", "..", "工具", "trainer", "review.js"), join(trainer, "review.js"));
 // 基线里剔除专项卷：本测试要验证「从零加空单元」，不能受仓库里已录入的 u5b/u6b 影响
 for (const f of readdirSync(join(here, "data"))) {
   if (f.endsWith(".json") && f !== "bundle.js" && !/^u\d+[a-z]+\./.test(f)) {
