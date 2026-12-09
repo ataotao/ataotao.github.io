@@ -7,9 +7,10 @@
 //   items[].noLabel  = 可选，如 U4「句型翻译」的 "(1)"
 //   items[].fields   = 填空题按卷面横线数拆几个输入框
 //   passages         = 按 section 共享的长文本（U2 语法填空短文）
-import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { discoverUnitSlugs } from "./unit-files.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(here, "data");
@@ -19,13 +20,8 @@ const readJson = (p) => JSON.parse(strip(readFileSync(p, "utf8")));
 const units = [];
 const problems = [];
 
-// 单元列表从 data/ 里的 u<N>[a-z]*.json 自动发现（新增单元只需放文件，不用改这里）
-// 小写字母后缀用于专项卷（如 u5b / u6b），与期中卷同单元号但不同记录空间。
-const unitSlugs = readdirSync(dataDir)
-  .map((f) => /^u(\d+[a-z]*)\.json$/.exec(f))
-  .filter(Boolean)
-  .map((m) => m[1])
-  .sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || a.localeCompare(b));
+// 单元列表从 data/ 自动发现（规则见 unit-files.mjs；新增单元只需放文件）
+const unitSlugs = discoverUnitSlugs(dataDir);
 
 for (const slug of unitSlugs) {
   const code = `U${slug.toUpperCase()}`;

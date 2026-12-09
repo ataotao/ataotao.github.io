@@ -12,7 +12,7 @@ const root = mkdtempSync(join(tmpdir(), "eng-build-check-"));
 const tool = join(root, "tools", "练习工具");
 const data = join(tool, "data");
 mkdirSync(data, { recursive: true });
-for (const f of ["build.mjs", "check-grading.mjs", "index.html"]) copyFileSync(join(here, f), join(tool, f));
+for (const f of ["build.mjs", "check-grading.mjs", "unit-files.mjs", "index.html"]) copyFileSync(join(here, f), join(tool, f));
 for (const f of readdirSync(join(here, "data"))) {
   if (f.endsWith(".json") && f !== "bundle.js") copyFileSync(join(here, "data", f), join(data, f));
 }
@@ -44,9 +44,9 @@ try {
 
   // 两份空专项单元，显式声明无原卷扫描图
   for (const unit of ["U5B", "U6B"]) {
-    const low = unit.toLowerCase();
+    const stem = unit.toLowerCase();
     // 占位阶段只有题目文件：空 items 不要求 key / explain 齐备
-    writeFileSync(join(data, `${low}.json`), JSON.stringify({ unit, title: `九上 ${unit} 专项`, scan: null, items: [] }, null, 2));
+    writeFileSync(join(data, `${stem}.json`), JSON.stringify({ unit, title: `九上 ${unit} 专项`, scan: null, items: [] }, null, 2));
   }
 
   const next = run(join(tool, "build.mjs"));
@@ -68,6 +68,8 @@ try {
   const added = (quiz?.units || []).filter((u) => u.unit === "U5B" || u.unit === "U6B");
   check("bundle 中含两个空专项单元", added.length === 2, `实际 ${added.map((u) => u.unit).join(",")}`);
   check("专项单元不落默认扫描图路径", added.length === 2 && added.every((u) => u.scan === null) && !/九上_U5B\.jpg|九上_U6B\.jpg/.test(bundleText), bundleText.match(/九上_U\d+B\.jpg/g)?.join(",") || "");
+  const standaloneText = readFileSync(join(tool, "..", "九上英语过关练习.html"), "utf8");
+  check("单文件产物同样无默认图路径", !/九上_U5B\.jpg|九上_U6B\.jpg/.test(standaloneText), standaloneText.match(/九上_U\d+B\.jpg/g)?.join(",") || "");
 
   const grading = run(join(tool, "check-grading.mjs"));
   check("check-grading 接受专项单元", grading.code === 0 && grading.out.includes("══ U5B ══") && grading.out.includes("══ U6B ══") && !/缺答案|fields=/.test(grading.out), grading.out.slice(-900));

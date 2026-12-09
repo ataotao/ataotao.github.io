@@ -1,8 +1,9 @@
 // 离线核对：按 app 相同规则给「原卷手写」判分，打印清单，便于人工复核
 // 用法：node check-grading.mjs [--only-wrong]
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { discoverUnitSlugs } from "./unit-files.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const load = (p) => JSON.parse(readFileSync(join(here, "data", p), "utf8").replace(/^\uFEFF/, ""));
@@ -39,18 +40,19 @@ const counts = { right: 0, wrong: 0, close: 0, unknown: 0 };
 const mcWrong = [];
 const fieldIssues = [];
 
-// 单元列表从 data/ 自动发现（数字 + 可选小写后缀，专项卷 u5b/u6b 同样覆盖）
-const unitSlugs = readdirSync(join(here, "data"))
-  .map((f) => /^u(\d+[a-z]*)\.json$/.exec(f))
-  .filter(Boolean)
-  .map((m) => m[1])
-  .sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || a.localeCompare(b));
+// 单元列表从 data/ 自动发现（规则见 unit-files.mjs，与 build 共用）
+const unitSlugs = discoverUnitSlugs(join(here, "data"));
 if (!unitSlugs.length) { console.error("data/ 下没有 u<N>.json"); process.exit(1); }
 
 for (const slug of unitSlugs) {
   const data = load(`u${slug}.json`);
-  // 占位阶段的空单元可以还没有 key 文件
+  // 只有空占位单元允许缺 key；有题却缺 key 必须失败，不能静默降级
   const keyPath = join(here, "data", `u${slug}.key.json`);
+  if (!existsSync(keyPath) && (data.items || []).length) {
+    console.error(`✗ U${slug.toUpperCase()} 有 ${data.items.length} 题但缺少 key 文件`);
+    process.exitCode = 1;
+    continue;
+  }
   const key = existsSync(keyPath) ? load(`u${slug}.key.json`) : { items: {} };
   console.log(`\n══ ${data.unit || "U" + slug.toUpperCase()} ══  ${data.title || ""}`);
   for (const it of data.items) {
