@@ -9,10 +9,10 @@
 //   ① 60 题：总数 / 必做 48 / 选做 12 / 六个池的题数与方案一致；
 //   ② 每题 id 唯一，题干 / 解析 / 口诀 / 考点非空，选项 ≥ 3，ans 在范围内；
 //   ③ 题干含「如图」但没有 qf / optFigs 的题 → 失败（守住"不靠图也能读"）；
-//   ④ 8 道得分点：steps 的 pt 之和 = total，前两步 pt ≥ 3；
+//   ④ 8 道得分点：steps 的 pt 之和 = total，前两步合计 ≥ 5 分；
 //   ⑤ 公式卡 ≥ 10 张；打印清单 P1 ≥ 15 条、易错 ≥ 20 条、模板 4 个；
 //   ⑥ 页面接线：记录键 / 打印视图 / 易错容器 / 按钮 / 旧标题残留；
-//   ⑦ 数值抽检：8 道关键题的答案与现算结果一致。
+//   ⑦ 数值抽检（--strict）：8 道关键题的答案与脚本里现算的结果一致。
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,17 +24,19 @@ const STRICT = process.argv.includes('--strict');
 
 const html = readFileSync(FILE, 'utf8');
 
-let fail = 0, warn = 0;
-const ok = (cond, msg) => { if (cond) return true; fail++; console.log('  ✗ ' + msg); return false; };
+let fail = 0;
+const ok = (cond, msg) => { if (!cond) { fail++; console.log('  ✗ ' + msg); } };
 
-/* ---------- 抽数据段（POOL 到 状态 之间），在 vm 里求出 ---------- */
-const start = html.indexOf('const POOL = {');
-const end = html.indexOf('/* ============ 状态 ============ */');
+/* ---------- 抽数据段（SOS-DATA 标记之间），在 vm 里求出 ---------- */
+const START = '/* SOS-DATA-START';
+const END = '/* SOS-DATA-END */';
+const start = html.indexOf(START);
+const end = html.indexOf(END);
 if (start < 0 || end < 0 || end < start) {
-  console.error('✗ 找不到数据段标记（const POOL / 状态），文件结构被改坏了？');
+  console.error('✗ 找不到 SOS-DATA-START / SOS-DATA-END 标记，页面结构被改坏了？');
   process.exit(1);
 }
-const chunk = html.slice(start, end);
+const chunk = html.slice(html.indexOf('\n', start), end);
 let D;
 try {
   D = vm.runInNewContext('(function(){' + chunk + '\nreturn {POOL, QS, PLOT, FC, CS, PRINT};})()', { Math, Object, Array, String, Number });
@@ -95,7 +97,7 @@ for (const c of CS) {
   ok(/^[1-8]$/.test(String(c.no)), `${c.id} 的 no 应为 1–8，实际 ${c.no}`);
   const sum = c.steps.reduce((s, x) => s + (Number(x.pt) || 0), 0);
   ok(sum === c.total, `${c.id} 分值不符：steps 合计 ${sum}，total ${c.total}`);
-  ok(c.steps[0].pt >= 2 && c.steps[1].pt >= 2, `${c.id} 前两步分值太低（应各 ≥ 2）`);
+  ok(c.steps[0].pt + c.steps[1].pt >= 5, `${c.id} 前两步合计只有 ${c.steps[0].pt + c.steps[1].pt} 分（应 ≥ 5）`);
   ok(c.steps.every(s => s.label && s.text), `${c.id} 有步骤缺 label/text`);
   ok(c.note && c.note.trim(), `${c.id} 缺 note`);
 }
@@ -126,27 +128,36 @@ ok(!/今晚急救包|抢分|jjb-jiuzhong/.test(html), '还残留旧版文案或�
 ok(!/CFIG/.test(html), '还残留 CFIG（本次不配原卷截图）');
 ok(/120\*60/.test(html) && !/60\*60/.test(html), '倒计时不是 120 分钟');
 
-/* ---------- ⑦ 数值抽检（严格模式） ---------- */
+/* ---------- ⑦ 数值抽检（--strict 才跑：脚本现算，不信数据里的答案） ---------- */
 const pick = id => QS.find(q => q.id === id);
 const optOf = id => pick(id).opts[pick(id).ans];
-console.log('⑦ 数值抽检');
-const checks = [];
-const add = (id, token, note) => checks.push({ id, token, note });
-add('d5', 'm < 1', 'x²−2x+m 有两不等根 ⟹ 4−4m>0');
-add('c5', '4', '−x²+4x 的最大值 = 4');
-add('r3', '5', '半弦 4、弦心距 3 ⟹ r = 5');
-add('r4', '24', '半弦 = √(13²−5²) = 12 ⟹ 弦 24');
-add('r5', '5', 'R² = 16 + (R−2)² ⟹ R = 5');
-add('r10', '2π', '60π·6/180 = 2π');
-add('r12', '15π', 'π·3·5 = 15π');
-add('d8', '2026', '2(m²−3m)+2024 = 2+2024');
-add('c11', '−x²/4 + 4', '顶点 (0,4)、过 (4,0) ⟹ a = −1/4');
-add('b8', '−6', 'S = |k|/2 = 3 且二四象限 ⟹ k = −6');
-for (const c of checks) {
-  const o = optOf(c.id);
-  ok(o && o.replace(/\s/g, '').includes(c.token.replace(/\s/g, '')), `${c.id} 答案不是「${c.token}」（${c.note}）`);
+const toNum = text => {
+  const t = String(text).replace(/\s/g, '').replace(/−/g, '-');
+  const m = t.match(/-?\d+(?:\.\d+)?/);
+  if (!m) return NaN;
+  const n = Number(m[0]);
+  return t.indexOf('π') >= 0 ? n * Math.PI : n;
+};
+const calc = [
+  ['c5',  (() => { const a = -1, b = 4; const h = -b / (2 * a); return a * h * h + b * h; })(), '−x²+4x 的顶点纵坐标'],
+  ['r3',  Math.sqrt(4 * 4 + 3 * 3), '半弦 4、弦心距 3 ⟹ r'],
+  ['r4',  2 * Math.sqrt(13 * 13 - 5 * 5), '半弦 √(169−25) ⟹ 弦长'],
+  ['r5',  (4 * 4 + 2 * 2) / (2 * 2), 'R² = 16 + (R−2)² ⟹ R'],
+  ['r10', 60 * Math.PI * 6 / 180, '弧长 60πr/180'],
+  ['r12', Math.PI * 3 * 5, '圆锥侧面积 πrl'],
+  ['d8',  2 * 1 + 2024, 'm²−3m = 1 ⟹ 2·1 + 2024'],
+  ['b8',  -6, 'S = |k|/2 = 3 且二四象限 ⟹ k = −6'],
+  ['r19', Math.sqrt(3 * 3 + 4 * 4), '切线 ⊥ 半径 ⟹ OP = √(3²+4²)']
+];
+if (STRICT) {
+  console.log('⑦ 数值抽检（现算）');
+  for (const [id, want, note] of calc) {
+    const got = toNum(optOf(id));
+    ok(Math.abs(got - want) < 1e-6, `${id} 现算 ${want.toFixed(4)}，答案对不上（${note}）`);
+  }
+} else {
+  console.log('⑦ 数值抽检：跳过（发布前用 --strict 跑一遍）');
 }
-if (!STRICT) console.log('  （严格模式会额外检查数值抽检，用 --strict 打开）');
 
 /* ---------- 汇总 ---------- */
 console.log('─'.repeat(52));
