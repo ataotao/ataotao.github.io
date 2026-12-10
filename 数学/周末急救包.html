@@ -774,6 +774,11 @@ const QS = [
    why:'扇形面积 = 90 × π × 4 ÷ 360 = π；三角形面积 = ½ × 2 × 2 = 2；剩下 π − 2。',
    tip:'阴影 = 扇形 − 三角形，先把两块分别算出来再减，别一步硬凑。',kp:'扇形与阴影面积',
    formula:'S阴影 = S扇形 − S三角形'},
+  {id:'r19',p:'P5',must:1,ask:'直线 l 与 ⊙O 相切于点 A，OA = 3，点 P 在直线 l 上且 PA = 4，则 OP = （　）',
+   opts:['5','7','√7','4'],ans:0,
+   why:'切线垂直于过切点的半径，所以 ∠OAP = 90°；OP = √(3² + 4²) = 5。',
+   tip:'看到"切点"就把半径和切线画成直角，后面全是勾股。',kp:'切线的性质 + 勾股',
+   formula:'切线 ⊥ 过切点的半径 ⟹ △OAP 是直角三角形'},
   {id:'r14',p:'P5',must:0,ask:'直角三角形的两条直角边分别是 3 和 4，则它的外接圆半径是（　）',
    opts:['2.5','5','2','1.5'],ans:0,
    why:'斜边 = 5，直角三角形的外接圆以斜边为直径，所以半径 = 5 ÷ 2 = 2.5。',
@@ -784,11 +789,6 @@ const QS = [
    why:'r = (a + b − c)/2 = (3 + 4 − 5)/2 = 1。',
    tip:'内切圆半径用"两直角边和减斜边再除以 2"，比画图快。',kp:'三角形的内切圆',
    formula:'直角三角形：r内 = (a + b − c) / 2'},
-  {id:'r19',p:'P5',must:1,ask:'直线 l 与 ⊙O 相切于点 A，OA = 3，点 P 在直线 l 上且 PA = 4，则 OP = （　）',
-   opts:['5','7','√7','4'],ans:0,
-   why:'切线垂直于过切点的半径，所以 ∠OAP = 90°；OP = √(3² + 4²) = 5。',
-   tip:'看到"切点"就把半径和切线画成直角，后面全是勾股。',kp:'切线的性质 + 勾股',
-   formula:'切线 ⊥ 过切点的半径 ⟹ △OAP 是直角三角形'},
   {id:'r17',p:'P5',must:0,ask:'下列条件中，能判定一条直线是圆的切线的是（　）',
    opts:['直线经过半径的外端并且垂直于这条半径','直线与圆有两个公共点','直线与圆心的距离小于半径','直线经过圆内一点'],ans:0,
    why:'切线的判定定理：经过半径外端且垂直于这条半径的直线是切线；与圆有两个公共点是割线，距离小于半径是相交。',
@@ -1502,7 +1502,7 @@ function renderWrongList(){
                   .sort((a, b) => st.log[b.id].w - st.log[a.id].w);
   const card = document.getElementById('wrongCard');
   const ul = document.getElementById('wrongList');
-  if(!wrong.length){ card.style.display = 'none'; return; }
+  if(!wrong.length){ card.style.display = 'none'; ul.innerHTML = ''; return; }
   card.style.display = 'block';
   ul.innerHTML = wrong.map((q, i) =>
     '<li><div class="sh"><span class="sl">' + (i + 1) + '. ' + POOL[q.p] + '</span>' +

@@ -3,7 +3,7 @@
 //
 // 用法：
 //   node 数学/题库工具/check-sos.mjs          普通体检
-//   node 数学/题库工具/check-sos.mjs --strict 发布前严格体检（多查数值抽检）
+//   node 数学/题库工具/check-sos.mjs --strict 发布前严格体检（额外跑数值现算）
 //
 // 检查：
 //   ① 60 题：总数 / 必做 48 / 选做 12 / 六个池的题数与方案一致；
@@ -12,7 +12,7 @@
 //   ④ 8 道得分点：steps 的 pt 之和 = total，前两步合计 ≥ 5 分；
 //   ⑤ 公式卡 ≥ 10 张；打印清单 P1 ≥ 15 条、易错 ≥ 20 条、模板 4 个；
 //   ⑥ 页面接线：记录键 / 打印视图 / 易错容器 / 按钮 / 旧标题残留；
-//   ⑦ 数值抽检（--strict）：8 道关键题的答案与脚本里现算的结果一致。
+//   ⑦ 数值抽检（--strict）：9 道关键题的答案与脚本里现算的结果一致。
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
