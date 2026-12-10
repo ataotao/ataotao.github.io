@@ -34,6 +34,7 @@ pub 数学/中考数学公式列表.html   数学/中考数学公式列表.html
 pub 数学/错题本.html             数学/错题本.html
 pub 物理/物理思维脚手架.html     物理/物理思维脚手架.html
 pub 物理/物理闪练卡.html         物理/物理闪练卡.html
+pub 物理/周末急救包.html         物理/周末急救包.html
 pub 英语/九上英语过关练习.html   英语/九上英语过关练习.html
 pub 英语/增强英语专项训练.html   英语/增强英语专项训练.html
 pub 英语/语法闪练.html           英语/语法闪练.html
