@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语文月考急救包 · 周末 60 分钟</title>
+<style>
+:root{
+  --acc:#3f6b57; --acc2:#2f5142; --acc-soft:#eaf3ee;
+  --bg:#fbfaf7; --card:#ffffff; --line:#e6e2da; --ink:#26211c; --mut:#6f665a;
+  --ok:#1a7f4b; --ok-soft:#e8f6ee; --bad:#c0392b; --bad-soft:#fdeceb;
+  --warn:#b07b12; --warn-soft:#fdf4e3; --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 18px 80px}
+header.top{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+header.top h1{font-size:25px;margin:0;letter-spacing:.5px}
+header.top .sub{color:var(--mut);font-size:13px;margin-top:2px}
+.pill{background:var(--acc-soft);color:var(--acc2);border:1px solid #cfe3d8;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.lead{background:linear-gradient(180deg,#f1f8f3,#ffffff);border:1px solid #d3e6da;border-radius:var(--r);padding:14px 18px;margin-bottom:14px;font-size:14px}
+.lead b{color:var(--acc2)}
+.lead .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mut)}
+.lead .stats b{font-size:17px;font-variant-numeric:tabular-nums;color:var(--acc2);margin-right:3px}
+.bar{height:8px;background:#e8e5de;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+nav.modes{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:16px 0 14px;padding-top:4px;position:sticky;top:0;background:var(--bg);z-index:9}
+nav.modes button{appearance:none;border:0;background:transparent;font:inherit;font-size:14.5px;color:var(--mut);padding:9px 14px;border-bottom:2px solid transparent;cursor:pointer;border-radius:8px 8px 0 0}
+nav.modes button:hover{background:#f3f0ea;color:var(--ink)}
+nav.modes button.on{color:var(--acc2);border-bottom-color:var(--acc);font-weight:700}
+.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.filters button{appearance:none;border:1px solid var(--line);background:#fdfcfa;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;line-height:1.5}
+.filters button:hover{border-color:#bcd3c5;background:#f5faf7}
+.filters button.on{background:var(--acc-soft);border-color:#cfe3d8;color:var(--acc2);font-weight:700}
+.filters button .cnt{font-size:11px;opacity:.7;margin-left:3px}
+.filters .tag{font-size:12px;color:var(--mut);margin-left:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.card.must{border-left:4px solid var(--acc)}
+.card.opt{border-left:4px solid var(--warn)}
+.sechd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.sechd h2{margin:0;font-size:19px}
+.sechd .meta{font-size:12.5px;color:var(--mut)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.badge.must{background:var(--acc-soft);color:var(--acc2);border:1px solid #cfe3d8}
+.badge.opt{background:var(--warn-soft);color:var(--warn);border:1px solid #ecdcb4}
+.q{padding:12px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.q .qh{display:flex;gap:9px;align-items:flex-start;margin-bottom:8px}
+.q .qn{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--mut);background:#f2efe9;border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.q .qt{flex:1;font-size:14.5px;line-height:1.65}
+.q .kind{font-size:11.5px;color:var(--acc2);background:var(--acc-soft);border-radius:5px;padding:1px 7px;flex:0 0 auto}
+.opts{display:flex;flex-direction:column;gap:6px;margin:6px 0 0}
+.opts button{appearance:none;text-align:left;border:1px solid var(--line);background:#fdfcfa;border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;line-height:1.55}
+.opts button:hover:not(:disabled){border-color:#bcd3c5;background:#f5faf7}
+.opts button.sel-ok{background:var(--ok-soft);border-color:#a8d8bd;color:var(--ok);font-weight:600}
+.opts button.sel-bad{background:var(--bad-soft);border-color:#eec3bd;color:var(--bad);font-weight:600}
+.opts button.show-ok{border-color:#a8d8bd}
+.opts button:disabled{cursor:default}
+.ansrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.ansrow input,.ansrow textarea{flex:1;min-width:180px;border:1px solid #cfd8d0;border-radius:9px;padding:8px 11px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.ansrow textarea{min-height:60px;resize:vertical;line-height:1.7}
+button.act{appearance:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}
+button.act:hover{background:#f3f7f4;border-color:#bcd3c5}
+button.act.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.act.pri:hover{background:var(--acc2)}
+.fb{margin-top:9px;padding:10px 13px;border-radius:9px;font-size:13.5px;line-height:1.7;display:none}
+.fb.on{display:block}
+.fb.ok{background:var(--ok-soft);color:#145c39;border:1px solid #a8d8bd}
+.fb.bad{background:var(--bad-soft);color:#8f2d22;border:1px solid #eec3bd}
+.fb .ans{font-weight:700;font-size:15px}
+.fb .exp{margin-top:4px;color:var(--mut)}
+.donebtn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font:inherit;font-size:12px;color:var(--mut);cursor:pointer;flex:0 0 auto}
+.donebtn.on{background:var(--acc-soft);border-color:#cfe3d8;color:var(--acc2);font-weight:700}
+.passage{background:#fcfbf8;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:2;margin-bottom:10px;position:sticky;top:53px;z-index:5;box-shadow:0 5px 12px rgba(38,33,28,.07)}
+.dot{position:relative;display:inline-block;white-space:nowrap}
+.dot::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:radial-gradient(circle,var(--ink) 1px,transparent 1.2px) 0 0/6px 3px repeat-x}
+.plines{font-size:13.5px;line-height:1.9;color:var(--ink)}
+.alltxt{font-size:14px;line-height:1.9;white-space:pre-wrap}
+.mini-h{font-size:12.5px;font-weight:700;color:var(--acc2);margin:10px 0 4px}
+.steplist{counter-reset:st;list-style:none;padding:0;margin:6px 0}
+.steplist li{padding:7px 0 7px 12px;border-left:2px solid var(--acc-soft);margin-bottom:5px;font-size:13.5px;line-height:1.65}
+.steplist li b{color:var(--acc2)}
+.wordgrid{columns:3;column-gap:18px;font-size:12.5px;line-height:1.85}
+.wordgrid div{break-inside:avoid}
+.wordgrid .w{font-weight:700;color:var(--acc2)}
+.wordgrid .p{color:var(--mut);font-size:11.5px}
+@media (max-width:600px){
+  .passage{font-size:13px;line-height:1.78;padding:9px 11px;top:52px}
+}
+.printhead{display:none}
+.printpage{background:#fff}
+/* 打印 */
+@media print{
+  @page{size:A4;margin:11mm}
+  body{background:#fff;font-size:11px;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  .no-print{display:none!important}
+  header.top,.lead,nav.modes,.filters{display:none!important}
+  .printhead{display:block;font-size:13px;border-bottom:2px solid #333;padding-bottom:4px;margin-bottom:8px}
+  .printhead .r{float:right;font-size:10px;color:#555}
+  .printpage{page-break-after:always;break-after:page}
+  .printpage:last-child{page-break-after:auto;break-after:auto}
+  .pp-sec{margin-bottom:9px}
+  .pp-sec h3{font-size:12px;margin:0 0 4px;padding:2px 6px;background:#eef4f0;border-left:3px solid var(--acc)}
+  .wordgrid{columns:4;column-gap:12px;font-size:10px;line-height:1.6}
+  .pp-two{columns:2;column-gap:14px;font-size:10px;line-height:1.6}
+  .pp-two>div{break-inside:avoid}
+  .pp-line{padding:2px 0;border-bottom:1px dotted #ccc}
+  .steplist li{font-size:10px;padding:3px 0 3px 8px;margin-bottom:2px}
+  .q{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top no-print">
+    <div>
+      <h1>语文月考急救包</h1>
+      <div class="sub">周末 60 分钟 · 下周一（12-14）月考范围 · 题型对齐广州 12 月卷</div>
+    </div>
+    <span class="pill">必做 30 · 选做 18</span>
+  </header>
+
+  <div class="lead no-print">
+    <div>时间不多，先做<b>必做 30 题</b>（默写＋语段＋诗歌，约 35 分钟）；有余力再做<b>选做 18 题</b>（综合＋文言＋名著，约 25 分钟）。点选项即判；默写／翻译写完点「对照答案」。</div>
+    <div class="stats">
+      <span><b id="stDone">0</b>/48 已过</span>
+      <span>必做 <b id="stMust">0</b>/30</span>
+      <span>选做 <b id="stOpt">0</b>/18</span>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+
+  <nav class="modes no-print">
+    <button data-act="mode" data-m="flash" class="on">闪练</button>
+    <button data-act="mode" data-m="print">打印清单（2 页 A4）</button>
+  </nav>
+
+  <div id="flashView">
+    <div class="filters no-print" id="filters"></div>
+    <div id="sections"></div>
+  </div>
+
+  <div id="printView" style="display:none"></div>
+</div>
+
+<script id="sos-data" type="application/json">{
+ "recite": {
+  "Groups": [
+   {
+    "id": "r1",
+    "title": "组1",
+    "kind": "sixchoice4",
+    "items": [
+     {
+      "id": "r1-1",
+      "ans": "到乡翻似烂柯人",
+      "from": "酬乐天扬州初逢席上见赠·刘禹锡",
+      "hint": "怀旧空吟闻笛赋，",
+      "srcFile": "背诵-考点-诗词1.json"
+     },
+     {
+      "id": "r1-2",
+      "ans": "把酒问青天",
+      "from": "水调歌头·苏轼",
+      "hint": "明月几时有？",
+      "srcFile": "背诵-考点-诗词1.json"
+     },
+     {
+      "id": "r1-3",
+      "ans": "将登太行雪满山",
+      "from": "行路难（其一）·李白",
+      "hint": "欲渡黄河冰塞川，",
+      "srcFile": "背诵-考点-诗词1.json"
+     },
+     {
+      "id": "r1-4",
+      "ans": "皓月千里",
+      "from": "岳阳楼记·范仲淹",
+      "hint": "而或长烟一空，",
+      "srcFile": "背诵-考点-文言文.json"
+     },
+     {
+      "id": "r1-5",
+      "ans": "奉命于危难之间",
+      "from": "出师表·诸葛亮",
+      "hint": "受任于败军之际，",
+      "srcFile": "背诵-考点.json"
+     },
+     {
+      "id": "r1-6",
+      "ans": "一鼓作气",
+      "from": "曹刿论战·《左传》",
+      "hint": "夫战，勇气也。",
+      "srcFile": "背诵-考点-文言文.json"
+     }
+    ]
+   },
+   {
+    "id": "r2",
+    "title": "组2",
+    "kind": "table",
+    "items": [
+     {
+      "id": "r2-1",
+      "note": "白露时节，借月怀亲，思乡名句",
+      "from": "杜甫《月夜忆舍弟》",
+      "ans": "露从今夜白，月是故乡明",
+      "srcFile": "背诵-考点-诗词1.json"
+     },
+     {
+      "id": "r2-2",
+      "note": "以沉舟病树自比，揭示新事物必将取代旧事物的哲理",
+      "from": "刘禹锡《酬乐天扬州初逢席上见赠》",
+      "ans": "沉舟侧畔千帆过，病树前头万木春",
+      "srcFile": "背诵-考点-诗词1.json"
+     },
+     {
+      "id": "r2-3",
+      "note": "把国家忧乐放在个人之前的政治抱负（主旨句）",
+      "from": "范仲淹《岳阳楼记》",
+      "ans": "先天下之忧而忧，后天下之乐而乐",
+      "srcFile": "背诵-考点-文言文.json"
+     },
+     {
+      "id": "r2-4",
+      "note": "点明与民同乐、太守之乐其乐的情怀",
+      "from": "欧阳修《醉翁亭记》",
+      "ans": "人知从太守游而乐，而不知太守之乐其乐也",
+      "srcFile": "背诵-考点-文言文.json"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "sg-1",
+   "title": "语段一 · 岭南花市",
+   "text": "①春节前的广州花市人流如织，年桔、桃花和蝴蝶兰挤满街巷，巷口几个孩子恣睢地追跑，差点撞翻花架。②摊主一边招呼客人，一边把拮据的日子过得体面，脸上不见一丝阴晦。③我想挤进去拍张照片，又怕自己的莽撞会（  ）摊主做生意，便停在廊下犹豫了片刻。④这场花市之所以让我难忘的原因，是街坊把祝福郑重其事地摆上街头，让每个路过的人都沾到一点喜气。",
+   "qs": [
+    {
+     "id": "sg-1-1",
+     "kind": "字音",
+     "q": "文段中加点字的读音，正确的一项是",
+     "options": [
+      "A．恣睢 zì shuī／拮据 jié jù",
+      "B．恣睢 zì suī／拮据 jié jū",
+      "C．恣睢 zì suī／阴晦 yīn huǐ",
+      "D．拮据 jié jù／阴晦 yīn huī"
+     ],
+     "a": 1,
+     "exp": "解析：睢读 suī，不读 shuī；据在「拮据」中读 jū；晦读 huì。B 项两组注音全对。"
+    },
+    {
+     "id": "sg-1-2",
+     "kind": "字形",
+     "q": "下列词语中，书写完全正确的一项是",
+     "options": [
+      "A．恣雎／拮据／阴晦",
+      "B．恣睢／拮剧／阴晦",
+      "C．恣睢／拮据／阴晦",
+      "D．恣睢／拮据／阴诲"
+     ],
+     "a": 2,
+     "exp": "解析：「睢」目字旁，与「雎鸠」的「雎」不同；「拮据」的「据」不为「剧」；「阴晦」的「晦」是日字旁，意为昏暗，不是「教诲」的「诲」。"
+    },
+    {
+     "id": "sg-1-3",
+     "kind": "词语",
+     "q": "文段括号处词语使用最恰当的一项是",
+     "options": [
+      "A．妨碍",
+      "B．妨害",
+      "C．阻碍",
+      "D．干涉"
+     ],
+     "a": 0,
+     "exp": "解析：「妨碍」指干扰使事情不能顺利进行，对象常是活动、工作，此处配「做生意」最妥；「妨害」重在损害，「阻碍」多指通道，「干涉」指强行过问。"
+    },
+    {
+     "id": "sg-1-4",
+     "kind": "病句",
+     "q": "文段中有语病的一句是",
+     "options": [
+      "A．第①句",
+      "B．第②句",
+      "C．第③句",
+      "D．第④句"
+     ],
+     "a": 3,
+     "exp": "解析：第④句「之所以……的原因」句式杂糅。改为「这场花市让我难忘，是因为街坊把祝福郑重其事地摆上街头」，或删去「的原因」。"
+    }
+   ],
+   "dots": [
+    "恣睢",
+    "拮据",
+    "阴晦"
+   ]
+  },
+  {
+   "id": "sg-2",
+   "title": "语段二 · 走进小说天地",
+   "text": "①周三下午的阶梯教室座无虚席，「走进小说天地」读书会准时开场。②通过这次读书会，使同学们懂得了从人物细节里汲取心事的门道。③主持人说，读小说若一味墨守旧法，只盯情节，收获难免停滞，判断也容易流于虚妄。④散场后，大家仍（  ）地围着书架讨论，完全没有要散的意思。",
+   "qs": [
+    {
+     "id": "sg-2-1",
+     "kind": "字音",
+     "q": "文段中加点字的读音，正确的一项是",
+     "options": [
+      "A．汲取 jī qǔ／虚妄 xū wǎng",
+      "B．汲取 jí qǔ／虚妄 xū wǎng",
+      "C．汲取 jī qǔ／虚妄 xū wàng",
+      "D．汲取 jí qǔ／虚妄 xū wàng"
+     ],
+     "a": 3,
+     "exp": "解析：「汲」读 jí，不读 jī；「妄」读 wàng，不读 wǎng。D 项正确。"
+    },
+    {
+     "id": "sg-2-2",
+     "kind": "字形",
+     "q": "下列词语中，书写完全正确的一项是",
+     "options": [
+      "A．座无虚席／汲取／停滞",
+      "B．坐无虚席／汲取／停滞",
+      "C．座无虚席／汲及／停滞",
+      "D．座无虚席／汲取／停带"
+     ],
+     "a": 0,
+     "exp": "解析：「座无虚席」的「座」指座位；「汲取」的「汲」从水及声，不是「及」；「停滞」的「滞」有三点水。"
+    },
+    {
+     "id": "sg-2-3",
+     "kind": "词语",
+     "q": "文段括号处词语使用最恰当的一项是",
+     "options": [
+      "A．恋恋不舍",
+      "B．津津有味",
+      "C．意犹未尽",
+      "D．流连忘返"
+     ],
+     "a": 2,
+     "exp": "解析：「意犹未尽」指活动虽结束但兴致未尽，正合「散场后仍围着讨论」；「恋恋不舍」侧重与离别对象难分难舍；「流连忘返」多指留恋景物；「津津有味」不能修饰「围着讨论」。"
+    },
+    {
+     "id": "sg-2-4",
+     "kind": "病句",
+     "q": "文段中有语病的一句是",
+     "options": [
+      "A．第①句",
+      "B．第②句",
+      "C．第③句",
+      "D．第④句"
+     ],
+     "a": 1,
+     "exp": "解析：第②句「通过……使……」连用，造成主语残缺。删去「通过」或「使」，如「这次读书会使同学们懂得了……」。"
+    }
+   ],
+   "dots": [
+    "汲取",
+    "停滞",
+    "虚妄"
+   ]
+  },
+  {
+   "id": "sg-3",
+   "title": "语段三 · 课本里的人",
+   "text": "①重读《故乡》，我总想起那片萧索的荒村，和中年闰土脸上深刻的皱纹。②《孔乙己》里，旁人的嗤笑与酒店的阔绰一对照，读书人的可怜便无处可藏。③《范进中举》中，胡屠户一巴掌打醒了范进，众人这才信他不是侥幸，而是真能在桑梓立足。④合上书，我忽然明白：小说写的是别人，照见的却是自己（  ）的那一刻。",
+   "qs": [
+    {
+     "id": "sg-3-1",
+     "kind": "字音",
+     "q": "文段中加点字的读音，正确的一项是",
+     "options": [
+      "A．嗤笑 cī xiào／桑梓 sāng xīn",
+      "B．嗤笑 chī xiào／桑梓 sāng xīn",
+      "C．嗤笑 chī xiào／桑梓 sāng zǐ",
+      "D．嗤笑 cī xiào／桑梓 sāng zǐ"
+     ],
+     "a": 2,
+     "exp": "解析：「嗤」读 chī，不读 cī；「梓」读 zǐ，不读 xīn（「辛」）。C 项正确。"
+    },
+    {
+     "id": "sg-3-2",
+     "kind": "字形",
+     "q": "下列词语中，书写完全正确的一项是",
+     "options": [
+      "A．箫索／嗤笑／阔绰／侥幸",
+      "B．萧索／嗤笑／阔绰／侥幸",
+      "C．萧索／嗤笑／阔倬／侥幸",
+      "D．萧索／嗤笑／阔绰／饶幸"
+     ],
+     "a": 1,
+     "exp": "解析：「侥幸」的「侥」从人旁；「萧索」是草字头，不是竹字头「箫」；「阔绰」的「绰」为绞丝旁，不写作「倬」。"
+    },
+    {
+     "id": "sg-3-3",
+     "kind": "词语",
+     "q": "文段括号处词语使用最恰当的一项是",
+     "options": [
+      "A．恍然大悟",
+      "B．如梦初醒",
+      "C．豁然开朗",
+      "D．顿开茅塞"
+     ],
+     "a": 3,
+     "exp": "解析：「顿开茅塞」指忽然开通思路、明白了原先不懂的道理，与「小说照见自己」相合；「如梦初醒」偏从糊涂中清醒，「豁然开朗」多形容景象或思路开阔。"
+    },
+    {
+     "id": "sg-3-4",
+     "kind": "病句",
+     "q": "文段中有语病的一句是",
+     "options": [
+      "A．第①句",
+      "B．第②句",
+      "C．第③句",
+      "D．第④句"
+     ],
+     "a": 0,
+     "exp": "解析：第①句「深刻的皱纹」搭配不当，「深刻」多形容印象、道理。改为「和中年闰土脸上深深的皱纹」。"
+    }
+   ],
+   "dots": [
+    "萧索",
+    "嗤笑",
+    "阔绰",
+    "侥幸",
+    "桑梓"
+   ]
+  },
+  {
+   "id": "sg-4",
+   "title": "语段四 · 校运会速写",
+   "text": "①校运会闭幕式上，广播播报各班成绩，操场上聒噪的加油声渐渐稀落。②体育老师提醒我们，冲刺时逞能不可取，落后也别生出怨怅，安全干系重大。③后勤组的同学之所以受到表扬的原因，是他们持之以恒地收拾好了每一件器材。④夕阳落在跑道上，各班互相道贺，热闹里自有一番（  ）的默契。",
+   "qs": [
+    {
+     "id": "sg-4-1",
+     "kind": "字音",
+     "q": "文段中加点字的读音，正确的一项是",
+     "options": [
+      "A．聒噪 guō zào／干系 gān xì",
+      "B．聒噪 guā zào／干系 gān xì",
+      "C．聒噪 guō zào／干系 gàn xì",
+      "D．聒噪 guā zào／干系 gàn xì"
+     ],
+     "a": 0,
+     "exp": "解析：「聒」读 guō，不读 guā；「干系」的「干」读 gān，意为牵连、关系，不读 gàn。A 项正确。"
+    },
+    {
+     "id": "sg-4-2",
+     "kind": "字形",
+     "q": "下列词语中，书写完全正确的一项是",
+     "options": [
+      "A．逞能／怨怅／持之一恒",
+      "B．逞能／怨伥／持之以恒",
+      "C．逞能／怨怅／不言而谕",
+      "D．逞能／怨怅／持之以恒"
+     ],
+     "a": 3,
+     "exp": "解析：「持之以恒」的「之」不可写作「一」；「怨怅」的「怅」是竖心旁，不是「伥」；「不言而喻」的「喻」是口字旁，不写作「谕」。"
+    },
+    {
+     "id": "sg-4-3",
+     "kind": "词语",
+     "q": "文段括号处词语使用最恰当的一项是",
+     "options": [
+      "A．不言而喻",
+      "B．心照不宣",
+      "C．一目了然",
+      "D．无言以对"
+     ],
+     "a": 1,
+     "exp": "解析：「心照不宣」指彼此心里明白而不必说出，与「默契」呼应；「不言而喻」重在道理明显，「一目了然」重在看得清楚。"
+    },
+    {
+     "id": "sg-4-4",
+     "kind": "病句",
+     "q": "文段中有语病的一句是",
+     "options": [
+      "A．第①句",
+      "B．第②句",
+      "C．第③句",
+      "D．第④句"
+     ],
+     "a": 2,
+     "exp": "解析：第③句「之所以……的原因」句式杂糅。改为「后勤组的同学之所以受到表扬，是因为他们持之以恒……」，或删去「的原因」。"
+    }
+   ],
+   "dots": [
+    "聒噪",
+    "逞能",
+    "怨怅",
+    "干系"
+   ]
+  }
+ ],
+ "poem": [
+  {
+   "id": "po-1",
+   "title": "酬乐天扬州初逢席上见赠",
+   "author": "刘禹锡",
+   "text": "巴山楚水凄凉地，二十三年弃置身。怀旧空吟闻笛赋，到乡翻似烂柯人。沉舟侧畔千帆过，病树前头万木春。今日听君歌一曲，暂凭杯酒长精神。",
+   "qs": [
+    {
+     "id": "po-1-1",
+     "type": "fill",
+     "q": "诗中运用向秀《思旧赋》典故、表达对已故友人怀念的是哪一句？",
+     "ans": "怀旧空吟闻笛赋",
+     "exp": "考点：“闻笛赋”用向秀《思旧赋》典故，悼念被杀的友人；与下句“烂柯人”共同写世事变迁、恍如隔世。"
+    },
+    {
+     "id": "po-1-2",
+     "type": "choice",
+     "q": "对这首诗理解不正确的一项是（　）",
+     "options": [
+      "A. 首联写被贬之地的荒僻和时间之久，奠定全诗辛酸不平的基调。",
+      "B. 颔联连用“闻笛赋”“烂柯人”两个典故，表达世事变迁、恍如隔世之感。",
+      "C. 颈联以“沉舟”“病树”自比，流露诗人郁愤不平和消极避世之情。",
+      "D. 尾联点明酬答题意，写暂借杯酒振作精神，表现坚定乐观的态度。"
+     ],
+     "a": 2,
+     "exp": "C 错。颈联以“千帆过”“万木春”揭示新事物必将取代旧事物的哲理，表现的是豁达乐观、积极进取，并非消极避世。"
+    }
+   ]
+  },
+  {
+   "id": "po-2",
+   "title": "水调歌头（明月几时有）",
+   "author": "苏轼",
+   "text": "明月几时有？把酒问青天。不知天上宫阙，今夕是何年。我欲乘风归去，又恐琼楼玉宇，高处不胜寒。起舞弄清影，何似在人间。转朱阁，低绮户，照无眠。不应有恨，何事长向别时圆？人有悲欢离合，月有阴晴圆缺，此事古难全。但愿人长久，千里共婵娟。",
+   "qs": [
+    {
+     "id": "po-2-1",
+     "type": "fill",
+     "q": "词中表达对亲人的美好祝愿、突破时空阻隔的千古名句是哪一句？",
+     "ans": "但愿人长久，千里共婵娟",
+     "exp": "考点：“婵娟”本指美女，这里指月亮；由对月怀人转为对天下离人的普遍祝愿，体现旷达襟怀。"
+    },
+    {
+     "id": "po-2-2",
+     "type": "choice",
+     "q": "对这首词理解不正确的一项是（　）",
+     "options": [
+      "A. 开篇把酒问天，化用屈原《天问》，表现词人对宇宙人生的思考。",
+      "B. “我欲乘风归去，又恐琼楼玉宇”写出想超脱尘世又畏惧清寒的矛盾心理。",
+      "C. “转朱阁，低绮户，照无眠”中“无眠”仅指词人次日早起无心赏月，与怀人无关。",
+      "D. “人有悲欢离合，月有阴晴圆缺，此事古难全”由自然规律阐释人生哲理。"
+     ],
+     "a": 2,
+     "exp": "C 错。“无眠”指因思念弟弟子由而难以入睡的人（也包括词人自己），月光的流转正衬托离人的愁思。"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "id": "act-1",
+   "title": "综合性学习一 · 走进小说天地",
+   "material": "九(8)班正在举行「走进小说天地」综合性学习活动。同学们要先为班级小说展板补写一副对联标语，再仿照示例设计新的活动环节，让更多人走进小说、读懂人物。请你完成两项任务。",
+   "tasks": [
+    {
+     "id": "act-1-1",
+     "kind": "对联",
+     "q": "根据上联补写下联：读小说，品味人生百态；______，______",
+     "ref": "看人物，感悟岁月千秋",
+     "exp": "对联要点：字数相等、词性相对（读/看、小说/人物、品味/感悟）；上联尾字「态」仄声，下联尾字「秋」平声，仄起平收。"
+    },
+    {
+     "id": "act-1-2",
+     "kind": "活动设计",
+     "q": "仿照示例补充设计活动：活动一 猜人物激趣——小说人物竞猜，了解性格特征。活动二 ______",
+     "ref": "活动二 讲故事传情——小说情节复述，体会人物命运。（或：活动二 绘人物图谱——为人物画肖像并写评语，把握形象特点。）",
+     "exp": "活动设计要点：名称+形式+目的。名称用四字短语，破折号后写清做什么、达到什么目的，格式与示例一致。"
+    }
+   ]
+  },
+  {
+   "id": "act-2",
+   "title": "综合性学习二 · 君子自强不息",
+   "material": "九年级举行「君子自强不息」主题综合实践活动，围绕「逆境中的坚持」展出黑板报、演讲视频和人物档案。同学们既要为展板拟一个醒目标题，也要为评选出的「自强之星」写一段颁奖词。请你参与完成两项任务。",
+   "tasks": [
+    {
+     "id": "act-2-1",
+     "kind": "拟标题",
+     "q": "为班级「君子自强不息」主题展板拟一个标题，要求 8 字以内，至少化用一句名言或用上一个成语。",
+     "ref": "逆境自强，行健不息（化用「天行健，君子以自强不息」）。或：以自强为翼，向逆境而飞。",
+     "exp": "拟标题要点：紧扣「自强不息」主题，字数合规、凝练有气势；化用名句要让人一眼看懂出处。"
+    },
+    {
+     "id": "act-2-2",
+     "kind": "颁奖词",
+     "q": "为本班「自强之星」小林写一段颁奖词：他身患腿疾仍坚持每天最早到校，成绩稳居年级前十。要求 60 字左右，至少用一种修辞。",
+     "ref": "一步一挪，你用倔强丈量从家到教室的几百米；日复一日，你把成绩稳在年级前十。命运给你设了坎，你把它走成了台阶——小林，你就是我们心中的君子！",
+     "exp": "颁奖词要点：先写具体事迹（腿疾、最早到校、年级前十），再赞精神品质，用比喻或排比修辞，结尾点出姓名。"
+    }
+   ]
+  }
+ ],
+ "wenyan": [
+  {
+   "id": "w-cao",
+   "title": "曹刿论战",
+   "source": "《左传》",
+   "text": "十年春，齐师伐我。公将战，曹刿请见。其乡人曰：“肉食者谋之，又何间焉？”刿曰：“肉食者鄙，未能远谋。”乃入见。问：“何以战？”公曰：“衣食所安，弗敢专也，必以分人。”对曰：“小惠未遍，民弗从也。”公曰：“牺牲玉帛，弗敢加也，必以信。”对曰：“小信未孚，神弗福也。",
+   "qs": [
+    {
+     "id": "w-cao-1",
+     "type": "choice",
+     "q": "对下列句子中加点词的解释，不正确的一项是（　）",
+     "options": [
+      "A. 又何间焉（间：参与）",
+      "B. 肉食者鄙（鄙：目光短浅）",
+      "C. 弗敢专也（专：独自享有）",
+      "D. 必以信（信：相信）"
+     ],
+     "a": 3,
+     "exp": "D 错。“信”指实情，“必以信”即一定按实情禀告神明；“相信”是另一常见义。另注意“间”读 jiàn，意为参与。"
+    },
+    {
+     "id": "w-cao-2",
+     "type": "translate",
+     "q": "把下面句子译成现代汉语：牺牲玉帛，弗敢加也，必以信。",
+     "ans": "祭祀用的猪牛羊和玉器等祭品，我从来不敢虚报夸大数目，一定按照实情（向神禀告）。",
+     "exp": "踩分点：“牺牲”是古今异义，指祭祀用的猪牛羊等；“加”为虚夸、夸大；“信”指实情。需补出省略主语“我”。"
+    }
+   ]
+  },
+  {
+   "id": "w-zou",
+   "title": "邹忌讽齐王纳谏",
+   "source": "《战国策》",
+   "text": "于是入朝见威王，曰：“臣诚知不如徐公美。臣之妻私臣，臣之妾畏臣，臣之客欲有求于臣，皆以美于徐公。今齐地方千里，百二十城，宫妇左右莫不私王，朝廷之臣莫不畏王，四境之内莫不有求于王：由此观之，王之蔽甚矣。”",
+   "qs": [
+    {
+     "id": "w-zou-1",
+     "type": "choice",
+     "q": "对下列句子中加点词的解释，不正确的一项是（　）",
+     "options": [
+      "A. 臣诚知不如徐公美（诚：确实，实在）",
+      "B. 臣之妻私臣（私：偏爱）",
+      "C. 王之蔽甚矣（蔽：蒙蔽，这里指所受的蒙蔽）",
+      "D. 今齐地方千里（地方：地点，处所）"
+     ],
+     "a": 3,
+     "exp": "D 错。「地方」是古今异义，这里指「土地方圆」，「今齐地方千里」意为现在齐国的土地方圆千里；「诚」为确实，「私」为偏爱，「蔽」为受蒙蔽。"
+    },
+    {
+     "id": "w-zou-2",
+     "type": "translate",
+     "q": "把下面句子译成现代汉语：宫妇左右莫不私王，朝廷之臣莫不畏王，四境之内莫不有求于王。",
+     "ans": "宫里的后妃和身边的侍从没有谁不偏爱大王，朝廷中的臣子没有谁不害怕大王，全国范围内的人没有谁不有求于大王。",
+     "exp": "踩分点：“左右”古今异义，指君主身边的侍从；“莫”是没有谁；“四境之内”指全国。三句排比正是“王之蔽甚矣”的依据。"
+    }
+   ]
+  },
+  {
+   "id": "w-chen",
+   "title": "陈涉世家（节选）",
+   "source": "《史记》",
+   "text": "陈胜者，阳城人也，字涉。吴广者，阳夏人也，字叔。陈涉少时，尝与人佣耕，辍耕之垄上，怅恨久之，曰：“苟富贵，无相忘。”佣者笑而应曰：“若为佣耕，何富贵也？”陈涉太息曰：“嗟乎，燕雀安知鸿鹄之志哉！”",
+   "qs": [
+    {
+     "id": "w-chen-1",
+     "type": "choice",
+     "q": "下列各项中，加点词的意义和用法与“辍耕之垄上”中“之”相同的一项是（　）",
+     "options": [
+      "A. 怅恨久之",
+      "B. 送杜少府之任蜀州",
+      "C. 小大之狱（《曹刿论战》）",
+      "D. 属予作文以记之（《岳阳楼记》）"
+     ],
+     "a": 1,
+     "exp": "“辍耕之垄上”的“之”是动词“到、往”，B 项同义。A 为音节助词，C 为结构助词“的”，D 为代词，代重修岳阳楼一事。"
+    },
+    {
+     "id": "w-chen-2",
+     "type": "translate",
+     "q": "把下面句子译成现代汉语：嗟乎，燕雀安知鸿鹄之志哉！",
+     "ans": "唉，小鸟怎么能知道天鹅的远大志向呢！",
+     "exp": "踩分点：“嗟乎”译出感叹语气“唉”；“安”为怎么、哪里；“鸿鹄”指天鹅，喻远大志向；“哉”译“呢”。此句可见陈涉少有大志。"
+    }
+   ]
+  },
+  {
+   "id": "w-chu",
+   "title": "出师表",
+   "source": "《三国志·诸葛亮传》",
+   "text": "先帝创业未半而中道崩殂，今天下三分，益州疲弊，此诚危急存亡之秋也。然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。诚宜开张圣听，以光先帝遗德，恢弘志士之气，不宜妄自菲薄，引喻失义，以塞忠谏之路也。",
+   "qs": [
+    {
+     "id": "w-chu-1",
+     "type": "choice",
+     "q": "下列各项中，加点词的意义和用法与“以光先帝遗德”中“以”相同的一项是（　）",
+     "options": [
+      "A. 以告先帝之灵",
+      "B. 不以物喜，不以己悲（《岳阳楼记》）",
+      "C. 能以径寸之木（《核舟记》）",
+      "D. 以为妙绝（《口技》）"
+     ],
+     "a": 0,
+     "exp": "“以光先帝遗德”的“以”表目的，译“来”；A 项同义（用来告慰先帝之灵）。B 表原因“因为”，C 表凭借“用”，D 为动词“认为”。"
+    },
+    {
+     "id": "w-chu-2",
+     "type": "translate",
+     "q": "把下面句子译成现代汉语：先帝创业未半而中道崩殂，今天下三分，益州疲弊，此诚危急存亡之秋也。",
+     "ans": "先帝开创大业还没有完成一半，却中途去世了。现在天下分成三国，蜀汉人力疲惫、民生凋敝，这实在是形势危急、决定存亡的关键时刻啊。",
+     "exp": "踩分点：“崩殂”指帝王去世；“疲弊”指人力疲惫、民生凋敝；“诚”为实在；“秋”古今异义，指时候。句末“也”表判断，要译出判断语气。"
+    }
+   ]
+  }
+ ],
+ "bookQuick": [
+  {
+   "id": "bk-jianai",
+   "title": "简·爱",
+   "author": "夏洛蒂·勃朗特",
+   "lines": [
+    "英国作家夏洛蒂·勃朗特的代表作，1847 年以笔名柯勒·贝尔发表。",
+    "孤女简·爱在洛伍德学校受尽冷眼，却学会忍耐与自尊，毕业后留校任教。",
+    "简·爱到桑菲尔德庄园做家庭教师，与主人罗切斯特相爱，婚礼上得知他疯妻尚在。",
+    "简·爱毅然出走，流落荒原庄，继承遗产后与表兄妹平分，拒绝圣约翰无爱的求婚。",
+    "罗切斯特在大火中救人致双目失明、一手残废，简·爱回到他身边平等相守。"
+   ],
+   "qs": [
+    {
+     "id": "bk-jianai-1",
+     "type": "fill",
+     "q": "《简·爱》的作者是英国作家________，女主人公在________学校度过了八年时光，后来到桑菲尔德庄园做家庭教师。",
+     "ans": "夏洛蒂·勃朗特；洛伍德（罗沃德）",
+     "exp": "考点：作者国籍姓名与关键地点，对应广州名著表格填空题，注意「勃朗特」和「洛伍德」的写法。"
+    },
+    {
+     "id": "bk-jianai-2",
+     "type": "choice",
+     "q": "下列关于《简·爱》情节的表述，正确的一项是（　）",
+     "options": [
+      "简·爱在婚礼上得知罗切斯特已有疯妻，当场原谅了他，二人继续举行婚礼。",
+      "简·爱离开桑菲尔德后流落荒原庄，继承遗产后与表兄妹平分，并拒绝了圣约翰无爱的求婚。",
+      "罗切斯特假意要娶英格拉姆小姐来试探简·爱，后来真的与英格拉姆小姐成婚。",
+      "简·爱从洛伍德学校毕业后便继承叔叔遗产，从此不必再外出做家庭教师。"
+     ],
+     "a": 1,
+     "exp": "考点：关键情节辨析。A 项简·爱得知真相后毅然出走；C 项罗切斯特从未与英格拉姆小姐成婚；D 项遗产是离开桑菲尔德后才由律师来信告知。"
+    }
+   ]
+  },
+  {
+   "id": "bk-tangshi",
+   "title": "唐诗三百首",
+   "author": "孙洙（蘅塘退士，清代）编选",
+   "lines": [
+    "清代孙洙号蘅塘退士，乾隆年间编成此书，是流传最广的唐诗普及选本。",
+    "全书录诗三百余首，按体裁分卷，兼收李白、杜甫、王维、白居易等大家名篇。",
+    "李白《将进酒》《蜀道难》豪放飘逸，杜甫《春望》《登高》沉郁顿挫，各成一格。",
+    "王维《使至塞上》「大漠孤烟直，长河落日圆」写边塞壮阔，堪称诗中有画。",
+    "白居易《长恨歌》《琵琶行》叙事婉转，「同是天涯沦落人」成千古名句。"
+   ],
+   "qs": [
+    {
+     "id": "bk-tangshi-1",
+     "type": "fill",
+     "q": "《唐诗三百首》由清代________（号蘅塘退士）编选，其中「会当凌绝顶，一览众山小」出自杜甫的《________》。",
+     "ans": "孙洙；望岳",
+     "exp": "考点：编选者与名篇出处，注意「洙」字写法，篇名《望岳》不要误写成《泰山》。"
+    },
+    {
+     "id": "bk-tangshi-2",
+     "type": "choice",
+     "q": "下列诗句与作者对应正确的一项是（　）",
+     "options": [
+      "「大漠孤烟直，长河落日圆」——李白",
+      "「同是天涯沦落人，相逢何必曾相识」——白居易",
+      "「会当凌绝顶，一览众山小」——王维",
+      "「春眠不觉晓，处处闻啼鸟」——杜甫"
+     ],
+     "a": 1,
+     "exp": "考点：名句与作者对应。A 项为王维《使至塞上》；C 项为杜甫《望岳》；D 项为孟浩然《春晓》。"
+    }
+   ]
+  },
+  {
+   "id": "bk-shuihu",
+   "title": "水浒传",
+   "author": "施耐庵",
+   "lines": [
+    "元末明初施耐庵著，我国第一部以农民起义为题材的章回体长篇小说。",
+    "林冲原是八十万禁军教头，遭高俅陷害，雪夜上梁山，是逼上梁山的典型。",
+    "鲁智深拳打镇关西、大闹野猪林救林冲，嫉恶如仇、粗中有细，绰号花和尚。",
+    "武松景阳冈打虎、醉打蒋门神、血溅鸳鸯楼，勇猛刚烈；李逵沂岭杀四虎，憨直鲁莽。",
+    "小说塑造一百单八将，打出「替天行道」旗号，揭示「官逼民反」的社会根源。"
+   ],
+   "qs": [
+    {
+     "id": "bk-shuihu-1",
+     "type": "fill",
+     "q": "《水浒传》的作者是________，书中「雪夜上梁山」的好汉是原八十万禁军教头________。",
+     "ans": "施耐庵；林冲",
+     "exp": "考点：作者与关键人物情节，对应广州名著表格填空题，注意「庵」「冲」的字形。"
+    },
+    {
+     "id": "bk-shuihu-2",
+     "type": "choice",
+     "q": "下列关于《水浒传》情节与人物对应正确的一项是（　）",
+     "options": [
+      "鲁智深大闹野猪林，是为了救被发配的武松。",
+      "林冲在景阳冈赤手空拳打死猛虎，从此名扬天下。",
+      "武松醉打蒋门神，帮施恩夺回被抢占的快活林酒店。",
+      "李逵绰号「黑旋风」，在浔阳楼题反诗后被判死刑。"
+     ],
+     "a": 2,
+     "exp": "考点：人物与情节对应。A 项大闹野猪林救的是林冲；B 项景阳冈打虎的是武松；D 项浔阳楼题反诗的是宋江。"
+    }
+   ]
+  }
+ ],
+ "wordList": [
+  {
+   "unit": "第四单元",
+   "items": [
+    {
+     "w": "阴晦",
+     "p": "yīn huì",
+     "mean": "阴沉昏暗"
+    },
+    {
+     "w": "萧索",
+     "p": "xiāo suǒ",
+     "mean": "萧条冷落，没有生机"
+    },
+    {
+     "w": "祭祀",
+     "p": "jì sì",
+     "mean": "旧时向神灵祖先供奉的礼节"
+    },
+    {
+     "w": "装弶",
+     "p": "zhuāng jiàng",
+     "mean": "安装捕鸟的器具"
+    },
+    {
+     "w": "脚踝",
+     "p": "jiǎo huái",
+     "mean": "小腿与脚相连的部位"
+    },
+    {
+     "w": "潮汛",
+     "p": "cháo xùn",
+     "mean": "定期上涨的潮水"
+    },
+    {
+     "w": "髀",
+     "p": "bì",
+     "mean": "大腿骨，文中指大腿"
+    },
+    {
+     "w": "愕然",
+     "p": "è rán",
+     "mean": "吃惊的样子"
+    },
+    {
+     "w": "鄙夷",
+     "p": "bǐ yí",
+     "mean": "轻视，看不起"
+    },
+    {
+     "w": "嗤笑",
+     "p": "chī xiào",
+     "mean": "讥笑"
+    },
+    {
+     "w": "应酬",
+     "p": "yìng chou",
+     "mean": "交际往来"
+    },
+    {
+     "w": "瑟索",
+     "p": "sè suǒ",
+     "mean": "因寒冷而蜷缩发抖"
+    },
+    {
+     "w": "打拱",
+     "p": "dǎ gǒng",
+     "mean": "两手抱拳行礼"
+    },
+    {
+     "w": "恍惚",
+     "p": "huǎng hū",
+     "mean": "神志不清，不真切"
+    },
+    {
+     "w": "惘然",
+     "p": "wǎng rán",
+     "mean": "失意、迷茫的样子"
+    },
+    {
+     "w": "隔膜",
+     "p": "gé mó",
+     "mean": "彼此不了解，不相通"
+    },
+    {
+     "w": "恣睢",
+     "p": "zì suī",
+     "mean": "放纵凶暴，任意胡为"
+    },
+    {
+     "w": "伶仃",
+     "p": "líng dīng",
+     "mean": "孤独无依"
+    },
+    {
+     "w": "伶俐",
+     "p": "líng li",
+     "mean": "聪明灵活"
+    },
+    {
+     "w": "惶恐",
+     "p": "huáng kǒng",
+     "mean": "惊慌害怕"
+    },
+    {
+     "w": "荤菜",
+     "p": "hūn cài",
+     "mean": "肉类的菜"
+    },
+    {
+     "w": "侍候",
+     "p": "shì hòu",
+     "mean": "服侍照料"
+    },
+    {
+     "w": "绰号",
+     "p": "chuò hào",
+     "mean": "外号"
+    },
+    {
+     "w": "伤疤",
+     "p": "shāng bā",
+     "mean": "伤口愈合后的痕迹"
+    },
+    {
+     "w": "笔砚",
+     "p": "bǐ yàn",
+     "mean": "笔和砚台，泛指文具"
+    },
+    {
+     "w": "惋惜",
+     "p": "wǎn xī",
+     "mean": "可惜、遗憾"
+    },
+    {
+     "w": "夹袄",
+     "p": "jiá ǎo",
+     "mean": "有衬里的双层袄"
+    },
+    {
+     "w": "不屑置辩",
+     "p": "bù xiè zhì biàn",
+     "mean": "认为不值得辩解"
+    },
+    {
+     "w": "拮据",
+     "p": "jié jū",
+     "mean": "手头紧，经济困难"
+    },
+    {
+     "w": "栈桥",
+     "p": "zhàn qiáo",
+     "mean": "码头上伸入水中的桥"
+    },
+    {
+     "w": "糟蹋",
+     "p": "zāo tà",
+     "mean": "浪费或损坏"
+    },
+    {
+     "w": "褴褛",
+     "p": "lán lǚ",
+     "mean": "衣服破烂"
+    },
+    {
+     "w": "阔绰",
+     "p": "kuò chuò",
+     "mean": "阔气，讲究排场"
+    },
+    {
+     "w": "煞白",
+     "p": "shà bái",
+     "mean": "脸色苍白无血色"
+    },
+    {
+     "w": "诧异",
+     "p": "chà yì",
+     "mean": "觉得意外、奇怪"
+    },
+    {
+     "w": "狼狈不堪",
+     "p": "láng bèi bù kān",
+     "mean": "处境困苦尴尬"
+    }
+   ]
+  },
+  {
+   "unit": "第五单元",
+   "items": [
+    {
+     "w": "视察",
+     "p": "shì chá",
+     "mean": "察看、考察"
+    },
+    {
+     "w": "轻信",
+     "p": "qīng xìn",
+     "mean": "轻易相信"
+    },
+    {
+     "w": "虚妄",
+     "p": "xū wàng",
+     "mean": "没有事实根据"
+    },
+    {
+     "w": "盲从",
+     "p": "máng cóng",
+     "mean": "盲目地跟随别人"
+    },
+    {
+     "w": "墨守",
+     "p": "mò shǒu",
+     "mean": "因循守旧，不知变通"
+    },
+    {
+     "w": "停滞",
+     "p": "tíng zhì",
+     "mean": "停下来，不再发展"
+    },
+    {
+     "w": "不攻自破",
+     "p": "bù gōng zì pò",
+     "mean": "不用攻击就自行破灭"
+    },
+    {
+     "w": "辨伪去妄",
+     "p": "biàn wěi qù wàng",
+     "mean": "辨别虚假，去除妄说"
+    },
+    {
+     "w": "诓骗",
+     "p": "kuāng piàn",
+     "mean": "欺骗、哄骗"
+    },
+    {
+     "w": "渺茫",
+     "p": "miǎo máng",
+     "mean": "模糊难期，缺乏把握"
+    },
+    {
+     "w": "脊梁",
+     "p": "jǐ liang",
+     "mean": "脊柱，比喻中坚力量"
+    },
+    {
+     "w": "前仆后继",
+     "p": "qián pū hòu jì",
+     "mean": "前面倒下，后面紧跟"
+    },
+    {
+     "w": "自欺欺人",
+     "p": "zì qī qī rén",
+     "mean": "欺骗自己，也欺骗别人"
+    },
+    {
+     "w": "不足为据",
+     "p": "bù zú wéi jù",
+     "mean": "不能作为依据"
+    },
+    {
+     "w": "探求",
+     "p": "tàn qiú",
+     "mean": "探索寻求"
+    },
+    {
+     "w": "创意",
+     "p": "chuàng yì",
+     "mean": "新颖独到的想法"
+    },
+    {
+     "w": "压榨",
+     "p": "yā zhà",
+     "mean": "挤压出汁液；比喻剥削"
+    },
+    {
+     "w": "根深蒂固",
+     "p": "gēn shēn dì gù",
+     "mean": "基础牢固，不易改变"
+    },
+    {
+     "w": "孜孜不倦",
+     "p": "zī zī bù juàn",
+     "mean": "勤奋努力，不知疲倦"
+    },
+    {
+     "w": "汲取",
+     "p": "jí qǔ",
+     "mean": "吸取、吸收"
+    },
+    {
+     "w": "持之以恒",
+     "p": "chí zhī yǐ héng",
+     "mean": "长久地坚持下去"
+    },
+    {
+     "w": "不言而喻",
+     "p": "bù yán ér yù",
+     "mean": "不用说就明白"
+    },
+    {
+     "w": "轻而易举",
+     "p": "qīng ér yì jǔ",
+     "mean": "形容事情很容易做"
+    },
+    {
+     "w": "塑造",
+     "p": "sù zào",
+     "mean": "创造人物形象"
+    },
+    {
+     "w": "遁词",
+     "p": "dùn cí",
+     "mean": "理亏时的搪塞之词"
+    },
+    {
+     "w": "懦夫",
+     "p": "nuò fū",
+     "mean": "软弱无能的人"
+    },
+    {
+     "w": "豢养",
+     "p": "huàn yǎng",
+     "mean": "喂养；比喻收买利用"
+    },
+    {
+     "w": "画龙点睛",
+     "p": "huà lóng diǎn jīng",
+     "mean": "关键处点明，使全篇生动"
+    },
+    {
+     "w": "自暴自弃",
+     "p": "zì bào zì qì",
+     "mean": "自己甘心落后，不求上进"
+    },
+    {
+     "w": "走投无路",
+     "p": "zǒu tóu wú lù",
+     "mean": "无路可走，陷入绝境"
+    },
+    {
+     "w": "山穷水尽",
+     "p": "shān qióng shuǐ jìn",
+     "mean": "比喻陷入绝境"
+    },
+    {
+     "w": "众叛亲离",
+     "p": "zhòng pàn qīn lí",
+     "mean": "众人反对，亲信背离"
+    }
+   ]
+  },
+  {
+   "unit": "第六单元",
+   "items": [
+    {
+     "w": "趱行",
+     "p": "zǎn xíng",
+     "mean": "赶路、快走"
+    },
+    {
+     "w": "虞候",
+     "p": "yú hòu",
+     "mean": "古代官职名"
+    },
+    {
+     "w": "嗔怒",
+     "p": "chēn nù",
+     "mean": "发怒、生气"
+    },
+    {
+     "w": "朴刀",
+     "p": "pō dāo",
+     "mean": "一种长柄兵器"
+    },
+    {
+     "w": "恁地",
+     "p": "nèn dì",
+     "mean": "这样、如此"
+    },
+    {
+     "w": "怨怅",
+     "p": "yuàn chàng",
+     "mean": "怨恨、不满"
+    },
+    {
+     "w": "逞能",
+     "p": "chěng néng",
+     "mean": "显示自己能干"
+    },
+    {
+     "w": "干系",
+     "p": "gān xì",
+     "mean": "关系、牵连"
+    },
+    {
+     "w": "聒噪",
+     "p": "guō zào",
+     "mean": "吵闹、喧哗"
+    },
+    {
+     "w": "蘸",
+     "p": "zhàn",
+     "mean": "在液体中沾一下"
+    },
+    {
+     "w": "行事",
+     "p": "háng shi",
+     "mean": "行业；文中指职业"
+    },
+    {
+     "w": "长亲",
+     "p": "zhǎng qīn",
+     "mean": "辈分高的亲戚"
+    },
+    {
+     "w": "腆着",
+     "p": "tiǎn zhe",
+     "mean": "挺着、凸着"
+    },
+    {
+     "w": "相公",
+     "p": "xiàng gong",
+     "mean": "旧时对读书人的称呼"
+    },
+    {
+     "w": "侥幸",
+     "p": "jiǎo xìng",
+     "mean": "意外地获得成功"
+    },
+    {
+     "w": "桑梓",
+     "p": "sāng zǐ",
+     "mean": "家乡的代称"
+    },
+    {
+     "w": "作揖",
+     "p": "zuò yī",
+     "mean": "两手抱拳行礼"
+    },
+    {
+     "w": "不省人事",
+     "p": "bù xǐng rén shì",
+     "mean": "失去知觉，昏迷过去"
+    },
+    {
+     "w": "星宿",
+     "p": "xīng xiù",
+     "mean": "星座；古代天文分组"
+    },
+    {
+     "w": "拜谒",
+     "p": "bài yè",
+     "mean": "拜访、谒见"
+    },
+    {
+     "w": "愧赧",
+     "p": "kuì nǎn",
+     "mean": "羞愧而脸红"
+    },
+    {
+     "w": "鄙贱",
+     "p": "bǐ jiàn",
+     "mean": "卑贱，见识短浅"
+    },
+    {
+     "w": "疏懒",
+     "p": "shū lǎn",
+     "mean": "懒散，不大整理"
+    },
+    {
+     "w": "箪食壶浆",
+     "p": "dān shí hú jiāng",
+     "mean": "用箪盛饭、用壶盛汤，欢迎军队"
+    },
+    {
+     "w": "顿开茅塞",
+     "p": "dùn kāi máo sè",
+     "mean": "忽然开窍，明白道理"
+    },
+    {
+     "w": "如雷贯耳",
+     "p": "rú léi guàn ěr",
+     "mean": "名声很大，早有耳闻"
+    },
+    {
+     "w": "思贤如渴",
+     "p": "sī xián rú kě",
+     "mean": "求贤若渴，急切盼人才"
+    },
+    {
+     "w": "调停",
+     "p": "tiáo tíng",
+     "mean": "调解、安排"
+    },
+    {
+     "w": "发怔",
+     "p": "fā zhèng",
+     "mean": "发呆、愣住"
+    },
+    {
+     "w": "促狭",
+     "p": "cù xiá",
+     "mean": "捉弄人，爱开玩笑"
+    },
+    {
+     "w": "筵席",
+     "p": "yán xí",
+     "mean": "酒席、宴席"
+    },
+    {
+     "w": "蓼溆",
+     "p": "liǎo xù",
+     "mean": "长满蓼草的水边"
+    }
+   ]
+  }
+ ],
+ "steps": {
+  "noncont": [
+   {
+    "h": "第一步 · 圈画题干关键词",
+    "b": "先读题再读材料，圈出「概括」「比较」「是否正确」等指令词，以及「原因」「特点」「依据」等作答对象，明确要找什么。"
+   },
+   {
+    "h": "第二步 · 给材料编号分层",
+    "b": "给每则材料标序号，按句或段切分；看到「首先／其次／但是／因此」等词，立刻标出信息转折点。"
+   },
+   {
+    "h": "第三步 · 定位信息句提关键词",
+    "b": "带着题干词回材料找原句，答案多在段首句、结论句或反复出现的词里；摘出关键词，不整段照抄。"
+   },
+   {
+    "h": "第四步 · 分点概括合并同类",
+    "b": "按「对象＋特点」或「做法＋结果」把信息分条，同类合并、异类分开，用①②标清，避免要点遗漏。"
+   },
+   {
+    "h": "第五步 · 读懂图表抓三处",
+    "b": "先读图表标题和单位，再比最高值与最低值，最后看变化趋势或占比；把数字转成「多少」「涨跌」「占比最大」的文字。"
+   },
+   {
+    "h": "第六步 · 比对选项逐项排除",
+    "b": "把选项拆成小判断，逐条回原文核对；偷换概念、以偏概全、无中生有、强加因果是常见错误，圈出不符处。"
+   },
+   {
+    "h": "第七步 · 按分值组织答案",
+    "b": "2 分题一般答两点，4 分题答四点或两点加分析；每点独立成句，先观点后依据，字迹清楚，不写空话。"
+   },
+   {
+    "h": "第八步 · 回读检查再交卷",
+    "b": "把题干与答案对读一遍，看有没有答非所问、漏掉「结合材料」的要求，不写材料里没有的信息。"
+   }
+  ],
+  "literary": [
+   {
+    "h": "第一步 · 先定题型",
+    "b": "看题干动词判断考什么：「赏析句子」考语言，「为什么」考内容与情感，「人物形象」考概括，「标题作用／主旨」考整体理解。"
+   },
+   {
+    "h": "第二步 · 赏句先看修辞和描写",
+    "b": "找比喻、拟人、排比、对比等修辞，或语言、动作、神态、心理描写；按「手法＋写出了什么特点＋表达了什么情感」作答。"
+   },
+   {
+    "h": "第三步 · 品味词语表达效果",
+    "b": "抓动词、形容词、叠词和反复出现的词，先解释词义，再说写出了对象的什么状态或变化，最后点出人物心情。"
+   },
+   {
+    "h": "第四步 · 联系上下文找情感线",
+    "b": "别孤立看一句话，往前找触发事件、往后找结果句；注意「却／竟／终于」等词，情感往往在这里转折。"
+   },
+   {
+    "h": "第五步 · 概括人物形象要举证",
+    "b": "用「性格词＋具体事」作答，如「坚韧——她病中仍坚持备课」；从事件、描写、他人评价三处找依据，至少两点。"
+   },
+   {
+    "h": "第六步 · 理解标题与主旨",
+    "b": "问自己三句：标题写了什么人／物，贯穿全文的线索是什么，结尾议论抒情句点明了什么；把三层意思合成一句主旨。"
+   },
+   {
+    "h": "第七步 · 按套路分点作答",
+    "b": "赏析题分三层，情感题分「表层事件＋深层心理」，主旨题分「内容概括＋情感态度」；每点加序号，踩分点一目了然。"
+   },
+   {
+    "h": "第八步 · 回原文逐条核对",
+    "b": "把答案里的每个判断都指回原文某句，删掉原文没有的发挥；检查有没有张冠李戴、把作者当人物等低级错误。"
+   }
+  ]
+ },
+ "essayGuide": [
+  {
+   "h": "写人记事 · 第一步：先想清楚你要写谁",
+   "b": "别急着写开头。先问自己：这个人是谁？爸妈、老师、同学，还是只见过一面的陌生人？想不出他长什么样、说过什么话，就先别动笔。写成「一个难忘的人」，等于把题目做空了。"
+  },
+  {
+   "h": "写人记事 · 第二步：把「那件事」找出来",
+   "b": "写人离不开记事。找一天、一个地方、一个动作：哪天下午、在哪儿、他手里在干什么。找不出这一刻，文章就散成一堆好事的罗列。"
+  },
+  {
+   "h": "写人记事 · 第三步：写细节，也写代价",
+   "b": "别只写「他很关心我」。写他手指上的茧、说这句话时的停顿、为你多等的十分钟。也别跳过你自己的别扭、误解或亏欠——只写好话，老师一眼就看得出是编的。"
+  },
+  {
+   "h": "写人记事 · 第四步：结尾别总结，写个东西",
+   "b": "「我明白了」「他真伟大」这种话，能删就删。换成那把伞、那张纸条、那盏一直亮着的灯。东西还在，人就不用多说了。"
+  }
+ ],
+ "essayCheck": [
+  "事情发生在一个具体的日子和地点",
+  "写一个人，先写清他跟我的关系亲疏",
+  "人物身上有一处只有我知道的小动作",
+  "记事要有清楚的起因、经过和结果",
+  "经过部分至少写两个前后连贯的动作",
+  "写到我当时一处犹豫、难堪或羞愧",
+  "对话不超过三句，每句带一点语气",
+  "有一件小物件，从开头照应到结尾",
+  "结尾不用「我明白了」一类话收束",
+  "通读一遍，删去重复的第二遍解释"
+ ]
+}</script>
+<script>
+(function(){
+  'use strict';
+  var DATA;
+  try{ DATA = JSON.parse(document.getElementById('sos-data').textContent); }
+  catch(e){ document.getElementById('sections').innerHTML='<div class="card">数据解析失败：'+e.message+'</div>'; return; }
+
+  var KEY='ywSOS.v1';
+  var DB;
+  try{ DB=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ DB={}; }
+  if(!DB || typeof DB!=='object') DB={};
+  if(!DB.done || typeof DB.done!=='object') DB.done={};
+  function save(){ try{ DB.at=new Date().toISOString(); localStorage.setItem(KEY,JSON.stringify(DB)); }catch(e){} }
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+  // 题目索引：id -> {module, must}
+  var QS=[], BYID={};
+  function addQ(id,mod,must){ var o={id:id,mod:mod,must:must}; QS.push(o); BYID[id]=o; }
+  var MODULES=[
+    {k:'all',   name:'全部'},
+    {k:'recite',name:'默写'},
+    {k:'passage',name:'语段综合'},
+    {k:'poem',  name:'诗歌'},
+    {k:'activity',name:'综合性学习'},
+    {k:'wenyan',name:'文言文'},
+    {k:'book',  name:'名著'}
+  ];
+  var MUST_SET={recite:1,passage:1,poem:1};
+
+  (function index(){
+    (DATA.recite&&DATA.recite.Groups||[]).forEach(function(g){
+      (g.items||[]).forEach(function(it){ addQ(it.id,'recite',1); });
+    });
+    (DATA.passages||[]).forEach(function(p){ (p.qs||[]).forEach(function(q){ addQ(q.id,'passage',1); }); });
+    (DATA.poem||[]).forEach(function(p){ (p.qs||[]).forEach(function(q){ addQ(q.id,'poem',1); }); });
+    (DATA.activity||[]).forEach(function(a){ (a.tasks||[]).forEach(function(t){ addQ(t.id,'activity',0); }); });
+    (DATA.wenyan||[]).forEach(function(w){ (w.qs||[]).forEach(function(q){ addQ(q.id,'wenyan',0); }); });
+    (DATA.bookQuick||[]).forEach(function(b){ (b.qs||[]).forEach(function(q){ addQ(q.id,'book',0); }); });
+  })();
+
+  var filter='all', mode='flash';
+
+  function optHTML(q,prefix){
+    var h='<div class="opts">';
+    (q.options||[]).forEach(function(o,i){
+      h+='<button data-act="opt" data-qid="'+esc(q.id)+'" data-opt="'+i+'">'+esc(/^[A-D][．.、]/.test(o)?o:(['A','B','C','D'][i]+'．'+o))+'</button>';
+    });
+    return h+'</div>';
+  }
+  function doneHTML(id){ return '<button class="donebtn'+(DB.done[id]?' on':'')+'" data-act="done" data-qid="'+esc(id)+'">'+(DB.done[id]?'✓ 已过':'标已过')+'</button>'; }
+  function fbHTML(){ return '<div class="fb" data-fb></div>'; }
+
+  function qHTML(q,mod,must,idx){
+    var txt = q.q != null ? q.q : (q.note != null ? q.note : ((q.h||'')+' '+(q.b||'')));
+    var head='<div class="qh"><span class="qn">'+esc(idx)+'</span><span class="qt">'+esc(txt)+'</span>'+(q.kind?'<span class="kind">'+esc(q.kind)+'</span>':'')+doneHTML(q.id)+'</div>';
+    var body='';
+    if(q.options){ body=optHTML(q); }
+    else{
+      var ph=(q.type==='translate'?'写出译文…':(mod==='recite'?'默写原句…':'写你的答案…'));
+      var ta=(q.type==='translate'||mod==='activity');
+      body='<div class="ansrow">'+(ta?'<textarea data-in placeholder="'+esc(ph)+'"></textarea>':'<input data-in type="text" placeholder="'+esc(ph)+'" autocomplete="off">')+'<button class="act pri" data-act="reveal" data-qid="'+esc(q.id)+'">对照答案</button></div>';
+    }
+    return '<div class="q" data-card="'+esc(q.id)+'">'+head+body+fbHTML()+'</div>';
+  }
+
+  function dotText(text,dots){
+    var s=esc(text||'');
+    (dots||[]).forEach(function(w){
+      if(!w) return;
+      var e=esc(w);
+      s=s.split(e).join('<span class="dot">'+e+'</span>');
+    });
+    return s;
+  }
+  function renderPassage(p){
+    var h='<div class="card '+(MUST_SET.passage?'must':'')+'">';
+    h+='<div class="qh"><span class="qt" style="font-weight:600">'+esc(p.title||'语段')+'</span><span class="kind">4 小题</span></div>';
+    h+='<div class="passage">'+dotText(p.text,p.dots)+'</div>';
+    (p.qs||[]).forEach(function(q,i){ h+=qHTML(q,'passage',1,'第'+(i+1)+'题'); });
+    return h+'</div>';
+  }
+  function renderRecite(){
+    var h='';
+    (DATA.recite&&DATA.recite.Groups||[]).forEach(function(g){
+      h+='<div class="card must"><div class="qh"><span class="qt" style="font-weight:600">'+esc(g.title||'默写')+'</span><span class="kind">'+(g.kind==='sixchoice4'?'六选四 · 任选 4 题':'按批注写诗句')+'</span></div>';
+      (g.items||[]).forEach(function(it,i){
+        var show=it.hint?it.hint:(it.note?('【'+it.note+'】'+(it.from||'')):'');
+        var q={id:it.id, q:show, type:'fill'};
+        h+=qHTML(q,'recite',1,'第'+(i+1)+'题');
+        h=h.replace('data-card="'+it.id+'"','data-card="'+it.id+'" data-ans="'+esc(it.ans)+'" data-src="'+esc(it.from||'')+'"');
+      });
+      h+='</div>';
+    });
+    return h;
+  }
+  function renderPoem(){
+    var h='';
+    (DATA.poem||[]).forEach(function(p){
+      h+='<div class="card must"><div class="qh"><span class="qt" style="font-weight:600">'+esc(p.title||'')+'</span><span class="kind">'+esc(p.author||'')+'</span></div>';
+      h+='<div class="alltxt" style="background:#fcfbf8;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:8px">'+esc(p.text||'')+'</div>';
+      (p.qs||[]).forEach(function(q,i){ h+=qHTML(q,'poem',1,'第'+(i+1)+'题'); });
+      h+='</div>';
+    });
+    return h;
+  }
+  function renderActivity(){
+    var h='';
+    (DATA.activity||[]).forEach(function(a){
+      h+='<div class="card opt"><div class="qh"><span class="qt" style="font-weight:600">'+esc(a.title||'综合性学习')+'</span></div>';
+      if(a.material) h+='<div class="passage">'+esc(a.material)+'</div>';
+      (a.tasks||[]).forEach(function(t,i){
+        var q={id:t.id,q:t.q,kind:t.kind,type:'self',ref:t.ref,exp:t.exp};
+        h+=qHTML(q,'activity',0,'任务'+(i+1));
+        h=h.replace('data-card="'+t.id+'"','data-card="'+t.id+'" data-ref="'+esc(t.ref||'')+'"');
+      });
+      h+='</div>';
+    });
+    return h;
+  }
+  function renderWenyan(){
+    var h='';
+    (DATA.wenyan||[]).forEach(function(w){
+      h+='<div class="card opt"><div class="qh"><span class="qt" style="font-weight:600">'+esc(w.title||'')+'</span><span class="kind">'+esc(w.source||'')+'</span></div>';
+      h+='<details><summary style="cursor:pointer;font-size:13px;color:var(--acc2)">展开原文</summary><div class="alltxt" style="background:#fcfbf8;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:8px">'+esc(w.text||'')+'</div></details>';
+      (w.qs||[]).forEach(function(q,i){
+        h+=qHTML(q,'wenyan',0,'第'+(i+1)+'题');
+        if(q.ans) h=h.replace('data-card="'+q.id+'"','data-card="'+q.id+'" data-ans="'+esc(q.ans)+'"');
+      });
+      h+='</div>';
+    });
+    return h;
+  }
+  function renderBook(){
+    var h='';
+    (DATA.bookQuick||[]).forEach(function(b){
+      h+='<div class="card opt"><div class="qh"><span class="qt" style="font-weight:600">'+esc(b.title||'')+'</span><span class="kind">'+esc(b.author||'')+'</span></div>';
+      h+='<div class="plines">'+(b.lines||[]).map(function(x){return '· '+esc(x);}).join('<br>')+'</div>';
+      (b.qs||[]).forEach(function(q,i){
+        h+=qHTML(q,'book',0,'第'+(i+1)+'题');
+        if(q.ans) h=h.replace('data-card="'+q.id+'"','data-card="'+q.id+'" data-ans="'+esc(q.ans)+'"');
+      });
+      h+='</div>';
+    });
+    return h;
+  }
+
+  function renderFlash(){
+    var f=document.getElementById('filters'), s=document.getElementById('sections'), h='';
+    f.innerHTML=MODULES.map(function(m){
+      var n=QS.filter(function(q){return q.mod===m.k;}).length;
+      return '<button data-act="filter" data-f="'+m.k+'" class="'+(filter===m.k?'on':'')+'">'+m.name+'<span class="cnt">'+n+'</span></button>';
+    }).join('')+'<span class="tag">点「标已过」记录进度，只存在本机</span>';
+    if(filter==='all'||filter==='recite') h+=renderRecite();
+    if(filter==='all'||filter==='passage') (DATA.passages||[]).forEach(function(p){h+=renderPassage(p);});
+    if(filter==='all'||filter==='poem') h+=renderPoem();
+    if(filter==='all'||filter==='activity') h+=renderActivity();
+    if(filter==='all'||filter==='wenyan') h+=renderWenyan();
+    if(filter==='all'||filter==='book') h+=renderBook();
+    s.innerHTML=h||'<div class="card">该模块暂无题目。</div>';
+    updateStats();
+  }
+
+  function renderPrint(){
+    var wl=DATA.wordList||[], st=DATA.steps||{}, bq=DATA.bookQuick||[];
+    var p1='<div class="printpage"><div class="printhead">语文月考急救包 · 第 1 页：默写清单 + 字词全量<span class="r">九上 四/五/六单元</span></div>';
+    p1+='<div class="pp-sec"><h3>默写 · 直接默写（六选四）</h3><div class="pp-two">';
+    var g1=(DATA.recite&&DATA.recite.Groups||[]).filter(function(g){return g.kind==='sixchoice4';})[0];
+    ((g1&&g1.items)||[]).forEach(function(it,i){ p1+='<div class="pp-line">'+(i+1)+'. '+esc(it.hint||'')+' <b>'+esc(it.ans)+'</b></div>'; });
+    p1+='</div></div>';
+    p1+='<div class="pp-sec"><h3>默写 · 理解性（按批注写诗句）</h3><div class="pp-two">';
+    var g2=(DATA.recite&&DATA.recite.Groups||[]).filter(function(g){return g.kind==='table';})[0];
+    ((g2&&g2.items)||[]).forEach(function(it,i){ p1+='<div class="pp-line">'+(i+1)+'. '+esc(it.note||'')+'（'+esc(it.from||'')+'）<b>'+esc(it.ans)+'</b></div>'; });
+    p1+='</div></div>';
+    p1+='<div class="pp-sec"><h3>字词全量清单（读读写写 · 四五六单元）</h3><div class="wordgrid">';
+    wl.forEach(function(u){
+      p1+='<div style="break-before:column;font-weight:700">'+esc(u.unit||'')+'</div>';
+      (u.items||[]).forEach(function(it){ p1+='<div><span class="w">'+esc(it.w)+'</span> <span class="p">'+esc(it.p)+'</span> '+esc(it.mean||'')+'</div>'; });
+    });
+    p1+='</div></div></div>';
+
+    var p2='<div class="printpage"><div class="printhead">语文月考急救包 · 第 2 页：答题步骤 + 名著 + 作文<span class="r">考前 10 分钟扫一遍</span></div>';
+    p2+='<div class="pp-two"><div><div class="pp-sec"><h3>非连续性文本 · 答题步骤</h3><ul class="steplist">';
+    (st.noncont||[]).forEach(function(x){p2+='<li><b>'+esc(x.h||'')+'</b> '+esc(x.b||'')+'</li>';});
+    p2+='</ul></div><div class="pp-sec"><h3>文学类文本 · 答题步骤</h3><ul class="steplist">';
+    (st.literary||[]).forEach(function(x){p2+='<li><b>'+esc(x.h||'')+'</b> '+esc(x.b||'')+'</li>';});
+    p2+='</ul></div></div><div>';
+    p2+='<div class="pp-sec"><h3>名著速记</h3>';
+    bq.forEach(function(b){ p2+='<div style="margin-bottom:5px"><b>'+esc(b.title||'')+'（'+esc(b.author||'')+'）</b>'; (b.lines||[]).forEach(function(l){p2+='<div class="pp-line">· '+esc(l)+'</div>';}); p2+='</div>'; });
+    p2+='</div><div class="pp-sec"><h3>写人记事 · 作文清单</h3><ul class="steplist">';
+    (DATA.essayGuide||[]).forEach(function(x){p2+='<li><b>'+esc(x.h||'')+'</b> '+esc(x.b||'')+'</li>';});
+    (DATA.essayCheck||[]).forEach(function(x){p2+='<div class="pp-line">□ '+esc(x)+'</div>';});
+    p2+='</ul></div></div></div></div>';
+    document.getElementById('printView').innerHTML=p1+p2;
+  }
+
+  function updateStats(){
+    var d=QS.filter(function(q){return DB.done[q.id];});
+    var m=QS.filter(function(q){return q.must&&DB.done[q.id];}).length;
+    var o=QS.filter(function(q){return !q.must&&DB.done[q.id];}).length;
+    document.getElementById('stDone').textContent=d.length;
+    document.getElementById('stMust').textContent=m;
+    document.getElementById('stOpt').textContent=o;
+    document.getElementById('prog').style.width=(QS.length?Math.round(d.length/QS.length*100):0)+'%';
+  }
+
+  function norm(s){ return String(s||'').replace(/[\s，。！？；：、,.\-—…"'“”‘’（）()]/g,''); }
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-act]'); if(!t) return;
+    var act=t.getAttribute('data-act'), id=t.getAttribute('data-qid');
+    if(act==='mode'){
+      mode=t.getAttribute('data-m');
+      document.querySelectorAll('nav.modes button').forEach(function(b){b.classList.toggle('on',b===t);});
+      document.getElementById('flashView').style.display=(mode==='flash'?'':'none');
+      document.getElementById('printView').style.display=(mode==='print'?'':'none');
+      if(mode==='print') renderPrint();
+      return;
+    }
+    if(act==='filter'){ filter=t.getAttribute('data-f'); renderFlash(); return; }
+    if(act==='done'){
+      if(DB.done[id]) delete DB.done[id]; else DB.done[id]=1;
+      save(); t.classList.toggle('on',!!DB.done[id]); t.textContent=DB.done[id]?'✓ 已过':'标已过'; updateStats(); return;
+    }
+    if(act==='opt'){
+      var card=document.querySelector('[data-card="'+CSS.escape(id)+'"]'); if(!card) return;
+      var q=null; (DATA.passages||[]).forEach(function(p){(p.qs||[]).forEach(function(x){if(x.id===id)q=x;});});
+      (DATA.poem||[]).forEach(function(p){(p.qs||[]).forEach(function(x){if(x.id===id)q=x;});});
+      (DATA.wenyan||[]).forEach(function(w){(w.qs||[]).forEach(function(x){if(x.id===id)q=x;});});
+      (DATA.bookQuick||[]).forEach(function(b){(b.qs||[]).forEach(function(x){if(x.id===id)q=x;});});
+      if(!q) return;
+      var pick=+t.getAttribute('data-opt');
+      card.querySelectorAll('.opts button').forEach(function(b,i){
+        b.disabled=true;
+        if(i===q.a) b.classList.add('sel-ok');
+        if(i===pick && pick!==q.a) b.classList.add('sel-bad');
+      });
+      var fb=card.querySelector('[data-fb]'); fb.className='fb on '+(pick===q.a?'ok':'bad');
+      fb.innerHTML='<span class="ans">'+(pick===q.a?'✓ 答对了':'✗ 正确答案：'+(['A','B','C','D'][q.a]||'')+'')+'</span>'+(q.exp?'<div class="exp">'+esc(q.exp)+'</div>':'');
+      return;
+    }
+    if(act==='reveal'){
+      var card=document.querySelector('[data-card="'+CSS.escape(id)+'"]'); if(!card) return;
+      var inp=card.querySelector('[data-in]'); var val=inp?inp.value:'';
+      var ans=card.getAttribute('data-ans')||'', ref=card.getAttribute('data-ref')||'';
+      var fb=card.querySelector('[data-fb]');
+      var ok = ans ? (norm(val)===norm(ans)) : true;
+      fb.className='fb on '+(ok?'ok':'bad');
+      var s = ans ? '<span class="ans">'+(ok?'✓ 逐字正确':'参考：'+esc(ans))+'</span>' : '<span class="ans">参考答案：'+esc(ref)+'</span>';
+      fb.innerHTML=s;
+      // 找出 exp
+      var exp=''; QS.forEach(function(){});
+      (DATA.passages||[]).forEach(function(p){(p.qs||[]).forEach(function(x){if(x.id===id)exp=x.exp;});});
+      (DATA.poem||[]).forEach(function(p){(p.qs||[]).forEach(function(x){if(x.id===id)exp=x.exp;});});
+      (DATA.wenyan||[]).forEach(function(w){(w.qs||[]).forEach(function(x){if(x.id===id)exp=x.exp;});});
+      (DATA.bookQuick||[]).forEach(function(b){(b.qs||[]).forEach(function(x){if(x.id===id)exp=x.exp;});});
+      (DATA.activity||[]).forEach(function(a){(a.tasks||[]).forEach(function(x){if(x.id===id)exp=x.exp;});});
+      (DATA.recite&&DATA.recite.Groups||[]).forEach(function(g){(g.items||[]).forEach(function(x){if(x.id===id)exp=x.src||'';});});
+      if(exp) fb.innerHTML+='<div class="exp">'+esc(exp)+'</div>';
+    }
+  });
+
+  renderFlash();
+})();
+</script>
+</body>
+</html>

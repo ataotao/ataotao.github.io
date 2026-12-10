@@ -191,6 +191,10 @@
       file: '语文思维脚手架.html', quick: '#view=drill', quickText: '失分点闪练', wrong: '#view=drill&list=wrong', wrongText: '清错题' },
     { key: 'ywrecite', name: '语文背诵',   icon: '📖', accent: '#3f6b57', href: '语文/背诵训练卡.html', desc: '75 篇全覆盖 · 按学期分组 · 考点默写逐字批改+回炉',
       file: '背诵训练卡.html', quick: '#p=chushibiao&m=read', quickText: '背出师表', wrong: '#p=chushibiao&m=review', wrongText: '错题回炉' },
+    { key: 'ywsos',    name: '语文急救包', icon: '🧰', accent: '#d9480f', href: '语文/月考急救包.html',
+      file: '月考急救包.html', quick: '', quickText: '', wrong: '', wrongText: '',
+      desc: '下周一月考范围 · 48 题 / 约 60 分钟 · 闪练 + 2 页 A4 打印清单',
+      note: '周末急救用：必做 30 题（默写/语段/诗歌）+ 选做 18 题，考前扫 2 页清单' },
     { key: 'math',     name: '数学',        icon: '📐', accent: '#3b6fe0', href: '数学/函数思维脚手架.html', desc: '五步流程 + 闪练 + 整卷',
       file: '函数思维脚手架', quick: '#view=task', quickText: '本次任务', wrong: '#view=report', wrongText: '训练报告' },
     { key: 'coord',    name: '坐标图象',    icon: '📍', accent: '#2f6fd0', href: '数学/坐标图象训练.html', desc: '五层闯关：找点 → 读点 → 直线 → 抛物线',
@@ -230,7 +234,7 @@
 
   // 卡片分组：以后加卡片，改 SUBJECTS + 这里加一行映射即可
   var GROUP_OF = {
-    yuwen: '语文', ywrecite: '语文',
+    yuwen: '语文', ywrecite: '语文', ywsos: '语文',
     math: '数学', coord: '数学', train: '数学', mathformula: '数学', firstaid: '数学', wrong: '数学',
     english: '英语', flash: '英语', words: '英语', yuexueci: '英语', wordsflash: '英语', boost: '英语',
     physics: '物理', phystrain: '物理', chem: '化学', chemflash: '化学', chemfocus: '化学', chemwuxie: '化学', chemtable: '化学', history: '历史', politics: '道德与法治',
@@ -250,6 +254,7 @@
     { key: 'chemfocus_v1', subject: 'chemfocus' },
     { key: 'ywScaffold.v1', subject: 'yuwen' },
     { key: 'ywRecite.v1', subject: 'ywrecite' },
+    { key: 'ywSOS.v1', subject: 'ywsos' },
     { key: 'fn_scaffold_v1', subject: 'math' },
     { key: 'mathcoord_v1', subject: 'coord' },
     { key: 'mathtrain_v1', subject: 'train' },
