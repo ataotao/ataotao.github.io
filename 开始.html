@@ -187,6 +187,10 @@
       file: '元素周期表.html', quick: '#view=core', quickText: '前20必背', wrong: '', wrongText: '',
       desc: '周期表 + 常见化合价 + 写化学式 + 原子和离子 + 必背清单 + 抽背默写',
       note: '先背前20号口诀，再用遮罩和抽背自测；不记作答，纯背诵工具' },
+    { key: 'chemsos',  name: '化学急救包', icon: '🧰', accent: '#0e7490', href: '化学/化学急救包.html',
+      file: '化学急救包.html', quick: '#view=net', quickText: '方程式网络', wrong: '#view=must', wrongText: '必做 22',
+      desc: '周末 2 天 · 25 条 O₂/CO₂ 网络 + 必做 22 / 选做 10 + 2 页打印清单',
+      note: '考前急救用：点编号写「左式 / 条件 / 右式」，配平错判错、缺条件判半对' },
     { key: 'yuwen',    name: '语文',        icon: '📜', accent: '#3f6b57', href: '语文/语文思维脚手架.html', desc: '期中逐题诊断 + 九板块框架 + 作文逐段批改',
       file: '语文思维脚手架.html', quick: '#view=drill', quickText: '失分点闪练', wrong: '#view=drill&list=wrong', wrongText: '清错题' },
     { key: 'ywrecite', name: '语文背诵',   icon: '📖', accent: '#3f6b57', href: '语文/背诵训练卡.html', desc: '75 篇全覆盖 · 按学期分组 · 考点默写逐字批改+回炉',
@@ -237,7 +241,7 @@
     yuwen: '语文', ywrecite: '语文', ywsos: '语文',
     math: '数学', coord: '数学', train: '数学', mathformula: '数学', firstaid: '数学', wrong: '数学',
     english: '英语', flash: '英语', words: '英语', yuexueci: '英语', wordsflash: '英语', boost: '英语',
-    physics: '物理', phystrain: '物理', chem: '化学', chemflash: '化学', chemfocus: '化学', chemwuxie: '化学', chemtable: '化学', history: '历史', politics: '道德与法治',
+    physics: '物理', phystrain: '物理', chem: '化学', chemflash: '化学', chemfocus: '化学', chemwuxie: '化学', chemtable: '化学', chemsos: '化学', history: '历史', politics: '道德与法治',
     formula: '公式记背'
   };
   var GROUP_ORDER = ['语文', '数学', '英语', '物理', '化学', '历史', '道德与法治', '公式记背'];
@@ -251,6 +255,7 @@
     { key: 'physNavQuizLog_v1', subject: 'phystrain' },
     { key: 'chemScaffold.v1', subject: 'chem' },
     { key: 'chemflash_v1', subject: 'chemflash' },
+    { key: 'chemSOS.v1', subject: 'chemsos' },
     { key: 'chemfocus_v1', subject: 'chemfocus' },
     { key: 'ywScaffold.v1', subject: 'yuwen' },
     { key: 'ywRecite.v1', subject: 'ywrecite' },
@@ -485,6 +490,22 @@
         var e = v.stat[id] || {};
         s.attempts += num(e.att); s.correct += num(e.ok); s.wrong += num(e.wrong);
         var last = dateFromStamp(e.at); if (last && (!s.last || last > s.last)) s.last = last;
+      }
+      bumpDays(v.days);
+      var t = (v.days || {})[todayKey()]; if (t) s.today = num(t.n);
+    })();
+
+    // 化学急救包（方程式网络 + 必做/选做，逐条记录）
+    (function () {
+      var v = readJSON('chemSOS.v1'); if (!v) return;
+      var s = bump('chemsos');
+      var recs = v.recs || {};
+      for (var id in recs) {
+        var r = recs[id] || {};
+        s.attempts += 1;
+        if (r.r === 'ok') s.correct += 1;
+        else if (r.r === 'bad' || r.r === 'half') s.wrong += 1;
+        var last = dateFromStamp(r.at); if (last && (!s.last || last > s.last)) s.last = last;
       }
       bumpDays(v.days);
       var t = (v.days || {})[todayKey()]; if (t) s.today = num(t.n);
@@ -745,6 +766,7 @@
       { key: 'chemflash', title: '化学闪练 · 今日任务 8 题', reason: '2 新 + 2 旧，没练过和最久没练的都练到', hash: '#view=task' },
       { key: 'chemfocus', title: '化学专项 · 10 分钟补弱项', reason: '先过元素/离子符号，再练配平四法', hash: '#view=today' },
       { key: 'chemwuxie', title: '化学五写 · 手写输出', reason: '5 化学式 + 2 方程式 + 3 现象 + 2 原因，只出已学单元', hash: '' },
+      { key: 'chemsos', title: '化学急救包 · 方程式网络', reason: '25 条 O₂/CO₂ 反应，点一条判一条', hash: '#view=net' },
       { key: 'wordsflash', title: '单词闪练 · 5 分钟记 10 词', reason: '按年级单元练英→中/中→英/音→中', hash: '#view=today' },
       { key: 'yuwen', title: '语文 · 10 分钟失分点闪练', reason: '文言翻译与赏析题，先按模板过一遍', hash: '#view=drill' },
       { key: 'ywrecite', title: '语文背诵 · 背《出师表》', reason: '本周要求背诵，跟读→遮罩→考点默写过一遍', hash: '#p=chushibiao&m=read' },

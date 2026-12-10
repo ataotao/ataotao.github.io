@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学急救包 · 九上 · 周末两天</title>
+<style>
+:root{
+  --acc:#0e7490; --acc2:#0b5566; --acc-soft:#e3f4f8;
+  --bg:#fbfaf7; --card:#ffffff; --line:#e6e2da; --ink:#26211c; --mut:#6f665a;
+  --ok:#1a7f4b; --ok-soft:#e8f6ee; --bad:#c0392b; --bad-soft:#fdeceb;
+  --warn:#b07b12; --warn-soft:#fdf4e3; --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 18px 80px}
+header.top{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+header.top h1{font-size:25px;margin:0;letter-spacing:.5px}
+header.top .sub{color:var(--mut);font-size:13px;margin-top:2px}
+.pill{background:var(--acc-soft);color:var(--acc2);border:1px solid #bfe2ea;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.lead{background:linear-gradient(180deg,#eef8fb,#ffffff);border:1px solid #cfe6ed;border-radius:var(--r);padding:14px 18px;margin-bottom:14px;font-size:14px}
+.lead b{color:var(--acc2)}
+.lead .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mut)}
+.lead .stats b{font-size:17px;font-variant-numeric:tabular-nums;color:var(--acc2);margin-right:3px}
+.bar{height:8px;background:#e8e5de;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+nav.modes{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:16px 0 14px;padding-top:4px;position:sticky;top:0;background:var(--bg);z-index:9}
+nav.modes button{appearance:none;border:0;background:transparent;font:inherit;font-size:14.5px;color:var(--mut);padding:9px 14px;border-bottom:2px solid transparent;cursor:pointer;border-radius:8px 8px 0 0}
+nav.modes button:hover{background:#eff6f8;color:var(--ink)}
+nav.modes button.on{color:var(--acc2);border-bottom-color:var(--acc);font-weight:700}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.card.must{border-left:4px solid var(--acc)}
+.card.opt{border-left:4px solid var(--warn)}
+.sechd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.sechd h2{margin:0;font-size:19px}
+.sechd .meta{font-size:12.5px;color:var(--mut)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.badge.must{background:var(--acc-soft);color:var(--acc2);border:1px solid #bfe2ea}
+.badge.opt{background:var(--warn-soft);color:var(--warn);border:1px solid #ecdcb4}
+
+.hub{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:14px}
+.hubrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:5px 0}
+.hubrow+.hubrow{border-top:1px dashed var(--line)}
+.hubnode{flex:0 0 auto;background:var(--acc-soft);border:1px solid #bfe2ea;color:var(--acc2);font-weight:700;font-size:14px;border-radius:8px;padding:2px 10px}
+.hublist{font-size:13px;color:#4a4238}
+.hubtip{font-size:12px;color:var(--mut);border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.grp{margin-bottom:16px}
+.grp h3{margin:0 0 8px;font-size:15.5px;display:flex;align-items:center;gap:8px}
+.grp h3 .n{font-size:11.5px;color:var(--mut);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1px solid var(--line);background:#fdfcfa;border-radius:10px;padding:7px 11px;font:inherit;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:7px;min-width:0}
+.chip .no{font-size:11.5px;font-weight:700;color:var(--mut);background:#f2efe9;border-radius:5px;padding:0 5px;font-variant-numeric:tabular-nums}
+.chip .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.chip:hover{border-color:#9fd0dd;background:#f2fafc}
+.chip.ok{border-color:#a8d8bd;background:var(--ok-soft)}
+.chip.ok .no{background:#cdebd9;color:var(--ok)}
+.chip.half{border-color:#ecdcb4;background:var(--warn-soft)}
+.chip.half .no{background:#f6e4bd;color:var(--warn)}
+.chip.bad{border-color:#eec3bd;background:var(--bad-soft)}
+.chip.cur{outline:2px solid var(--acc);outline-offset:1px}
+.eqbox{margin-top:10px;border:1px solid #cfe6ed;background:#f6fbfd;border-radius:12px;padding:14px}
+.eqbox h4{margin:0 0 4px;font-size:15px}
+.eqbox .hint{font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.fields{display:grid;grid-template-columns:1fr;gap:8px}
+.frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.frow label{font-size:12.5px;color:var(--mut);flex:0 0 46px}
+.frow input{flex:1 1 200px;min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:15px;background:#fff}
+.frow input:focus{outline:2px solid #b8e0ea;border-color:#8fc9d8}
+.arrowline{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 15px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:#9fd0dd;background:#f4fbfd}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.primary:hover{background:var(--acc2)}
+.btn.ghost{background:transparent}
+.verdict{margin-top:10px;font-size:14px;padding:9px 12px;border-radius:9px;display:none}
+.verdict.on{display:block}
+.verdict.ok{background:var(--ok-soft);border:1px solid #a8d8bd;color:var(--ok)}
+.verdict.half{background:var(--warn-soft);border:1px solid #ecdcb4;color:var(--warn)}
+.verdict.bad{background:var(--bad-soft);border:1px solid #eec3bd;color:var(--bad)}
+.answer{margin-top:8px;font-size:14px;background:#f7f5f0;border:1px dashed var(--line);border-radius:9px;padding:9px 12px;display:none}
+.answer.on{display:block}
+.q{padding:14px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.q .qh{display:flex;gap:9px;align-items:flex-start;margin-bottom:8px}
+.q .qn{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--mut);background:#f2efe9;border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.q .qt{flex:1;font-size:14.5px;line-height:1.7}
+.q .kind{font-size:11.5px;color:var(--acc2);background:var(--acc-soft);border-radius:5px;padding:1px 7px;flex:0 0 auto}
+.opts{display:flex;flex-direction:column;gap:6px;margin:6px 0 0}
+.opts button{appearance:none;text-align:left;border:1px solid var(--line);background:#fdfcfa;border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;line-height:1.6}
+.opts button:hover:not(:disabled){border-color:#9fd0dd;background:#f4fbfd}
+.opts button.sel-ok{background:var(--ok-soft);border-color:#a8d8bd;color:var(--ok);font-weight:600}
+.opts button.sel-bad{background:var(--bad-soft);border-color:#eec3bd;color:var(--bad);font-weight:600}
+.opts button.show-ok{border-color:#a8d8bd}
+.opts button:disabled{cursor:default}
+.blanks{margin-top:4px}
+.blank{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-bottom:7px}
+.blank .bk{flex:0 0 34px;font-size:12.5px;color:var(--mut);padding-top:9px}
+.blank .ask{flex:1 1 160px;font-size:14px;min-width:0;padding-top:7px}
+.blank input{flex:1 1 190px;min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font:inherit;font-size:14.5px;background:#fff}
+.blank input:focus{outline:2px solid #b8e0ea;border-color:#8fc9d8}
+.blank .st{flex:0 0 auto;font-size:12.5px;font-weight:700;padding-top:9px}
+.blank .st.ok{color:var(--ok)} .blank .st.bad{color:var(--bad)} .blank .st.self{color:var(--warn)}
+.why{margin-top:8px;font-size:13.5px;color:#4a4238;background:#f7f5f0;border-left:3px solid #d9d2c6;padding:8px 12px;border-radius:0 8px 8px 0;display:none}
+.why.on{display:block}
+.why b{color:var(--acc2)}
+.ref{font-size:14px}
+.pp-page{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin-bottom:16px}
+.pp-page h3{margin:0 0 4px;font-size:16px;text-align:center}
+.pp-page .pmeta{text-align:center;font-size:11px;color:var(--mut);margin-bottom:10px}
+table.eqt{width:100%;border-collapse:collapse;font-size:11px}
+table.eqt th,table.eqt td{border:1px solid #cfc9bd;padding:3px 5px;vertical-align:middle}
+table.eqt th{background:#f2efe9;font-size:10.5px;font-weight:700}
+table.eqt .no{text-align:center;width:26px;color:#6f665a}
+table.eqt .tag{color:#6f665a}
+table.eqt .fill{height:37px}
+.pp-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pp-card{border:1px solid #cfc9bd;border-radius:5px;padding:8px 10px}
+.pp-card h4{margin:0 0 4px;font-size:11.5px;color:#0b5566}
+.pp-card ul{margin:0;padding-left:14px}
+.pp-card li{font-size:10.5px;line-height:1.55;margin-bottom:1px}
+.pp-card p{font-size:10.5px;line-height:1.55;margin:2px 0}
+.pp-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{font-size:12.5px;color:var(--mut)}
+.note{font-size:12.5px;color:var(--warn);background:var(--warn-soft);border:1px solid #ecdcb4;border-radius:8px;padding:7px 10px;margin-top:8px}
+@media (max-width:420px){
+  .wrap{padding:18px 12px 70px}
+  header.top h1{font-size:20px}
+  .chip .tx{max-width:130px}
+  .pp-cards,.pp-two{grid-template-columns:1fr}
+  .frow label{flex:0 0 38px;font-size:12px}
+}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;font-size:10px}
+  .wrap{max-width:none;padding:0}
+  header.top,.lead,nav.modes,.no-print,.hub,.grp,.eqbox,.q,.sechd{display:none!important}
+  #v-print{display:block!important}
+  .pp-page{border:0;border-radius:0;padding:0;margin:0;page-break-after:always}
+  .pp-page:last-child{page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top no-print">
+    <div>
+      <h1>化学急救包</h1>
+      <div class="sub">九上 · 人教版 · 12-14 周考 · 周末两天，只练交叉必考</div>
+    </div>
+    <span class="pill">25 条方程式 · 必做 22 · 选做 10</span>
+  </header>
+
+  <div class="lead no-print">
+    <div>顺序别乱：先<b>网络默写</b>把 25 条过一遍（约 30 分钟），再<b>必做 22</b>（约 55 分钟），周日有余力做<b>选做 10</b>。每条方程式分三格写：左式 / 条件 / 右式——配平错判错，缺条件判「半对」。</div>
+    <div class="stats">
+      <span>已过 <b id="stDone">0</b>/<span id="stTotal">57</span></span>
+      <span>方程式 <b id="stEq">0</b>/25</span>
+      <span>必做 <b id="stMust">0</b>/22</span>
+      <span>选做 <b id="stOpt">0</b>/10</span>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+
+  <nav class="modes no-print">
+    <button data-act="mode" data-m="net" class="on">① 网络默写</button>
+    <button data-act="mode" data-m="must">② 必做 22</button>
+    <button data-act="mode" data-m="opt">③ 选做 10</button>
+    <button data-act="mode" data-m="print">④ 打印清单</button>
+  </nav>
+
+  <section class="view on" id="v-net">
+    <div class="hub no-print">
+      <div class="hubrow"><span class="hubnode">O₂</span><span class="hublist">制取 1–3 · 性质 4·7–11 · 水 5</span></div>
+      <div class="hubrow"><span class="hubnode">CO₂</span><span class="hublist">燃烧 6·12–14 · 制取与性质 21–25 · 还原 15·16·18–20</span></div>
+      <div class="hubtip">下面六组就是这张网络；点编号 → 写左式 / 条件 / 右式 → 立刻判。绿色=过，黄色=缺条件，红色=物质或配平错。</div>
+    </div>
+    <div id="netGroups"></div>
+  </section>
+
+  <section class="view" id="v-must">
+    <div class="sechd"><h2>必做 22</h2><span class="badge must">周末主力</span><span class="meta">约 55 分钟 · 选择题点选即判，填空写完点判</span></div>
+    <div id="mustQ"></div>
+  </section>
+
+  <section class="view" id="v-opt">
+    <div class="sechd"><h2>选做 10</h2><span class="badge opt">有余力再做</span><span class="meta">推断 / 图像 / 探究 / 情境</span></div>
+    <div id="optQ"></div>
+  </section>
+
+  <section class="view" id="v-print">
+    <div class="sechd no-print"><h2>打印清单</h2><span class="meta">2 页 A4 · 第 1 页默写，第 2 页判据</span>
+      <button class="btn primary" data-act="print">打印 / 存 PDF</button>
+      <button class="btn" data-act="reset" style="margin-left:auto">清空本页记录</button>
+    </div>
+    <div id="printPages"></div>
+  </section>
+</div>
+
+<script id="sos-data" type="application/json">
+{
+ "meta": {"title":"化学周末急救包","exam":"2026-12-14 周考 · 人教版九上","key":"chemSOS.v1"},
+ "equations": [
+  {"no":1,"g":1,"left":"2H2O2","cond":"MnO2","right":"2H2O + O2↑","tag":"过氧化氢分解","hint":"固液常温型；MnO₂ 是催化剂，反应前后质量和化学性质都不变。"},
+  {"no":2,"g":1,"left":"2KClO3","cond":"MnO2、△","right":"2KCl + 3O2↑","tag":"氯酸钾分解","hint":"固固加热型；MnO₂ 也是催化剂，要写「催化剂、加热」两个条件。"},
+  {"no":3,"g":1,"left":"2KMnO4","cond":"△","right":"K2MnO4 + MnO2 + O2↑","tag":"高锰酸钾分解","hint":"试管口放棉花；生成物有三种，K₂MnO₄ 别写成 KMnO₄。","note":"老师资料此处写作 KMnO4（漏系数、K₂MnO₄ 写成 KMnO₄），已按教材订正。"},
+  {"no":4,"g":2,"left":"2H2 + O2","cond":"点燃","right":"2H2O","tag":"氢气燃烧","hint":"淡蓝色火焰；点燃前必须验纯。"},
+  {"no":7,"g":2,"left":"4P + 5O2","cond":"点燃","right":"2P2O5","tag":"红磷燃烧","hint":"产生大量白烟（不是白雾）；测空气中氧气含量用它。"},
+  {"no":8,"g":2,"left":"S + O2","cond":"点燃","right":"SO2","tag":"硫燃烧","hint":"空气中淡蓝色火焰，纯氧中蓝紫色；生成有刺激性气味的气体。"},
+  {"no":9,"g":2,"left":"3Fe + 2O2","cond":"点燃","right":"Fe3O4","tag":"铁丝燃烧","hint":"火星四射、放出大量热、生成黑色固体；瓶底留水或细沙。"},
+  {"no":10,"g":2,"left":"2Mg + O2","cond":"点燃","right":"2MgO","tag":"镁条燃烧","hint":"耀眼白光、放热、生成白色固体。"},
+  {"no":11,"g":2,"left":"4Al + 3O2","cond":"常温","right":"2Al2O3","tag":"铝的氧化","hint":"常温下就反应，所以铝制品耐腐蚀（表面致密氧化膜）。"},
+  {"no":5,"g":3,"left":"2H2O","cond":"通电","right":"2H2↑ + O2↑","tag":"电解水","hint":"正氧负氢，体积比 1:2；证明水由氢、氧元素组成。"},
+  {"no":6,"g":4,"left":"CH4 + 2O2","cond":"点燃","right":"CO2 + 2H2O","tag":"甲烷燃烧","hint":"天然气主要成分；火焰呈蓝色。"},
+  {"no":12,"g":4,"left":"C2H5OH + 3O2","cond":"点燃","right":"2CO2 + 3H2O","tag":"乙醇燃烧","hint":"酒精；可作燃料，属于可再生能源。"},
+  {"no":13,"g":4,"left":"C + O2","cond":"点燃","right":"CO2","tag":"碳充分燃烧","hint":"氧气充足时；都写成 CO₂ 就错了。"},
+  {"no":14,"g":4,"left":"2C + O2","cond":"点燃","right":"2CO","tag":"碳不充分燃烧","hint":"氧气不足时生成 CO；这也是 CO 的来源之一。"},
+  {"no":17,"g":4,"left":"2CO + O2","cond":"点燃","right":"2CO2","tag":"CO 燃烧","hint":"蓝色火焰；CO 是可燃性气体，点燃前要验纯。"},
+  {"no":15,"g":5,"left":"C + 2CuO","cond":"高温","right":"2Cu + CO2↑","tag":"木炭还原氧化铜","hint":"黑色变红，石灰水变浑浊；碳作还原剂。"},
+  {"no":16,"g":5,"left":"3C + 2Fe2O3","cond":"高温","right":"4Fe + 3CO2↑","tag":"木炭还原氧化铁","hint":"红棕色变黑；系数容易错，先配 Fe 再配 O。"},
+  {"no":18,"g":5,"left":"CO + CuO","cond":"△","right":"Cu + CO2","tag":"CO 还原氧化铜","hint":"黑色变红；CO 作还原剂，本身被氧化成 CO₂。"},
+  {"no":19,"g":5,"left":"3CO + Fe2O3","cond":"高温","right":"2Fe + 3CO2","tag":"CO 炼铁","hint":"工业炼铁；尾气必须处理，否则 CO 污染空气。"},
+  {"no":20,"g":5,"left":"CO2 + C","cond":"高温","right":"2CO","tag":"CO₂ 与碳","hint":"吸热反应；CO₂ 在这里作氧化剂。"},
+  {"no":21,"g":6,"left":"CaCO3 + 2HCl","cond":"","right":"CaCl2 + H2O + CO2↑","tag":"实验室制 CO₂","hint":"大理石/石灰石 + 稀盐酸；不能用稀硫酸（生成微溶 CaSO₄ 覆盖表面）。"},
+  {"no":22,"g":6,"left":"CaCO3","cond":"高温","right":"CaO + CO2↑","tag":"煅烧石灰石","hint":"工业制生石灰和 CO₂；分解反应。"},
+  {"no":23,"g":6,"left":"Ca(OH)2 + CO2","cond":"","right":"CaCO3↓ + H2O","tag":"检验 CO₂","hint":"澄清石灰水变浑浊；这就是检验 CO₂ 的方法。"},
+  {"no":24,"g":6,"left":"H2O + CO2","cond":"","right":"H2CO3","tag":"CO₂ 溶于水","hint":"使紫色石蕊变红的是碳酸，不是 CO₂ 本身。"},
+  {"no":25,"g":6,"left":"H2CO3","cond":"","right":"H2O + CO2↑","tag":"碳酸分解","hint":"加热后红色褪去，因为碳酸不稳定。"}
+ ],
+ "groups": [
+  {"id":1,"name":"制取 O₂","note":"发生装置看反应物状态和条件"},
+  {"id":2,"name":"O₂ 的性质","note":"现象要能说出光/焰/烟、放热、产物"},
+  {"id":3,"name":"水的组成","note":"电解水：正氧负氢，1:2"},
+  {"id":4,"name":"燃烧与燃料","note":"完全燃烧与不完全燃烧别混"},
+  {"id":5,"name":"还原反应（C / CO）","note":"还原剂夺氧，尾气要处理"},
+  {"id":6,"name":"CO₂ 的制取与性质","note":"制取、检验、石蕊、碳酸分解"}
+ ],
+ "questions": [
+  {"id":"m1","must":1,"type":"choice","tag":"变化与性质","stem":"下列广东非遗或生产活动，主要涉及化学变化的是","options":["佛山剪纸","潮州木雕","广州刺绣","丰顺烧火龙"],"ans":3,"why":"烧火龙要燃烧，生成新物质，是化学变化；剪纸、木雕、刺绣只改变形状，是物理变化。"},
+  {"id":"m2","must":1,"type":"choice","tag":"化学史","stem":"下列人物与其贡献不相符的是","options":["道尔顿——提出原子论","拉瓦锡——发现元素周期律","张青莲——测定相对原子质量","闵恩泽——研发石油化工催化剂"],"ans":1,"why":"元素周期律是门捷列夫发现的；拉瓦锡用定量方法研究空气成分、提出质量守恒。"},
+  {"id":"m3","must":1,"type":"choice","tag":"化学用语","stem":"下列化学用语表示正确的是","options":["2 个氧分子：2O","硫酸根离子：SO4²⁻","氧化铝：AlO","铁离子：Fe²⁺"],"ans":1,"why":"A 应写 2O₂（2O 是 2 个氧原子）；C 氧化铝是 Al₂O₃；D 铁离子是 Fe³⁺，Fe²⁺ 是亚铁离子。"},
+  {"id":"m4","must":1,"type":"choice","tag":"实验基本操作","stem":"下列实验操作规范的是","options":["取用块状固体：用手直接拿","量取 9.5 mL 液体：选用 10 mL 量筒","加热液体：试管内液体超过容积的 1/2","过滤：滤纸边缘高于漏斗边缘"],"ans":1,"why":"量筒选择「就近且一次量完」，9.5 mL 用 10 mL 量筒；块状固体用镊子；加热液体不超过 1/3；滤纸边缘要低于漏斗边缘。"},
+  {"id":"m5","must":1,"type":"choice","tag":"空气","stem":"下列有关空气及其成分的说法正确的是","options":["空气中氮气的质量分数约为 78%","氧气能支持燃烧，可用作燃料","稀有气体化学性质很不活泼，可作保护气","空气质量级别数值越大，空气质量越好"],"ans":2,"why":"氮气约占体积的 78%（不是质量分数）；氧气助燃但本身不能燃烧，不能作燃料；空气质量级别数值越小越好。"},
+  {"id":"m6","must":1,"type":"choice","tag":"微观解释","stem":"对下列宏观事实的微观解释，不合理的是","options":["空气湿度增大——单位体积内水分子数目增多","水结成冰体积变大——水分子间隔变大","品红在水中扩散——分子在不断运动","CO₂ 制成干冰——分子由运动变为静止"],"ans":3,"why":"分子永不停息地运动，干冰中的分子仍在运动，只是间隔变小、排列有序。"},
+  {"id":"m7","must":1,"type":"choice","tag":"碳的氧化物","stem":"下列关于 CO 和 CO₂ 的说法正确的是","options":["两者都能溶于水","两者都能使澄清石灰水变浑浊","两者组成元素相同，但分子构成不同，化学性质不同","CO 无毒，CO₂ 有毒"],"ans":2,"why":"CO 难溶于水、不能使石灰水变浑浊；CO 有毒（与血红蛋白结合），CO₂ 本身无毒但不能供给呼吸。"},
+  {"id":"m8","must":1,"type":"choice","tag":"燃烧与灭火","stem":"下列关于燃烧与灭火的说法不正确的是","options":["可燃物燃烧需要与氧气接触、温度达到着火点","用扇子扇灭蜡烛，是降低了蜡烛的着火点","油锅着火用锅盖盖灭，是隔绝氧气","煤粉比煤块燃烧更剧烈，是因为与氧气接触面积更大"],"ans":1,"why":"着火点是物质固有属性，不能降低；扇灭是使温度降到着火点以下。"},
+  {"id":"m9","must":1,"type":"choice","tag":"质量守恒 · 推化学式","stem":"火箭推进剂偏二甲肼（C2H8N2）与四氧化二氮（N2O4）反应的化学方程式为 C2H8N2 + 2N2O4 = 3X + 2CO2 + 4H2O，则 X 的化学式为","options":["N2","NO","NO2","N2O"],"ans":0,"why":"先数两边原子：左边 N 有 2 + 2×2 = 6 个，右边 3X 里必须有 6 个 N，所以 X 是 N₂。碳、氢、氧已经各自守恒，只剩氮没配平。"},
+
+  {"id":"f1","must":1,"type":"fill","tag":"化学用语","stem":"用化学用语填空：","blanks":[
+    {"k":"(1)","ask":"2 个氮原子","ans":"2N","kind":"short"},
+    {"k":"(2)","ask":"3 个二氧化碳分子","ans":"3CO2","kind":"short"},
+    {"k":"(3)","ask":"氧化铁中铁元素的化合价（只填数字与正负号）","ans":"+3","kind":"short","alt":["3+"]},
+    {"k":"(4)","ask":"硫酸铝","ans":"Al2(SO4)3","kind":"short"}
+  ],"why":"原子前加数字表示个数；分子式前加数字表示分子个数；化合价标在元素正上方，符号在前；硫酸铝中 Al 为 +3、SO₄ 为 −2，交叉法得 Al₂(SO₄)₃。"},
+
+  {"id":"f2","must":1,"type":"fill","tag":"空气中氧气含量测定","stem":"用红磷燃烧的方法测定空气中氧气的含量（集气瓶内加少量水，烧杯中盛水，弹簧夹夹紧）。","blanks":[
+    {"k":"(1)","ask":"红磷燃烧的现象","ans":"","kind":"long","ref":"产生大量白烟，放出热量"},
+    {"k":"(2)","ask":"该反应的化学方程式（按「左式 = 条件 = 右式」写）","ans":"4P + 5O2 =点燃= 2P2O5","kind":"eq"},
+    {"k":"(3)","ask":"若进入瓶中的水明显少于容积的 1/5，写一条可能原因","ans":"","kind":"long","ref":"红磷的量不足 / 装置漏气 / 未冷却到室温就打开弹簧夹"},
+    {"k":"(4)","ask":"能否用木炭代替红磷？理由","ans":"","kind":"long","ref":"不能。木炭燃烧生成 CO₂ 气体，瓶内气体总量几乎不变，水不会倒吸"}
+  ],"why":"测氧气含量的判据是「消耗氧气、不生成气体」。红磷生成固体 P₂O₅，压强明显下降；木炭、硫生成气体，测不准。"},
+
+  {"id":"f3","must":1,"type":"fill","tag":"O₂ 的制取","stem":"实验室用高锰酸钾制取氧气。","blanks":[
+    {"k":"(1)","ask":"发生装置类型（填「固固加热型」或「固液常温型」）","ans":"固固加热型","kind":"short","alt":["固体加热型","固固加热"]},
+    {"k":"(2)","ask":"试管口放一团棉花的作用","ans":"","kind":"long","ref":"防止高锰酸钾粉末进入导管，堵塞导管"},
+    {"k":"(3)","ask":"用向上排空气法收集时，验满的方法","ans":"","kind":"long","ref":"将带火星的木条放在集气瓶口，若木条复燃，则已集满"},
+    {"k":"(4)","ask":"制取氧气的化学方程式","ans":"2KMnO4 =△= K2MnO4 + MnO2 + O2↑","kind":"eq"}
+  ],"why":"装置选择看「反应物状态 + 反应条件」；验满在瓶口，检验在瓶内（这两处最容易写反）。"},
+
+  {"id":"f4","must":1,"type":"fill","tag":"CO₂ 的制取","stem":"实验室制取二氧化碳。","blanks":[
+    {"k":"(1)","ask":"所用药品（写两种物质名称）","ans":"","kind":"long","ref":"大理石（或石灰石）和稀盐酸"},
+    {"k":"(2)","ask":"不能用稀硫酸代替稀盐酸的原因","ans":"","kind":"long","ref":"稀硫酸与碳酸钙反应生成微溶的硫酸钙，覆盖在石灰石表面，阻止反应继续进行"},
+    {"k":"(3)","ask":"制取 CO₂ 的化学方程式","ans":"CaCO3 + 2HCl = CaCl2 + H2O + CO2↑","kind":"eq"},
+    {"k":"(4)","ask":"验满的方法","ans":"","kind":"long","ref":"将燃着的木条放在集气瓶口，若木条熄灭，则已集满"},
+    {"k":"(5)","ask":"检验的方法","ans":"","kind":"long","ref":"将气体通入澄清石灰水，若石灰水变浑浊，则是 CO₂"}
+  ],"why":"药品选择的三个判据：反应速率适中、气体纯净、原料易得。验满看瓶口，检验看石灰水。"},
+
+  {"id":"f5","must":1,"type":"fill","tag":"CO₂ 的性质","stem":"取四朵用石蕊溶液染成紫色的干燥纸花：①干燥放入 CO₂ ②喷水 ③喷水后放入 CO₂ ④将③中变红的纸花加热。","blanks":[
+    {"k":"(1)","ask":"能变红的是哪一朵（填序号）","ans":"③","kind":"short","alt":["3"]},
+    {"k":"(2)","ask":"变红的原因（写化学方程式）","ans":"H2O + CO2 = H2CO3","kind":"eq"},
+    {"k":"(3)","ask":"④ 加热后的现象及原因","ans":"","kind":"long","ref":"红色褪去；碳酸不稳定，受热分解生成水和二氧化碳"},
+    {"k":"(4)","ask":"将 CO₂ 通入澄清石灰水的化学方程式","ans":"Ca(OH)2 + CO2 = CaCO3↓ + H2O","kind":"eq"}
+  ],"why":"①③对比说明 CO₂ 本身不能使石蕊变红；②③对比说明需要水；合起来证明是碳酸使之变红。"},
+
+  {"id":"f6","must":1,"type":"fill","tag":"碳三角推断","stem":"A 是黑色固体单质，在氧气中充分燃烧生成 B；B 通入澄清石灰水生成白色沉淀 C；B 与 A 在高温下反应生成 D；D 在加热条件下能使氧化铜变成铜。","blanks":[
+    {"k":"(1)","ask":"A 的化学式","ans":"C","kind":"short"},
+    {"k":"(2)","ask":"B 的化学式","ans":"CO2","kind":"short"},
+    {"k":"(3)","ask":"C 的化学式","ans":"CaCO3","kind":"short"},
+    {"k":"(4)","ask":"D 的化学式","ans":"CO","kind":"short"},
+    {"k":"(5)","ask":"D 还原氧化铜的化学方程式","ans":"CO + CuO =△= Cu + CO2","kind":"eq"}
+  ],"why":"推断的抓手是「黑色固体单质」=碳；「使石灰水变浑浊」=CO₂；「高温下 CO₂ 与 C 反应」=CO。这条链就是老师的网络。"},
+
+  {"id":"f7","must":1,"type":"fill","tag":"燃烧条件探究","stem":"把一小块白磷 a 和一小块红磷 b 分别放入 Y 形管的两支管中，塞紧塞子，再把 Y 形管放入 60 ℃ 的热水中。观察到 a 燃烧、b 不燃烧。","blanks":[
+    {"k":"(1)","ask":"a 燃烧而 b 不燃烧，说明燃烧需要什么条件","ans":"","kind":"long","ref":"温度达到可燃物的着火点（白磷着火点约 40 ℃，红磷约 240 ℃）"},
+    {"k":"(2)","ask":"若把 a 换成在水下（不与空气接触）的白磷，不燃烧，说明燃烧还需要什么条件","ans":"","kind":"long","ref":"可燃物要与氧气（或空气）接触"},
+    {"k":"(3)","ask":"白磷燃烧的化学方程式","ans":"4P + 5O2 =点燃= 2P2O5","kind":"eq"}
+  ],"why":"燃烧三条件：可燃物、与氧气接触、温度达到着火点。对比实验一次只变一个量。"},
+
+  {"id":"f8","must":1,"type":"fill","tag":"微观示意 / 质量守恒","stem":"某反应可用微观示意图表示：甲分子由 1 个碳原子和 1 个氧原子构成，乙分子由 2 个氧原子构成；反应后生成 2 个丙分子，每个丙分子由 1 个碳原子和 2 个氧原子构成。","blanks":[
+    {"k":"(1)","ask":"丙的化学式","ans":"CO2","kind":"short"},
+    {"k":"(2)","ask":"参加反应的甲、乙分子个数比","ans":"2:1","kind":"short","alt":["2：1"]},
+    {"k":"(3)","ask":"反应前后，原子的种类和数目是否改变（填「改变」或「不变」）","ans":"不变","kind":"short"}
+  ],"why":"甲是 CO、乙是 O₂，方程式 2CO + O₂ =点燃= 2CO₂；配平就是让两边原子数相等。质量守恒的微观原因：原子种类、数目、质量都不变。"},
+
+  {"id":"f9","must":1,"type":"fill","tag":"水与净化","stem":"水是重要资源。","blanks":[
+    {"k":"(1)","ask":"电解水时，正极产生的气体是（填化学式）","ans":"O2","kind":"short"},
+    {"k":"(2)","ask":"正、负极产生气体的体积比","ans":"1:2","kind":"short","alt":["1：2"]},
+    {"k":"(3)","ask":"自来水厂净水过程中，吸附色素和异味常用（填物质名称）","ans":"活性炭","kind":"short"},
+    {"k":"(4)","ask":"净化程度最高的方法是（填「过滤」「吸附」或「蒸馏」）","ans":"蒸馏","kind":"short"}
+  ],"why":"正氧负氢、氢二氧一；活性炭疏松多孔→吸附；蒸馏得到蒸馏水，净化程度最高。"},
+
+  {"id":"f10","must":1,"type":"fill","tag":"能源与燃料","stem":"能源的合理利用与开发。","blanks":[
+    {"k":"(1)","ask":"煤、石油、天然气属于（填「可再生」或「不可再生」）能源","ans":"不可再生","kind":"short"},
+    {"k":"(2)","ask":"乙醇完全燃烧的化学方程式","ans":"C2H5OH + 3O2 =点燃= 2CO2 + 3H2O","kind":"eq"},
+    {"k":"(3)","ask":"氢气被认为是理想能源，写一条原因","ans":"","kind":"long","ref":"燃烧产物只有水，不污染环境（或热值高、原料来源广）"}
+  ],"why":"化石能源形成周期极长，不可再生；乙醇、氢气属于可再生/清洁能源。"},
+
+  {"id":"f11","must":1,"type":"fill","tag":"化学式计算","stem":"碳酸钙（CaCO3）是某补钙药的主要成分，说明书标注每片药含钙 500 mg。","blanks":[
+    {"k":"(1)","ask":"CaCO3 的相对分子质量","ans":"100","kind":"num","tol":0.1},
+    {"k":"(2)","ask":"CaCO3 中钙元素的质量分数（%）","ans":"40","kind":"num","tol":0.5},
+    {"k":"(3)","ask":"每片药中 CaCO3 的质量（mg）","ans":"1250","kind":"num","tol":5}
+  ],"why":"相对分子质量 = 40 + 12 + 16×3 = 100；钙的质量分数 = 40/100 × 100% = 40%；500 mg ÷ 40% = 1250 mg（=1.25 g）。化学式计算三件套：相对分子质量、元素质量比、元素质量分数。"},
+
+  {"id":"c1","must":1,"type":"calc","tag":"计算 · 过氧化氢","stem":"取 34 g 过氧化氢溶液，加入 2 g 二氧化锰，完全反应后称得剩余物质总质量为 34.4 g。","blanks":[
+    {"k":"(1)","ask":"生成氧气的质量（g）","ans":"1.6","kind":"num","tol":0.05},
+    {"k":"(2)","ask":"参加反应的过氧化氢质量（g）","ans":"3.4","kind":"num","tol":0.05},
+    {"k":"(3)","ask":"该溶液中过氧化氢的质量分数（%）","ans":"10","kind":"num","tol":0.5}
+  ],"why":"氧气质量 = 34 + 2 − 34.4 = 1.6 g（二氧化锰是催化剂，质量不变，仍在剩余物里）。2H₂O₂ → 2H₂O + O₂↑，68 : 32 = x : 1.6，x = 3.4 g；3.4 ÷ 34 × 100% = 10%。"},
+
+  {"id":"c2","must":1,"type":"calc","tag":"计算 · 含杂质","stem":"工业上高温煅烧 100 t 含碳酸钙 80% 的石灰石（杂质不参加反应），制取氧化钙。","blanks":[
+    {"k":"(1)","ask":"100 t 石灰石中碳酸钙的质量（t）","ans":"80","kind":"num","tol":0.1},
+    {"k":"(2)","ask":"可制得氧化钙的质量（t）","ans":"44.8","kind":"num","tol":0.2}
+  ],"why":"代入方程式的必须是纯净物质量：100 × 80% = 80 t。CaCO₃ =高温= CaO + CO₂↑，100 : 56 = 80 : x，x = 44.8 t。"},
+
+  {"id":"o1","must":0,"type":"fill","tag":"推断 · 木炭还原氧化铜","stem":"用木炭粉和氧化铜的混合物加热，把生成的气体通入澄清石灰水。","blanks":[
+    {"k":"(1)","ask":"试管中的现象","ans":"","kind":"long","ref":"黑色粉末逐渐变成红色"},
+    {"k":"(2)","ask":"反应的化学方程式","ans":"C + 2CuO =高温= 2Cu + CO2↑","kind":"eq"},
+    {"k":"(3)","ask":"实验结束时的正确操作","ans":"","kind":"long","ref":"先把导管从石灰水中取出，再停止加热（防止石灰水倒吸）"}
+  ],"why":"黑色 CuO 被还原成红色的 Cu；碳夺氧，作还原剂。"},
+
+  {"id":"o2","must":0,"type":"fill","tag":"推断 · CO 炼铁","stem":"工业上用一氧化碳还原氧化铁炼铁，装置中有玻璃管和尾气处理。","blanks":[
+    {"k":"(1)","ask":"玻璃管中的现象","ans":"","kind":"long","ref":"红棕色粉末逐渐变成黑色"},
+    {"k":"(2)","ask":"反应的化学方程式","ans":"3CO + Fe2O3 =高温= 2Fe + 3CO2","kind":"eq"},
+    {"k":"(3)","ask":"实验开始时，先通 CO 还是先加热？为什么","ans":"","kind":"long","ref":"先通 CO 排尽装置内空气，再加热，防止加热时发生爆炸"},
+    {"k":"(4)","ask":"尾气为什么要处理？常用什么方法","ans":"","kind":"long","ref":"尾气含 CO 有毒，会污染空气；常用点燃（或用气球收集）"}
+  ],"why":"CO 还原实验三条铁律：先通气后加热、结束先停加热继续通气、尾气必须处理。"},
+
+  {"id":"o3","must":0,"type":"fill","tag":"图像 · 压强-时间","stem":"在密闭容器中引燃红磷，用传感器测得容器内压强随时间变化：先明显增大，后逐渐减小，最终小于起始压强。","blanks":[
+    {"k":"(1)","ask":"开始时压强增大的原因","ans":"","kind":"long","ref":"红磷燃烧放热，温度升高，气体体积膨胀，压强增大"},
+    {"k":"(2)","ask":"最终压强小于起始压强的原因","ans":"","kind":"long","ref":"氧气被消耗，气体总量减少（温度恢复后压强由气体量决定）"}
+  ],"why":"读压强图的判据：温度变化→瞬间；气体量变化→最终。两者分开看。"},
+
+  {"id":"o4","must":0,"type":"fill","tag":"图像 · 质量-时间","stem":"向一定质量的过氧化氢溶液中加入少量二氧化锰，测得生成氧气的质量随时间变化（先增大后不变）。","blanks":[
+    {"k":"(1)","ask":"反应前后二氧化锰的质量如何变化","ans":"不变","kind":"short"},
+    {"k":"(2)","ask":"曲线最终变平的原因","ans":"","kind":"long","ref":"过氧化氢已完全反应，不再产生氧气"}
+  ],"why":"催化剂只改变速率，不改变质量和化学性质；曲线变平=反应结束，不是催化剂失效。"},
+
+  {"id":"o5","must":0,"type":"fill","tag":"探究 · 石灰水不变浑浊","stem":"某同学用大理石与浓盐酸反应制取 CO₂，通入新配制的澄清石灰水，发现石灰水一直不变浑浊。","blanks":[
+    {"k":"(1)","ask":"提出一条可能原因","ans":"","kind":"long","ref":"浓盐酸挥发出 HCl 气体，与石灰水反应（或与 CO₂ 一起进入，干扰检验）"},
+    {"k":"(2)","ask":"若换成稀盐酸后仍不变浑浊，还可能是什么原因","ans":"","kind":"long","ref":"石灰水变质（久置与空气中 CO₂ 反应）／装置漏气"},
+    {"k":"(3)","ask":"写出 CO₂ 使石灰水变浑浊的化学方程式","ans":"Ca(OH)2 + CO2 = CaCO3↓ + H2O","kind":"eq"}
+  ],"why":"异常题先列假设再验证：药品（浓盐酸挥发性）、装置（漏气）、试剂（石灰水变质）。"},
+
+  {"id":"o6","must":0,"type":"fill","tag":"探究 · 燃烧条件改进","stem":"为探究燃烧条件，小组在烧杯底部放白磷，加水浸没，再向水中通入氧气，白磷在水下燃烧。","blanks":[
+    {"k":"(1)","ask":"水下白磷能燃烧，说明燃烧需要什么条件","ans":"","kind":"long","ref":"可燃物与氧气接触（同时温度达到着火点）"},
+    {"k":"(2)","ask":"该装置相比在空气中点燃白磷的优点","ans":"","kind":"long","ref":"白磷在密闭/水下环境中燃烧，减少白烟（P₂O₅）逸出污染空气，更安全"}
+  ],"why":"改进装置题的回答套路：先答「控制了什么变量」，再答「更安全/更环保/更准确」。"},
+
+  {"id":"o7","must":0,"type":"choice","tag":"实验方案评价","stem":"要一次性鉴别氧气、二氧化碳、氮气三瓶无色气体，最简便的方法是","options":["分别伸入燃着的木条","分别倒入澄清石灰水","分别闻气味","分别加入紫色石蕊溶液"],"ans":1,"why":"先加石灰水：变浑浊的是 CO₂；剩下两瓶再用燃着的木条（更旺的是 O₂，无明显变化的是 N₂）。只伸木条无法区分 CO₂ 和 N₂，两者都熄灭。"},
+
+  {"id":"o8","must":0,"type":"fill","tag":"情境 · 碳中和","stem":"我国提出「碳达峰、碳中和」目标。","blanks":[
+    {"k":"(1)","ask":"写一条日常生活中减少 CO₂ 排放的做法","ans":"","kind":"long","ref":"随手关灯节约用电 / 多乘公共交通 / 少用一次性餐具（合理即可）"},
+    {"k":"(2)","ask":"用化学方程式表示用石灰水吸收 CO₂","ans":"Ca(OH)2 + CO2 = CaCO3↓ + H2O","kind":"eq"},
+    {"k":"(3)","ask":"CO₂ 与 C 在高温下生成 CO，该反应属于哪种基本反应类型","ans":"化合反应","kind":"short"}
+  ],"why":"CO₂ + C = 2CO，两种物质生成一种，是化合反应。"},
+
+  {"id":"o9","must":0,"type":"choice","tag":"性质与用途","stem":"下列物质的性质与用途对应关系不正确的是","options":["氧气能供给呼吸——用于医疗急救","氮气化学性质稳定——用作食品保护气","干冰升华吸热——用于人工降雨","一氧化碳有可燃性——用于冶炼金属"],"ans":3,"why":"CO 炼金属用的是还原性，不是可燃性；可燃性对应「作燃料」。这就是「性质—用途」错位的典型陷阱。"},
+
+  {"id":"o10","must":0,"type":"fill","tag":"元素周期表 · 原子结构","stem":"图为钠元素在元素周期表中的信息（左上角 11，符号 Na，名称 钠，相对原子质量 22.99）和钠原子结构示意图（+11，核外 2、8、1）。","blanks":[
+    {"k":"(1)","ask":"钠原子的质子数","ans":"11","kind":"num","tol":0.1},
+    {"k":"(2)","ask":"钠原子的核外电子数","ans":"11","kind":"num","tol":0.1},
+    {"k":"(3)","ask":"钠的相对原子质量（保留两位小数）","ans":"22.99","kind":"num","tol":0.5},
+    {"k":"(4)","ask":"钠原子在化学反应中易（填「得到」或「失去」）电子","ans":"失去","kind":"short"}
+  ],"why":"周期表一格：左上角数字 = 原子序数 = 质子数 = 核外电子数，最下面是相对原子质量。最外层只有 1 个电子，容易失去 1 个变成 Na⁺。"}
+ ]
+}
+</script>
+
+<script id="core">
+/* 纯逻辑层：不碰 DOM，供页面与 node 自检共用 */
+(function (global) {
+  'use strict';
+
+  var SUB = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+  var DATA = null;
+
+  function norm(s) {
+    if (s === null || s === undefined) return '';
+    s = String(s);
+    s = s.replace(/[₀-₉]/g, function (c) { return SUB[c]; });
+    s = s.replace(/[０-９Ａ-Ｚａ-ｚ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+    s = s.replace(/[＋]/g, '+').replace(/[－—–]/g, '-').replace(/[＝]/g, '=')
+         .replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/[↑↓⇑⇓]/g, function (c) { return (c === '↑' || c === '⇑') ? '↑' : '↓'; });
+    s = s.replace(/[，、；;]/g, ',').replace(/[：]/g, ':').replace(/[→⟶⇒]/g, '=');
+    s = s.replace(/\s+/g, '');
+    return s;
+  }
+
+  function readNum(f, i) {
+    var n = '';
+    while (i < f.length && f[i] >= '0' && f[i] <= '9') { n += f[i]; i++; }
+    return { n: n ? parseInt(n, 10) : 1, i: i };
+  }
+
+  // 元素符号：字母 + 可能的小写后缀（Fe / Ca / Al / Mn），大小写都能吃
+  function symbolAt(f, i) {
+    var sym = f[i].toUpperCase();
+    if (i + 1 < f.length && /[a-z]/.test(f[i + 1])) return { sym: sym + f[i + 1], i: i + 2 };
+    return { sym: sym, i: i + 1 };
+  }
+
+  function countAtoms(formula) {
+    var f = norm(formula).replace(/[↑↓]/g, '');
+    var out = {}, stack = [out], i = 0;
+    while (i < f.length) {
+      var c = f[i];
+      if (c === '(') { stack.push({}); i++; }
+      else if (c === ')') {
+        var g = stack.pop(); i++;
+        var nn = readNum(f, i); i = nn.i;
+        var top = stack[stack.length - 1];
+        for (var k in g) top[k] = (top[k] || 0) + g[k] * nn.n;
+      } else if (/[A-Za-z]/.test(c)) {
+        var s1 = symbolAt(f, i); i = s1.i;
+        var n2 = readNum(f, i); i = n2.i;
+        stack[stack.length - 1][s1.sym] = (stack[stack.length - 1][s1.sym] || 0) + n2.n;
+      } else { i++; }
+    }
+    return out;
+  }
+
+  function parseTerm(t) {
+    t = t.replace(/[↑↓]/g, '');
+    var m = t.match(/^(\d+)(.+)$/);
+    var coef = 1, f = t;
+    if (m) { coef = parseInt(m[1], 10); f = m[2]; }
+    return { coef: coef, f: f };
+  }
+  function fkey(f) { return String(f).toUpperCase(); }
+
+  function parseSide(s) {
+    s = norm(s);
+    if (!s) return null;
+    var terms = s.split('+').filter(Boolean).map(parseTerm);
+    return terms.length ? terms : null;
+  }
+
+  function totals(terms) {
+    var out = {};
+    terms.forEach(function (t) {
+      var a = countAtoms(t.f);
+      for (var k in a) out[k] = (out[k] || 0) + a[k] * t.coef;
+    });
+    return out;
+  }
+
+  function sameAtoms(a, b) {
+    var k;
+    for (k in a) if (a[k] !== (b[k] || 0)) return false;
+    for (k in b) if (b[k] !== (a[k] || 0)) return false;
+    return true;
+  }
+
+  function diffAtoms(a, b) {
+    var keys = {}, k, out = [];
+    for (k in a) keys[k] = 1; for (k in b) keys[k] = 1;
+    for (k in keys) {
+      var x = a[k] || 0, y = b[k] || 0;
+      if (x !== y) out.push(k + '（左 ' + x + ' / 右 ' + y + '）');
+    }
+    return out.join('、');
+  }
+
+  function cmpFormulas(u, c) {
+    var su = {}, sc = {}, k;
+    u.forEach(function (t) { var key = fkey(t.f); su[key] = (su[key] || 0) + 1; });
+    c.forEach(function (t) { var key = fkey(t.f); sc[key] = (sc[key] || 0) + 1; });
+    for (k in sc) if ((su[k] || 0) !== sc[k]) return '物质不对：这边应该有 ' + c.map(function (t) { return t.f; }).join(' + ');
+    for (k in su) if ((sc[k] || 0) !== su[k]) return '多写了物质：' + k;
+    return '';
+  }
+
+  var COND_SYN = {
+    '点燃': '点燃', '燃烧': '点燃', '着火了': '点燃',
+    '△': '加热', '加热': '加热', 'δ': '加热', 'Δ': '加热',
+    '高温': '高温', '通电': '通电', '电解': '通电',
+    'mno2': 'MnO2', '二氧化锰': 'MnO2', '催化剂': 'MnO2', '催化': 'MnO2', 'mno₂': 'MnO2',
+    '常温': '常温', '不需要条件': '', '无条件': '', '无': ''
+  };
+
+  function condSet(s) {
+    s = norm(s);
+    if (!s) return [];
+    return s.split(/[,+\/]/).filter(Boolean).map(function (t) {
+      var key = t.toLowerCase();
+      return Object.prototype.hasOwnProperty.call(COND_SYN, key) ? COND_SYN[key] :
+        (Object.prototype.hasOwnProperty.call(COND_SYN, t) ? COND_SYN[t] : t);
+    });
+  }
+
+  function condMatch(canon, user) {
+    var c = condSet(canon), u = condSet(user);
+    if (!u.length) return c.length ? 'missing' : true;
+    if (u.length !== c.length) return false;
+    var i;
+    for (i = 0; i < c.length; i++) if (u.indexOf(c[i]) < 0) return false;
+    for (i = 0; i < u.length; i++) if (c.indexOf(u[i]) < 0) return false;
+    return true;
+  }
+
+  function splitEq(s) {
+    s = norm(s);
+    if (!s) return null;
+    var parts = s.split('=');
+    if (parts.length === 2) return { left: parts[0], cond: '', right: parts[1] };
+    if (parts.length >= 3) return { left: parts[0], cond: parts.slice(1, -1).join(','), right: parts[parts.length - 1] };
+    return null;
+  }
+
+  function judgeEq(canon, inp) {
+    var L = parseSide(inp.left), R = parseSide(inp.right);
+    if (!L) return { res: 'bad', msg: '左式（反应物）没写或写不成化学式' };
+    if (!R) return { res: 'bad', msg: '右式（生成物）没写或写不成化学式' };
+    var cL = parseSide(canon.left), cR = parseSide(canon.right);
+    var m1 = cmpFormulas(L, cL), m2 = cmpFormulas(R, cR);
+    if (m1) return { res: 'bad', msg: '左式：' + m1 };
+    if (m2) return { res: 'bad', msg: '右式：' + m2 };
+    var aL = totals(L), aR = totals(R);
+    if (!sameAtoms(aL, aR)) return { res: 'bad', msg: '没有配平（原子不守恒）：' + diffAtoms(aL, aR) + '。先把两边原子数配平再判。' };
+    var okc = condMatch(canon.cond || '', inp.cond || '');
+    if (okc === 'missing') return { res: 'half', msg: '物质和配平都对，只漏了条件：应写「' + (canon.cond || '无条件') + '」' };
+    if (!okc) return { res: 'half', msg: '条件不对：应是「' + (canon.cond || '无条件') + '」，你写的是「' + norm(inp.cond) + '」' };
+    return { res: 'ok', msg: canon.cond ? '全对，条件「' + canon.cond + '」也写了。' : '全对。这条反应不需要写条件。' };
+  }
+
+  function judgeEqString(canon, str) {
+    var u = splitEq(str);
+    if (!u) return { res: 'bad', msg: '按「左式 = 条件 = 右式」写，用等号把三段分开' };
+    return judgeEq(canon, u);
+  }
+
+  function normShort(s) {
+    return norm(s).replace(/[,.:;'"!?]/g, '').toUpperCase();
+  }
+
+  function judgeBlank(b, val) {
+    if (b.kind === 'long') return { res: 'self', msg: '写完后自己核对参考' };
+    if (b.kind === 'num') {
+      var t = norm(val).replace(/[^\d.\-]/g, '');
+      if (!t) return { res: 'bad', msg: '没写数值' };
+      var x = parseFloat(t);
+      if (isNaN(x)) return { res: 'bad', msg: '不是数字' };
+      var tol = typeof b.tol === 'number' ? b.tol : 0.01;
+      return Math.abs(x - Number(b.ans)) <= tol ? { res: 'ok', msg: '对' } : { res: 'bad', msg: '应为 ' + b.ans + (b.unit ? ' ' + b.unit : '') };
+    }
+    if (b.kind === 'eq') return judgeEqString(splitEq(b.ans), val);
+    var u = normShort(val);
+    if (!u) return { res: 'bad', msg: '没写' };
+    var cands = [b.ans].concat(b.alt || []);
+    for (var i = 0; i < cands.length; i++) {
+      if (u === normShort(cands[i])) return { res: 'ok', msg: '对' };
+    }
+    return { res: 'bad', msg: '应为 ' + b.ans };
+  }
+
+  function judgeChoice(q, idx) {
+    return { res: Number(idx) === Number(q.ans) ? 'ok' : 'bad', msg: Number(idx) === Number(q.ans) ? '对' : '正确答案是 ' + 'ABCD'[q.ans] };
+  }
+
+  function eqBalanced(item) {
+    var L = parseSide(item.left), R = parseSide(item.right);
+    if (!L || !R) return false;
+    return sameAtoms(totals(L), totals(R));
+  }
+
+  function init(data) {
+    DATA = data;
+    if (!DATA || !DATA.equations || !DATA.questions) throw new Error('数据缺失：需要 equations 与 questions');
+    var nos = {};
+    DATA.equations.forEach(function (e) {
+      if (!e.no) throw new Error('方程式缺编号');
+      if (nos[e.no]) throw new Error('方程式编号重复：' + e.no);
+      nos[e.no] = 1;
+      if (!parseSide(e.left) || !parseSide(e.right)) throw new Error('第 ' + e.no + ' 条左式或右式无法解析');
+    });
+    return DATA;
+  }
+
+  function counts() {
+    var must = 0, opt = 0;
+    (DATA.questions || []).forEach(function (q) { if (q.must) must++; else opt++; });
+    return { eq: DATA.equations.length, must: must, opt: opt, total: DATA.equations.length + must + opt };
+  }
+
+  global.SOS = {
+    init: init, counts: counts, norm: norm, countAtoms: countAtoms,
+    parseSide: parseSide, splitEq: splitEq, condSet: condSet,
+    judgeEq: judgeEq, judgeEqString: judgeEqString, judgeBlank: judgeBlank,
+    judgeChoice: judgeChoice, eqBalanced: eqBalanced, sameAtoms: sameAtoms, totals: totals,
+    data: function () { return DATA; }
+  };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script id="ui">
+(function () {
+  'use strict';
+  var D = JSON.parse(document.getElementById('sos-data').textContent);
+  SOS.init(D);
+  var C = SOS.counts();
+  var KEY = D.meta.key || 'chemSOS.v1';
+
+  var DB = (function () {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return (v && typeof v === 'object') ? v : {}; }
+    catch (e) { return {}; }
+  })();
+  DB.recs = DB.recs || {}; DB.days = DB.days || {};
+
+  function save() { DB.at = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { } }
+  function rOf(id) { return DB.recs[id] && DB.recs[id].r; }
+  function rec(id, r, extra) {
+    var o = { r: r, at: Date.now() };
+    if (extra) for (var k in extra) o[k] = extra[k];
+    DB.recs[id] = o;
+    var d = new Date(), k = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var day = DB.days[k] || { n: 0, ok: 0 };
+    day.n += 1; if (r === 'ok') day.ok += 1;
+    DB.days[k] = day;
+    save(); renderStats(); paintChips();
+  }
+
+  function pretty(s) {
+    if (!s) return '';
+    var out = '', prev = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (c >= '0' && c <= '9' && /[A-Za-z)↑↓]/.test(prev)) out += '<sub>' + c + '</sub>';
+      else if (c === '↑' || c === '↓') out += '<b style="font-weight:600">' + c + '</b>';
+      else out += c;
+      prev = c;
+    }
+    return out;
+  }
+
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); }
+  function findEq(no) { for (var i = 0; i < D.equations.length; i++) if (D.equations[i].no === Number(no)) return D.equations[i]; return null; }
+  function qById(id) { for (var i = 0; i < D.questions.length; i++) if (D.questions[i].id === id) return D.questions[i]; return null; }
+
+  // ---------- 统计 ----------
+  function renderStats() {
+    var okEq = 0, okMust = 0, okOpt = 0;
+    D.equations.forEach(function (e) { if (rOf('e' + e.no) === 'ok') okEq++; });
+    D.questions.forEach(function (q) {
+      if (rOf(q.id) !== 'ok') return;
+      if (q.must) okMust++; else okOpt++;
+    });
+    var done = okEq + okMust + okOpt;
+    el('stDone').textContent = done;
+    el('stEq').textContent = okEq;
+    el('stMust').textContent = okMust;
+    el('stOpt').textContent = okOpt;
+    el('stTotal').textContent = C.total;
+    el('prog').style.width = Math.round(done / C.total * 100) + '%';
+  }
+
+  // ---------- 页签 ----------
+  var VIEWS = ['net', 'must', 'opt', 'print'];
+  function go(m) {
+    if (VIEWS.indexOf(m) < 0) m = 'net';
+    VIEWS.forEach(function (v) { el('v-' + v).classList.toggle('on', v === m); });
+    Array.prototype.forEach.call(document.querySelectorAll('nav.modes button'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-m') === m);
+    });
+    if (location.hash !== '#view=' + m) { try { history.replaceState(null, '', '#view=' + m); } catch (e) { } }
+    if (m === 'print') renderPrint();
+    if (window.scrollTo) try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { }
+  }
+
+  // ---------- ① 网络默写 ----------
+  function renderNet() {
+    var html = '';
+    D.groups.forEach(function (g) {
+      var eqs = D.equations.filter(function (e) { return e.g === g.id; });
+      html += '<div class="grp"><h3>' + esc(g.name) + '<span class="n">' + esc(g.note) + ' · ' + eqs.length + ' 条</span></h3><div class="chips">';
+      eqs.forEach(function (e) {
+        html += '<button class="chip" data-act="eq" data-no="' + e.no + '"><span class="no">' + e.no +
+          '</span><span class="tx">' + esc(e.tag) + '</span></button>';
+      });
+      html += '</div><div class="eqbox" id="eb' + g.id + '" hidden></div></div>';
+    });
+    el('netGroups').innerHTML = html;
+    paintChips();
+  }
+
+  function paintChips() {
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-no]'), function (b) {
+      var r = rOf('e' + b.getAttribute('data-no'));
+      b.classList.remove('ok', 'half', 'bad');
+      if (r === 'ok') b.classList.add('ok');
+      else if (r === 'half') b.classList.add('half');
+      else if (r === 'bad') b.classList.add('bad');
+    });
+  }
+
+  function openEq(no) {
+    var e = findEq(no);
+    if (!e) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.eqbox'), function (b) { b.hidden = true; b.innerHTML = ''; });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip.cur'), function (b) { b.classList.remove('cur'); });
+    var box = el('eb' + e.g);
+    if (!box) return;
+    var chip = document.querySelector('.chip[data-no="' + no + '"]');
+    if (chip) chip.classList.add('cur');
+    box.hidden = false;
+    box.dataset.no = e.no;
+    box.innerHTML =
+      '<h4>' + e.no + ' · ' + esc(e.tag) + '</h4>' +
+      '<div class="hint">' + esc(e.hint || '') + '</div>' +
+      '<div class="frow"><label>左式</label><input id="iL' + e.no + '" data-f="L" autocomplete="off" placeholder="如 2H2O2"></div>' +
+      '<div class="arrowline">↓ 条件</div>' +
+      '<div class="frow"><label>条件</label><input id="iC' + e.no + '" data-f="C" autocomplete="off" placeholder="点燃／△／高温／通电／MnO2、△；没有就留空"></div>' +
+      '<div class="arrowline">↓ 生成</div>' +
+      '<div class="frow"><label>右式</label><input id="iR' + e.no + '" data-f="R" autocomplete="off" placeholder="如 2H2O + O2↑"></div>' +
+      '<div class="acts"><button class="btn primary" data-act="jeq" data-no="' + e.no + '">判一判</button>' +
+      '<button class="btn" data-act="aeq" data-no="' + e.no + '">看答案</button>' +
+      '<button class="btn ghost" data-act="ceq">清空</button></div>' +
+      '<div class="verdict" id="vd' + e.no + '"></div><div class="answer" id="an' + e.no + '"></div>' +
+      (e.note ? '<div class="note">' + esc(e.note) + '</div>' : '');
+    var first = el('iL' + e.no);
+    if (first && window.innerWidth > 640) first.focus();
+    if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function judgeEqUI(no) {
+    var e = findEq(no), box = el('eb' + e.g);
+    if (!e || !box || !el('iL' + e.no)) return;
+    var inp = { left: el('iL' + e.no).value, cond: el('iC' + e.no).value, right: el('iR' + e.no).value };
+    if (!inp.left && !inp.right) return;
+    var r = SOS.judgeEq(e, inp);
+    var v = el('vd' + e.no);
+    v.className = 'verdict on ' + r.res;
+    v.innerHTML = (r.res === 'ok' ? '✓ ' : r.res === 'half' ? '△ ' : '✗ ') + esc(r.msg);
+    rec('e' + e.no, r.res);
+  }
+
+  function showEqAnswer(no) {
+    var e = findEq(no), a = el('an' + e.no);
+    if (!e || !a) return;
+    a.classList.add('on');
+    a.innerHTML = '标准写法：' + pretty(e.left) +
+      (e.cond ? ' &nbsp;<span style="color:#b07b12">—' + esc(e.cond) + '→</span>&nbsp; ' : ' &nbsp;—→&nbsp; ') +
+      pretty(e.right) +
+      '<div style="margin-top:6px;color:#6f665a">对照要点：配平 → 条件 → 气体／沉淀符号</div>';
+  }
+
+  // ---------- ②③ 题目 ----------
+  function renderQuestions() {
+    [['mustQ', 1], ['optQ', 0]].forEach(function (pair) {
+      var host = el(pair[0]), list = D.questions.filter(function (q) { return (q.must ? 1 : 0) === pair[1]; });
+      var html = '';
+      list.forEach(function (q, i) {
+        var no = i + 1;
+        html += '<div class="card ' + (q.must ? 'must' : 'opt') + ' q" data-q="' + q.id + '">' +
+          '<div class="qh"><span class="qn">' + no + '</span><span class="qt">' + pretty(q.stem) + '</span>' +
+          '<span class="kind">' + esc(q.tag) + '</span></div>';
+        if (q.type === 'choice') {
+          html += '<div class="opts">';
+          q.options.forEach(function (o, k) {
+            html += '<button data-act="opt" data-q="' + q.id + '" data-k="' + k + '">' +
+              'ABCD'[k] + '. ' + pretty(o) + '</button>';
+          });
+          html += '</div>';
+        } else {
+          html += '<div class="blanks">';
+          q.blanks.forEach(function (b, k) {
+            html += '<div class="blank"><span class="bk">' + esc(b.k) + '</span><span class="ask">' + pretty(b.ask) + '</span>';
+            if (b.kind === 'long') {
+              html += '<textarea data-b="' + k + '" rows="2" style="flex:1 1 190px;min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font:inherit;font-size:14px"></textarea>';
+            } else {
+              html += '<input data-b="' + k + '" autocomplete="off" placeholder="' + (b.kind === 'num' ? '只填数字' : b.kind === 'eq' ? '左式 = 条件 = 右式' : '') + '">';
+            }
+            html += '<span class="st" id="st-' + q.id + '-' + k + '"></span></div>';
+          });
+          html += '</div><div class="acts"><button class="btn primary" data-act="jq" data-q="' + q.id + '">判这几空</button>' +
+            '<button class="btn" data-act="aq" data-q="' + q.id + '">看答案</button></div>';
+        }
+        html += '<div class="why" id="wy-' + q.id + '"></div></div>';
+      });
+      host.innerHTML = html;
+    });
+    D.questions.forEach(restoreCard);
+  }
+
+  // 刷新后按记录把卡片恢复成「已作答」的样子：选择题锁选项，填空题回填并重新判标记
+  function restoreCard(q) {
+    var r = DB.recs[q.id];
+    if (!r) return;
+    var card = document.querySelector('.card[data-q="' + q.id + '"]');
+    if (!card) return;
+    if (q.type === 'choice') {
+      Array.prototype.forEach.call(card.querySelectorAll('.opts button'), function (b) {
+        b.disabled = true;
+        if (Number(b.getAttribute('data-k')) === q.ans) b.classList.add('show-ok');
+      });
+      if (typeof r.k === 'number') {
+        var pick = card.querySelector('.opts button[data-k="' + r.k + '"]');
+        if (pick) pick.classList.add(r.k === q.ans ? 'sel-ok' : 'sel-bad');
+      }
+      if (r.r === 'ok') showWhy(q);
+      return;
+    }
+    if (!r.v) return;
+    q.blanks.forEach(function (b, k) {
+      var n = card.querySelector('[data-b="' + k + '"]');
+      if (!n) return;
+      if (r.v[k] != null) n.value = r.v[k];
+      var st = el('st-' + q.id + '-' + k);
+      if (!st || !n.value) return;
+      var rr = SOS.judgeBlank(b, n.value);
+      if (rr.res === 'self') { st.className = 'st self'; st.textContent = '自评'; }
+      else { st.className = 'st ' + (rr.res === 'ok' ? 'ok' : 'bad'); st.textContent = rr.res === 'ok' ? '✓' : '✗'; }
+    });
+    if (r.r === 'ok') showWhy(q);
+  }
+
+  function judgeOption(id, k) {
+    var q = qById(id), card = document.querySelector('.card[data-q="' + id + '"]');
+    var r = SOS.judgeChoice(q, k);
+    Array.prototype.forEach.call(card.querySelectorAll('.opts button'), function (b) {
+      var idx = Number(b.getAttribute('data-k'));
+      b.disabled = true;
+      if (idx === q.ans) b.classList.add('show-ok');
+    });
+    var pick = card.querySelector('.opts button[data-k="' + k + '"]');
+    if (pick) pick.classList.add(r.res === 'ok' ? 'sel-ok' : 'sel-bad');
+    showWhy(q);
+    rec(id, r.res, { k: Number(k) });
+  }
+
+  function judgeQuestion(id) {
+    var q = qById(id), card = document.querySelector('.card[data-q="' + id + '"]');
+    var anyBad = false, anySelf = false, answered = false;
+    q.blanks.forEach(function (b, k) {
+      var node = card.querySelector('[data-b="' + k + '"]');
+      var st = el('st-' + id + '-' + k);
+      var val = node ? node.value : '';
+      var r = SOS.judgeBlank(b, val);
+      if (r.res === 'self') { anySelf = true; st.className = 'st self'; st.textContent = '自评'; return; }
+      if (val) answered = true;
+      st.className = 'st ' + (r.res === 'ok' ? 'ok' : 'bad');
+      st.textContent = r.res === 'ok' ? '✓' : '✗';
+      if (r.res === 'bad') anyBad = true;
+    });
+    if (!answered && !anySelf) return;
+    var res = anyBad ? 'bad' : anySelf ? 'self' : 'ok';
+    if (res === 'ok') showWhy(q);
+    var vals = q.blanks.map(function (b, k) {
+      var n = card.querySelector('[data-b="' + k + '"]');
+      return n ? n.value : '';
+    });
+    rec(id, res, { v: vals });
+  }
+
+  function showAnswer(id) {
+    var q = qById(id), wy = el('wy-' + id);
+    var lines = [];
+    if (q.type === 'choice') {
+      lines.push('<b>答案：' + 'ABCD'[q.ans] + '</b>');
+    } else {
+      q.blanks.forEach(function (b) {
+        var show = b.kind === 'long' ? (b.ref || '') : (b.ans || '');
+        lines.push('<span style="color:#6f665a">' + esc(b.k) + '</span> ' + pretty(show));
+      });
+    }
+    wy.classList.add('on');
+    wy.innerHTML = lines.join('<br>') + '<div style="margin-top:6px"><b>解析：</b>' + pretty(q.why || '') + '</div>';
+    if (!rOf(id)) rec(id, 'self');
+  }
+
+  function showWhy(q) {
+    var wy = el('wy-' + q.id);
+    if (!wy) return;
+    wy.classList.add('on');
+    if (!wy.innerHTML) wy.innerHTML = '<b>解析：</b>' + pretty(q.why || '');
+  }
+
+  // ---------- ④ 打印 ----------
+  function renderPrint() {
+    var rows = '';
+    D.equations.slice().sort(function (a, b) { return a.no - b.no; }).forEach(function (e) {
+      rows += '<tr><td class="no">' + e.no + '</td><td class="tag">' + esc(e.tag) + '</td>' +
+        '<td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>';
+    });
+    var p1 = '<div class="pp-page"><h3>化学急救包 · 方程式默写（' + D.equations.length + ' 条）</h3>' +
+      '<div class="pmeta">人教版九上 · 12-14 周考 · 写「左式 = 条件 = 右式」；条件不写扣半对，系数错全错</div>' +
+      '<table class="eqt"><thead><tr><th>号</th><th>反应</th><th>左式（反应物）</th><th>条件</th><th>右式（生成物）</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div>';
+
+    var p2 = '<div class="pp-page"><h3>化学急救包 · 判据速查</h3>' +
+      '<div class="pmeta">考场先认题型，再套判据；不确定就回「性质 → 现象 → 方程式」这条链</div>' +
+      '<div class="pp-cards">' +
+      '<div class="pp-card"><h4>① 现象描述四要素</h4><ul>' +
+      '<li>光/焰/烟：镁—耀眼白光；硫（纯氧）—蓝紫色火焰；磷—大量白烟；铁—火星四射</li>' +
+      '<li>放热：燃烧都要写「放出热量」</li>' +
+      '<li>产物：铁—黑色固体 Fe₃O₄；磷—白色固体 P₂O₅；镁—白色固体 MgO</li>' +
+      '<li>溶液：CO₂ 通石灰水—变浑浊；石蕊—变红，加热后褪色</li>' +
+      '<li>CO 燃烧—蓝色火焰；CO 还原 CuO—黑色变红</li></ul></div>' +
+      '<div class="pp-card"><h4>② 气体制取对照</h4><ul>' +
+      '<li>O₂（H₂O₂）：固液常温，不需要加热</li>' +
+      '<li>O₂（KMnO₄/KClO₃）：固固加热，试管口略向下，KMnO₄ 加棉花</li>' +
+      '<li>CO₂：大理石 + 稀盐酸，固液常温；不能用稀硫酸</li>' +
+      '<li>收集：O₂ 排水法或向上排空气；CO₂ 只能向上排空气</li>' +
+      '<li>验满：O₂—带火星木条放瓶口；CO₂—燃着木条放瓶口</li>' +
+      '<li>检验：O₂—带火星木条伸瓶内；CO₂—通澄清石灰水</li></ul></div>' +
+      '<div class="pp-card"><h4>③ 化学用语四件套</h4><ul>' +
+      '<li>元素符号：一大二小（Cu、Cl、Mg）</li>' +
+      '<li>化学式：交叉法——正价在前、负价在后，约简后交叉</li>' +
+      '<li>化合价：标在元素正上方，符号在前、数字在后（+3）</li>' +
+      '<li>离子符号：右上角，数字在前、符号在后（SO₄²⁻、Fe³⁺）</li>' +
+      '<li>易错：2O 是 2 个氧原子，2O₂ 才是 2 个氧分子</li></ul></div>' +
+      '<div class="pp-card"><h4>④ 计算五步</h4><ul>' +
+      '<li>设：设未知量，不带单位</li>' +
+      '<li>写：写并配平方程式（不配平直接 0 分）</li>' +
+      '<li>找：找相关物质的相对分子质量 × 系数</li>' +
+      '<li>列：列比例式，已知量必须是纯净物质量</li>' +
+      '<li>求、答：结果带单位，简明作答</li>' +
+      '<li>含杂质：先乘纯度换算成纯净物</li></ul></div>' +
+      '<div class="pp-card"><h4>⑤ 60 分钟怎么分</h4><ul>' +
+      '<li>选择 12 题：15 分钟（每题 2 分，别恋战）</li>' +
+      '<li>13–16 填空/实验：每题 8–9 分钟</li>' +
+      '<li>17 计算：8 分钟（设-写-找-列-答写全，步骤分不能丢）</li>' +
+      '<li>最后 5 分钟：只查两件事——条件写没写、系数配平没</li></ul></div>' +
+      '<div class="pp-card"><h4>⑥ 写完方程式自查 5 步</h4><ul>' +
+      '<li>① 物质对不对（反应物、生成物有没有写错）</li>' +
+      '<li>② 配平没有（两边每种原子个数相等）</li>' +
+      '<li>③ 条件写没写（点燃／△／高温／通电／MnO₂）</li>' +
+      '<li>④ 气体↓沉淀符号（反应物有气体时生成物不标↑）</li>' +
+      '<li>⑤ 系数是不是最简整数比</li></ul></div>' +
+      '<div class="pp-card"><h4>⑦ 物质分类四判据</h4><ul>' +
+      '<li>混合物：由不同种物质组成（空气、石灰水、矿泉水）</li>' +
+      '<li>纯净物：只由一种物质组成（液氧、干冰、蒸馏水）</li>' +
+      '<li>单质：纯净物里只含一种元素（O₂、Fe、C）</li>' +
+      '<li>化合物：纯净物里含两种以上元素（CO₂、CaCO₃）</li>' +
+      '<li>氧化物：两种元素且其中一种是氧（CO₂ 是，KClO₃ 不是）</li></ul></div>' +
+      '<div class="pp-card"><h4>⑧ 流程题三句套话</h4><ul>' +
+      '<li>粉碎/搅拌：增大反应物接触面积，使反应更快更充分</li>' +
+      '<li>分离：过滤（不溶物）／蒸发（可溶物）／蒸馏（沸点不同）</li>' +
+      '<li>循环利用：把没反应完的物质或副产物送回前面步骤</li>' +
+      '<li>提高产率：反应充分、减少损耗、控制条件</li>' +
+      '<li>答题先看箭头：进料 → 反应器 → 分离 → 产品</li></ul></div>' +
+      '</div>' +
+      '<div style="margin-top:8px"><b style="font-size:11px;color:#0b5566">最易错的 6 条</b>' +
+      '<ul style="margin:3px 0 0;padding-left:16px;font-size:10px;line-height:1.5">' +
+      '<li>测空气中氧气含量不能用木炭、硫（生成气体，压强不变）</li>' +
+      '<li>燃烧需要三个条件，扇灭蜡烛是降温，不是降低着火点</li>' +
+      '<li>CO₂ 使石蕊变红的是碳酸，不是 CO₂</li>' +
+      '<li>CO 有毒、有还原性；CO₂ 无毒、能灭火</li>' +
+      '<li>催化剂：改变速率，质量和化学性质都不变</li>' +
+      '<li>验满在瓶口，检验在瓶内——写反必扣分</li></ul></div>' +
+      '</div>';
+
+    el('printPages').innerHTML = p1 + p2;
+  }
+
+  // ---------- 事件 ----------
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!b) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'mode') go(b.getAttribute('data-m'));
+    else if (act === 'eq') openEq(b.getAttribute('data-no'));
+    else if (act === 'jeq') judgeEqUI(b.getAttribute('data-no'));
+    else if (act === 'aeq') showEqAnswer(b.getAttribute('data-no'));
+    else if (act === 'ceq') {
+      var box = b.closest('.eqbox');
+      Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { i.value = ''; });
+      Array.prototype.forEach.call(box.querySelectorAll('.verdict,.answer'), function (n) {
+        n.className = n.classList.contains('verdict') ? 'verdict' : 'answer';
+        n.textContent = '';
+      });
+    }
+    else if (act === 'opt') judgeOption(b.getAttribute('data-q'), b.getAttribute('data-k'));
+    else if (act === 'jq') judgeQuestion(b.getAttribute('data-q'));
+    else if (act === 'aq') showAnswer(b.getAttribute('data-q'));
+    else if (act === 'print') { go('print'); setTimeout(function () { window.print(); }, 120); }
+    else if (act === 'reset') {
+      if (!window.confirm('清空这份急救包的做题记录？清空后打过的勾会没有。')) return;
+      try { localStorage.removeItem(KEY); } catch (e) { }
+      DB = { recs: {}, days: {} };
+      renderNet(); renderQuestions(); renderStats(); renderPrint();
+    }
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && ev.target && ev.target.tagName === 'INPUT') {
+      var box = ev.target.closest('.eqbox');
+      if (box && box.dataset.no) { ev.preventDefault(); judgeEqUI(box.dataset.no); }
+    }
+  });
+
+  // ---------- 启动 ----------
+  renderNet(); renderQuestions(); renderStats(); renderPrint();
+  var m = (location.hash.match(/#view=(\w+)/) || [])[1];
+  go(m || 'net');
+})();
+</script>
+</body>
+</html>
