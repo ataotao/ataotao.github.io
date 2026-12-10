@@ -38,6 +38,7 @@ pub 物理/周末急救包.html         物理/周末急救包.html
 pub 英语/九上英语过关练习.html   英语/九上英语过关练习.html
 pub 英语/增强英语专项训练.html   英语/增强英语专项训练.html
 pub 英语/语法闪练.html           英语/语法闪练.html
+pub 英语/英语急救包.html         英语/英语急救包.html
 pub 英语/英语单词闪练卡.html     英语/英语单词闪练卡.html
 pub 英语/词库.js                 英语/词库.js
 pub 语文/语文思维脚手架.html     语文/语文思维脚手架.html

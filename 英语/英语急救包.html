@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英语周末急救包 · 九上 U1–U8 · 110 分卷</title>
+<style>
+:root{
+  --acc:#7c5cd6; --acc2:#5b3fa8; --acc-soft:#f0ebff;
+  --bg:#fbfaff; --card:#fff; --line:#e5e0ee; --ink:#241f2e; --mut:#6f687c;
+  --ok:#1a7f4b; --ok-soft:#e8f6ee; --bad:#c0392b; --bad-soft:#fdeceb;
+  --warn:#a2680b; --warn-soft:#fdf4e3; --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 18px 80px}
+header.top{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+header.top h1{font-size:25px;margin:0;letter-spacing:.3px}
+header.top .sub{color:var(--mut);font-size:13px;margin-top:2px}
+.pill{background:var(--acc-soft);color:var(--acc2);border:1px solid #ddd0fa;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.lead{background:linear-gradient(180deg,#f4f0ff,#fff);border:1px solid #ddd5f2;border-radius:var(--r);padding:14px 18px;margin-bottom:14px;font-size:14px}
+.lead b{color:var(--acc2)}
+.lead .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mut)}
+.lead .stats b{font-size:17px;font-variant-numeric:tabular-nums;color:var(--acc2);margin-right:3px}
+.bar{height:8px;background:#e8e5ef;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+nav.modes{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:16px 0 14px;padding-top:4px;position:sticky;top:0;background:var(--bg);z-index:9}
+nav.modes button{appearance:none;border:0;background:transparent;font:inherit;font-size:14.5px;color:var(--mut);padding:9px 14px;border-bottom:2px solid transparent;cursor:pointer;border-radius:8px 8px 0 0}
+nav.modes button:hover{background:#f3f0fa;color:var(--ink)}
+nav.modes button.on{color:var(--acc2);border-bottom-color:var(--acc);font-weight:700}
+.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.filters button{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;line-height:1.5}
+.filters button:hover{border-color:#c7b8ee;background:#f8f5ff}
+.filters button.on{background:var(--acc-soft);border-color:#ddd0fa;color:var(--acc2);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.card.must{border-left:4px solid var(--acc)}
+.card.opt{border-left:4px solid var(--warn)}
+.sechd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.sechd h2{margin:0;font-size:19px}
+.sechd .meta{font-size:12.5px;color:var(--mut)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.badge.must{background:var(--acc-soft);color:var(--acc2);border:1px solid #ddd0fa}
+.badge.opt{background:var(--warn-soft);color:var(--warn);border:1px solid #ecdcb4}
+.passage{background:#fcfbff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:2.1;margin-bottom:10px}
+.blank{display:inline-block;min-width:58px;border-bottom:2px solid var(--acc);color:var(--acc2);font-weight:700;text-align:center;padding:0 4px;line-height:1.5}
+.bank{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 10px}
+.bank span{border:1px solid #ddd0fa;background:var(--acc-soft);color:var(--acc2);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
+.q{padding:12px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.q .qh{display:flex;gap:9px;align-items:flex-start;margin-bottom:8px}
+.q .qn{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--mut);background:#f2eff9;border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.q .qt{flex:1;font-size:14.5px;line-height:1.7;word-break:break-word}
+.q .kind{font-size:11.5px;color:var(--acc2);background:var(--acc-soft);border-radius:5px;padding:1px 7px;flex:0 0 auto}
+.opts{display:flex;flex-direction:column;gap:6px;margin:6px 0 0}
+.opts button{appearance:none;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;line-height:1.55;word-break:break-word}
+.opts button:hover:not(:disabled){border-color:#c7b8ee;background:#f8f5ff}
+.opts button.sel-ok{background:var(--ok-soft);border-color:#a8d8bd;color:var(--ok);font-weight:600}
+.opts button.sel-bad{background:var(--bad-soft);border-color:#eec3bd;color:var(--bad);font-weight:600}
+.opts button.show-ok{border-color:#a8d8bd}
+.opts button:disabled{cursor:default}
+.ansrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.ansrow label{font-size:13px;color:var(--mut);min-width:20px}
+.ansrow input{flex:1;min-width:120px;border:1px solid #d5d0df;border-radius:9px;padding:8px 11px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+button.act{appearance:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}
+button.act:hover{background:#f5f1ff;border-color:#c7b8ee}
+button.act.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.act.pri:hover{background:var(--acc2)}
+.fb{margin-top:8px;padding:9px 12px;border-radius:9px;font-size:13.5px;line-height:1.7;display:none}
+.fb.on{display:block}
+.fb.ok{background:var(--ok-soft);color:#145c39;border:1px solid #a8d8bd}
+.fb.bad{background:var(--bad-soft);color:#8f2d22;border:1px solid #eec3bd}
+.fb .ans{font-weight:700;font-size:15px}
+.fb .exp{margin-top:3px;color:var(--mut)}
+.donebtn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font:inherit;font-size:12px;color:var(--mut);cursor:pointer;flex:0 0 auto}
+.donebtn.on{background:var(--acc-soft);border-color:#ddd0fa;color:var(--acc2);font-weight:700}
+.mini-h{font-size:12.5px;font-weight:700;color:var(--acc2);margin:10px 0 4px}
+.steplist{counter-reset:st;list-style:none;padding:0;margin:6px 0}
+.steplist li{padding:6px 0 6px 12px;border-left:2px solid var(--acc-soft);margin-bottom:4px;font-size:13.5px;line-height:1.65}
+.steplist li b{color:var(--acc2)}
+.printhead{display:none}
+.printpage{background:#fff}
+@media (max-width:600px){
+  .passage{font-size:13px;line-height:2;padding:10px 11px}
+  .q .kind{display:none}
+  .ansrow input{min-width:90px}
+}
+@media print{
+  @page{size:A4;margin:11mm}
+  body{background:#fff;font-size:11px;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  .no-print{display:none!important}
+  .printhead{display:block;font-size:13px;border-bottom:2px solid #333;padding-bottom:4px;margin-bottom:8px}
+  .printhead .r{float:right;font-size:10px;color:#555}
+  .printpage{page-break-after:always;break-after:page}
+  .printpage:last-child{page-break-after:auto;break-after:auto}
+  .pp-sec{margin-bottom:8px}
+  .pp-sec h3{font-size:12px;margin:0 0 4px;padding:2px 6px;background:#f0ebff;border-left:3px solid var(--acc)}
+  .pp-two{columns:2;column-gap:14px;font-size:10px;line-height:1.55}
+  .pp-two>div{break-inside:avoid}
+  .pp-line{padding:2px 0;border-bottom:1px dotted #ccc}
+  .steplist li{font-size:10px;padding:3px 0 3px 8px;margin-bottom:2px}
+  .wordgrid{columns:3;column-gap:12px;font-size:10px;line-height:1.6}
+  table.gmap{width:100%;border-collapse:collapse;font-size:9.5px}
+  table.gmap td,table.gmap th{border:1px solid #ccc;padding:2px 4px;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top no-print">
+    <div>
+      <h1>英语周末急救包</h1>
+      <div class="sub">12-14 周考 · 九上 U1–U8 · 广州 110 分卷 · 周末约 65 分钟</div>
+    </div>
+    <span class="pill">必做 40 · 选做 16</span>
+  </header>
+
+  <div class="lead no-print">
+    <div>时间不多，先做<b>必做 40 个计分点</b>（语法填空 / 语篇填词 / 语法选择 / 句子骨架，约 45 分钟）；有余力再做<b>选做 16 点</b>（从句连接词 / 词形搭配，约 20 分钟）。点选项即判，填空写完点「对答案」。</div>
+    <div class="stats">
+      <span><b id="stDone">0</b>/56 已过</span>
+      <span>必做 <b id="stMust">0</b>/40</span>
+      <span>选做 <b id="stOpt">0</b>/16</span>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+
+  <nav class="modes no-print">
+    <button data-act="view" data-v="flash" class="on">闪练</button>
+    <button data-act="view" data-v="print">打印清单（2 页 A4）</button>
+  </nav>
+
+  <div id="flashView">
+    <div class="filters no-print" id="filters"></div>
+    <div id="sections"></div>
+  </div>
+  <div id="printView" style="display:none"></div>
+</div>
+
+<script id="sos-data" type="application/json">{
+ "meta": {
+  "key": "engSOS.v1",
+  "title": "英语周末急救包",
+  "must": 40,
+  "opt": 16,
+  "total": 56,
+  "minutes": 65
+ },
+ "modules": [
+  {
+   "id": "gf", "title": "语法填空", "mode": "must", "mins": 15,
+   "groups": [
+    {
+     "id": "gf1", "kind": "bank", "title": "A · 方框选词（7 选 5，每词只用一次）",
+     "bank": ["although", "by", "that", "how", "what", "when", "in"],
+     "text": "Last term our class started a reading club. We meet every Friday and share a book we have chosen {{1}} ourselves. At first, I was afraid {{2}} I would have nothing to say. {{3}} I felt shy, my teacher encouraged me to speak. Now I finally understand {{4}} powerful a good book can be. I still remember the day {{5}} we discussed The Gifts and talked about love.",
+     "items": [
+      {"id":"gf1-1","ans":"by","accepts":["by"],"topic":"介词 by + 反身代词","exp":"chosen by ourselves 意为「由我们自己选」；by 后接反身代词。常见错法：漏 by 直接写 ourselves。"},
+      {"id":"gf1-2","ans":"that","accepts":["that"],"topic":"形容词 + that 从句（U1）","exp":"be afraid that + 完整句子；that 引导从句且无实义。别和 be afraid of + 名词/doing 混。"},
+      {"id":"gf1-3","ans":"although","accepts":["although","though"],"topic":"让步状语从句（U5）","exp":"前后是让步关系「虽然害羞，老师仍鼓励我」，用 Although；中文有「虽然」不能再加 but。"},
+      {"id":"gf1-4","ans":"how","accepts":["how"],"topic":"感叹/程度副词 how","exp":"how + 形容词（powerful）+ 主谓，表示「多么强大」；what 后要接名词短语。"},
+      {"id":"gf1-5","ans":"when","accepts":["when"],"topic":"定语从句关系副词（U7）","exp":"先行词 the day 在从句中作时间状语，用 when；which/that 要在从句里作主语或宾语。"}
+     ]
+    },
+    {
+     "id": "gf2", "kind": "bank", "title": "B · 方框选词（7 选 5，每词只用一次）",
+     "bank": ["a", "may", "or", "for", "since", "but", "with"],
+     "text": "Parents and teenagers sometimes disagree. To build {{1}} better relationship, try these small steps. Show your thanks with actions {{2}} simply say thank you. A kind message {{3}} help your parents understand you better. It is easy {{4}} them to talk with you when you are calm. {{5}} you grew up in a different time, your opinions may be different, and that is normal.",
+     "items": [
+      {"id":"gf2-1","ans":"a","accepts":["a"],"topic":"不定冠词 a","exp":"首次提到、泛指「一段更好的关系」，用 a；better 以辅音音素开头。"},
+      {"id":"gf2-2","ans":"or","accepts":["or"],"topic":"并列连词 or","exp":"「用行动表达感谢，或者简单说声谢谢」是二选一，用 or；and 表并列递进。"},
+      {"id":"gf2-3","ans":"may","accepts":["may"],"topic":"情态动词表可能","exp":"may help 表示「可能会有帮助」；方框里没有 will/must，别凭语感自造词。"},
+      {"id":"gf2-4","ans":"for","accepts":["for"],"topic":"It is + adj + for sb + to do","exp":"easy for them to talk 是固定结构；for 引出不定式的逻辑主语。"},
+      {"id":"gf2-5","ans":"since","accepts":["since"],"topic":"since 引导原因状语","exp":"「既然你们成长的时代不同」用 Since 表已知原因；but 表转折，放这里逻辑不通。"}
+     ]
+    },
+    {
+     "id": "gf3", "kind": "brackets", "title": "C · 给词变形 + 无提示词（另一种卷型也要认）",
+     "text": "Last winter, our class started a book buddy project. Reading together {{1}} (become) the best part of my week. We meet {{2}} (two) a month in the school library. Each member recommends a book and explains {{3}} it is worth reading. I used to be shy, but now I feel much {{4}} (confident) when I speak in public. {{5}} it takes time to finish a book, the discussions are worth every minute.",
+     "items": [
+      {"id":"gf3-1","ans":"has become","accepts":["has become"],"topic":"现在完成时","exp":"「到现在已成为一周里最棒的部分」用 has become；主语 Reading together 视为单数。"},
+      {"id":"gf3-2","ans":"twice","accepts":["twice"],"topic":"数词 → 副词","exp":"twice a month = 每月两次；two 是数词，不能直接修饰频率。"},
+      {"id":"gf3-3","ans":"why","accepts":["why"],"topic":"宾语从句连接词（U6）","exp":"explains why it is worth reading = 解释「为什么」值得读；从句用陈述语序。"},
+      {"id":"gf3-4","ans":"more confident","accepts":["more confident"],"topic":"much + 比较级","exp":"much 修饰比较级，confident 的比较级是 more confident；别写 much confident。"},
+      {"id":"gf3-5","ans":"although","accepts":["although","though"],"topic":"无提示词 · 让步连词","exp":"「虽然读完一本书要花时间，但讨论值得」是让步关系；无括号时先想连词。"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wf", "title": "语篇填词", "mode": "must", "mins": 10,
+   "groups": [
+    {
+     "id": "wf1", "kind": "cloze", "title": "A · 首字母 + 正确形式（压力与健康）",
+     "text": "Many teenagers feel {{1}} before exams. Heavy schoolwork and worries at home may {{2}} these feelings. Schools are taking {{3}} now: some even open quiet rooms to provide a {{4}} place to relax. Parents should listen {{5}} instead of giving advice too quickly.",
+     "items": [
+      {"id":"wf1-1","ans":"stressed","accepts":["stressed","nervous"],"hint":"s____","topic":"-ed 形容词修饰人","exp":"主语 teenagers 是人，feel 是系动词，后接形容词 stressed；stressful 修饰事物。"},
+      {"id":"wf1-2","ans":"cause","accepts":["cause"],"hint":"c____","topic":"动词 cause","exp":"「学业和家里的烦恼可能造成这些感受」，may 后接动词原形 cause。"},
+      {"id":"wf1-3","ans":"action","accepts":["action"],"hint":"a____","topic":"take action 固定搭配","exp":"take action 是固定搭配，action 用单数；别写 take actions。"},
+      {"id":"wf1-4","ans":"safe","accepts":["safe"],"hint":"s____","topic":"形容词修饰名词","exp":"place 是名词，前面用形容词 safe；safely 是副词，不能修饰名词。"},
+      {"id":"wf1-5","ans":"patiently","accepts":["patiently"],"hint":"p____","topic":"形容词 → 副词","exp":"修饰动词 listen 要用副词 patiently；patient 作形容词或名词，不能修饰动词。"}
+     ]
+    },
+    {
+     "id": "wf2", "kind": "cloze", "title": "B · 首字母 + 正确形式（礼物与爱）",
+     "text": "Last year, I received a special {{1}} from my grandma, an old photo album. She kept it for more than thirty years, and every picture has a story. I was so {{2}} that I decided to start my own album. Now I take photos of small moments and write down my {{3}} beside them. My grandma says these {{4}} are more valuable than any expensive present. I have learnt that love often hides in {{5}} things.",
+     "items": [
+      {"id":"wf2-1","ans":"gift","accepts":["gift"],"hint":"g____","topic":"名词单数","exp":"a special 后接可数名词单数 gift；gifts 与 a 冲突。"},
+      {"id":"wf2-2","ans":"touched","accepts":["touched","moved"],"hint":"t____","topic":"-ed 形容词","exp":"I was so touched = 我很感动；touching 形容事物「令人感动的」。"},
+      {"id":"wf2-3","ans":"feelings","accepts":["feelings"],"hint":"f____","topic":"名词复数","exp":"write down my feelings = 写下我的感受；feeling 表具体感受时常用复数。"},
+      {"id":"wf2-4","ans":"memories","accepts":["memories"],"hint":"m____","topic":"these + 名词复数","exp":"these 后接复数名词 memories；memory 的单数形式不能跟 these。"},
+      {"id":"wf2-5","ans":"ordinary","accepts":["ordinary"],"hint":"o____","topic":"形容词修饰名词","exp":"in ordinary things = 在平凡的事物里；ordinarily 是副词，不能修饰名词。"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gs", "title": "语法选择", "mode": "must", "mins": 12,
+   "groups": [
+    {
+     "id": "gs1", "kind": "choice", "title": "一篇 10 空 · 先通读定基调，再逐空判考点",
+     "text": "Last term, our school held a Great Ideas show. My partner Lily and I decided to make a small robot that could clean the classroom. At first, we were afraid we would fail, but our teacher told us that failure is part of learning. We spent every afternoon working on it. One day, the robot stopped moving. Instead of giving up, we checked the wheels and found a tiny screw missing. Although the task was difficult, we kept trying. Finally, the robot worked better than we had expected. Lily said she was proud of our team. I felt excited because I learnt that a good idea doesn't come easily.",
+     "items": [
+      {"id":"gs1-1","stem":"make a small robot ______ could clean the classroom","options":["what","which","who","whom"],"ans":"B","topic":"定语从句 · 先行词为物（U7）","exp":"先行词 robot 是物，从句缺主语，用 which/that；who 只指人。"},
+      {"id":"gs1-2","stem":"we were afraid ______ we would fail","options":["that","whether","what","which"],"ans":"A","topic":"形容词 + that 从句（U1）","exp":"be afraid that + 完整句子；whether 表「是否」，与语义不符。"},
+      {"id":"gs1-3","stem":"our teacher told us that failure ______ part of learning","options":["is","was","will be","has been"],"ans":"A","topic":"客观事实用一般现在时","exp":"主句虽是过去时，但从句讲普遍道理，用一般现在时 is。"},
+      {"id":"gs1-4","stem":"We spent every afternoon ______ on it.","options":["work","to work","working","worked"],"ans":"C","topic":"spend time doing","exp":"spend + 时间 + doing sth；to work 不能跟在 spend time 后。"},
+      {"id":"gs1-5","stem":"Instead ______ giving up, we checked the wheels","options":["of","for","with","by"],"ans":"A","topic":"instead of + doing","exp":"instead of 是固定搭配，of 是介词，后接动名词 giving。"},
+      {"id":"gs1-6","stem":"______ the task was difficult, we kept trying.","options":["Because","Although","If","When"],"ans":"B","topic":"让步状语从句（U5）","exp":"「虽然任务难，我们仍继续」是让步关系；Because 会变成因果。"},
+      {"id":"gs1-7","stem":"the robot worked ______ than we had expected","options":["good","well","better","best"],"ans":"C","topic":"than + 比较级","exp":"修饰动词 worked 用副词 well，出现 than 要用比较级 better。"},
+      {"id":"gs1-8","stem":"she was proud ______ our team","options":["in","of","with","at"],"ans":"B","topic":"be proud of 固定搭配","exp":"be proud of = 为……感到骄傲；介词 of 不能换成 with。"},
+      {"id":"gs1-9","stem":"I felt ______ because I learnt...","options":["exciting","excitedly","excited","excitement"],"ans":"C","topic":"系动词 + -ed 形容词（U3）","exp":"feel 是系动词，后接形容词；主语 I 是人，用 excited。"},
+      {"id":"gs1-10","stem":"a good idea ______ easily","options":["didn't come","doesn't come","won't come","hasn't come"],"ans":"B","topic":"叙述感悟用一般现在时","exp":"「好主意不会轻易到来」是现在的感悟，用一般现在时 doesn't come。"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sent", "title": "句子骨架", "mode": "must", "mins": 8,
+   "groups": [
+    {
+     "id": "sent1", "kind": "choice", "title": "六大基本句型 + 常见病句（U4）",
+     "items": [
+      {"id":"sent1-1","stem":"The boy smiled. 这是什么句型？","options":["S + V","S + V + O","S + V + P","S + V + O + C"],"ans":"A","topic":"主谓 SV","exp":"smile 是不及物动词，意思完整，后面不接宾语。"},
+      {"id":"sent1-2","stem":"She gave me a book. 这是什么句型？","options":["S + V + O","S + V + IO + DO","S + V + O + C","There be"],"ans":"B","topic":"主谓双宾 SVOO","exp":"gave 后 me 是间接宾语、a book 是直接宾语，可改成 gave a book to me。"},
+      {"id":"sent1-3","stem":"We keep the room clean. 这是什么句型？","options":["S + V + O","S + V + P","S + V + O + C","S + V + IO + DO"],"ans":"C","topic":"主谓宾宾补 SVOC","exp":"clean 补充说明宾语 the room 的状态，是宾语补足语。"},
+      {"id":"sent1-4","stem":"He looks happily. 选择正确的改法。","options":["He looks happy.","He looks happily.","He is looked happy.","He look happy."],"ans":"A","topic":"系动词 + 形容词（U3）","exp":"look 作系动词后接形容词 happy；happily 是副词，不能作表语。"},
+      {"id":"sent1-5","stem":"Because he was ill. He stayed at home. 选择正确的合并。","options":["Because he was ill, he stayed at home.","Because he was ill. he stayed at home.","He was ill, because he stayed at home.","Because of he was ill, he stayed at home."],"ans":"A","topic":"because 引导原因状语","exp":"because 引导从句，后面接完整句子，主从句用逗号连接；because of 后只能接名词。"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clause", "title": "从句连接词", "mode": "opt", "mins": 10,
+   "groups": [
+    {
+     "id": "clause1", "kind": "choice", "title": "宾语从句 / 让步 / 定语从句 / adj+that",
+     "items": [
+      {"id":"clause1-1","stem":"I don't know ______ now.","options":["where does he live","where he lives","where did he live","where he lived"],"ans":"B","topic":"宾语从句语序（U6）","exp":"宾语从句用陈述语序「连接词 + 主语 + 谓语」；now 提示一般现在时。"},
+      {"id":"clause1-2","stem":"I wonder ______ he will come tomorrow.","options":["that","whether","what","which"],"ans":"B","topic":"whether 引导宾语从句","exp":"wonder 后表「是否」用 whether/if；that 无实义，不合语义。"},
+      {"id":"clause1-3","stem":"______ he is young, he knows a lot.","options":["Although","But","Because","If"],"ans":"A","topic":"让步状语从句（U5）","exp":"前后为让步关系；用了 Although 就不能再用 but。"},
+      {"id":"clause1-4","stem":"The man ______ helped us is a doctor.","options":["which","who","whom","what"],"ans":"B","topic":"关系代词 who（U7）","exp":"先行词 man 指人，从句缺主语，用 who；whom 只能作宾语。"},
+      {"id":"clause1-5","stem":"The book ______ I bought yesterday is interesting.","options":["who","what","which","whom"],"ans":"C","topic":"关系代词 which（U7）","exp":"先行词 book 指物，从句缺宾语，用 which/that。"},
+      {"id":"clause1-6","stem":"I am glad ______ you can come.","options":["that","whether","if","what"],"ans":"A","topic":"形容词 + that 从句（U1）","exp":"be glad that + 完整句子；that 从句表示高兴的原因。"},
+      {"id":"clause1-7","stem":"This is the best film ______ I have ever seen.","options":["which","that","who","what"],"ans":"B","topic":"最高级 + that 定从","exp":"先行词被最高级 best 修饰时，关系词习惯用 that。"},
+      {"id":"clause1-8","stem":"He said that he ______ busy then.","options":["is","was","will be","has been"],"ans":"B","topic":"宾语从句时态呼应","exp":"主句 said 是过去时，从句用相应过去时 was；then 指当时。"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "word", "title": "词形 / 搭配", "mode": "opt", "mins": 10,
+   "groups": [
+    {
+     "id": "word1", "kind": "choice", "title": "-ment / -ly / -ed / 过去分词 / 介词搭配",
+     "items": [
+      {"id":"word1-1","stem":"develop 的名词形式是 ______","options":["developement","development","developing","developed"],"ans":"B","topic":"-ment 名词后缀","exp":"development 是 develop 的名词；develop 后直接加 -ment，不要多写一个 e。"},
+      {"id":"word1-2","stem":"quick 的副词形式是 ______","options":["quicky","quickly","quicklier","quickness"],"ans":"B","topic":"形容词 → 副词 -ly","exp":"quick 直接加 -ly 变 quickly；修饰动词时用副词。"},
+      {"id":"word1-3","stem":"I was ______ by the story.","options":["interesting","interested","interest","interests"],"ans":"B","topic":"-ed 形容词修饰人","exp":"主语 I 是人，用 interested；interesting 形容事物。"},
+      {"id":"word1-4","stem":"be interested ______","options":["in","at","on","with"],"ans":"A","topic":"be interested in","exp":"固定搭配 be interested in = 对……感兴趣。"},
+      {"id":"word1-5","stem":"focus ______","options":["on","in","at","for"],"ans":"A","topic":"focus on（U8 介词搭配）","exp":"focus on = 专注于；on 后接名词或动名词。"},
+      {"id":"word1-6","stem":"write 的过去分词是 ______","options":["wrote","written","writing","writes"],"ans":"B","topic":"不规则动词过去分词","exp":"write-wrote-written；被动语态和完成时都要用 written。"},
+      {"id":"word1-7","stem":"feature 的复数形式是 ______","options":["feature's","features","featurees","feature"],"ans":"B","topic":"规则名词复数","exp":"feature 以元音字母 + e 结尾，直接加 -s 变 features。"},
+      {"id":"word1-8","stem":"make a difference ______ someone","options":["to","for","with","at"],"ans":"A","topic":"make a difference to","exp":"make a difference to sb/sth = 对某人/某事产生影响；介词用 to。"}
+     ]
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('sos-data').textContent);
+  var KEY = DATA.meta.key;
+  var ID_MODE = {};
+  var ID_ITEM = {};
+  DATA.modules.forEach(function (m) {
+    m.groups.forEach(function (g) {
+      g.items.forEach(function (it) { ID_MODE[it.id] = m.mode; ID_ITEM[it.id] = it; });
+    });
+  });
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+  }
+  var DB = load();
+  if (!DB.recs || typeof DB.recs !== 'object') DB.recs = {};
+  if (!DB.days || typeof DB.days !== 'object') DB.days = {};
+  function save() {
+    DB.at = new Date().toISOString();
+    try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {}
+  }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function rebuildDays() {
+    DB.days = {};
+    Object.keys(DB.recs).forEach(function (id) {
+      var r = DB.recs[id] || {};
+      var d = (r.at || '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      if (!DB.days[d]) DB.days[d] = { n: 0, ok: 0 };
+      DB.days[d].n++;
+      if (r.r === 'ok') DB.days[d].ok++;
+    });
+  }
+  function mark(id, ok) {
+    DB.recs[id] = { r: ok ? 'ok' : 'bad', at: new Date().toISOString() };
+    rebuildDays(); save(); updateStats();
+  }
+  function unmark(id) {
+    delete DB.recs[id]; rebuildDays(); save(); updateStats();
+  }
+  function updateStats() {
+    var done = Object.keys(DB.recs).length, must = 0, opt = 0;
+    Object.keys(DB.recs).forEach(function (id) {
+      if (ID_MODE[id] === 'must') must++; else if (ID_MODE[id] === 'opt') opt++;
+    });
+    document.getElementById('stDone').textContent = done;
+    document.getElementById('stMust').textContent = must;
+    document.getElementById('stOpt').textContent = opt;
+    document.getElementById('prog').style.width = (done / DATA.meta.total * 100) + '%';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function norm(s) {
+    return String(s == null ? '' : s).trim().toLowerCase().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
+  }
+  function feedback(id, ok, ans, exp) {
+    var el = document.getElementById('fb-' + id);
+    if (!el) return;
+    el.className = 'fb on ' + (ok ? 'ok' : 'bad');
+    el.innerHTML = '<div><span class="ans">' + (ok ? '✓ 对了' : '✗ 再看看') + '</span> · 正确答案：<b>' + esc(ans) + '</b></div>' +
+      '<div class="exp">' + esc(exp) + '</div>' +
+      '<button class="donebtn ' + (DB.recs[id] ? 'on' : '') + '" data-act="done" data-id="' + esc(id) + '">' +
+      (DB.recs[id] ? '已过 ✓（点取消）' : '标为已过') + '</button>';
+  }
+
+  function hashVal(name) {
+    var h = location.hash.replace(/^#/, '');
+    var parts = h.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split('=');
+      if (kv[0] === name && kv.length > 1) return decodeURIComponent(kv[1]);
+    }
+    return null;
+  }
+  var view = hashVal('view') === 'print' ? 'print' : 'flash';
+  var f0 = hashVal('mode');
+  var filter = (f0 === 'must' || f0 === 'opt') ? f0 : 'all';
+
+  function renderFilters() {
+    var html = '';
+    var opts = [['all', '全部 56'], ['must', '必做 40'], ['opt', '选做 16']];
+    DATA.modules.forEach(function (m) { opts.push([m.id, m.title]); });
+    opts.forEach(function (o) {
+      html += '<button data-act="filter" data-f="' + o[0] + '" class="' + (filter === o[0] ? 'on' : '') + '">' + o[1] + '</button>';
+    });
+    document.getElementById('filters').innerHTML = html;
+  }
+
+  function passageHTML(g) {
+    if (!g.text) return '';
+    var h = '<div class="passage">';
+    var rest = g.text;
+    for (var i = 1; i <= g.items.length; i++) {
+      var it = g.items[i - 1];
+      var parts = rest.split('{{' + i + '}}');
+      h += esc(parts[0]) + '<span class="blank">' + esc(it.hint || String(i)) + '</span>';
+      rest = parts[1] || '';
+    }
+    h += esc(rest) + '</div>';
+    return h;
+  }
+
+  function groupHTML(m, g) {
+    var h = '<div class="card ' + (m.mode === 'must' ? 'must' : 'opt') + '">';
+    h += '<div class="mini-h">' + esc(g.title) + '</div>';
+    if (g.bank) h += '<div class="bank">' + g.bank.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
+    if (g.kind !== 'choice') {
+      h += passageHTML(g);
+      h += '<div class="ansrow">';
+      g.items.forEach(function (it) {
+        h += '<label for="in-' + esc(it.id) + '">' + esc(it.id.split('-').pop()) + '.</label>' +
+          '<input id="in-' + esc(it.id) + '" data-gid="' + esc(g.id) + '" data-id="' + esc(it.id) + '" autocomplete="off" spellcheck="false" placeholder="写完整单词/短语">';
+      });
+      h += '</div><button class="act pri" data-act="grade-group" data-gid="' + esc(g.id) + '">对答案（' + g.items.length + ' 空）</button>';
+      g.items.forEach(function (it) {
+        h += '<div class="fb" id="fb-' + esc(it.id) + '"></div>';
+      });
+    } else {
+      if (g.text) h += '<div class="passage">' + esc(g.text) + '</div>';
+      g.items.forEach(function (it, ix) {
+        h += '<div class="q"><div class="qh"><span class="qn">' + (ix + 1) + '</span>' +
+          '<span class="qt">' + esc(it.stem) + '</span><span class="kind">' + esc(it.topic) + '</span></div><div class="opts">';
+        it.options.forEach(function (op, oi) {
+          var letter = 'ABCD'[oi];
+          h += '<button data-act="choice" data-id="' + esc(it.id) + '" data-v="' + letter + '">' + letter + '. ' + esc(op) + '</button>';
+        });
+        h += '</div><div class="fb" id="fb-' + esc(it.id) + '"></div></div>';
+      });
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function renderSections() {
+    var html = '';
+    DATA.modules.forEach(function (m) {
+      if (filter !== 'all' && filter !== m.mode && filter !== m.id) return;
+      html += '<div class="sechd"><h2>' + esc(m.title) + '</h2>' +
+        '<span class="badge ' + (m.mode === 'must' ? 'must' : 'opt') + '">' + (m.mode === 'must' ? '必做' : '选做') + '</span>' +
+        '<span class="meta">' + m.groups.reduce(function (n, g) { return n + g.items.length; }, 0) + ' 个计分点 · 约 ' + m.mins + ' 分钟</span></div>';
+      m.groups.forEach(function (g) { html += groupHTML(m, g); });
+    });
+    document.getElementById('sections').innerHTML = html;
+  }
+
+  function setView(v) {
+    view = v;
+    document.getElementById('flashView').style.display = (v === 'flash' ? '' : 'none');
+    document.getElementById('printView').style.display = (v === 'print' ? '' : 'none');
+    Array.prototype.forEach.call(document.querySelectorAll('nav.modes button[data-act="view"]'), function (b) {
+      b.className = (b.getAttribute('data-v') === v ? 'on' : '');
+    });
+    if (v === 'print') renderPrint();
+  }
+
+  function gradeGroup(gid) {
+    var group = null;
+    DATA.modules.forEach(function (m) { m.groups.forEach(function (g) { if (g.id === gid) group = g; }); });
+    if (!group) return;
+    var seen = {}, dup = false;
+    group.items.forEach(function (it) {
+      var input = document.getElementById('in-' + it.id);
+      var val = input ? norm(input.value) : '';
+      if (group.bank && val) { if (seen[val]) dup = true; seen[val] = true; }
+      var accepts = (it.accepts || [it.ans]).map(norm);
+      var ok = accepts.indexOf(val) >= 0;
+      feedback(it.id, ok, it.ans, it.exp + (dup && val === it.ans ? '（注意：词框每词只用一次，本组有重复。）' : ''));
+      if (ok) mark(it.id, true);
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-act]') : null;
+    if (!b) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'view') setView(b.getAttribute('data-v'));
+    else if (act === 'filter') { filter = b.getAttribute('data-f'); renderFilters(); renderSections(); }
+    else if (act === 'grade-group') gradeGroup(b.getAttribute('data-gid'));
+    else if (act === 'choice') {
+      var it = ID_ITEM[b.getAttribute('data-id')];
+      if (!it) return;
+      var val = b.getAttribute('data-v');
+      var ok = val === it.ans;
+      Array.prototype.forEach.call(b.parentNode.children, function (o) {
+        o.disabled = true;
+        var letter = o.getAttribute('data-v');
+        if (letter === it.ans) o.className = 'show-ok';
+        else if (letter === val) o.className = 'sel-bad';
+      });
+      b.className = ok ? 'sel-ok' : 'sel-bad';
+      feedback(it.id, ok, it.ans + '. ' + it.options['ABCD'.indexOf(it.ans)], it.exp);
+      mark(it.id, ok);
+    } else if (act === 'done') {
+      var id = b.getAttribute('data-id');
+      if (DB.recs[id]) unmark(id); else mark(id, true);
+      b.className = 'donebtn ' + (DB.recs[id] ? 'on' : '');
+      b.textContent = DB.recs[id] ? '已过 ✓（点取消）' : '标为已过';
+    } else if (act === 'print') window.print();
+  });
+
+  function renderPrint() {
+    var gmap = [
+      ['U1 Great people', '形容词 + that 从句', 'I am glad that…'],
+      ['U2 Great ideas', '句子类型 / 感叹句 / 反意疑问', 'What a clever boy!'],
+      ['U3 Family traditions', '系动词 + 形容词', 'The cakes taste nice.'],
+      ['U4 A better me', '六大基本句型 + 建议句型', 'Why don’t you…?'],
+      ['U5 My time, my joy', 'although / though 让步', 'Although it was hard, we tried.'],
+      ['U6 Food and health', '宾语从句（语序 / 时态）', 'I know why he is late.'],
+      ['U7 Reading Mark Twain', '关系从句 who / which / that', 'The man who helped us…'],
+      ['U8 The power of love', '形容词 / 名词 / 动词 + 介词', 'be proud of / focus on']
+    ];
+    var verbs = 'be(was/was been) · become(became/become) · begin(began/begun) · break(broke/broken) · bring(brought/brought) · buy(bought/bought) · catch(caught/caught) · come(came/come) · do(did/done) · feel(felt/felt) · find(found/found) · forget(forgot/forgotten) · get(got/got) · give(gave/given) · go(went/gone) · have(had/had) · keep(kept/kept) · know(knew/known) · leave(left/left) · lose(lost/lost) · make(made/made) · mean(meant/meant) · meet(met/met) · put(put/put) · read(read/read) · say(said/said) · see(saw/seen) · send(sent/sent) · spend(spent/spent) · take(took/taken) · teach(taught/taught) · tell(told/told) · think(thought/thought) · write(wrote/written)';
+    var p1 = '<div class="printpage"><div class="printhead">英语周末急救包 · 第 1 页：填空判定卡 + 语法地图<span class="r">九上 U1–U8 · 110 分卷</span></div>';
+    p1 += '<div class="pp-two"><div><div class="pp-sec"><h3>语法填空 · 先看有没有词框/括号</h3><ol class="steplist">' +
+      '<li><b>方框选词</b>：先判缺什么词性，再看逻辑（因果/让步/并列）；每词只用一次。</li>' +
+      '<li><b>有括号</b>：词性 → 时态 → 语态 → 单复数 / 比较级。</li>' +
+      '<li><b>无提示</b>：只可能是冠词 / 介词 / 连词 / 代词 / 引导词 / 感叹词。</li>' +
+      '<li>写完通读一遍：时态基调和上下文是否一致。</li></ol></div>' +
+      '<div class="pp-sec"><h3>语篇填词 · 四查</h3><ol class="steplist">' +
+      '<li>查<b>词性</b>：缺主语/宾语填名词，修饰动词填副词。</li>' +
+      '<li>查<b>变形</b>：时态、单复数、-ed/-ing、-ly。</li>' +
+      '<li>查<b>搭配</b>：take action / be proud of / focus on。</li>' +
+      '<li>查<b>拼写</b>：写完整单词，首字母只是提示。</li></ol></div>' +
+      '<div class="pp-sec"><h3>that 的三种身份</h3><div class="pp-line">① 宾语从句连词：I know <b>that</b> he is right.</div>' +
+      '<div class="pp-line">② 定语从句关系代词：The book <b>that</b> I bought…</div>' +
+      '<div class="pp-line">③ adj + that 从句：I am glad <b>that</b> you came.</div></div></div><div>';
+    p1 += '<div class="pp-sec"><h3>U1–U8 语法地图</h3><table class="gmap"><tr><th>单元</th><th>Grammar</th><th>例句</th></tr>' +
+      gmap.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table></div>' +
+      '<div class="pp-sec"><h3>词形转换后缀</h3><div class="pp-line">名词：-ment / -tion / -ness / -er　e.g. develop→development</div>' +
+      '<div class="pp-line">形容词→副词：-ly　e.g. patient→patiently</div>' +
+      '<div class="pp-line">-ed 修饰人 / -ing 修饰物：interested / interesting</div></div>' +
+      '<div class="pp-sec"><h3>高频不规则动词（过去式 / 过去分词）</h3><div class="wordgrid">' + verbs + '</div></div></div></div></div>';
+
+    var p2 = '<div class="printpage"><div class="printhead">英语周末急救包 · 第 2 页：答题步骤 + 作文清单<span class="r">考前 10 分钟扫一遍</span></div>';
+    p2 += '<div class="pp-two"><div><div class="pp-sec"><h3>语法选择 · 三步</h3><ol class="steplist">' +
+      '<li>先通读全文，定<b>时态基调</b>（叙事过去时 / 结尾现在时）。</li>' +
+      '<li>再看空：先判<b>考点</b>（从句 / 非谓语 / 介词 / 词形）。</li>' +
+      '<li>最后代回原句读一遍，检查搭配与逻辑。</li></ol></div>' +
+      '<div class="pp-sec"><h3>六大基本句型</h3><div class="pp-line">① S+V　② S+V+O　③ S+V+P（系表）</div>' +
+      '<div class="pp-line">④ S+V+IO+DO　⑤ S+V+O+C　⑥ There be</div></div>' +
+      '<div class="pp-sec"><h3>作文 5 个保底句型</h3><div class="pp-line">① I am glad that…　② It is adj for sb to do…</div>' +
+      '<div class="pp-line">③ Although …, …　④ The book that/which … is …</div>' +
+      '<div class="pp-line">⑤ Why don’t you …? / I suggest that you …</div></div>' +
+      '<div class="pp-sec"><h3>写作模板（三选一）</h3><div class="pp-line"><b>观点</b>：In my opinion, … → One reason is … → Besides, … → So I think …</div>' +
+      '<div class="pp-line"><b>建议</b>：I’m sorry to hear that. → You’d better … → Why not …? → Hope things get better.</div>' +
+      '<div class="pp-line"><b>推荐</b>：My favourite … is … → It is about … → I like it because … → I think it is worth …</div></div></div><div>';
+    p2 += '<div class="pp-sec"><h3>作文 10 条自检</h3><ol class="steplist">' +
+      '<li>每句都有<b>谓语</b>吗？</li><li>系动词后是<b>形容词</b>不是副词吗？</li>' +
+      '<li>情态动词后是<b>动词原形</b>吗？</li><li>名词单复数一致吗？</li>' +
+      '<li>时态全文一致吗？</li><li>宾语从句用<b>陈述语序</b>吗？</li>' +
+      '<li>Although 后面没有 but 吗？</li><li>介词搭配对吗（proud of / focus on）？</li>' +
+      '<li>大小写、句号逗号全吗？</li><li>字数够 80 词、没有真实姓名吗？</li></ol></div>' +
+      '<div class="pp-sec"><h3>其它题型 · 只印方法</h3><div class="pp-line"><b>阅读填空</b>：先找代词指代 + 逻辑词 + 重复词。</div>' +
+      '<div class="pp-line"><b>回答问题</b>：疑问词对应答题要素，能抄原文就抄原文。</div>' +
+      '<div class="pp-line"><b>配对阅读</b>：抓人名/地点/时间关键词，一项多余。</div>' +
+      '<div class="pp-line"><b>完形</b>：先读首尾句，再判词义与短语动词。</div></div>' +
+      '<div class="pp-sec"><h3>考前 10 分钟</h3><div class="pp-line">① 扫 U1–U8 语法地图　② 背 30 个不规则动词</div>' +
+      '<div class="pp-line">③ 读一遍作文 10 条自检　④ 大河空先写答案再检查</div></div></div></div>';
+    document.getElementById('printView').innerHTML = p1 + p2;
+  }
+
+  renderFilters(); renderSections(); updateStats(); setView(view);
+})();
+</script>
+</body>
+</html>

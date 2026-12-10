@@ -223,6 +223,8 @@
     { key: 'flash',    name: '语法闪练',    icon: '⚡', accent: '#7c5cd6', href: '英语/语法闪练.html', desc: '134 题点选闪练 · 错题自动重练',
       file: '语法闪练.html', quick: '', quickText: '', wrong: '', wrongText: '',
       note: '考前突击：点一下就知道对错，做错的当晚重练到会' },
+    { key: 'engsos',   name: '英语急救包',  icon: '🧰', accent: '#7c5cd6', href: '英语/英语急救包.html', desc: '九上 U1–U8 · 110 分卷 · 必做 40 + 选做 16 · 2 页打印',
+      file: '英语急救包.html', quick: '#view=flash', quickText: '周末闪练', wrong: '#view=print', wrongText: '打印清单' },
     { key: 'words',    name: '英语单词',    icon: '📖', accent: '#1f7a56',
       href: IS_FILE ? 'https://ataotao.github.io/' : '../index.html',
       file: '站点首页', quick: '', quickText: '', wrong: '', wrongText: '',
@@ -244,7 +246,7 @@
   var GROUP_OF = {
     yuwen: '语文', ywrecite: '语文', ywsos: '语文',
     math: '数学', coord: '数学', train: '数学', mathformula: '数学', firstaid: '数学', wrong: '数学',
-    english: '英语', flash: '英语', words: '英语', yuexueci: '英语', wordsflash: '英语', boost: '英语',
+    english: '英语', flash: '英语', engsos: '英语', words: '英语', yuexueci: '英语', wordsflash: '英语', boost: '英语',
     physics: '物理', phystrain: '物理', physos: '物理', chem: '化学', chemflash: '化学', chemfocus: '化学', chemwuxie: '化学', chemtable: '化学', chemsos: '化学', history: '历史', politics: '道德与法治',
     formula: '公式记背'
   };
@@ -272,6 +274,7 @@
     { key: 'mathSOS.v1', subject: 'firstaid' },
     { key: 'eng9a-practice-v1', subject: 'english' },
     { key: 'eng9a-flash-v1', subject: 'flash' },
+    { key: 'engSOS.v1', subject: 'engsos' },
     { key: 'eng-boost-v1', subject: 'boost' },
     { key: 'enwordflash_v1', subject: 'wordsflash' }
   ];
@@ -673,6 +676,22 @@
       s.today = seenToday > 0 ? 1 : 0;
     })();
 
+    // 英语急救包（engSOS.v1：recs[id] = r/at，r = ok/bad；days = {n, ok}）
+    (function () {
+      var v = readJSON('engSOS.v1'); if (!v) return;
+      var s = bump('engsos');
+      var recs = v.recs || {};
+      for (var id in recs) {
+        var r = recs[id] || {};
+        s.attempts += 1;
+        if (r.r === 'ok') s.correct += 1;
+        else if (r.r === 'bad' || r.r === 'half') s.wrong += 1;
+        var last = dateFromStamp(r.at); if (last && (!s.last || last > s.last)) s.last = last;
+      }
+      bumpDays(v.days);
+      var t = (v.days || {})[todayKey()]; if (t) s.today = num(t.n);
+    })();
+
     return { stats: stats, days: days };
   }
 
@@ -766,6 +785,7 @@
       { key: 'math', title: '数学 · 10 分钟基础快练', reason: '保持手感，走一遍五步流程', hash: '#view=task' },
       { key: 'coord', title: '坐标图象 · 5 分钟找点', reason: '先横后竖，练到不用想', hash: '#lv=L1' },
       { key: 'english', title: '英语 · 5 分钟逐题', reason: '一次 5 道，换换脑子', hash: '#view=practice' },
+      { key: 'engsos', title: '英语急救包 · 周末 40 必做', reason: '语法填空 / 语篇填词 / 语法选择 / 句子骨架', hash: '#view=flash' },
       { key: 'formula', title: '公式 · 3 分钟今日必背', reason: '每天必背的那几条', hash: '#mode=recite&fs=today' },
       { key: 'chem', title: '化学 · 10 分钟错题回炉', reason: '期中卷的失分点，点选即判', hash: '#view=drill' },
       { key: 'chemflash', title: '化学闪练 · 今日任务 8 题', reason: '2 新 + 2 旧，没练过和最久没练的都练到', hash: '#view=task' },
