@@ -11,7 +11,7 @@
  *   3. `data.cards` + `data.today`            —— 公式记背
  *   4. `data.cards`（或裸 `cards`）           —— 历史 / 道德与法治
  *   5. `log && recs && (paper || drill)`      —— 函数思维脚手架（当前无 JSON 导出，预留）
- *   6. `firstOk`                              —— 数学·今晚急救包（当前无导出，预留）
+ *   6. `firstOk`                              —— 数学·周末急救包（当前无导出，预留）
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
@@ -124,7 +124,7 @@ export function scanRecords(root) {
   result.subjects = aggregate(snapshots)
   result.recent = snapshots
     .slice()
-    // 没有导出时间的记录（物理/今晚急救包的裸 state）排最后，否则 null 会被当成最大值顶到第一行。
+    // 没有导出时间的记录（物理/周末急救包的裸 state）排最后，否则 null 会被当成最大值顶到第一行。
     .sort((a, b) => {
       const left = a.at || ''
       const right = b.at || ''
@@ -199,7 +199,7 @@ const BACKUP_APPS = {
   'gs_v1_数学': { subject: '公式记背', tool: '公式模板', kind: 'cards' },
   'physScaffold.v2': { subject: '物理', tool: '物理思维脚手架', kind: 'physics' },
   'fn_scaffold_v1': { subject: '数学', tool: '函数思维脚手架', kind: 'fn' },
-  'jjb-jiuzhong-shang-v1': { subject: '数学', tool: '今晚急救包', kind: 'jiji' },
+  'mathSOS.v1': { subject: '数学', tool: '周末急救包', kind: 'jiji' },
   'eng9a-practice-v1': { subject: '英语', tool: '九上英语过关练习', kind: 'english' },
   'eng-boost-v1': { subject: '英语', tool: '增强英语专项', kind: 'flash' },
   'chemfocus_v1': { subject: '化学', tool: '化学方程式专项', kind: 'flash' },
@@ -582,7 +582,7 @@ function daysFromIso(stamps) {
   return Object.keys(days).length ? days : null
 }
 
-/** 数学·今晚急救包：st.log 是逐题次数，firstOk 是「第一次就答对」。 */function parseJiji(value) {
+/** 数学·周末急救包：st.log 是逐题次数，firstOk 是「第一次就答对」。 */function parseJiji(value) {
   let attempts = 0
   let correct = 0
   let last = null
@@ -597,7 +597,7 @@ function daysFromIso(stamps) {
   }
   return finish({
     subject: '数学',
-    tool: '今晚急救包',
+    tool: '周末急救包',
     at: null,
     attempts,
     correct,

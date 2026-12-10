@@ -43,7 +43,7 @@ const SUBJECTS = [
     key: 'math', name: '数学', kind: 'packs',
     packs: '数学/题库', html: '数学/函数思维脚手架.html',
     drills: '数学/题库/drills.json',
-    extraHtml: ['数学/今晚急救包.html'],
+    extraHtml: ['数学/周末急救包.html'],
   },
   {
     key: 'english', name: '英语', kind: 'english',

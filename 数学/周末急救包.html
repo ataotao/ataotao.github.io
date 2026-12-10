@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周末急救包 · 九上数学全册</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#6b7684; --line:#e3ded4;
+  --paper:#faf8f4; --card:#ffffff; --brand:#1f6f5c; --brand-d:#155043; --brand-l:#e8f3ef;
+  --accent:#3d6ea8; --warn:#b4690e; --warn-bg:#fdf3e3; --bad:#a32b2b; --bad-bg:#fbeceb;
+  --ok:#1f7a4d; --ok-bg:#e9f6ee; --radius:14px;
+  --sh:0 1px 2px rgba(27,36,48,.05),0 6px 20px -12px rgba(27,36,48,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.75}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.app{max-width:900px;margin:0 auto;padding:0 16px 80px}
+.m{font-family:Georgia,"Times New Roman","Songti SC",serif}
+
+/* 顶栏 */
+.appbar{display:flex;align-items:center;gap:12px;padding:16px 0 13px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font:700 19px/1 "PingFang SC",sans-serif}
+.brand h1{font-size:16.5px;line-height:1.25;letter-spacing:.02em}
+.brand p{font-size:12px;color:var(--muted);line-height:1.4}
+.bar-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--brand-l);color:var(--brand-d);white-space:nowrap}
+.chip-btn{font-size:12.5px;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.chip-btn:hover{border-color:var(--brand);color:var(--brand-d)}
+.chip-btn.run{background:var(--warn-bg);border-color:#eccfa4;color:var(--warn)}
+
+/* tab */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.tab{padding:7px 13px;border-radius:9px;border:1px solid var(--line);background:#fff;
+  font-size:13.5px;font-weight:600;color:var(--muted);transition:.14s}
+.tab:hover{border-color:#bfd6cd;color:var(--ink)}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab .no{font-size:11.5px;opacity:.7;margin-right:4px}
+
+.screen{margin-top:18px;display:none}
+.screen.on{display:block}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--sh);padding:18px 20px;margin-bottom:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--brand-d);
+  background:var(--brand-l);padding:2px 9px;border-radius:6px}
+.tag-soft{display:inline-block;font-size:12px;color:var(--muted);background:#f2efe8;padding:2px 9px;border-radius:6px}
+.tag-warn{background:var(--warn-bg);color:var(--warn)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+.spacer{flex:1}
+h2.sec{font-size:19px;line-height:1.4;margin-bottom:4px}
+.sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+
+.btn{padding:9px 17px;border-radius:10px;background:#fff;border:1px solid var(--line);
+  font-size:14px;font-weight:600;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#c9c2b4;background:#fdfcf9}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-d);border-color:var(--brand-d)}
+.btn-mini{padding:5px 11px;font-size:12.5px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.btn-mini:hover{border-color:var(--brand);color:var(--brand-d)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* 首页 */
+.hero{padding:22px 22px 18px;background:linear-gradient(180deg,#fff,#fbf9f5);border:1px solid var(--line);
+  border-radius:16px;box-shadow:var(--sh);margin-bottom:14px}
+.hero h2{font-size:21px;line-height:1.5}
+.hero .why{margin-top:10px;font-size:14px;color:var(--muted);max-width:64ch}
+.hero .why b{color:var(--ink)}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:6px}
+.pcard{text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 17px;box-shadow:var(--sh);transition:.16s;display:flex;flex-direction:column}
+.pcard:hover{border-color:var(--brand);transform:translateY(-1px)}
+.pcard .t{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.06em}
+.pcard h3{font-size:15.5px;margin-top:3px}
+.pcard p{font-size:12.8px;color:var(--muted);margin-top:5px;line-height:1.6}
+.pcard .go{font-size:12.5px;color:var(--brand);font-weight:700;margin-top:auto;padding-top:9px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.75;background:#f7f5f0;border:1px solid var(--line);
+  border-radius:11px;padding:11px 14px;margin-top:12px}
+
+/* 分数账 */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{padding:7px 6px;border-bottom:1px solid #efebe2;text-align:left}
+.tbl th{font-size:12px;color:var(--muted);font-weight:600}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .inc{color:var(--ok);font-weight:700}
+
+/* 基础快练 */
+.qbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pbar{height:6px;border-radius:99px;background:#eee9df;overflow:hidden;margin-bottom:14px}
+.pbar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:.3s;width:0}
+.qmeta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.stem{font-size:15.5px;line-height:1.95;white-space:pre-wrap}
+.kpline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.kptag{font-size:12.5px;color:var(--accent);background:#f4f8fb;border:1px solid #d8e5f0;
+  border-radius:6px;padding:2px 9px;line-height:1.6}
+.kptag b{color:#2c5a86}
+.fxbtn{font-size:12.5px;color:var(--brand-d);background:var(--brand-l);border:1px solid #cfe3da;
+  border-radius:7px;padding:3px 10px;font-weight:600;transition:.14s}
+.fxbtn:hover{background:#dcefe8}
+.fxbtn.peek{background:#fdf3e3;border-color:#eccfa4;color:var(--warn)}
+.fx{display:none;margin-top:10px;padding:11px 14px;border-radius:10px;background:#f4f8fb;
+  border:1px dashed #c9d9e8;font-size:13.6px;line-height:1.95;white-space:pre-wrap;color:#2f4256}
+.fx.show{display:block}
+.fx .fxl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--accent);
+  margin-bottom:4px;font-family:"PingFang SC",sans-serif}
+.fx-inline{display:block;margin-top:5px;padding:6px 10px;border-radius:7px;background:#f4f8fb;
+  border:1px solid #e0eaf3;color:#2f4256;font-size:12.5px;line-height:1.8;white-space:pre-wrap}
+.qfig{display:none;margin-top:12px;max-width:330px}
+.qfig svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opts.imgs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.opts.imgs .opt{align-items:center;padding:9px 10px;gap:8px}
+.opts.imgs .opt svg{display:block;width:78px;height:78px;flex:0 0 78px}
+.opts.imgs .opt .k{margin-top:0}
+.opts.imgs .opt > span:last-child{display:flex;align-items:center;justify-content:center;flex:1}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:11px 14px;border-radius:11px;
+  border:1.5px solid var(--line);background:#fff;font-size:14.5px;line-height:1.65;transition:.13s;width:100%}
+.opt:hover{border-color:#bfd6cd;background:#fcfdfc}
+.opt .k{width:20px;height:20px;flex:0 0 20px;border-radius:6px;background:#f0ede6;color:var(--muted);
+  font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.opt.ok{border-color:#9dd3b4;background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{border-color:#e5b3af;background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.5}
+.fb{margin-top:13px;padding:12px 14px;border-radius:11px;font-size:13.6px;line-height:1.8;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border:1px solid #cfe6d8}
+.fb.bad{background:var(--bad-bg);border:1px solid #eed3d0}
+.fb b{display:block;margin-bottom:3px}
+.fb .tip{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.1);color:var(--warn)}
+.qfoot{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.rempty{font-size:13px;color:var(--muted);line-height:1.95;padding:10px 2px;display:none}
+.plotbox{display:none;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px 7px}
+.plotbox .plotsvg{display:block;width:100%;height:auto}
+.plotbox .plotcap{font-size:12.2px;color:var(--muted);line-height:1.7;margin-top:2px;padding:0 2px}
+.plotbox .plotcap b{color:var(--ink)}
+
+/* 宽屏：左题右解析 */
+@media (min-width:1100px){
+  body.wide .app{max-width:1440px}
+  #v-a .sub{max-width:104ch}
+  .qcard{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:start}
+  .qleft{min-width:0;padding-right:28px}
+  .qright{min-width:0;border-left:1px dashed var(--line);padding-left:28px;min-height:150px}
+  .qright .kpline{margin-top:0}
+  .qright .fb{margin-top:12px}
+  .qmeta{max-width:100%}
+}
+@media (max-width:1099px){
+  .qcard{display:flex;flex-direction:column}
+  .qleft{display:contents}
+  .qright{order:8;margin-top:16px;border-top:1px dashed var(--line);padding-top:13px}
+  .qright .kpline{margin-top:0}
+  .qfoot{order:9;margin-top:16px}
+}
+
+/* 公式卡 */
+.fcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;text-align:left;
+  transition:.15s;box-shadow:var(--sh)}
+.fcard:hover{border-color:#bfd6cd}
+.fcard .ft{font-size:13.5px;font-weight:700;color:var(--brand-d)}
+.fcard .fq{font-size:12px;color:var(--muted);margin-top:3px}
+.fcard .fa{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);
+  font-size:14.5px;line-height:1.85;color:var(--ink);white-space:pre-wrap}
+.fcard.open .fa{display:block}
+.fcard.open{border-color:var(--brand);background:#fbfdfc;grid-column:1 / -1}
+.fcard .hint{font-size:11.5px;color:var(--accent);margin-top:5px}
+.fcard.open .hint{display:none}
+.frow{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.frow.one .fmini{max-width:340px;flex:0 1 auto;width:100%}
+.fmini{flex:1 1 118px;min-width:105px;max-width:172px}
+.fmini svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:9px;background:#fff}
+.fmini .plotcap{font-size:11px;line-height:1.55;color:var(--muted);margin-top:4px;white-space:normal}
+
+/* 得分点卡 */
+.ccard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--sh);
+  padding:17px 19px;margin-bottom:12px}
+.chead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.cask{font-size:14.5px;line-height:1.9;white-space:pre-wrap;background:#fbfaf7;border:1px solid var(--line);
+  border-radius:11px;padding:12px 14px}
+.cfig{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 10px 6px;max-width:440px}
+.cfig svg{display:block;width:100%;height:auto}
+.cfig .plotcap{margin-top:2px}
+.cfig .figcap{font-size:11.5px;color:var(--muted);margin-top:2px;padding:0 2px}
+.slist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.slist li{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff}
+.slist .sh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.slist .sl{font-size:13.5px;font-weight:700;color:var(--brand-d)}
+.slist .sp{font-size:11.5px;font-weight:700;color:var(--warn);background:var(--warn-bg);padding:1px 7px;border-radius:5px}
+.slist .sp0{background:#f2efe8;color:var(--muted);font-weight:600}
+.slist .sx{display:none;margin-top:9px;font-size:13.6px;line-height:1.85;color:#2b3542;white-space:pre-wrap;
+  background:#f4f8fb;border:1px dashed #c9d9e8;border-radius:9px;padding:10px 12px}
+.slist li.open .sx{display:block}
+.slist .ck{display:none;margin-top:9px;font-size:13px;color:var(--muted);align-items:center;gap:7px;cursor:pointer;width:fit-content}
+.slist li.open .ck{display:flex}
+.slist .ck input{width:16px;height:16px;accent-color:var(--brand)}
+.slist li.done{border-color:#9dd3b4;background:var(--ok-bg)}
+.cnote{font-size:12.5px;color:var(--warn);margin-top:10px;line-height:1.75;background:var(--warn-bg);
+  border-radius:9px;padding:9px 12px}
+
+/* 考场 */
+.rule{display:flex;gap:11px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.75}
+.rule:last-child{border-bottom:0}
+.rule .rn{flex:0 0 24px;height:24px;border-radius:7px;background:var(--brand-l);color:var(--brand-d);
+  font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.redline{display:flex;gap:9px;font-size:13.8px;line-height:1.8;padding:8px 0;border-bottom:1px dashed var(--line)}
+.redline:last-child{border-bottom:0}
+.redline .x{flex:0 0 18px;color:var(--bad);font-weight:700}
+
+@media (max-width:640px){
+  .opts.imgs{grid-template-columns:1fr 1fr}
+  .plan,.fcards{grid-template-columns:1fr}
+  .card,.ccard{padding:15px 15px}
+  .hero{padding:18px 16px}
+  .hero h2{font-size:19px}
+  .stem{font-size:15px}
+}
+/* 打印清单：两页 A4，只渲染 PRINT 数据 */
+#printView{display:none}
+@media print{
+  @page{size:A4;margin:11mm 10mm}
+  .appbar,.tabs,.btn,.chip-btn,.qbar,.qfoot,.no-print{display:none!important}
+  .app{display:none!important}
+  #printView{display:block!important}
+  body{background:#fff;font-size:10.5pt;line-height:1.55}
+  .printpage{page-break-after:always;break-after:page}
+  .printpage:last-child{page-break-after:auto;break-after:auto}
+  .printhead{font-size:10pt;border-bottom:1.5px solid #333;padding-bottom:3px;margin-bottom:6px}
+  .printhead .r{float:right;font-size:8.5pt;color:#555}
+  .pp-sec{margin-bottom:6px}
+  .pp-sec h3{font-size:10.5pt;margin:0 0 3px}
+  .pp-two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .pp-item{font-size:9.6pt;line-height:1.62;border-bottom:1px dotted #ddd;padding:1.5px 0}
+  .pp-item b{color:#111}
+  .pp-list{margin:0;padding-left:15px;font-size:9.6pt;line-height:1.6}
+  .pp-list li{margin-bottom:1.2px}
+  .pp-foot{margin-top:6px;font-size:8.6pt;color:#666;border-top:1px solid #ddd;padding-top:3px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="appbar">
+    <div class="brand">
+      <div class="logo">救</div>
+      <div>
+        <h1>周末急救包 · 九上数学全册</h1>
+        <p>60 题 ＋ 8 道得分点 · 约 2 小时 · 目标 90/150</p>
+      </div>
+    </div>
+    <div class="bar-right">
+      <span class="chip" id="ptsChip">过关 0 / 60</span>
+      <button class="chip-btn" id="tclock" title="点击开始 / 暂停倒计时">剩余 120:00</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-v="home"><span class="no">0</span>周末怎么用</button>
+    <button class="tab" data-v="a"><span class="no">A</span>基础快练 60</button>
+    <button class="tab" data-v="b"><span class="no">B</span>公式速查 12</button>
+    <button class="tab" data-v="c"><span class="no">C</span>只写得分点 8</button>
+    <button class="tab" data-v="d"><span class="no">D</span>考场动作</button>
+  </div>
+
+  <!-- ================= 首页 ================= -->
+  <section class="screen on" id="v-home">
+    <div class="hero">
+      <h2>49 → 90 的那 41 分，<br>周末只抓其中的 33 分。</h2>
+      <p class="why">期中的账很清楚：<b>客观题 32/64</b>（概念一半是模糊的）、<b>17–21 只拿 15/36</b>、<b>22–25 只拿 2/50</b>（大题没落笔）。
+      11.25 圆那张卷又只有 46/100——<b>圆是这学期唯一没系统练过、却一定要考的模块</b>。
+      压轴的后两问一分不碰，那是投入产出比最差的地方。</p>
+      <div class="note" style="margin-top:12px">
+        <b>周末的原则：</b>客观题一次就对 · 大题先写"设/证"再想 · 3 分钟没思路就跳 · 圆的三条定理（垂径、圆周角、切线）背到能默写。
+      </div>
+    </div>
+
+    <div class="plan">
+      <button class="pcard" data-go="a">
+        <span class="t">A · 约 45 分钟</span>
+        <h3>基础快练 60 题</h3>
+        <p>六块分池（方程 / 二次 / 反比例 / 变换 / 圆 / 保底），<b>必做 48 + 选做 12</b>。每题带考点与公式，答完自动配图象。</p>
+        <span class="go">开始刷 →</span>
+      </button>
+      <button class="pcard" data-go="b">
+        <span class="t">B · 15 分钟</span>
+        <h3>公式速查 12 张</h3>
+        <p>先盖住自己说一遍，再点开对照。圆占 4 张，是这次的重点。</p>
+        <span class="go">开始背 →</span>
+      </button>
+      <button class="pcard" data-go="c">
+        <span class="t">C · 约 40 分钟</span>
+        <h3>只写得分点 8 道</h3>
+        <p>3 道圆 + 2 道二次 + 反比例 + 旋转 + 增长率。不求解，每题只写前两步，对照"这步值几分"。</p>
+        <span class="go">开始写 →</span>
+      </button>
+      <button class="pcard" data-go="d">
+        <span class="t">D · 10 分钟</span>
+        <h3>考场动作 + 打印清单</h3>
+        <p>120 分钟怎么分、20 条易错、2 页 A4 考前清单（可直接打印）。</p>
+        <span class="go">看一眼 →</span>
+      </button>
+    </div>
+
+    <div class="card" style="margin-top:13px">
+      <div class="row"><span class="tag tag-warn">只剩 40 分钟</span><span class="small muted">时间不够就按这个顺序砍</span></div>
+      <p class="small" style="margin-top:9px;line-height:1.95">
+        <b>12′</b>　B 模块「圆 4 张 + 判别式 + 韦达」——这 6 条背了明天就能用<br>
+        <b>18′</b>　A 模块只做「必做」里标了圆的（14 题），圆的题明天最可能考<br>
+        <b>10′</b>　C 模块只写切线与垂径两道的第一、二步（这两类最容易落笔得分）
+      </p>
+      <p class="tiny muted" style="margin-top:8px">A 模块做不完没关系，但<b>错题清单</b>一定要看一眼——那里全是明天最可能再错的地方。</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:15px;margin-bottom:8px">这张表的账，周末不动最后一列</h3>
+      <table class="tbl">
+        <tr><th>板块</th><th class="n">期中</th><th class="n">目标</th><th class="n">可增量</th><th>周末做什么</th></tr>
+        <tr><td>选择 + 填空（64）</td><td class="n">32</td><td class="n">52</td><td class="n inc">+20</td><td>A 模块</td></tr>
+        <tr><td>17–21（36）</td><td class="n">15</td><td class="n">28</td><td class="n inc">+13</td><td>C 模块前两步</td></tr>
+        <tr><td>22–25（50）</td><td class="n">2</td><td class="n">10</td><td class="n inc">+8</td><td>C 模块只写第一问</td></tr>
+        <tr><td><b>合计</b></td><td class="n"><b>49</b></td><td class="n"><b>90</b></td><td class="n inc">+41</td><td>周末抓 33</td></tr>
+      </table>
+      <p class="tiny muted" style="margin-top:8px">不追求 90 分，追求"该拿的分不丢"。这句话比任何计划都重要。</p>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span class="tag">顺序</span>
+        <span class="small">建议 <b>B → A → C → D</b>：先花 15 分钟把公式过一遍，再刷题，正确率会明显不一样。</span>
+      </div>
+      <div class="note">
+        两天可以这样切：<b>周六 70 分钟</b>（B 全过 + A 必做 1–24 题）；<b>周日 50 分钟</b>（A 必做 25–48 + C 挑 4 道 + 打印清单通读）。
+        做不完就砍 A 的题量，<b>B 和 C 别砍</b>——它们直接对着客观题和大题第一问。记录只存在这台设备的浏览器里。
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-mini" id="resetBtn">清空周末记录，重新开始</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= A 基础快练 ================= -->
+  <section class="screen" id="v-a">
+    <h2 class="sec">A · 基础快练</h2>
+    <p class="sub">60 题：<b>必做 48 ＋ 选做 12</b>，每题 4 个选项。每题都标了<b>考点</b>，有公式的可以点开看（先自己想 10 秒）。答错可以重做，但「过关」只算<b>第一次就答对</b>的；函数图象题答完会把图配出来。</p>
+
+    <div class="qbar">
+      <button class="tab on" data-f="ALL">全部</button>
+      <button class="tab" data-f="MUST">必做 48</button>
+      <button class="tab" data-f="P1">方程</button>
+      <button class="tab" data-f="P2">二次</button>
+      <button class="tab" data-f="P3">反比例</button>
+      <button class="tab" data-f="P4">变换</button>
+      <button class="tab" data-f="P5">圆</button>
+      <button class="tab" data-f="P6">保底</button>
+      <button class="tab" data-f="WRONG">只看错题</button>
+    </div>
+
+    <div class="pbar"><i id="pbar"></i></div>
+    <div class="qmeta" id="qmeta"></div>
+
+    <div class="card qcard" id="qcard">
+      <div class="qleft">
+        <div class="stem" id="qstem"></div>
+        <div class="qfig" id="qfig"></div>
+        <div class="opts" id="qopts"></div>
+        <div class="qfoot">
+          <button class="btn" id="prevBtn">← 上一题</button>
+          <button class="btn btn-primary" id="nextBtn">下一题 →</button>
+          <span class="spacer"></span>
+          <button class="btn" id="redoBtn" style="display:none">重做这题</button>
+          <span class="tiny muted" id="stat"></span>
+        </div>
+      </div>
+      <div class="qright">
+        <div class="kpline" id="qkp"></div>
+        <div class="fx" id="qfx"></div>
+        <div class="fb" id="qfb"></div>
+        <div class="plotbox" id="qplot"></div>
+        <div class="rempty" id="qempty">选完一个选项，解析会出现在这里。<br>卡住了，就点上面的「看公式」。</div>
+      </div>
+    </div>
+
+    <div class="card" id="wrongCard" style="display:none">
+      <div class="row"><span class="tag tag-warn">错题清单</span><span class="small muted">明天路上看这个</span></div>
+      <ul class="slist" id="wrongList" style="margin-top:10px"></ul>
+    </div>
+  </section>
+
+  <!-- ================= B 公式 ================= -->
+  <section class="screen" id="v-b">
+    <h2 class="sec">B · 公式速查</h2>
+    <p class="sub">先盖住、自己说一遍，再点开。说错的那张，用手指在桌上写三遍。</p>
+    <div class="fcards" id="fcards"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="row"><span class="tag">只背这 5 条</span><span class="small muted">时间不够就只记这五张</span></div>
+      <p class="small" style="margin-top:9px;line-height:1.9">
+        ① 判别式 <b class="m">Δ = b² − 4ac</b>：&gt;0 两不等、=0 两相等、&lt;0 无实根<br>
+        ② 顶点式 <b class="m">y = a(x − h)² + k</b> → 顶点是 <b class="m">(h, k)</b>，别写成 (−h, k)<br>
+        ③ 韦达 <b class="m">x₁ + x₂ = −b/a</b>，<b class="m">x₁x₂ = c/a</b>（和那个负号最容易丢）<br>
+        ④ 垂径定理 + 勾股：<b class="m">r² = (弦的一半)² + (弦心距)²</b>，圆的题一半靠它<br>
+        ⑤ 切线：<b>连半径，证垂直</b>；反过来，切线 ⟹ 垂直于过切点的半径
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= C 得分点 ================= -->
+  <section class="screen" id="v-c">
+    <h2 class="sec">C · 只写得分点</h2>
+    <p class="sub">8 道大题：<b>3 道圆 + 2 道二次 + 反比例 + 旋转 + 增长率</b>。<b>不求解，只写每题的前两步</b>，写完点开对照"这步值几分"。写得出来就打勾。已写 <b id="csScore">0</b> 分 / 共 76 分。</p>
+    <div id="ccards"></div>
+    <div class="card">
+      <div class="row"><span class="tag tag-warn">写完记住这一句</span></div>
+      <p class="small" style="margin-top:8px;line-height:1.9">
+        期中 22–25 那 50 分只拿了 2 分，不是因为不会——是<b>没有落笔</b>。解答题是分步给分的，
+        写"设这条抛物线的解析式为…"本身就值 1–2 分。明天遇到大题，第一件事不是想清楚，是<b>先写"设"和"由题意得"</b>。
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= D 考场 ================= -->
+  <section class="screen" id="v-d">
+    <h2 class="sec">D · 考场动作</h2>
+    <p class="sub">这些不是为了多会几道题，是为了不再丢"本来能拿的分"。</p>
+
+    <div class="card">
+      <h3 style="font-size:15.5px;margin-bottom:6px">120 分钟怎么花（150 分卷：10×4 + 6×4 + 9 道解答）</h3>
+      <table class="tbl">
+        <tr><th>时段</th><th>做什么</th><th>目标</th></tr>
+        <tr><td>0–40′</td><td>选择 1–10、填空 11–16</td><td>能算的算准，不会的先标记跳过（拿 52/64）</td></tr>
+        <tr><td>40–75′</td><td>17–21（解方程、作图、含参、应用）</td><td>每道写全四步（拿 28/36）</td></tr>
+        <tr><td>75–105′</td><td>22–24 的第一问、第二问开头</td><td>每题先写 2–3 个得分点</td></tr>
+        <tr><td>105–120′</td><td>25 第一问 + 检查</td><td>检查符号、范围、单位</td></tr>
+      </table>
+      <p class="tiny muted" style="margin-top:8px">剩最后 15 分钟，宁可去检查前面的客观题，也不要死磕压轴最后一问。</p>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15.5px;margin-bottom:4px">六条铁律</h3>
+      <div class="rule"><span class="rn">1</span><span><b>一道题 3 分钟没思路就跳。</b>不是放弃，是先把能拿的分装进口袋。</span></div>
+      <div class="rule"><span class="rn">2</span><span><b>解答题绝不留空白。</b>写"设…"、"由题意得…"、"连接 OA"都比空着强。</span></div>
+      <div class="rule"><span class="rn">3</span><span><b>选择填空不留空。</b>实在不会就选最像的那个，25% 也是分。</span></div>
+      <div class="rule"><span class="rn">4</span><span><b>圆的题先连半径。</b>切线连半径、垂径连半径、圆周角连半径——十道圆题八道从这一笔开始。</span></div>
+      <div class="rule"><span class="rn">5</span><span><b>看到"降价/增长"就写 (1 ± x)²。</b>增长率、降价率都是这个模型。</span></div>
+      <div class="rule"><span class="rn">6</span><span><b>检查只看三样：符号、范围（x &gt; 0？）、单位。</b>这三样占了算错的一大半。</span></div>
+    </div>
+
+    <div class="card" id="printCard">
+      <div class="row">
+        <span class="tag">考前 10 分钟</span>
+        <span class="small muted">打印清单：2 页 A4（公式判据 + 易错模板）</span>
+        <span class="spacer"></span>
+        <button class="btn btn-primary btn-mini" onclick="printSOS()">打印清单（2 页）</button>
+      </div>
+      <h3 style="font-size:16px;margin:12px 0 8px">20 条易错（每条都踩过一次）</h3>
+      <div id="mistakes"></div>
+      <div class="note" style="margin-top:12px">
+        最后一句：明天的目标不是 90 分，是<b>会的都对、大题都落笔</b>。做到这两条，分数自己会到。
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div id="printView"></div>
+
+<script>
+/* ============ 数据：基础快练 60 题（必做 48 / 选做 12） ============ */
+const POOL = {
+  P1:'方程与应用', P2:'二次函数', P3:'反比例函数', P4:'旋转与中心对称', P5:'圆', P6:'保底小题'
+};
+
+const QS = [
+  /* ---------- P1 方程与应用（11） ---------- */
+  {id:'d1',p:'P1',must:1,ask:'方程 x² − 5x + 6 = 0 的两根是（　）',
+   opts:['x = 2 或 x = 3','x = −2 或 x = −3','x = 1 或 x = 6','x = −1 或 x = −6'],ans:0,
+   why:'因式分解：(x − 2)(x − 3) = 0，所以 x = 2 或 x = 3。验一下：两根之和 5、之积 6，对得上。',
+   tip:'分解不出来就用求根公式，别在因式分解上耗超过 1 分钟。',kp:'因式分解法解方程',
+   formula:'x² + (p + q)x + pq = (x + p)(x + q)'},
+  {id:'d2',p:'P1',must:1,ask:'方程 x² = 3x 的解是（　）',
+   opts:['x = 3','x = 0 或 x = 3','x = 0','x = ±√3'],ans:1,
+   why:'移项：x² − 3x = 0，提公因式：x(x − 3) = 0，所以 x = 0 或 x = 3。',
+   tip:'两边同时除以 x 会丢掉 x = 0 这个根，这是最高频的失分点。',kp:'提公因式（丢根陷阱）',
+   formula:'x² = bx ⟹ x² − bx = 0 ⟹ x(x − b) = 0\n只能移项提公因式，不能两边同除 x'},
+  {id:'d3',p:'P1',must:1,ask:'用配方法解方程 x² + 4x − 1 = 0，配方后得到（　）',
+   opts:['(x + 2)² = 5','(x + 2)² = 3','(x + 4)² = 17','(x − 2)² = 5'],ans:0,
+   why:'x² + 4x = 1，两边加 4（一次项系数 4 的一半的平方）：(x + 2)² = 5。',
+   tip:'配方法就是"加一次项系数一半的平方"，4 的一半是 2，平方是 4。',kp:'配方法',
+   formula:'x² + bx = (x + b/2)² − b²/4'},
+  {id:'d4',p:'P1',must:1,ask:'方程 2x² − 3x − 1 = 0 的根是（　）',
+   opts:['(3 ± √17) / 4','(−3 ± √17) / 4','(3 ± √17) / 2','(3 ± √13) / 4'],ans:0,
+   why:'a = 2，b = −3，c = −1：Δ = 9 + 8 = 17，x = (3 ± √17) / 4。',
+   tip:'求根公式里 b 本身带负号，−b 就是 3，别再变号。',kp:'求根公式',
+   formula:'x = (−b ± √(b² − 4ac)) / (2a)，先算 Δ 再开根号'},
+  {id:'d5',p:'P1',must:1,ask:'关于 x 的方程 x² − 2x + m = 0 有两个不相等的实数根，则 m 的取值范围是（　）',
+   opts:['m < 1','m ≤ 1','m > 1','m < 0'],ans:0,
+   why:'Δ = (−2)² − 4m = 4 − 4m > 0，解得 m ＜ 1。',
+   tip:'"两个不相等"是 Δ > 0，"两个相等"是 Δ = 0，别混。',kp:'判别式定参数范围',
+   formula:'两个不相等实根 ⟺ Δ > 0；两个相等 ⟺ Δ = 0；无实根 ⟺ Δ < 0'},
+  {id:'d6',p:'P1',must:1,ask:'关于 x 的方程 x² − x + k² + 2 = 0 的根的情况是（　）',
+   opts:['有两个相等的实数根','有两个不相等的实数根','没有实数根','只有一个实数根'],ans:2,
+   why:'Δ = 1 − 4(k² + 2) = −4k² − 7。因为 k² ≥ 0，所以 −4k² − 7 ≤ −7 ＜ 0，方程没有实数根。',
+   tip:'含 k² 的判别式先化简到底，看清它恒负再下结论，别代一个数试。',kp:'判别式判断根的情况',
+   formula:'Δ = b² − 4ac；Δ < 0 ⟺ 无实数根（抛物线与 x 轴不相交）'},
+  {id:'d7',p:'P1',must:1,ask:'若 x₁、x₂ 是方程 x² − 3x − 2 = 0 的两根，则 x₁ + x₂ = （　）',
+   opts:['3','−3','2','−2'],ans:0,
+   why:'韦达定理：x₁ + x₂ = −b/a = −(−3)/1 = 3。',
+   tip:'和 = −b/a（带负号），积 = c/a（不带负号，但 c 自己可能是负的）。',kp:'韦达定理',
+   formula:'x₁ + x₂ = −b/a，x₁·x₂ = c/a'},
+  {id:'d8',p:'P1',must:1,ask:'若 m 是方程 x² − 3x − 1 = 0 的一个根，则 2m² − 6m + 2024 的值是（　）',
+   opts:['2024','2025','2026','2027'],ans:2,
+   why:'m 是根 ⟹ m² − 3m − 1 = 0 ⟹ m² − 3m = 1。所以原式 = 2(m² − 3m) + 2024 = 2 + 2024 = 2026。',
+   tip:'"根"的意思是代回去等于 0；把 m² − 3m 整体当成一个数，别去解 m。',kp:'根的意义与整体代入',
+   formula:'m 是根 ⟹ am² + bm + c = 0；把 am² + bm 整体替换成 −c'},
+  {id:'d9',p:'P1',must:1,ask:'某商品原价 100 元，连续两次降价，每次降价的百分率都是 x，现价为 81 元，则所列方程是（　）',
+   opts:['100(1 − x)² = 81','100(1 − 2x) = 81','100(1 − x²) = 81','81(1 + x)² = 100'],ans:0,
+   why:'第一次降价后是 100(1 − x)，第二次再乘 (1 − x)，得 100(1 − x)² = 81（解得 x = 0.1）。',
+   tip:'"连续两次"就平方；降价用减、增长用加。',kp:'增长率 / 降价率模型',
+   formula:'连续两次：a(1 ± x)² = b，增长用 +，降价用 −'},
+  {id:'d10',p:'P1',must:0,ask:'一个正方形的边长增加 3 cm 后，面积增加了 39 cm²，则原边长是（　）',
+   opts:['5 cm','4 cm','6 cm','3 cm'],ans:0,
+   why:'设原边长 x：(x + 3)² − x² = 39，展开得 6x + 9 = 39，x = 5。',
+   tip:'面积差就是"新正方形 − 旧正方形"，别把 39 当成新面积。',kp:'面积应用（列方程）',
+   formula:'(x + 3)² − x² = 6x + 9'},
+  {id:'d11',p:'P1',must:0,ask:'已知关于 x 的方程 x² − (2k − 1)x + k² = 0 有两个不相等的实数根，则 k 的取值范围是（　）',
+   opts:['k < 1/4','k > 1/4','k ≤ 1/4','k < 0'],ans:0,
+   why:'Δ = (2k − 1)² − 4k² = 4k² − 4k + 1 − 4k² = 1 − 4k > 0，所以 k ＜ 1/4。',
+   tip:'(2k − 1)² 展开是三项，写成 4k² + 1 是这题最常见的错。',kp:'含参方程与判别式',
+   formula:'Δ = (2k − 1)² − 4k² = 1 − 4k'},
+
+  /* ---------- P2 二次函数（12） ---------- */
+  {id:'c1',p:'P2',must:1,ask:'抛物线 y = −2(x − 1)² + 3 的顶点坐标是（　）',
+   opts:['(1, 3)','(−1, 3)','(1, −3)','(−2, 3)'],ans:0,
+   why:'顶点式 y = a(x − h)² + k 的顶点是 (h, k)，这里 h = 1、k = 3。',
+   tip:'括号里是 (x − 1)，h 就是 1；如果是 (x + 1)，h 才是 −1。',kp:'顶点式读顶点',
+   formula:'y = a(x − h)² + k ⟹ 顶点 (h, k)，对称轴 x = h'},
+  {id:'c2',p:'P2',must:1,ask:'抛物线 y = x² − 4x + 5 的对称轴是（　）',
+   opts:['x = 2','x = −2','x = 4','x = −4'],ans:0,
+   why:'对称轴 x = −b/(2a) = −(−4)/(2×1) = 2。配方也能看出：y = (x − 2)² + 1。',
+   tip:'对称轴公式里 b 自己带负号，先看清 b = −4 再套。',kp:'对称轴',
+   formula:'x = −b/(2a)；配方后 y = a(x − h)² + k 也可直接读 x = h'},
+  {id:'c3',p:'P2',must:1,ask:'把抛物线 y = 2x² 先向左平移 3 个单位，再向下平移 1 个单位，所得抛物线的解析式是（　）',
+   opts:['y = 2(x + 3)² − 1','y = 2(x − 3)² − 1','y = 2(x + 3)² + 1','y = 2(x − 3)² + 1'],ans:0,
+   why:'左移 3 → x 换成 (x + 3)；下移 1 → 整体减 1。得 y = 2(x + 3)² − 1。',
+   tip:'"左加右减"加在 x 自己身上，别加在括号外面。',kp:'抛物线平移',
+   formula:'左加右减（改 x）、上加下减（改常数项）'},
+  {id:'c4',p:'P2',must:1,ask:'抛物线 y = x² − 2x − 3 与 x 轴的交点个数是（　）',
+   opts:['2 个','1 个','0 个','3 个'],ans:0,
+   why:'Δ = 4 + 12 = 16 > 0，所以有两个交点（(−1, 0) 和 (3, 0)）。',
+   tip:'交点个数看 Δ，不用真的解方程。',kp:'与 x 轴交点个数',
+   formula:'Δ > 0 两个交点；Δ = 0 一个；Δ < 0 没有'},
+  {id:'c5',p:'P2',must:1,ask:'二次函数 y = −x² + 4x 的最大值是（　）',
+   opts:['4','0','2','16'],ans:0,
+   why:'y = −(x² − 4x) = −(x − 2)² + 4，开口向下，x = 2 时取最大值 4。',
+   tip:'求最值先配方成顶点式；开口向下就是顶点的 y 最大。',kp:'二次函数最值',
+   formula:'配方成 y = a(x − h)² + k：a > 0 最小值 k，a < 0 最大值 k'},
+  {id:'c6',p:'P2',must:1,ask:'对于二次函数 y = (x − 2)² + 1，当 x < 2 时，y 随 x 的增大而（　）',
+   opts:['减小','增大','不变','先增后减'],ans:0,
+   why:'开口向上，对称轴 x = 2。对称轴左边（x ＜ 2）y 随 x 增大而减小。',
+   tip:'开口向上：左减右增；开口向下：左增右减。',kp:'增减性（对称轴两侧）',
+   formula:'开口向上：x < h 递减，x > h 递增；开口向下反过来'},
+  {id:'c7',p:'P2',must:1,ask:'若抛物线 y = ax² + bx + c 与 y 轴交于点 (0, 3)，且对称轴是 x = 1，则它一定经过点（　）',
+   opts:['(2, 3)','(−1, 3)','(1, 3)','(3, 0)'],ans:0,
+   why:'点 (0, 3) 关于对称轴 x = 1 的对称点是 (2, 3)，抛物线关于对称轴对称，所以必过 (2, 3)。',
+   tip:'看到"对称轴 + 一个点"，第一时间找对称点，常常直接出答案。',kp:'用对称性找点',
+   formula:'关于对称轴 x = h 对称的两点纵坐标相等，x₁ + x₂ = 2h'},
+  {id:'c8',p:'P2',must:1,ask:'如图，抛物线的顶点为 P(1, 2)，与 y 轴交于点 (0, 1)，则它的解析式是（　）',
+   opts:['y = −(x − 1)² + 2','y = (x − 1)² + 2','y = −(x + 1)² + 2','y = −(x − 1)² − 2'],ans:0,
+   qf:{expr:'0-(x-1)**2+2', x0:-2, x1:4, y0:-3.2, y1:3,
+       marks:[{x:1,y:2,l:'P'},{x:0,y:1,l:'(0,1)'}]},
+   why:'顶点是 (1, 2)，设 y = a(x − 1)² + 2；再把 (0, 1) 代入：1 = a + 2，得 a = −1。',
+   tip:'图上能读出两件事：顶点（定 h、k）和开口方向（定 a 的正负），开口向下 a 一定是负的。',kp:'由顶点和一点求解析式',
+   formula:'顶点式 y = a(x − h)² + k，再代另一点求 a'},
+  {id:'c9',p:'P2',must:1,ask:'如图是抛物线 y = ax² + bx + c 的图象，它与 x 轴交于 (−1, 0) 和 (3, 0)。则不等式 ax² + bx + c < 0 的解集是（　）',
+   opts:['−1 ＜ x ＜ 3','x < −1 或 x > 3','x < 3','x > −1'],ans:0,
+   qf:{expr:'x**2-2*x-3', x0:-2.6, x1:4.6, y0:-5, y1:5,
+       marks:[{x:-1,y:0,l:'(−1,0)'},{x:3,y:0,l:'(3,0)'}]},
+   why:'抛物线在 x 轴下方的部分，就是 x 夹在两个交点之间：−1 ＜ x ＜ 3。',
+   tip:'"小于 0"看图象在 x 轴下方的那一段；开口向上时答案是"两根之间"。',kp:'二次函数与不等式',
+   formula:'开口向上：ax² + bx + c < 0 的解集是两根之间；> 0 是两根之外'},
+  {id:'c10',p:'P2',must:0,ask:'抛物线与 x 轴交于 (−1, 0)、(3, 0)，与 y 轴交于 (0, −3)，则它的解析式是（　）',
+   opts:['y = x² − 2x − 3','y = x² + 2x − 3','y = −x² + 2x + 3','y = x² − 2x + 3'],ans:0,
+   why:'有交点就设交点式 y = a(x + 1)(x − 3)，代 (0, −3)：−3 = a·1·(−3)，得 a = 1。',
+   tip:'与 x 轴有交点时，交点式比一般式少解一个方程。',kp:'待定系数（交点式）',
+   formula:'y = a(x − x₁)(x − x₂)，再代第三点求 a'},
+  {id:'c11',p:'P2',must:0,ask:'某拱桥的拱形是抛物线，水面宽 8 m，拱顶离水面 4 m。以拱顶为原点、水面为 x 轴建立坐标系，则抛物线的解析式是（　）',
+   opts:['y = −x²/4 + 4','y = −x²/8 + 4','y = x²/4 + 4','y = −x²/4'],ans:0,
+   why:'顶点 (0, 4)，设 y = ax² + 4；水面两端是 (4, 0) 和 (−4, 0)，代 (4, 0)：0 = 16a + 4，a = −1/4。',
+   tip:'宽 8 要除以 2 才是端点的横坐标，写成 8 就全错。',kp:'抛物线建模（拱桥）',
+   formula:'顶点 (0, k) ⟹ y = ax² + k，端点横坐标是"半宽"'},
+  {id:'c12',p:'P2',must:0,ask:'若抛物线 y = x² + 2x + m 与 x 轴只有一个交点，则 m 的值是（　）',
+   opts:['1','−1','2','0'],ans:0,
+   why:'只有一个交点 ⟺ Δ = 4 − 4m = 0，所以 m = 1。',
+   tip:'"只有一个交点"就是"两个相等实根"，Δ = 0，不是 Δ > 0。',kp:'含参二次函数（Δ = 0）',
+   formula:'与 x 轴只有一个交点 ⟺ Δ = b² − 4ac = 0'},
+
+  /* ---------- P3 反比例函数（8） ---------- */
+  {id:'b1',p:'P3',must:1,ask:'点 (2, 3) 在反比例函数 y = k/x 的图象上，则 k 的值是（　）',
+   opts:['6','5','1.5','−6'],ans:0,
+   why:'代入得 3 = k/2，所以 k = 6（也就是 k = xy）。',
+   tip:'反比例求 k，直接把点的横纵坐标相乘。',kp:'反比例求 k（代点）',
+   formula:'y = k/x ⟹ k = xy'},
+  {id:'b2',p:'P3',must:1,ask:'反比例函数 y = 6/x 的图象位于（　）',
+   opts:['第一、三象限','第二、四象限','第一、二象限','第三、四象限'],ans:0,
+   qf:{expr:'6/x', x0:-6, x1:6, y0:-7, y1:7,
+       marks:[{x:2,y:3,l:'(2,3)'},{x:-2,y:-3,l:'(−2,−3)'}]},
+   why:'k = 6 > 0，两支分别在第一、第三象限。',
+   tip:'k ＞ 0 在一三，k ＜ 0 在二四；记不住就想 y = 1/x 过的点 (1, 1)。',kp:'图象所在象限',
+   formula:'k > 0 → 一、三象限；k < 0 → 二、四象限'},
+  {id:'b3',p:'P3',must:1,ask:'对于反比例函数 y = −4/x，在每个象限内，y 随 x 的增大而（　）',
+   opts:['增大','减小','不变','无法确定'],ans:0,
+   why:'k = −4 ＜ 0，图象在二、四象限，在每个象限内 y 随 x 增大而增大。',
+   tip:'"每个象限内"这五个字很关键，跨象限不能比增减。',kp:'反比例的增减性',
+   formula:'k < 0：每个象限内 y 随 x 增大而增大'},
+  {id:'b4',p:'P3',must:1,ask:'反比例函数 y = k/x（k ≠ 0）图象上一点，向两条坐标轴作垂线，与坐标轴围成的矩形面积是 5，则 |k| = （　）',
+   opts:['5','10','2.5','25'],ans:0,
+   why:'设点为 (x, y)，矩形面积 = |x|·|y| = |xy| = |k|，所以 |k| = 5。',
+   tip:'|k| 就是那个矩形的面积，也是三角形面积的 2 倍。',kp:'|k| 的几何意义',
+   formula:'矩形面积 = |k|；三角形面积 = |k|/2'},
+  {id:'b5',p:'P3',must:1,ask:'若点 (2, −3) 在反比例函数 y = k/x 的图象上，则下列各点也在图象上的是（　）',
+   opts:['(−2, 3)','(2, 3)','(−2, −3)','(3, 2)'],ans:0,
+   why:'k = 2 × (−3) = −6，图象上每点都满足 xy = −6，只有 (−2)×3 = −6。',
+   tip:'反比例的判据是 xy 恒定，代进去乘一下就完事。',kp:'图象上的点（xy 恒定）',
+   formula:'k = xy，图象上每个点的 xy 都等于 k'},
+  {id:'b6',p:'P3',must:1,ask:'反比例函数 y = k/x 的图象经过点 (−2, 4)，则当 x = 4 时，y 的值是（　）',
+   opts:['−2','2','−8','8'],ans:0,
+   why:'先求 k = (−2)×4 = −8，所以 y = −8/x；当 x = 4 时 y = −2。',
+   tip:'两步走：先用一个点定 k，再代另一个 x。顺序反了就会卡住。',kp:'先定 k，再代值',
+   formula:'第一步 k = xy，第二步 y = k/x 代新的 x'},
+  {id:'b7',p:'P3',must:1,ask:'直线 y = x + 1 与反比例函数 y = 6/x 的交点坐标是（　）',
+   opts:['(2, 3) 和 (−3, −2)','(2, 3) 和 (3, 2)','(−2, −1) 和 (3, 4)','(1, 2) 和 (−6, −5)'],ans:0,
+   why:'联立：x + 1 = 6/x ⟹ x² + x − 6 = 0 ⟹ (x + 3)(x − 2) = 0，x = 2 或 −3，对应 y = 3 或 −2。',
+   tip:'交点就是"两个解析式都满足"，联立后化简成一元二次方程。',kp:'与一次函数的交点',
+   formula:'联立后去分母得 ax² + bx + c = 0，解出的 x 再回代'},
+  {id:'b8',p:'P3',must:0,ask:'反比例函数 y = k/x 的图象在第二、四象限，图象上一点 P 向 x 轴作垂线，与原点 O、垂足围成的三角形面积是 3，则 k = （　）',
+   opts:['−6','6','−3','3'],ans:0,
+   why:'三角形面积 = |k|/2 = 3，所以 |k| = 6；图象在二、四象限 ⟹ k ＜ 0 ⟹ k = −6。',
+   tip:'面积只给出 |k|，k 的正负必须回头用象限定。',kp:'|k| 与三角形面积',
+   formula:'S△ = |k|/2；象限定 k 的符号'},
+
+  /* ---------- P4 旋转与中心对称（8） ---------- */
+  {id:'e1',p:'P4',must:1,ask:'点 A(−2, 3) 关于原点对称的点的坐标是（　）',
+   opts:['(2, −3)','(−2, −3)','(2, 3)','(3, −2)'],ans:0,
+   why:'关于原点对称：横纵坐标都变号，(−2, 3) → (2, −3)。',
+   tip:'原点对称 = 转 180°，两个坐标都变号。',kp:'关于原点对称',
+   formula:'(x, y) → (−x, −y)'},
+  {id:'e2',p:'P4',must:1,ask:'点 P(3, −1) 关于 x 轴对称的点的坐标是（　）',
+   opts:['(3, 1)','(−3, −1)','(−3, 1)','(−1, 3)'],ans:0,
+   why:'关于 x 轴对称，横坐标不变、纵坐标变号：(3, −1) → (3, 1)。',
+   tip:'关于谁对称，谁就不变——关于 x 轴对称，x 不变。',kp:'关于坐标轴对称',
+   formula:'关于 x 轴：(x, −y)；关于 y 轴：(−x, y)'},
+  {id:'e3',p:'P4',must:1,ask:'把点 (2, 5) 绕原点顺时针旋转 90°，得到的点的坐标是（　）',
+   opts:['(5, −2)','(−5, 2)','(−2, 5)','(2, −5)'],ans:0,
+   why:'绕原点顺时针 90°：(x, y) → (y, −x)，所以 (2, 5) → (5, −2)。',
+   tip:'记不住就画图：(2,5) 在第一象限，顺时针转 90° 落到第四象限。',kp:'绕原点旋转 90°',
+   formula:'顺时针：(x, y) → (y, −x)；逆时针：(x, y) → (−y, x)'},
+  {id:'e4',p:'P4',must:1,ask:'下列图形中，既是轴对称图形又是中心对称图形的是（　）',
+   opts:['正方形','等边三角形','等腰梯形','平行四边形'],ans:0,
+   optFigs:[
+     '<svg viewBox="0 0 60 60"><rect x="11" y="11" width="38" height="38" fill="none" stroke="#455261" stroke-width="1.8"/></svg>',
+     '<svg viewBox="0 0 60 60"><polygon points="30,9 51,49 9,49" fill="none" stroke="#455261" stroke-width="1.8"/></svg>',
+     '<svg viewBox="0 0 60 60"><polygon points="19,13 41,13 51,47 9,47" fill="none" stroke="#455261" stroke-width="1.8"/></svg>',
+     '<svg viewBox="0 0 60 60"><polygon points="21,13 53,13 39,47 7,47" fill="none" stroke="#455261" stroke-width="1.8"/></svg>'
+   ],
+   why:'正方形两条都满足；等边三角形只有轴对称；等腰梯形只有轴对称；平行四边形只有中心对称。',
+   tip:'平行四边形是"中心对称但一般不轴对称"的典型，考试常拿它做干扰项。',kp:'轴对称 / 中心对称图形判别',
+   formula:'两者都满足：正方形、矩形、菱形、圆、正偶数边形'},
+  {id:'e5',p:'P4',must:1,ask:'将 △ABC 绕点 A 逆时针旋转 40° 得到 △ADE，则 ∠BAD 的度数是（　）',
+   opts:['40°','50°','80°','140°'],ans:0,
+   why:'旋转角就是对应点与旋转中心连线的夹角：AB 转到 AD，所以 ∠BAD 就等于旋转角 40°。',
+   tip:'"旋转角"只有一句话：对应点与旋转中心连线的夹角，别去绕图形。',kp:'旋转角',
+   formula:'旋转角 = ∠BAD = ∠CAE（对应点到旋转中心的夹角）'},
+  {id:'e6',p:'P4',must:1,ask:'若点 P(a, 3) 与点 Q(−2, b) 关于原点对称，则 a + b 的值是（　）',
+   opts:['−1','1','5','−5'],ans:0,
+   why:'关于原点对称：a = 2，b = −3，所以 a + b = −1。',
+   tip:'先按对称规则把 a、b 求出来，再算和，别直接加减坐标。',kp:'关于原点对称求参数',
+   formula:'关于原点：(a, 3) → (−a, −3)，与 (−2, b) 对应'},
+  {id:'e7',p:'P4',must:1,ask:'把点 (1, 0) 绕原点逆时针旋转 90°，得到的点的坐标是（　）',
+   opts:['(0, 1)','(0, −1)','(−1, 0)','(1, 1)'],ans:0,
+   why:'逆时针 90°：(x, y) → (−y, x)，所以 (1, 0) → (0, 1)。',
+   tip:'(1,0) 在 x 轴正半轴，逆时针转 90° 就到 y 轴正半轴，画一下最稳。',kp:'绕原点旋转 90°（逆时针）',
+   formula:'逆时针：(x, y) → (−y, x)'},
+  {id:'e8',p:'P4',must:0,ask:'下列图形中，是中心对称图形但不是轴对称图形的是（　）',
+   opts:['平行四边形','正方形','等边三角形','圆'],ans:0,
+   optFigs:[
+     '<svg viewBox="0 0 60 60"><polygon points="21,13 53,13 39,47 7,47" fill="none" stroke="#455261" stroke-width="1.8"/></svg>',
+     '<svg viewBox="0 0 60 60"><rect x="11" y="11" width="38" height="38" fill="none" stroke="#455261" stroke-width="1.8"/></svg>',
+     '<svg viewBox="0 0 60 60"><polygon points="30,9 51,49 9,49" fill="none" stroke="#455261" stroke-width="1.8"/></svg>',
+     '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="20" fill="none" stroke="#455261" stroke-width="1.8"/></svg>'
+   ],
+   why:'平行四边形绕对角线交点转 180° 能与自身重合，但一般没有对称轴；正方形和圆两者都是；等边三角形只有轴对称。',
+   tip:'"是中心对称但不是轴对称"的标准答案就是平行四边形（不是矩形、不是菱形）。',kp:'中心对称图形（排除轴对称）',
+   formula:'中心对称：转 180° 重合；轴对称：沿直线翻折重合'},
+
+  /* ---------- P5 圆（18） ---------- */
+  {id:'r1',p:'P5',must:1,ask:'⊙O 的半径是 5，点 P 到圆心 O 的距离 OP = 3，则点 P（　）',
+   opts:['在圆内','在圆上','在圆外','无法确定'],ans:0,
+   why:'d = 3 ＜ r = 5，所以点在圆内。',
+   tip:'点与圆的位置只看一条：d 和 r 谁大。',kp:'点与圆的位置关系',
+   formula:'d < r 圆内；d = r 圆上；d > r 圆外'},
+  {id:'r2',p:'P5',must:1,ask:'下列说法正确的是（　）',
+   opts:['圆既是轴对称图形，又是中心对称图形','弦是直径','半圆是弧，弧不一定是半圆，所以弧都比半圆短','过圆内一点的直线一定与圆相交'],ans:0,
+   why:'圆有无数条对称轴（任意一条直径所在直线），也是中心对称图形（对称中心是圆心）。弦不一定过圆心，直径才是最大的弦。',
+   tip:'"弦 ≤ 直径"和"弧有优弧、劣弧、半圆"这两句，选择题年年考。',kp:'圆的基本概念',
+   formula:'直径是最长的弦；圆有无数条对称轴，对称中心是圆心'},
+  {id:'r3',p:'P5',must:1,ask:'⊙O 中，弦 AB = 8，圆心 O 到 AB 的距离 OC = 3，则 ⊙O 的半径是（　）',
+   opts:['5','4','√55','8'],ans:0,
+   why:'OC ⊥ AB ⟹ AC = AB/2 = 4；在 Rt△OAC 中，r² = 4² + 3² = 25，r = 5。',
+   tip:'垂径定理：过圆心的垂线一定平分弦。先写"AC = 4"，再勾股。',kp:'垂径定理 + 勾股',
+   formula:'r² = (弦的一半)² + (弦心距)²'},
+  {id:'r4',p:'P5',must:1,ask:'⊙O 的半径是 13，一条弦的弦心距是 5，则这条弦的长是（　）',
+   opts:['24','12','18','10'],ans:0,
+   why:'半弦 = √(13² − 5²) = √144 = 12，弦长 = 2 × 12 = 24。',
+   tip:'勾股求出来的是"半弦"，最后别忘乘 2。',kp:'垂径定理（求弦长）',
+   formula:'半弦 = √(r² − d²)，弦长 = 2 × 半弦'},
+  {id:'r5',p:'P5',must:1,ask:'一座圆弧形拱桥，水面宽 AB = 8 m，拱顶到水面的高度是 2 m，则这个圆的半径是（　）',
+   opts:['5 m','4 m','3 m','6 m'],ans:0,
+   why:'设半径 R：半弦 4、拱高 2，圆心到弦的距离是 R − 2。R² = 4² + (R − 2)²，解得 R = 5。',
+   tip:'拱桥题的固定动作：设半径 R，把"半弦、R − 拱高、R"放进一个直角三角形。',kp:'垂径定理（拱形建模）',
+   formula:'R² = (半弦)² + (R − 拱高)²'},
+  {id:'r6',p:'P5',must:1,ask:'在 ⊙O 中，弧 AB 所对的圆心角 ∠AOB = 100°，点 C 在优弧 AB 上，则 ∠ACB = （　）',
+   opts:['50°','100°','80°','130°'],ans:0,
+   why:'同弧所对的圆周角等于圆心角的一半：∠ACB = 100° ÷ 2 = 50°。',
+   tip:'圆心角是圆周角的 2 倍；看到圆心角先除以 2。',kp:'圆周角定理',
+   formula:'同弧：圆周角 = 圆心角 ÷ 2'},
+  {id:'r7',p:'P5',must:1,ask:'AB 是 ⊙O 的直径，点 C 在 ⊙O 上，∠CAB = 40°，则 ∠ABC = （　）',
+   opts:['50°','40°','60°','80°'],ans:0,
+   why:'直径所对的圆周角 ∠ACB = 90°，所以 ∠ABC = 180° − 90° − 40° = 50°。',
+   tip:'看到"直径"两个字，第一反应就是"那个角是 90°"。',kp:'直径所对的圆周角',
+   formula:'AB 是直径 ⟹ ∠ACB = 90°'},
+  {id:'r8',p:'P5',must:1,ask:'四边形 ABCD 内接于 ⊙O，∠A = 80°，则 ∠C = （　）',
+   opts:['100°','80°','90°','160°'],ans:0,
+   why:'圆内接四边形对角互补：∠A + ∠C = 180°，所以 ∠C = 100°。',
+   tip:'"对角互补"是圆内接四边形的唯一常用结论，写题时直接引用。',kp:'圆内接四边形',
+   formula:'圆内接四边形对角互补：∠A + ∠C = 180°'},
+  {id:'r9',p:'P5',must:1,ask:'⊙O 中，弦 AB 所对的圆心角是 120°，点 C 是圆周上一点，则 ∠ACB 的度数是（　）',
+   opts:['60° 或 120°','60°','120°','30° 或 150°'],ans:0,
+   why:'C 可能在优弧上（∠ACB = 60°），也可能在劣弧上（此时 ∠ACB = 180° − 60° = 120°）。两种情况都要写。',
+   tip:'题目只说"圆周上一点"、没限定在哪条弧上，就必须分类讨论——11.25 那张卷就栽在这里。',kp:'圆周角（两解 / 分类讨论）',
+   formula:'同弦所对圆周角：优弧上 = 圆心角/2；劣弧上 = 180° − 圆心角/2'},
+  {id:'r10',p:'P5',must:1,ask:'半径为 6 的圆中，圆心角为 60° 的弧长是（　）',
+   opts:['2π','6π','π','12π'],ans:0,
+   why:'弧长 = nπr/180 = 60 × π × 6 ÷ 180 = 2π。',
+   tip:'弧长分母是 180，扇形面积分母是 360——这两个别写反。',kp:'弧长公式',
+   formula:'l = nπr / 180'},
+  {id:'r11',p:'P5',must:1,ask:'半径为 6、圆心角为 60° 的扇形面积是（　）',
+   opts:['6π','2π','12π','36π'],ans:0,
+   why:'S = nπr²/360 = 60 × π × 36 ÷ 360 = 6π。',
+   tip:'扇形面积也可以写成 ½lr：½ × 2π × 6 = 6π，两条路都对。',kp:'扇形面积公式',
+   formula:'S = nπr²/360 = ½ l r'},
+  {id:'r12',p:'P5',must:1,ask:'圆锥的底面半径是 3，母线长是 5，则它的侧面积是（　）',
+   opts:['15π','24π','8π','30π'],ans:0,
+   why:'侧面展开是扇形，半径 = 母线 5，弧长 = 底面周长 6π，S侧 = ½ × 6π × 5 = 15π（也就是 πrl）。',
+   tip:'圆锥侧面展开的扇形半径是"母线"，不是底面半径。',kp:'圆锥侧面积',
+   formula:'S侧 = πrl；S全 = πrl + πr²'},
+  {id:'r13',p:'P5',must:1,ask:'半径为 2、圆心角为 90° 的扇形，剪掉以两条半径为直角边的三角形后，剩下部分的面积是（　）',
+   opts:['π − 2','π − 4','2π − 2','π/2 − 1'],ans:0,
+   why:'扇形面积 = 90 × π × 4 ÷ 360 = π；三角形面积 = ½ × 2 × 2 = 2；剩下 π − 2。',
+   tip:'阴影 = 扇形 − 三角形，先把两块分别算出来再减，别一步硬凑。',kp:'扇形与阴影面积',
+   formula:'S阴影 = S扇形 − S三角形'},
+  {id:'r14',p:'P5',must:1,ask:'直角三角形的两条直角边分别是 3 和 4，则它的外接圆半径是（　）',
+   opts:['2.5','5','2','1.5'],ans:0,
+   why:'斜边 = 5，直角三角形的外接圆以斜边为直径，所以半径 = 5 ÷ 2 = 2.5。',
+   tip:'直角三角形外接圆半径 = 斜边的一半，这是白送的分。',kp:'三角形的外接圆',
+   formula:'直角三角形：R外 = 斜边 / 2'},
+  {id:'r15',p:'P5',must:0,ask:'直角三角形的三条边是 3、4、5，则它的内切圆半径是（　）',
+   opts:['1','2','1.5','0.5'],ans:0,
+   why:'r = (a + b − c)/2 = (3 + 4 − 5)/2 = 1。',
+   tip:'内切圆半径用"两直角边和减斜边再除以 2"，比画图快。',kp:'三角形的内切圆',
+   formula:'直角三角形：r内 = (a + b − c) / 2'},
+  {id:'r16',p:'P5',must:0,ask:'正六边形的边长是 2，则它的外接圆半径是（　）',
+   opts:['2','4','√3','2√3'],ans:0,
+   why:'正六边形每条边所对的圆心角是 60°，加上两条半径相等，构成等边三角形，所以外接圆半径 = 边长 = 2。',
+   tip:'正六边形半径 = 边长，这条记住了这类题全是秒答。',kp:'正多边形与圆',
+   formula:'正六边形：R = a（边长）'},
+  {id:'r17',p:'P5',must:0,ask:'下列条件中，能判定一条直线是圆的切线的是（　）',
+   opts:['直线经过半径的外端并且垂直于这条半径','直线与圆有两个公共点','直线与圆心的距离小于半径','直线经过圆内一点'],ans:0,
+   why:'切线的判定定理：经过半径外端且垂直于这条半径的直线是切线；与圆有两个公共点是割线，距离小于半径是相交。',
+   tip:'判定切线只有两条路：连半径证垂直，或者证圆心到直线的距离等于半径。',kp:'切线的判定',
+   formula:'经过半径外端且垂直于该半径 ⟹ 切线'},
+  {id:'r18',p:'P5',must:0,ask:'PA、PB 是 ⊙O 的切线，A、B 是切点，PA = 3，∠APB = 60°，则 ⊙O 的半径是（　）',
+   opts:['√3','3','√3/2','2√3'],ans:0,
+   why:'切线长相等，OP 平分 ∠APB，所以 ∠APO = 30°；在 Rt△OAP 中，OA = PA·tan30° = 3 × √3/3 = √3。',
+   tip:'切线长定理的两个结论：PA = PB、OP 平分夹角，两个都要用上。',kp:'切线长定理',
+   formula:'PA = PB；OP 平分 ∠APB；OA ⊥ PA'},
+
+  /* ---------- P6 保底小题（3） ---------- */
+  {id:'s1',p:'P6',must:1,ask:'0.000036 用科学记数法表示为（　）',
+   opts:['3.6 × 10⁻⁵','3.6 × 10⁻⁴','36 × 10⁻⁶','3.6 × 10⁵'],ans:0,
+   why:'小数点向右移 5 位才到 3.6，所以指数是 −5：3.6 × 10⁻⁵。',
+   tip:'小于 1 的数，指数是负的，位数数错就白丢 4 分。',kp:'科学记数法',
+   formula:'a × 10ⁿ，1 ≤ |a| < 10；小数 → n 为负'},
+  {id:'s2',p:'P6',must:1,ask:'一组数据 7, 8, 8, 9, 8 的众数是（　）',
+   opts:['8','7','9','8.5'],ans:0,
+   why:'8 出现了 3 次，次数最多，所以众数是 8。',
+   tip:'众数看"出现次数最多"，不是看大小；中位数才是排序后中间那个。',kp:'统计量（众数）',
+   formula:'众数 = 出现次数最多的数；中位数 = 排序后中间的数'},
+  {id:'s3',p:'P6',must:0,ask:'计算 √8 − √2 的结果是（　）',
+   opts:['√2','√6','2','2√2'],ans:0,
+   why:'√8 = 2√2，所以 2√2 − √2 = √2。',
+   tip:'根式加减先化成最简二次根式，再合并同类根式。',kp:'二次根式运算',
+   formula:'√(ab) = √a·√b（a, b ≥ 0）；√8 = 2√2'}
+];
+
+/* ============ 配图：答完后画出对应图象（只有真能画的才画） ============ */
+const PLOT = {
+  b1:{expr:'6/x', x0:-6, x1:6, y0:-7, y1:7,
+      marks:[{x:2,y:3,l:'(2,3)'},{x:3,y:2,l:'(3,2)'}],
+      cap:'k = 6 &gt; 0，图象在一、三象限；点 (2,3) 在图上，所以 k = 2×3 = 6。'},
+  b3:{expr:'-4/x', x0:-6, x1:6, y0:-6, y1:6,
+      marks:[{x:2,y:-2,l:'(2,−2)'},{x:-2,y:2,l:'(−2,2)'}],
+      cap:'k &lt; 0，两支在二、四象限。在这一支上从左往右看，线是往上走的——这就是"每象限内 y 随 x 增大而增大"。'},
+  b4:{expr:'5/x', x0:-1, x1:6, y0:-1, y1:6,
+      marks:[{x:2,y:2.5,l:'(2, 2.5)'}],
+      rects:[{x:2,y:2.5}],
+      cap:'从原点向坐标轴围出的矩形：2 × 2.5 = 5，正好等于 |k|。'},
+  b5:{expr:'-6/x', x0:-6, x1:6, y0:-7, y1:7,
+      marks:[{x:2,y:-3,l:'(2,−3)'},{x:-2,y:3,l:'(−2,3)'}],
+      cap:'k = 2 × (−3) = −6。图上每个点横纵坐标相乘都是 −6，所以 (−2,3) 也在图上。'},
+  b6:{expr:'-8/x', x0:-6, x1:6, y0:-9, y1:9,
+      marks:[{x:-2,y:4,l:'(−2,4)'},{x:4,y:-2,l:'(4,−2)'}],
+      cap:'先用 (−2,4) 定 k = −8，再把 x = 4 代进去得 y = −2。'},
+  c1:{expr:'-2*(x-1)**2+3', x0:-1, x1:3, y0:-7, y1:4,
+      marks:[{x:1,y:3,l:'顶点 (1,3)'}],
+      cap:'顶点式直接读：顶点 (1,3)，a = −2 &lt; 0 开口向下，直线 x = 1 是对称轴。'},
+  c2:{expr:'x**2-4*x+5', x0:-1, x1:5, y0:-1, y1:7,
+      marks:[{x:2,y:1,l:'顶点 (2,1)'}],
+      cap:'对称轴 x = −b/(2a) = 2，把 x = 2 代回得最低点 (2,1)。'},
+  c4:{expr:'x**2-2*x-3', x0:-2, x1:4, y0:-5, y1:5,
+      marks:[{x:-1,y:0,l:'(−1,0)'},{x:3,y:0,l:'(3,0)'},{x:1,y:-4,l:'(1,−4)'}],
+      cap:'与 x 轴交于两点，说明 Δ = 16 &gt; 0；最低点 (1,−4) 就是顶点。'},
+  c5:{expr:'4*x-x**2', x0:-1, x1:5, y0:-6, y1:5,
+      marks:[{x:2,y:4,l:'最高点 (2,4)'}],
+      cap:'开口向下，最高点就是最大值：x = 2 时 y = 4。'},
+  c6:{expr:'(x-2)**2+1', x0:-1, x1:5, y0:-1, y1:7,
+      marks:[{x:2,y:1,l:'顶点 (2,1)'},{x:0,y:5,l:'(0,5)'},{x:4,y:5,l:'(4,5)'}],
+      cap:'对称轴 x = 2。在它左边曲线往下走，所以 y 随 x 增大而减小。'},
+  c7:{expr:'x**2-2*x+3', x0:-1, x1:3, y0:-1, y1:6,
+      marks:[{x:0,y:3,l:'(0,3)'},{x:2,y:3,l:'(2,3)'}],
+      cap:'示意图（取 a = 1）：对称轴 x = 1，(0,3) 的对称点就是 (2,3)，两点纵坐标一样高。'},
+  c11:{expr:'0-(x**2)/4+4', x0:-5, x1:5, y0:-1, y1:5,
+      marks:[{x:0,y:4,l:'拱顶 (0,4)'},{x:-4,y:0,l:'(−4,0)'},{x:4,y:0,l:'(4,0)'}],
+      cap:'顶点在 y 轴上，水面两端是 (±4, 0)：宽 8 要除以 2，代进去得 a = −1/4。'},
+  e1:{x0:-4, x1:4, y0:-4, y1:4,
+      marks:[{x:-2,y:3,l:'A(−2,3)',c:'#1f6f5c'},{x:2,y:-3,l:"A'(2,−3)",c:'#3d6ea8'},{x:0,y:0,l:'O',c:'#8a8272'}],
+      segs:[[{x:-2,y:3},{x:2,y:-3}]],
+      cap:'两点关于原点对称：连线过原点，横纵坐标同时变号。'},
+  e2:{x0:0, x1:5, y0:-3, y1:3,
+      marks:[{x:3,y:-1,l:'P(3,−1)',c:'#1f6f5c'},{x:3,y:1,l:"P'(3,1)",c:'#3d6ea8'}],
+      segs:[[{x:3,y:-1},{x:3,y:1}]],
+      cap:'关于 x 轴翻折：连线垂直于 x 轴，横坐标不变、纵坐标变号。'},
+  e3:{x0:-1, x1:7, y0:-4, y1:7,
+      marks:[{x:2,y:5,l:'(2,5)',c:'#1f6f5c'},{x:5,y:-2,l:'(5,−2)',c:'#3d6ea8'},{x:0,y:0,l:'O',c:'#8a8272'}],
+      segs:[[{x:0,y:0},{x:2,y:5}],[{x:0,y:0},{x:5,y:-2}]],
+      cap:'绕原点转 90°：到原点的距离不变（两条虚线一样长），坐标按 (x,y) → (y,−x) 交换变号。'}
+};
+QS.forEach(q => { if(PLOT[q.id]) q.plot = PLOT[q.id]; });
+
+/* 画图：极简 SVG 绘图器 */
+let plotSeq = 0;
+function niceStep(raw){
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const n = raw / p;
+  const m = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+  return m * p;
+}
+function fnum(v){
+  const r = Math.round(v * 1000) / 1000;
+  return String(r).replace('-', '−');
+}
+function plotSVG(p){
+  const W = 380, H = 240, ml = 34, mr = 16, mt = 14, mb = 26;
+  const x0 = p.x0, x1 = p.x1, y0 = p.y0, y1 = p.y1;
+  const pw = W - ml - mr, ph = H - mt - mb;
+  const X = v => ml + (v - x0) / (x1 - x0) * pw;
+  const Y = v => H - mb - (v - y0) / (y1 - y0) * ph;
+  const cid = 'pc' + (++plotSeq);
+  const gx = niceStep((x1 - x0) / 7), gy = niceStep((y1 - y0) / 6);
+  const hasX = y0 < 0 && y1 > 0, hasY = x0 < 0 && x1 > 0;
+  const yAxis = hasX ? Y(0) : H - mb;
+  const xAxis = hasY ? X(0) : ml;
+  const F = 'font-family="PingFang SC,Microsoft YaHei,sans-serif"';
+  const s = [];
+
+  s.push('<svg viewBox="0 0 ' + W + ' ' + H + '" class="plotsvg" xmlns="http://www.w3.org/2000/svg">');
+  s.push('<defs><clipPath id="' + cid + '"><rect x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '"/></clipPath></defs>');
+  s.push('<rect x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '" fill="#fff"/>');
+
+  /* 网格（bare = 只要曲线和轴，概念小图用） */
+  if(!p.bare){
+    for(let i = Math.ceil(x0 / gx); i * gx <= x1 + 1e-9; i++){
+      const x = i * gx;
+      s.push('<line x1="' + X(x) + '" y1="' + mt + '" x2="' + X(x) + '" y2="' + (H - mb) + '" stroke="#f0ece3" stroke-width="1"/>');
+    }
+    for(let j = Math.ceil(y0 / gy); j * gy <= y1 + 1e-9; j++){
+      const y = j * gy;
+      s.push('<line x1="' + ml + '" y1="' + Y(y) + '" x2="' + (W - mr) + '" y2="' + Y(y) + '" stroke="#f0ece3" stroke-width="1"/>');
+    }
+  }
+
+  /* 坐标系 */
+  s.push('<line x1="' + ml + '" y1="' + yAxis + '" x2="' + (W - mr) + '" y2="' + yAxis + '" stroke="#a9a294" stroke-width="1.2"/>');
+  s.push('<line x1="' + xAxis + '" y1="' + mt + '" x2="' + xAxis + '" y2="' + (H - mb) + '" stroke="#a9a294" stroke-width="1.2"/>');
+
+  /* 刻度数字 */
+  if(!p.bare){
+    for(let i = Math.ceil(x0 / gx); i * gx <= x1 + 1e-9; i++){
+      const x = i * gx;
+      if(Math.abs(x) < 1e-9) continue;
+      s.push('<text x="' + X(x) + '" y="' + (yAxis + 12) + '" font-size="8.5" ' + F +
+        ' fill="#9a9384" text-anchor="middle">' + fnum(x) + '</text>');
+    }
+    for(let j = Math.ceil(y0 / gy); j * gy <= y1 + 1e-9; j++){
+      const y = j * gy;
+      if(Math.abs(y) < 1e-9) continue;
+      s.push('<text x="' + (xAxis - 5) + '" y="' + (Y(y) + 3) + '" font-size="8.5" ' + F +
+        ' fill="#9a9384" text-anchor="end">' + fnum(y) + '</text>');
+    }
+    s.push('<text x="' + (xAxis + 4) + '" y="' + (yAxis + 12) + '" font-size="8.5" ' + F + ' fill="#9a9384">O</text>');
+  }
+
+  /* 虚线辅助线 */
+  (p.segs || []).forEach(sg => {
+    s.push('<line x1="' + X(sg[0].x) + '" y1="' + Y(sg[0].y) + '" x2="' + X(sg[1].x) + '" y2="' + Y(sg[1].y) +
+      '" stroke="#b9c6d4" stroke-width="1.2" stroke-dasharray="4 4" clip-path="url(#' + cid + ')"/>');
+  });
+
+  /* 实线（几何题的线段） */
+  (p.lines || []).forEach(sg => {
+    s.push('<line x1="' + X(sg[0].x) + '" y1="' + Y(sg[0].y) + '" x2="' + X(sg[1].x) + '" y2="' + Y(sg[1].y) +
+      '" stroke="#3d6ea8" stroke-width="1.8" stroke-linecap="round" clip-path="url(#' + cid + ')"/>');
+  });
+
+  /* 矩形（|k| 面积） */
+  (p.rects || []).forEach(r => {
+    s.push('<rect x="' + X(Math.min(0, r.x)) + '" y="' + Y(Math.max(0, r.y)) + '" width="' +
+      Math.abs(X(r.x) - X(0)) + '" height="' + Math.abs(Y(r.y) - Y(0)) +
+      '" fill="#e8f3ef" fill-opacity=".55" stroke="#9dc4b6" stroke-dasharray="3 3"/>');
+  });
+
+  /* 曲线 */
+  const colors = ['#1f6f5c', '#3d6ea8'];
+  [p.expr, p.expr2].forEach((ex, k) => {
+    if(!ex) return;
+    let f;
+    try{ f = new Function('x', 'return ' + ex); }catch(e){ return; }
+    const N = 500, span = y1 - y0;
+    let d = '', pen = false, prev = null;
+    for(let i = 0; i <= N; i++){
+      const x = x0 + (x1 - x0) * i / N;
+      let y;
+      try{ y = f(x); }catch(e){ y = NaN; }
+      const bad = !isFinite(y) || y < y0 - span * 2 || y > y1 + span * 2;
+      if(bad){ pen = false; prev = null; continue; }
+      const px = X(x).toFixed(1), py = Y(y).toFixed(1);
+      if(!pen || (prev !== null && Math.abs(y - prev) > span * 0.55)){
+        d += 'M' + px + ' ' + py; pen = true;
+      }else{
+        d += 'L' + px + ' ' + py;
+      }
+      prev = y;
+    }
+    if(d) s.push('<path d="' + d + '" fill="none" stroke="' + colors[k] +
+      '" stroke-width="2" stroke-linejoin="round" clip-path="url(#' + cid + ')"/>');
+  });
+
+  /* 标注点 */
+  (p.marks || []).forEach(m => {
+    const cx = X(m.x), cy = Y(m.y);
+    s.push('<circle cx="' + cx + '" cy="' + cy + '" r="3.2" fill="' + (m.c || '#1f6f5c') + '"/>');
+    if(m.l){
+      const right = cx > ml + pw - 52;
+      const below = Math.abs(m.y) < 1e-9;
+      s.push('<text x="' + (cx + (right ? -7 : 7)) + '" y="' + (below ? cy + 15 : cy - 7) + '" font-size="9.5" ' + F +
+        ' fill="#3f4a57" text-anchor="' + (right ? 'end' : 'start') + '">' + esc(m.l) + '</text>');
+    }
+  });
+
+  /* 图例 */
+  if(p.legend && p.legend.length){
+    p.legend.forEach((t, i) => {
+      const y = mt + 12 + i * 14;
+      s.push('<rect x="' + (ml + 4) + '" y="' + (y - 7) + '" width="46" height="12" fill="#fff" fill-opacity=".82"/>');
+      s.push('<line x1="' + (ml + 6) + '" y1="' + (y - 1) + '" x2="' + (ml + 20) + '" y2="' + (y - 1) +
+        '" stroke="' + colors[i] + '" stroke-width="2"/>');
+      s.push('<text x="' + (ml + 24) + '" y="' + (y + 3) + '" font-size="9" ' + F + ' fill="#54606e">' + esc(t) + '</text>');
+    });
+  }
+
+  s.push('</svg>');
+  return s.join('') + (p.cap ? '<div class="plotcap">' + p.cap + '</div>' : '');
+}
+
+/* ============ 数据：公式卡 12 张 ============ */
+const FC = [
+  {t:'求根公式', q:'ax² + bx + c = 0（a ≠ 0），x = ?',
+   a:'x = (−b ± √(b² − 4ac)) / (2a)\n\n先算 Δ = b² − 4ac，再开根号。开不出来就说明无实根或算错了。\n\n这一条纯靠记，没有图可以帮——背下来，明天直接用。'},
+  {t:'判别式 Δ', q:'Δ 有几种情况，各对应什么？',
+   a:'Δ = b² − 4ac\n\nΔ > 0 → 两个不相等的实数根\nΔ = 0 → 两个相等的实数根\nΔ < 0 → 没有实数根\n\n（对抛物线：与 x 轴 2 个 / 1 个 / 0 个交点）',
+   fig:[
+     {expr:'x**2-1',  x0:-2, x1:2, y0:-1.8, y1:2.4, w:132, h:120, bare:true, cap:'Δ &gt; 0：交两点'},
+     {expr:'x**2',    x0:-1.5, x1:1.5, y0:-0.9, y1:2.2, w:132, h:120, bare:true, cap:'Δ = 0：只碰到一点'},
+     {expr:'x**2+1',  x0:-1.5, x1:1.5, y0:-0.9, y1:2.6, w:132, h:120, bare:true, cap:'Δ &lt; 0：碰不到'}
+   ]},
+  {t:'韦达定理', q:'两根之和、两根之积分别等于什么？',
+   a:'x₁ + x₂ = −b/a\nx₁ · x₂ = c/a\n\n和的那个负号最容易丢。用 x² − 5x + 6 = 0 验一遍：和 5、积 6，对。',
+   fig:[
+     {expr:'(x-1)**2-4', x0:-2.4, x1:4.4, y0:-4.8, y1:3.4, w:330, h:180, bare:true,
+      marks:[{x:-1,y:0,l:'x₁'},{x:3,y:0,l:'x₂'}],
+      cap:'两根 −1 和 3 关于对称轴 x = 1 对称：x₁ + x₂ = 2 × 1 = −b/a。'}
+   ]},
+  {t:'顶点与对称轴', q:'y = ax² + bx + c 的顶点坐标、对称轴？',
+   a:'对称轴 x = −b/(2a)\n顶点 (−b/(2a), (4ac − b²)/(4a))\n\n最实用的做法：先配方成顶点式，别硬背顶点纵坐标公式。',
+   fig:[
+     {expr:'(x-1)**2-2', x0:-1.6, x1:3.6, y0:-2.8, y1:3, w:330, h:180, bare:true,
+      marks:[{x:1,y:-2,l:'顶点 (h, k)'}],
+      cap:'对称轴 x = h 从顶点竖直穿过：左右两边完全对称。'}
+   ]},
+  {t:'顶点式', q:'y = a(x − h)² + k 里，顶点和开口怎么读？',
+   a:'顶点 (h, k)，对称轴 x = h\n\na > 0 开口向上，有最小值 k\na < 0 开口向下，有最大值 k\n\n看到 (x + 3)²，h = −3，不是 3。',
+   fig:[
+     {expr:'x**2-1',    x0:-2, x1:2, y0:-1.6, y1:3, w:160, h:136, bare:true, cap:'a &gt; 0：开口向上，最小值 k'},
+     {expr:'0-(x**2)+1', x0:-2, x1:2, y0:-1.6, y1:3, w:160, h:136, bare:true, cap:'a &lt; 0：开口向下，最大值 k'}
+   ]},
+  {t:'平移口诀', q:'图象左右、上下平移，解析式怎么变？',
+   a:'左加右减（改 x）、上加下减（改常数）\n\ny = 2x² 向左 3 → y = 2(x + 3)²\ny = 2x² 向下 1 → y = 2x² − 1\n\n左右平移是把整个 x 换掉，不是加在括号外。',
+   fig:[
+     {expr:'2*(x**2)', expr2:'2*(x+3)**2-1', x0:-6, x1:2.5, y0:-2, y1:9.5, w:340, h:200,
+      marks:[{x:0,y:0,l:'(0,0)',c:'#1f6f5c'},{x:-3,y:-1,l:'(−3,−1)',c:'#3d6ea8'}],
+      cap:'整条曲线挪到左下方：顶点从 (0,0) 到 (−3,−1)。括号里是 +3，图象却往左走。'}
+   ]},
+  {t:'反比例', q:'y = k/x 的象限、增减、|k| 的意义？',
+   a:'k > 0 → 一、三象限，每个象限内 y 随 x 增大而减小\nk < 0 → 二、四象限，每个象限内 y 随 x 增大而增大\n\n|k| = 图象上一点向两坐标轴作垂线围成的矩形面积\n（三角形面积 = |k|/2）',
+   fig:[
+     {expr:'4/x',     x0:-5, x1:5, y0:-5, y1:5, w:160, h:140, bare:true, cap:'k &gt; 0：一、三象限'},
+     {expr:'0-4/x',   x0:-5, x1:5, y0:-5, y1:5, w:160, h:140, bare:true, cap:'k &lt; 0：二、四象限'}
+   ]},
+  {t:'对称与旋转坐标', q:'关于原点、x 轴、y 轴对称，以及转 90°？',
+   a:'关于原点：(x, y) → (−x, −y)\n关于 x 轴：(x, y) → (x, −y)\n关于 y 轴：(x, y) → (−x, y)\n绕原点顺时针 90°：(x, y) → (y, −x)\n绕原点逆时针 90°：(x, y) → (−y, x)\n\n规律：关于谁对称，谁不变。',
+   fig:[
+     {x0:-4, x1:4, y0:-4, y1:4, w:330, h:210,
+      marks:[{x:2,y:3,l:'P',c:'#1f6f5c'},{x:2,y:-3,l:'P₁',c:'#3d6ea8'},
+             {x:-2,y:3,l:'P₂',c:'#3d6ea8'},{x:-2,y:-3,l:'P₃',c:'#3d6ea8'}],
+      segs:[[{x:2,y:3},{x:2,y:-3}],[{x:2,y:3},{x:-2,y:3}],[{x:2,y:3},{x:-2,y:-3}]],
+      cap:'P(2,3) 的三个像：关于 x 轴 P₁(2,−3)、关于 y 轴 P₂(−2,3)、关于原点 P₃(−2,−3)。'}
+   ]},
+  {t:'垂径定理', q:'圆的弦、弦心距、半径是什么关系？',
+   a:'过圆心的直线垂直于弦 ⟹ 平分这条弦，并且平分弦所对的两条弧。\n\n用的时候只写一句：\n∵ OC ⊥ AB，∴ AC = ½AB\n\n然后勾股：r² = (半弦)² + (弦心距)²\n\n拱桥题：R² = (半弦)² + (R − 拱高)²'},
+  {t:'圆周角', q:'圆周角定理有哪三条常用结论？',
+   a:'① 同弧所对的圆周角 = 圆心角的一半\n② 直径所对的圆周角 = 90°\n③ 同弧或等弧所对的圆周角相等\n\n圆内接四边形：对角互补，∠A + ∠C = 180°\n\n⚠ 题目只说"圆周上一点"、没说是优弧还是劣弧，就要分类讨论，两个答案都要写。'},
+  {t:'切线', q:'怎么证切线？切线有哪些性质？',
+   a:'判定（两条路，任选其一）：\n① 连半径，证垂直：经过半径外端且垂直于这条半径\n② 证圆心到直线的距离 = 半径\n\n性质：圆的切线垂直于过切点的半径\n\n切线长定理：PA = PB，OP 平分 ∠APB\n（看到两条切线，先连圆心和交点）'},
+  {t:'弧长 · 扇形 · 圆锥', q:'四个公式，分别是什么？',
+   a:'弧长：l = nπr / 180\n扇形面积：S = nπr² / 360 = ½ l r\n圆锥侧面积：S侧 = πrl（l 是母线）\n圆锥全面积：S全 = πrl + πr²\n\n外接圆 / 内切圆（直角三角形）：\nR外 = 斜边 / 2，r内 = (a + b − c) / 2\n\n⚠ 弧长分母 180、扇形面积分母 360，别写反。'}
+];
+
+/* ============ 数据：得分点 8 道（3 圆 + 2 二次 + 反比例 + 旋转 + 增长率） ============ */
+const CS = [
+  {
+    id:'c_tan', no:'1', name:'切线判定 + 求半径', total:10, goal:'目标 6 分',
+    ask:'AB 是 ⊙O 的直径，点 C 在 ⊙O 上，AD 是过点 A 的直线，且 ∠DAC = ∠ABC。\n（1）求证：AD 是 ⊙O 的切线；\n（2）若 ∠ABC = 30°，AC = 3，求 ⊙O 的半径。',
+    steps:[
+      {pt:3, label:'第 1 步 · 用直径把 90° 找出来',
+       text:'AB 是直径 ⟹ ∠ACB = 90°（直径所对的圆周角）。\n所以在 Rt△ABC 中，∠ABC + ∠BAC = 90°。\n\n这一句写出来就值 1–2 分：先声明"AB 是直径"，再写结论，依据不能省。'},
+      {pt:3, label:'第 2 步 · 把两个角拼成 90°',
+       text:'已知 ∠DAC = ∠ABC，代入上一步：\n∠DAC + ∠BAC = 90°，\n也就是 ∠DAB = 90°。\n\n这是整道题的关键一步：不是去算角，而是把"已知角"和"直角三角形的两锐角"拼起来。'},
+      {pt:2, label:'第 3 步 · 落到"切线"的定义上',
+       text:'OA 是 ⊙O 的半径，点 A 在圆上，且 AD ⊥ OA。\n所以 AD 是 ⊙O 的切线（经过半径外端且垂直于该半径）。\n\n"连半径、证垂直"是判定切线的固定说法，写全依据才给满分。'},
+      {pt:2, label:'第 4 步 · 用 30° 求半径',
+       text:'在 Rt△ABC 中，∠ABC = 30°，AC = 3：\nAB = AC ÷ sin30° = 3 ÷ ½ = 6。\n所以半径 = AB ÷ 2 = 3。'}
+    ],
+    note:'证切线只有两条路：连半径证垂直，或证圆心到直线的距离等于半径。这题走第一条，第 1、2 步就是全部分数的来源。'
+  },
+  {
+    id:'c_chord', no:'2', name:'垂径定理 + 圆周角', total:10, goal:'目标 7 分',
+    ask:'⊙O 的半径是 5，弦 AB = 5，OC ⊥ AB 于点 C，延长 OC 交 ⊙O 于点 D。\n（1）求 OC 的长；\n（2）点 E 在优弧 AB 上，求 ∠AEB 的度数。',
+    steps:[
+      {pt:3, label:'第 1 步 · 垂径定理：先得半弦',
+       text:'OC ⊥ AB，OC 过圆心 ⟹ AC = ½AB = 5/2。\n\n这一步是"垂径定理"，只要写出"OC ⊥ AB ⟹ AC = ½AB"，1–2 分就拿到了。'},
+      {pt:3, label:'第 2 步 · 勾股求弦心距',
+       text:'在 Rt△OAC 中：OC² = OA² − AC² = 25 − 25/4 = 75/4，\n所以 OC = 5√3/2。\n\n注意开方时别把 75/4 写成 √75/4，根号要开到底。'},
+      {pt:2, label:'第 3 步 · 发现等边三角形（关键）',
+       text:'OA = OB = 5，AB = 5，所以 △AOB 是等边三角形，\n∠AOB = 60°。\n\n题目给"弦 = 半径"，就是在提示等边三角形，这一眼看不出来，第（2）问就断了。'},
+      {pt:2, label:'第 4 步 · 圆周角定理收尾',
+       text:'∠AEB 与 ∠AOB 对同一条弧 AB，E 在优弧上：\n∠AEB = ½∠AOB = 30°。'}
+    ],
+    note:'第（2）问是两级台阶：先由"弦 = 半径"得等边、得圆心角，再用圆周角定理。直接写 30° 没有过程分。'
+  },
+  {
+    id:'c_arc', no:'3', name:'弧长 + 扇形 + 弓形面积', total:8, goal:'目标 6 分',
+    ask:'扇形 AOB 的圆心角是 90°，半径是 6。\n（1）求弧 AB 的长；\n（2）求扇形 AOB 的面积；\n（3）求弦 AB 与弧 AB 围成的弓形面积。',
+    steps:[
+      {pt:3, label:'第 1 步 · 弧长（分母 180）',
+       text:'l = nπr / 180 = 90 × π × 6 ÷ 180 = 3π。\n\n写公式那一行就值 1 分，别直接写答案。'},
+      {pt:3, label:'第 2 步 · 扇形面积（分母 360）',
+       text:'S = nπr² / 360 = 90 × π × 36 ÷ 360 = 9π。\n也可以用 S = ½lr = ½ × 3π × 6 = 9π，两条路都对。'},
+      {pt:2, label:'第 3 步 · 弓形 = 扇形 − 三角形',
+       text:'△AOB 是等腰直角三角形（OA = OB = 6，∠AOB = 90°）：\nS△ = ½ × 6 × 6 = 18。\n所以弓形面积 = 9π − 18。\n\n先写"弓形 = 扇形 − 三角形"这句话，再代数字。'}
+    ],
+    note:'这一题三个小问各考一个公式，是整份卷子里最好拿满的解答题。分母 180 / 360 写反，两问一起错。'
+  },
+  {
+    id:'c_tunnel', no:'4', name:'隧道（抛物线建模）', total:8, goal:'目标 5 分',
+    ask:'一个横截面为抛物线形的隧道，底部宽 AB = 10 m，拱高 5 m。以拱顶正下方的地面中点为原点、地面为 x 轴建立坐标系。\n（1）求抛物线的解析式；\n（2）一辆宽 3 m、高 2.5 m 的货车走正中间，车顶与隧道至少留 0.5 m，能否安全通过？',
+    steps:[
+      {pt:3, label:'第 1 步 · 从题里读出顶点和端点',
+       text:'原点在拱顶正下方的地面中点：\n顶点是 (0, 5)，底部端点 B 是 (5, 0)。\n\n宽 10 要除以 2——这是这类题第一个必错点。'},
+      {pt:2, label:'第 2 步 · 设顶点式求 a',
+       text:'设 y = ax² + 5，代 B(5, 0)：0 = 25a + 5，a = −1/5。\n所以 y = −x²/5 + 5（−5 ≤ x ≤ 5）。'},
+      {pt:3, label:'第 3 步 · 找最不利位置再比高度',
+       text:'车走正中间，车身边缘离中线 1.5 m：\n当 x = 1.5 时，y = 5 − 1.5²/5 = 5 − 0.45 = 4.55（m）。\n留 0.5 m 空隙后是 4.05 m，大于 2.5 m，所以能安全通过。'}
+    ],
+    note:'"能否通过"类题只有一个容易丢的分：忘记减掉题目给的 0.5 m 空隙，直接拿 4.55 和 2.5 比。'
+  },
+  {
+    id:'c_profit', no:'5', name:'利润最值（顶点取不到）', total:10, goal:'目标 6 分',
+    ask:'某商品进价 40 元/件，售价 50 元时每月卖 500 件。售价每涨 1 元，月销量减少 10 件。设售价上涨 x 元（x ≥ 0）。\n（1）写出月利润 w 关于 x 的函数关系式；\n（2）物价部门规定售价不高于 65 元，求月利润的最大值。',
+    steps:[
+      {pt:2, label:'第 1 步 · 写出"单件利润"和"销量"',
+       text:'涨价 x 元后：\n单件利润 = 50 + x − 40 = 10 + x；\n月销量 = 500 − 10x。'},
+      {pt:3, label:'第 2 步 · 利润 = 单件利润 × 销量',
+       text:'w = (10 + x)(500 − 10x)\n　= 5000 + 400x − 10x²\n　= −10x² + 400x + 5000。\n\n展开时 (10+x)(500−10x) 有四项，漏一项就全错。'},
+      {pt:2, label:'第 3 步 · 配方看顶点',
+       text:'w = −10(x − 20)² + 9000，开口向下，x = 20 时取最大值 9000。'},
+      {pt:3, label:'第 4 步 · 先看范围，再定最值（关键）',
+       text:'售价不高于 65 元 ⟹ 50 + x ≤ 65 ⟹ x ≤ 15。\n在 0 ≤ x ≤ 15 上 w 随 x 增大而增大，所以 x = 15 时最大：\nw = −10 × 25 + 9000 = 8750（元）。'}
+    ],
+    note:'顶点 x = 20 不在范围内，直接写 9000 是错的。凡是有"不高于/不超过"，先写取值范围，再判断顶点在不在里面——期中 21 题就是栽在这一步。'
+  },
+  {
+    id:'c_hyper', no:'6', name:'反比例 + 一次函数（交点与面积）', total:10, goal:'目标 7 分',
+    ask:'直线 y = −x + 4 与反比例函数 y = k/x（x > 0）的图象交于点 A(1, 3)，另一交点为 B，直线与 y 轴交于点 D。\n（1）求 k 的值；\n（2）求点 B 的坐标；\n（3）求 △AOB 的面积。',
+    steps:[
+      {pt:4, label:'第 1 步 · 代点求 k',
+       text:'点 A(1, 3) 在 y = k/x 上：3 = k/1，所以 k = 3。\n（顺带验一下 A 在直线上：−1 + 4 = 3，对。）'},
+      {pt:3, label:'第 2 步 · 联立求另一个交点',
+       text:'−x + 4 = 3/x ⟹ x² − 4x + 3 = 0 ⟹ (x − 1)(x − 3) = 0。\nx = 1（就是 A）或 x = 3，所以 B(3, 1)。\n\n联立后一定是"去分母 → 一元二次方程"，别硬猜。'},
+      {pt:3, label:'第 3 步 · 用截距把三角形切开',
+       text:'直线与 y 轴交于 D(0, 4)，OD = 4。\nS△AOB = S△AOD − S△BOD = ½ × 4 × 3 − ½ × 4 × 1 = 4。\n\n也可以记公式：S = ½|x_A·y_B − x_B·y_A| = ½|1 − 9| = 4。'}
+    ],
+    note:'这条链路只有三步：代点定 k → 联立求交点 → 截距 × 水平宽 ÷ 2。三步各给分，写不全也有过程分。'
+  },
+  {
+    id:'c_rot', no:'7', name:'旋转 90° + 反比例', total:12, goal:'目标 6 分',
+    ask:'直线 AB 与 x 轴交于点 A(1, 0)，与 y 轴交于点 B(0, 2)。将线段 AB 绕点 A 顺时针旋转 90° 得到线段 AC，反比例函数 y = k/x（x > 0）的图象经过点 C。\n（1）求直线 AB 的解析式；\n（2）求点 C 的坐标；\n（3）求 k 的值。',
+    steps:[
+      {pt:3, label:'第 1 步 · 待定系数求直线',
+       text:'设 y = mx + n，代入 A(1, 0)、B(0, 2)：\n0 = m + n，2 = n，解得 m = −2，n = 2。\n所以 y = −2x + 2。'},
+      {pt:6, label:'第 2 步 · 旋转 90° 造全等（关键步）',
+       text:'过 C 作 CD ⊥ x 轴于 D。\n因为 AB 绕 A 顺时针转 90° 得 AC，所以 AB = AC 且 ∠BAC = 90°。\n由"同角的余角相等"得 △AOB ≌ △CDA（AAS），于是\nAD = OB = 2，CD = OA = 1。\n所以 C(1 + 2, 1) = (3, 1)。\n\n旋转题固定动作：作垂线、造全等、两条直角边"互换位置"。'},
+      {pt:3, label:'第 3 步 · 代点求 k',
+       text:'y = k/x 过 C(3, 1)：1 = k/3，所以 k = 3。'}
+    ],
+    note:'第（2）问是 6 分的大头，写不出 C 的坐标后面全空。旋转 90° 不要靠看图猜坐标，一换数据就错。'
+  },
+  {
+    id:'c_growth', no:'8', name:'增长率 / 降价率', total:8, goal:'目标 6 分',
+    ask:'某商品原价 200 元，连续两次降价，每次降价的百分率相同，现价为 128 元。\n（1）求每次降价的百分率；\n（2）若再降一次同样的百分率，求此时的价格。',
+    steps:[
+      {pt:3, label:'第 1 步 · 设未知数、列方程',
+       text:'设每次降价的百分率是 x：\n200(1 − x)² = 128。\n\n"连续两次"就平方，降价用减号——这两件事各占 1 分。'},
+      {pt:3, label:'第 2 步 · 解方程，并且舍根',
+       text:'(1 − x)² = 0.64 ⟹ 1 − x = ±0.8。\nx = 0.2 或 x = 1.8。\n百分率不可能大于 1，所以 x = 1.8 舍去，x = 0.2，即 20%。\n\n舍根这一步不写，要扣分。'},
+      {pt:2, label:'第 3 步 · 再降一次',
+       text:'128 × (1 − 20%) = 128 × 0.8 = 102.4（元）。'}
+    ],
+    note:'这类题只有两个坑：忘记平方、忘记舍根。把"舍去"两个字写出来，阅卷才认。'
+  }
+];
+
+CS.sort((a, b) => Number(a.no) - Number(b.no));
+
+/* ============ 数据：打印清单（2 页 A4） ============ */
+const PRINT = {
+  p1:[
+    {t:'求根公式', v:'x = (−b ± √(b² − 4ac)) / (2a)'},
+    {t:'判别式', v:'Δ = b² − 4ac：>0 两不等 / =0 两相等 / <0 无实根'},
+    {t:'韦达定理', v:'x₁ + x₂ = −b/a，x₁x₂ = c/a'},
+    {t:'顶点与对称轴', v:'对称轴 x = −b/(2a)，顶点 (−b/2a, (4ac − b²)/4a)'},
+    {t:'顶点式', v:'y = a(x − h)² + k ⟹ 顶点 (h, k)；a>0 最小值 k，a<0 最大值 k'},
+    {t:'平移', v:'左加右减（改 x），上加下减（改常数）'},
+    {t:'反比例', v:'k>0 一三象限、每象限内递减；k<0 二四象限、每象限内递增'},
+    {t:'|k| 的意义', v:'矩形面积 = |k|；三角形面积 = |k|/2'},
+    {t:'对称坐标', v:'原点 (−x,−y)；x 轴 (x,−y)；y 轴 (−x,y)'},
+    {t:'旋转 90°', v:'顺时针 (x,y)→(y,−x)；逆时针 (x,y)→(−y,x)'},
+    {t:'抛物线与 x 轴', v:'交点 ⟺ 方程 ax²+bx+c=0 的根；个数看 Δ'},
+    {t:'垂径定理', v:'OC ⊥ AB ⟹ AC = ½AB；r² = (半弦)² + (弦心距)²'},
+    {t:'拱桥半径', v:'R² = (半弦)² + (R − 拱高)²'},
+    {t:'圆周角', v:'同弧圆周角 = 圆心角/2；直径所对 = 90°；同弧圆周角相等'},
+    {t:'圆内接四边形', v:'对角互补：∠A + ∠C = 180°'},
+    {t:'切线判定', v:'经过半径外端且垂直于该半径 ⟹ 切线'},
+    {t:'切线性质', v:'切线 ⊥ 过切点的半径；PA = PB，OP 平分 ∠APB'},
+    {t:'弧长', v:'l = nπr / 180'},
+    {t:'扇形面积', v:'S = nπr² / 360 = ½ l r'},
+    {t:'圆锥', v:'S侧 = πrl（l 为母线）；S全 = πrl + πr²'},
+    {t:'外接 / 内切圆', v:'直角三角形 R外 = 斜边/2；r内 = (a+b−c)/2'},
+    {t:'增长率', v:'连续两次：a(1 ± x)² = b（增长用 +，降价用 −）'}
+  ],
+  mistakes:[
+    '顶点式 y = a(x − h)² + k 的顶点是 (h, k)；看到 (x + 3)² 时 h = −3。',
+    '平移加在 x 自己身上：y = 2x² 左移 3 → y = 2(x + 3)²；下移 1 → 末尾减 1。',
+    '解 x² = 3x 不能两边同除 x，会丢 x = 0；先移项再提公因式。',
+    'Δ = b² − 4ac 里 c 自己带符号，c = −1 时是加 4。',
+    '韦达的和是 −b/a，那个负号最容易漏；积是 c/a。',
+    '反比例比大小先看是不是同一象限，跨象限不能比增减。',
+    '|k| 是矩形面积，三角形面积是 |k|/2，别把两者混。',
+    '关于谁对称谁不变；关于原点两个坐标都变号。',
+    '顺时针 90° 是 (y, −x)，逆时针是 (−y, x)，别写反。',
+    '垂径定理算出来的是"半弦"，弦长要乘 2。',
+    '圆周角题只说"圆周上一点"时要分类讨论，优弧、劣弧两个答案都写。',
+    '看到直径，先写"直径所对的圆周角是 90°"。',
+    '圆内接四边形是"对角互补"，不是邻角互补。',
+    '判定切线必须"经过半径外端"且"垂直于半径"，两个条件缺一不可。',
+    '有两条切线时，连圆心与交点，切线长相等 + 平分夹角一起用。',
+    '弧长分母 180，扇形面积分母 360；圆锥展开的扇形半径是母线。',
+    '增长率 / 降价率：连续两次就平方，降价用 (1 − x)。',
+    '应用题有"不高于 / 不超过"时，先写取值范围，再看顶点在不在里面。',
+    '解出两个百分率必须舍掉大于 1 的那个，并把"舍去"写出来。',
+    '最后 3 分钟只查三样：符号、取值范围、单位。'
+  ],
+  templates:[
+    {t:'圆 · 切线证明（5 句）', lines:[
+      '① 连接 OA（连半径）；',
+      '② ∵ AB 是直径 ⟹ ∠ACB = 90°；',
+      '③ 由已知角关系推出 ∠OAD = 90°；',
+      '④ ∴ OA ⊥ AD，且 A 在圆上；',
+      '⑤ ∴ AD 是 ⊙O 的切线。'
+    ]},
+    {t:'二次函数应用（5 步）', lines:[
+      '① 设未知数（涨了多少元 / 多少米）；',
+      '② 写出两个量（单件利润、销量）；',
+      '③ 相乘得解析式并展开；',
+      '④ 配方看顶点；',
+      '⑤ 写取值范围，判断顶点能否取到。'
+    ]},
+    {t:'反比例 + 一次函数（4 步）', lines:[
+      '① 代已知点求 k；',
+      '② 联立两个解析式，去分母成一元二次方程；',
+      '③ 解出两个 x，回代得交点坐标；',
+      '④ 求面积：用截距 × 水平宽 ÷ 2，或 ½|x₁y₂ − x₂y₁|。'
+    ]},
+    {t:'丢分自查（5 条）', lines:[
+      '① 每道解答题的第一行写了吗（设 / 由题意得 / 连接）？',
+      '② 用到的定理写依据了吗？',
+      '③ 取值范围写了吗？',
+      '④ 两个答案都写了吗（分类讨论）？',
+      '⑤ 单位、百分号、正负号？'
+    ]}
+  ],
+  time:[
+    ['0–40′', '选择 1–10、填空 11–16', '52 / 64'],
+    ['40–75′', '17–21（解方程、作图、含参、应用）', '28 / 36'],
+    ['75–105′', '22–24 的第一问、第二问开头', '先写 2–3 个得分点'],
+    ['105–120′', '25 第一问 + 检查', '符号 / 范围 / 单位']
+  ]
+};
+
+/* ============ 状态 ============ */
+const KEY = 'mathSOS.v1';
+let st = { log:{}, firstOk:{}, last:{}, ans:{}, steps:{}, peek:{}, fxOpen:{},
+           filter:'ALL', i:0, timerLeft:120*60, timerRun:false };
+try{
+  const raw = localStorage.getItem(KEY);
+  if(raw){
+    const o = JSON.parse(raw);
+    /* 旧版本只有 ans：迁移成 log（1 次记录） */
+    if(o.ans && !o.log){
+      o.log = {}; o.firstOk = {}; o.last = {};
+      for(const id in o.ans){
+        const a = o.ans[id];
+        o.log[id] = {n:1, r:a.ok ? 1 : 0, w:a.ok ? 0 : 1};
+        o.last[id] = a;
+        if(a.ok) o.firstOk[id] = true;
+      }
+    }
+    delete o.ans;
+    st = Object.assign(st, o); st.timerRun = false; st.ans = {};
+  }
+}catch(e){}
+['log','firstOk','last','ans','steps','peek','fxOpen'].forEach(k => { if(!st[k]) st[k] = {}; });
+function save(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify({
+      log:st.log, firstOk:st.firstOk, last:st.last, steps:st.steps, peek:st.peek
+    }));
+  }catch(e){}
+}
+function esc(s){
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* ============ 过关计数：只认"第一次就答对" ============ */
+function passN(){
+  return QS.filter(q => st.firstOk[q.id]).length;
+}
+function stepPts(){
+  let p = 0;
+  CS.forEach(c => {
+    const arr = st.steps[c.id] || [];
+    c.steps.forEach((s, idx) => { if(arr[idx]) p += s.pt; });
+  });
+  return p;
+}
+function updPts(){
+  document.getElementById('ptsChip').textContent = '过关 ' + passN() + ' / ' + QS.length;
+  const cs = document.getElementById('csScore');
+  if(cs) cs.textContent = stepPts();
+}
+
+/* ============ 视图切换 ============ */
+const screens = ['home','a','b','c','d'];
+function show(v){
+  screens.forEach(k => {
+    document.getElementById('v-' + k).classList.toggle('on', k === v);
+  });
+  document.body.classList.toggle('wide', v === 'a');
+  document.querySelectorAll('#tabs .tab').forEach(t => t.classList.toggle('on', t.dataset.v === v));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.getElementById('tabs').addEventListener('click', e => {
+  const t = e.target.closest('.tab'); if(!t) return; show(t.dataset.v);
+});
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+
+/* ============ A 模块 ============ */
+let list = [];
+
+function buildList(){
+  if(st.filter === 'WRONG'){
+    list = QS.filter(q => (st.log[q.id] || {}).w > 0)
+             .sort((a, b) => st.log[b.id].w - st.log[a.id].w);
+  }else if(st.filter === 'ALL'){
+    list = QS.slice();
+  }else if(st.filter === 'MUST'){
+    list = QS.filter(q => q.must);
+  }else{
+    list = QS.filter(q => q.p === st.filter);
+  }
+  if(st.i >= list.length) st.i = Math.max(0, list.length - 1);
+}
+
+function renderQ(){
+  buildList();
+  const stat = document.getElementById('stat');
+  const triedN = Object.keys(st.log).length;
+  const timesN = Object.values(st.log).reduce((s, l) => s + l.n, 0);
+
+  if(!list.length){
+    document.getElementById('qmeta').textContent = '';
+    document.getElementById('qstem').textContent = st.filter === 'WRONG'
+      ? '还没有错题。先去做几题吧。' : '这一块暂时没有题。';
+    document.getElementById('qopts').innerHTML = '';
+    document.getElementById('qfig').style.display = 'none';
+    document.getElementById('qfig').innerHTML = '';
+    document.getElementById('qkp').innerHTML = '';
+    document.getElementById('qfx').className = 'fx';
+    document.getElementById('qfx').innerHTML = '';
+    document.getElementById('qfb').className = 'fb';
+    document.getElementById('qplot').style.display = 'none';
+    document.getElementById('qplot').innerHTML = '';
+    document.getElementById('qempty').style.display = 'none';
+    document.getElementById('redoBtn').style.display = 'none';
+    document.getElementById('pbar').style.width = '0%';
+    stat.textContent = '';
+    return;
+  }
+
+  const q = list[st.i];
+  const L = st.log[q.id] || {n:0, r:0, w:0};
+  document.getElementById('qmeta').innerHTML =
+    '<span class="tag">' + POOL[q.p] + '</span>' +
+    '<span class="tag-soft">' + (q.must ? '必做' : '选做') + '</span>' +
+    '<span>第 ' + (st.i + 1) + ' / ' + list.length + ' 题</span>' +
+    '<span class="tag-soft">' + (L.n
+      ? '做过 ' + L.n + ' 次 · 对 ' + L.r + ' · 错 ' + L.w
+      : '第一次做这题') + '</span>';
+
+  document.getElementById('qstem').textContent = q.ask;
+
+  const qfEl = document.getElementById('qfig');
+  if(q.qf){
+    qfEl.innerHTML = plotSVG(q.qf);
+    qfEl.style.display = 'block';
+  }else{
+    qfEl.innerHTML = '';
+    qfEl.style.display = 'none';
+  }
+
+  const opts = document.getElementById('qopts');
+  opts.className = 'opts' + (q.optFigs ? ' imgs' : '');
+  opts.innerHTML = '';
+  const rec = st.ans[q.id];
+
+  /* 考点 + 公式：考点常显；公式先折叠，答完自动展开 */
+  const kpEl = document.getElementById('qkp');
+  const fxEl = document.getElementById('qfx');
+  const fxShown = q.formula && (!!rec || !!st.fxOpen[q.id]);
+  kpEl.innerHTML =
+    '<span class="kptag">考点 · <b>' + esc(q.kp || '') + '</b></span>' +
+    (q.formula && !rec
+      ? '<button class="fxbtn' + (st.fxOpen[q.id] ? ' peek' : '') + '" id="fxBtn">' +
+        (st.fxOpen[q.id] ? '收起公式' : '看公式') + '</button>'
+      : '');
+  fxEl.className = 'fx' + (fxShown ? ' show' : '');
+  fxEl.innerHTML = q.formula
+    ? '<span class="fxl">公式 / 结论</span>' + esc(q.formula)
+    : '';
+  const fxBtn = document.getElementById('fxBtn');
+  if(fxBtn){
+    fxBtn.addEventListener('click', () => {
+      if(st.fxOpen[q.id]){
+        st.fxOpen[q.id] = false;
+      }else{
+        st.fxOpen[q.id] = true;
+        st.peek[q.id] = true;   /* 看过公式：答对也不算"独立做对" */
+        save();
+      }
+      renderQ();
+    });
+  }
+
+  q.opts.forEach((txt, idx) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="k">' + 'ABCD'[idx] + '</span><span>' + (q.optFigs ? q.optFigs[idx] : esc(txt)) + '</span>';
+    if(rec){
+      b.disabled = true;
+      if(idx === q.ans) b.classList.add('ok');
+      else if(idx === rec.sel) b.classList.add('no');
+      else b.classList.add('dim');
+    }else{
+      b.addEventListener('click', () => answer(q, idx, opts));
+    }
+    opts.appendChild(b);
+  });
+
+  const fb = document.getElementById('qfb');
+  if(rec){
+    fb.className = 'fb show ' + (rec.ok ? 'good' : 'bad');
+    fb.innerHTML = (rec.ok
+        ? (st.peek[q.id] ? '<b>对 —— 但这题你看过公式。</b>' : '<b>对。</b>')
+        : '<b>错。正确答案是 ' + 'ABCD'[q.ans] + '。</b>') +
+      q.why + '<span class="tip">易错点：' + q.tip + '</span>';
+  }else{
+    fb.className = 'fb';
+    fb.innerHTML = '';
+  }
+
+  const plotEl = document.getElementById('qplot');
+  if(rec && q.plot){
+    plotEl.innerHTML = plotSVG(q.plot);
+    plotEl.style.display = 'block';
+  }else{
+    plotEl.innerHTML = '';
+    plotEl.style.display = 'none';
+  }
+
+  document.getElementById('pbar').style.width =
+    Math.round((st.i + 1) / list.length * 100) + '%';
+  document.getElementById('redoBtn').style.display = rec ? 'inline-block' : 'none';
+  document.getElementById('qempty').style.display = rec ? 'none' : 'block';
+
+  const peekN = Object.keys(st.peek).length;
+  stat.textContent = '已练 ' + triedN + ' / ' + QS.length + ' 题 · 共 ' + timesN + ' 次' +
+    (peekN ? ' · 看过公式 ' + peekN : '');
+  renderWrongList();
+}
+
+function answer(q, idx){
+  if(st.ans[q.id]) return;          /* 同一次作答只记一次，避免误触重复计数 */
+  const ok = idx === q.ans;
+  st.ans[q.id] = {sel:idx, ok:ok};
+  const L = st.log[q.id] || (st.log[q.id] = {n:0, r:0, w:0});
+  L.n += 1;
+  if(ok) L.r += 1; else L.w += 1;
+  if(L.n === 1 && ok) st.firstOk[q.id] = true;   /* 过关只认第一次就答对 */
+  st.last[q.id] = {sel:idx, ok:ok};
+  save(); updPts();
+  renderQ();
+}
+
+function renderWrongList(){
+  const wrong = QS.filter(q => (st.log[q.id] || {}).w > 0)
+                  .sort((a, b) => st.log[b.id].w - st.log[a.id].w);
+  const card = document.getElementById('wrongCard');
+  const ul = document.getElementById('wrongList');
+  if(!wrong.length){ card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  ul.innerHTML = wrong.map((q, i) =>
+    '<li><div class="sh"><span class="sl">' + (i + 1) + '. ' + POOL[q.p] + '</span>' +
+    '<span class="tag-soft">' + q.kp + '</span>' +
+    '<span class="tag-soft">正解 ' + 'ABCD'[q.ans] + '</span>' +
+    '<span class="tag-soft">错过 ' + st.log[q.id].w + ' 次</span></div>' +
+    '<div class="small" style="margin-top:5px;line-height:1.75">' + q.ask +
+    (q.formula ? '<br><span class="fx-inline">' + esc(q.formula) + '</span>' : '') +
+    '<br><span class="muted">' + q.tip + '</span></div></li>'
+  ).join('');
+}
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if(!list.length) return;
+  st.ans = {};
+  st.i = (st.i + 1) % list.length;
+  renderQ();
+});
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if(!list.length) return;
+  st.ans = {};
+  st.i = (st.i - 1 + list.length) % list.length;
+  renderQ();
+});
+document.getElementById('redoBtn').addEventListener('click', () => {
+  const q = list[st.i]; if(!q) return;
+  delete st.ans[q.id];
+  renderQ();
+});
+document.querySelectorAll('#v-a .qbar .tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('#v-a .qbar .tab').forEach(x => x.classList.remove('on'));
+    t.classList.add('on');
+    st.filter = t.dataset.f; st.i = 0; st.ans = {};
+    renderQ();
+  });
+});
+
+/* ============ B 模块 ============ */
+function figHTML(f){
+  if(!f || !f.fig || !f.fig.length) return '';
+  const one = f.fig.length === 1;
+  return '<div class="frow' + (one ? ' one' : '') + '">' +
+    f.fig.map(s => '<div class="fmini">' + plotSVG(s) + '</div>').join('') + '</div>';
+}
+
+function renderFC(){
+  const box = document.getElementById('fcards');
+  box.innerHTML = FC.map((f, i) =>
+    '<button class="fcard" data-fi="' + i + '">' +
+      '<div class="ft">' + (i + 1) + '. ' + f.t + '</div>' +
+      '<div class="fq">' + f.q + '</div>' +
+      '<div class="hint">先自己说一遍，再点开 →</div>' +
+      '<div class="fa">' + f.a + figHTML(f) + '</div>' +
+    '</button>'
+  ).join('');
+  box.querySelectorAll('.fcard').forEach(c => {
+    c.addEventListener('click', () => c.classList.toggle('open'));
+  });
+}
+
+/* ============ C 模块 ============ */
+function figBlock(c){
+  if(c.plot){
+    return '<div class="cfig">' + plotSVG(c.plot) + '</div>';
+  }
+  return '';
+}
+
+function renderCS(){
+  const box = document.getElementById('ccards');
+  box.innerHTML = CS.map(c => {
+    const done = st.steps[c.id] || [];
+    return '<div class="ccard" data-cid="' + c.id + '">' +
+      '<div class="chead"><span class="tag">第 ' + c.no + ' 题 · ' + c.name + '</span>' +
+      '<span class="tag-soft">' + c.total + ' 分</span>' +
+      '<span class="tiny muted">' + c.goal + '</span></div>' +
+      '<div class="cask">' + c.ask + '</div>' +
+      figBlock(c) +
+      '<ul class="slist">' + c.steps.map((s, i) =>
+        '<li data-si="' + i + '" class="' + (done[i] ? 'done' : '') + '">' +
+          '<div class="sh"><span class="sl">' + s.label + '</span>' +
+          '<span class="sp' + (s.pt ? '' : ' sp0') + '">' + (s.pt ? s.pt + ' 分' : '选做') + '</span>' +
+          '<span class="spacer"></span>' +
+          '<button class="btn-mini sopen">想好了，点开对照</button></div>' +
+          '<div class="sx">' + s.text + '</div>' +
+          (s.pt ? '<label class="ck"><input type="checkbox" ' + (done[i] ? 'checked' : '') +
+            '> 我写出来了（+ ' + s.pt + ' 分）</label>' : '') +
+        '</li>'
+      ).join('') + '</ul>' +
+      (c.note ? '<div class="cnote">' + c.note + '</div>' : '') +
+    '</div>';
+  }).join('');
+
+  box.querySelectorAll('.sopen').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const li = btn.closest('li');
+      li.classList.toggle('open');
+      btn.textContent = li.classList.contains('open') ? '收起' : '想好了，点开对照';
+    });
+  });
+
+  box.querySelectorAll('.ck input').forEach(inp => {
+    inp.addEventListener('change', () => {
+      const li = inp.closest('li');
+      const card = inp.closest('.ccard');
+      const cid = card.dataset.cid;
+      const si = Number(li.dataset.si);
+      if(!st.steps[cid]) st.steps[cid] = [];
+      st.steps[cid][si] = inp.checked;
+      li.classList.toggle('done', inp.checked);
+      save(); updPts();
+    });
+  });
+}
+
+/* ============ 计时器 ============ */
+let tickId = null;
+function fmt(s){
+  const m = Math.floor(s / 60), ss = s % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+}
+function paintClock(){
+  const el = document.getElementById('tclock');
+  el.textContent = (st.timerRun ? '进行中 ' : '剩余 ') + fmt(st.timerLeft);
+  el.classList.toggle('run', st.timerRun);
+}
+document.getElementById('tclock').addEventListener('click', () => {
+  st.timerRun = !st.timerRun;
+  if(st.timerRun){
+    if(!tickId) tickId = setInterval(() => {
+      st.timerLeft = Math.max(0, st.timerLeft - 1);
+      if(st.timerLeft === 0){ st.timerRun = false; clearInterval(tickId); tickId = null; }
+      paintClock();
+    }, 1000);
+  }else{
+    clearInterval(tickId); tickId = null;
+  }
+  paintClock();
+});
+
+/* ============ 重置 ============ */
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if(!confirm('清空周末的做题记录和过关进度？')) return;
+  st = {log:{}, firstOk:{}, last:{}, ans:{}, steps:{}, peek:{}, fxOpen:{},
+        filter:'ALL', i:0, timerLeft:120*60, timerRun:false};
+  save(); updPts(); paintClock();
+  document.querySelectorAll('#v-a .qbar .tab').forEach(x => x.classList.toggle('on', x.dataset.f === 'ALL'));
+  document.querySelectorAll('.ck input').forEach(i => { i.checked = false; });
+  document.querySelectorAll('.slist li').forEach(li => li.classList.remove('done', 'open'));
+  renderQ();
+});
+
+/* ============ 易错 20 条（D 页） ============ */
+function renderMistakes(){
+  document.getElementById('mistakes').innerHTML = PRINT.mistakes.map((m, i) =>
+    '<div class="redline"><span class="x">' + (i + 1) + '</span><span>' + m + '</span></div>'
+  ).join('');
+}
+
+/* ============ 打印清单：2 页 A4，从 PRINT 渲染 ============ */
+function renderPrint(){
+  const p1 = '<div class="printpage">' +
+    '<div class="printhead">数学周末急救包 · 第 1 页：公式与判据<span class="r">九上全册 · 考前 10 分钟</span></div>' +
+    '<div class="pp-two">' +
+      PRINT.p1.map(it => '<div class="pp-item"><b>' + it.t + '</b>　' + it.v + '</div>').join('') +
+    '</div>' +
+    '<div class="pp-foot">考前先看第 1 页：公式写错，后面全错；公式写对，至少能落笔。</div>' +
+  '</div>';
+  const p2 = '<div class="printpage">' +
+    '<div class="printhead">数学周末急救包 · 第 2 页：易错 + 模板 + 时间<span class="r">考前 10 分钟</span></div>' +
+    '<div class="pp-sec"><h3>一、20 条易错（每条都踩过一次）</h3><ol class="pp-list">' +
+      PRINT.mistakes.map(m => '<li>' + m + '</li>').join('') +
+    '</ol></div>' +
+    '<div class="pp-two">' +
+      PRINT.templates.map(t => '<div class="pp-sec"><h3>' + t.t + '</h3>' +
+        t.lines.map(l => '<div class="pp-item">' + l + '</div>').join('') + '</div>').join('') +
+    '</div>' +
+    '<div class="pp-sec"><h3>三、120 分钟怎么花</h3>' +
+      PRINT.time.map(r => '<div class="pp-item"><b>' + r[0] + '</b>　' + r[1] + '　→ ' + r[2] + '</div>').join('') +
+    '</div>' +
+    '<div class="pp-foot">目标不是 90 分，是"会的都对、大题都落笔"。</div>' +
+  '</div>';
+  document.getElementById('printView').innerHTML = p1 + p2;
+}
+function printSOS(){
+  renderPrint();
+  window.print();
+}
+
+/* ============ 启动 ============ */
+renderFC();
+renderCS();
+renderMistakes();
+renderPrint();
+renderQ();
+updPts();
+paintClock();
+</script>
+</body>
+</html>
