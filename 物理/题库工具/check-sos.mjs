@@ -24,6 +24,12 @@ try { DATA = JSON.parse(m[1]); } catch (e) {
   process.exit(1);
 }
 
+// 渲染回归：CSS 里有 .badge.must/.opt，但每题必须真的渲染出「必做/选做」标签
+const badgeCls = /q\.m\s*\?\s*['"]must['"]\s*:\s*['"]opt['"]/.test(html);
+const badgeTxt = /q\.m\s*\?\s*['"]必做['"]\s*:\s*['"]选做['"]/.test(html);
+const badgeCss = /\.badge\.must\{/.test(html) && /\.badge\.opt\{/.test(html);
+if (!badgeCls || !badgeTxt || !badgeCss) fails.push('题目未渲染或未配色「必做/选做」标签');
+
 const ids = new Set();
 let total = 0, must = 0, opt = 0, blanks = 0;
 const rows = [];

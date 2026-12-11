@@ -213,3 +213,13 @@ node 工具/parity.mjs --keep    # 不还原（= 一次全量重建）
 > `node 数学/题库工具/check-pack.mjs` 改成读分片（不再解析 HTML）。
 > 发布时 `publish.ps1` 的 training 清单必须带上 `数学/题库/packs`。
 
+## 急救包打印清单的屏幕通读模式
+
+五份急救包（`物理/周末急救包.html`、`数学/周末急救包.html`、`化学/化学急救包.html`、
+`语文/月考急救包.html`、`英语/英语急救包.html`）的打印清单共用一份屏幕端交互代码，
+源在 `工具/print-reader.mjs`：`node 工具/print-reader.mjs` 幂等注入到各 HTML 的
+`SOSR-CSS` / `SOSR-JS` 标记块里。改通读工具栏、页签、字号或已读标记，**改这个源再重跑**，
+不要手改 HTML 里的注入块。所有屏幕样式都在 `@media screen` 内，打印仍是原 2 页 A4。
+验收：五份页面抽出脚本过 `node --check`，再跑各科 `*/题库工具/check-sos.mjs`；
+屏幕端至少验「页签可切页 / 点行出✓且进度+1 / A+ 生效 / 打印按钮存在」。
+
