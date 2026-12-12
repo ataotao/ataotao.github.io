@@ -35,7 +35,7 @@ if (!badgeCls || !badgeTxt || !badgeCss) fails.push('题目未渲染或未配色
 const figsDefined = new Set([...html.matchAll(/^\s{4}([a-zA-Z]+):\s*'<svg /gm)].map(m => m[1]));
 const figHook = /figHTML\(q\.fig\)/.test(html) && /\.qfig\{/.test(html);
 if (!figHook) fails.push('题图渲染钩子 figHTML 或 .qfig 样式缺失');
-const wantFigs = ['gasalarm', 'windforce', 'dualrange'];
+const wantFigs = ['gasalarm', 'windforce', 'dualrange', 'rheostat', 'lampwire'];
 for (const f of wantFigs) if (!figsDefined.has(f)) fails.push(`内联 SVG 未定义：${f}`);
 const figRefs = [];
 for (const sec of DATA.sections || []) for (const q of sec.items || []) if (q.fig) figRefs.push(q.fig);

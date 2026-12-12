@@ -943,11 +943,164 @@ var PT = (function () {
     return s.join('');
   }
 
+  /* ===== 欧姆定律卷补图（2026-12-12）：6 类新题的内联 SVG，零外部图片 =====
+     统一工厂 svgOhm(f)，按 f.kind 分支。图只画题干给的拓扑/条件，不写答案。
+     电压表并联、电流表串联、变阻器一上一下等图元在此重建（svgCircuit 里的图元是局部函数，取不出来）。 */
+  function svgOhm(f) {
+    var W = 440, H = 268, s = [svgHead(W, H, '卷面题图')], k = f.kind;
+    function wire(x1, y1, x2, y2, col, wd) { s.push(ln(x1, y1, x2, y2, col || '#1b2333', wd || 2.4)); }
+    function lamp(x, y, label) {
+      s.push(circle(x, y, 13, '#fff', '#1b2333', 2.4));
+      s.push(ln(x - 9, y - 9, x + 9, y + 9, '#1b2333', 2.2));
+      s.push(ln(x - 9, y + 9, x + 9, y - 9, '#1b2333', 2.2));
+      if (label) s.push(txt(x, y - 19, label, 12, '#1b2333', 'middle', 600));
+    }
+    function amm(x, y, label) {
+      s.push(circle(x, y, 14, '#fff', '#1b2333', 2.4));
+      s.push(txt(x, y + 5, 'A', 14, '#1b2333', 'middle', 700));
+      if (label) s.push(txt(x, y - 22, label, 11, '#6b7280', 'middle', 600));
+    }
+    function volt(x, y, label) {
+      s.push(circle(x, y, 14, '#fff', '#1b2333', 2.4));
+      s.push(txt(x, y + 5, 'V', 14, '#1b2333', 'middle', 700));
+      if (label) s.push(txt(x, y - 22, label, 11, '#6b7280', 'middle', 600));
+    }
+    function res(x, y, label) {
+      s.push(ln(x - 26, y, x - 20, y, '#1b2333', 2.4));
+      s.push('<rect x="' + r1(x - 20) + '" y="' + r1(y - 9) + '" width="40" height="18" rx="3" fill="#fff" stroke="#1b2333" stroke-width="2.2"/>');
+      s.push(ln(x + 20, y, x + 26, y, '#1b2333', 2.4));
+      if (label) s.push(txt(x, y - 16, label, 11, '#1b2333', 'middle', 600));
+    }
+    function bat(x, y) {
+      s.push(ln(x - 26, y, x - 13, y, '#1b2333', 2.4));
+      s.push(ln(x - 13, y - 12, x - 13, y + 12, '#1b2333', 3));
+      s.push(ln(x + 3, y - 6, x + 3, y + 6, '#1b2333', 6));
+      s.push(ln(x + 3, y, x + 24, y, '#1b2333', 2.4));
+    }
+    function sw(x, y, label, closed) {
+      s.push(ln(x - 20, y, x - 13, y, '#1b2333', 2.4));
+      s.push(circle(x - 13, y, 3, '#1b2333'));
+      s.push(circle(x + 13, y, 3, '#1b2333'));
+      s.push(ln(x - 13, y, x + 13, closed ? y : y - 12, '#1b2333', 2.4));
+      s.push(ln(x + 13, y, x + 20, y, '#1b2333', 2.4));
+      if (label) s.push(txt(x, y - 22, label, 11, '#6b7280', 'middle', 600));
+    }
+    if (k === 'heatglass') {
+      /* 卷3：闭合回路 电源—灯泡—玻璃段；酒精灯在玻璃正下方加热 */
+      wire(30, 55, 400, 55); wire(400, 55, 400, 200); wire(30, 200, 400, 200); wire(30, 55, 30, 200);
+      lamp(100, 55, 'L');
+      bat(300, 200);
+      s.push('<rect x="175" y="45" width="80" height="20" rx="3" fill="#fdf4e3" stroke="#1b2333" stroke-width="2.2"/>');
+      s.push(txt(215, 38, '玻璃', 11, '#1b2333', 'middle', 600));
+      s.push('<path d="M203 175 q12 -20 24 0 q-12 11 -24 0 z" fill="#f59e0b"/>');
+      s.push(ln(215, 178, 215, 200, '#8a5a2b', 2));
+      s.push(txt(215, 230, '酒精灯加热玻璃', 11, '#d93025', 'middle', 600));
+    } else if (k === 'meter3') {
+      /* 卷4：①干路串、②并 L1、③串 L2 支路，标位置不标表种 */
+      wire(40, 60, 360, 60); wire(360, 60, 360, 200); wire(360, 200, 40, 200); wire(40, 200, 40, 60);
+      wire(130, 60, 130, 130); wire(270, 60, 270, 130); wire(130, 130, 270, 130); wire(200, 130, 200, 200);
+      lamp(200, 60, 'L₁'); lamp(200, 130, 'L₂');
+      bat(100, 200); sw(300, 200, 'S');
+      /* 表位画空圈，只标序号，不写 A/V——否则剧透答案（与急救包 e12 同口径） */
+      function slot(x, y, num) { s.push(circle(x, y, 14, '#fff', '#0f9b8e', 2)); s.push(txt(x, y + 5, num, 12, '#0f9b8e', 'middle', 700)); }
+      slot(70, 200, '①'); slot(200, 95, '②'); slot(270, 100, '③');
+      s.push(txt(200, 236, '①②③ 各是电流表还是电压表？', 11, '#0f9b8e', 'middle', 600));
+    } else if (k === 'dynswitch') {
+      /* 卷5：双开关 + 电压表并在 L1，两种开关状态 */
+      wire(40, 60, 360, 60); wire(360, 60, 360, 200); wire(360, 200, 40, 200); wire(40, 200, 40, 60);
+      lamp(150, 60, 'L₁'); lamp(280, 60, 'L₂'); bat(100, 200);
+      wire(120, 60, 120, 110); wire(180, 60, 180, 110); wire(120, 110, 180, 110); volt(150, 110, 'V');
+      sw(215, 60, 'S₁'); sw(330, 120, 'S₂');
+      s.push(txt(200, 234, 'S₁、S₂ 断开/闭合的不同组合下电压表示数', 10.5, '#0f9b8e', 'middle'));
+    } else if (k === 'dynslide') {
+      /* 卷6：R 与滑动变阻器串联，V1 并 R、V2 并变阻器，A 串 */
+      wire(40, 60, 360, 60); wire(360, 60, 360, 200); wire(360, 200, 40, 200); wire(40, 200, 40, 60);
+      res(130, 60, 'R');
+      s.push('<rect x="240" y="50" width="70" height="20" rx="3" fill="#fdf4e3" stroke="#1b2333" stroke-width="2.2"/>');
+      s.push(arrow(275, 34, 275, 48, '#d93025', 2));
+      s.push(txt(275, 88, '滑片 P →', 10.5, '#d93025', 'middle'));
+      bat(100, 200); amm(300, 200, 'A');
+      wire(95, 60, 95, 105); wire(165, 60, 165, 105); wire(95, 105, 165, 105); volt(130, 105, 'V₁');
+      wire(205, 60, 205, 140); wire(310, 60, 310, 140); wire(205, 140, 310, 140); volt(257, 140, 'V₂');
+    } else if (k === 'gasalarm') {
+      /* 闭合串联回路：电池—R—R₀(气敏)—回电池；电压表(报警器)并在 R₀ 两端 */
+      wire(30, 55, 280, 55); wire(280, 55, 280, 200); wire(30, 200, 280, 200); wire(30, 55, 30, 200);
+      res(110, 55, 'R=100Ω');
+      s.push('<rect x="200" y="45" width="70" height="20" rx="3" fill="#fdf4e3" stroke="#1b2333" stroke-width="2.2"/>');
+      s.push(txt(235, 38, 'R₀ 气敏', 10.5, '#1b2333', 'middle'));
+      bat(80, 200);
+      wire(190, 55, 190, 110); wire(280, 55, 280, 110); wire(190, 110, 280, 110); volt(235, 110, '报警器 V');
+      s.push(txt(200, 234, 'R₀ 随天然气浓度增大而增大', 10.5, '#0f9b8e', 'middle'));
+    } else if (k === 'windforce') {
+      /* 卷10：R0 与压敏 R 串联（闭合回路）+ 电压表并在 R 两端 + R-F 线性曲线 */
+      wire(30, 55, 280, 55); wire(280, 55, 280, 200); wire(30, 200, 280, 200); wire(30, 55, 30, 200);
+      res(110, 55, 'R₀');
+      s.push('<rect x="200" y="45" width="70" height="20" rx="3" fill="#fdf4e3" stroke="#1b2333" stroke-width="2.2"/>');
+      s.push(txt(235, 38, '压敏 R', 10.5, '#1b2333', 'middle'));
+      bat(80, 200);
+      wire(190, 55, 190, 110); wire(280, 55, 280, 110); wire(190, 110, 280, 110); volt(235, 110, 'V');
+      var gx0 = 320, gy0 = 205, gx1 = 392, gy1 = 60;
+      s.push(ln(gx0, gy0, gx1 + 4, gy0, '#1b2333', 1.6)); s.push(ln(gx0, gy0, gx0, gy1 - 4, '#1b2333', 1.6));
+      s.push(ln(gx0, gy1 + 4, gx1, gy0, '#0f9b8e', 2.4));
+      s.push(txt(gx1 + 6, gy0 + 4, 'F', 10, '#1b2333', 'start'));
+      s.push(txt(gx0 - 4, gy1 - 2, 'R', 10, '#1b2333', 'end'));
+      s.push(txt(355, 232, '压敏电阻 R–F 曲线（随风力减小）', 10, '#0f9b8e', 'middle'));
+    } else if (k === 'height') {
+      /* 卷15：闭合串联回路 电池—R1—R2(变阻器)—A；V 并在 R2 两端 */
+      wire(30, 55, 300, 55); wire(300, 55, 300, 200); wire(30, 200, 300, 200); wire(30, 55, 30, 200);
+      res(100, 55, 'R₁');
+      s.push('<rect x="185" y="45" width="75" height="20" rx="3" fill="#fdf4e3" stroke="#1b2333" stroke-width="2.2"/>');
+      s.push(txt(222, 38, 'R₂ 身高滑片', 10.5, '#1b2333', 'middle'));
+      bat(75, 200); amm(255, 200, 'A');
+      wire(175, 55, 175, 115); wire(270, 55, 270, 115); wire(175, 115, 270, 115); volt(222, 115, 'V');
+      s.push(arrow(222, 30, 222, 45, '#d93025', 2));
+      s.push(txt(200, 232, '身高↑ 滑片上移，R₂ 接入变化', 10.5, '#0f9b8e', 'middle'));
+    } else if (k === 'dualrange') {
+      /* 左：R₁/R₂ 并联，A₁ 测 R₁ 支路、A 测干路；右：两只表盘同一偏角 */
+      wire(30, 55, 210, 55); wire(30, 120, 210, 120); wire(30, 190, 210, 190);
+      wire(30, 55, 30, 190); wire(210, 55, 210, 190);
+      res(120, 55, 'R₁'); res(120, 120, 'R₂');
+      amm(170, 55, 'A₁'); amm(210, 155, 'A');
+      bat(75, 190); sw(140, 190, 'S');
+      var dial = function (cx, lab) {
+        s.push(circle(cx, 100, 30, '#fff', '#1b2333', 2));
+        s.push(ln(cx, 100, cx - 20, 75, '#d93025', 2.6));
+        s.push(circle(cx, 100, 3, '#1b2333'));
+        s.push(txt(cx, 140, lab, 10, '#1b2333', 'middle', 600));
+      };
+      dial(290, 'A₁ 0~0.6A'); dial(365, 'A 0~3A');
+      s.push(txt(328, 40, '两表指针同一偏角', 10.5, '#0f9b8e', 'middle'));
+      s.push(txt(150, 224, 'A₁ 在 R₁ 支路，A 在干路', 10, '#6b7280', 'middle'));
+    } else if (k === 'lampwire' || k === 'circuitdraw') {
+      /* 卷14：串联骨架（电池接进回路）+ 右侧一个电压表待并灯泡（红色虚线两待补端） */
+      /* 串联回路闭合：左轨→顶边(A→变阻器→S)→右轨→底边(电池)→左轨；灯泡串在右轨 */
+      wire(30, 60, 370, 60); wire(370, 60, 370, 155); wire(370, 181, 370, 230);
+      wire(30, 230, 370, 230); wire(30, 60, 30, 230);
+      amm(95, 60, 'A');
+      s.push('<rect x="150" y="50" width="72" height="20" rx="3" fill="#fdf4e3" stroke="#1b2333" stroke-width="2.2"/>');
+      s.push(txt(186, 42, '滑动变阻器（接线柱待定）', 10, '#1b2333', 'middle'));
+      sw(300, 60, 'S');
+      bat(120, 230);
+      lamp(370, 168, 'L');  /* 灯泡串在右轨 */
+      /* 电压表待并灯泡：画在左侧，两条红色虚线指向灯泡两端，不真正连通 */
+      volt(230, 150, 'V 待并');
+      s.push('<path d="M244 150 H330 V155 M244 165 H330 V180" fill="none" stroke="#d93025" stroke-width="2" stroke-dasharray="5 4"/>');
+      if (k === 'lampwire') {
+        s.push(txt(250, 250, '电压表待并灯泡；变阻器接 A/B 下接线柱待定', 10, '#d93025', 'middle'));
+      } else {
+        s.push(txt(250, 250, '电流表串、电压表并、变阻器串', 10, '#0f9b8e', 'middle'));
+      }
+    }
+    s.push(svgTail());
+    return s.join('');
+  }
+
   function svgFor(q) {
     var f = q && q.fig;
     if (!f) return '';
     var body = '';
-    if (f.type === 'particle') body = svgParticle(f);
+    if (f.type === 'ohm') body = svgOhm(f);
+    else if (f.type === 'particle') body = svgParticle(f);
     else if (f.type === 'phasegraph') body = svgPhaseGraph(f);
     else if (f.type === 'wirefold') body = svgWireFold();
     else if (f.type === 'iugraph') body = svgIUGraph(f);
@@ -2185,7 +2338,8 @@ var PT = (function () {
     },
     {
       id: 'draw.lampcircuit.1', kind: 'lampcircuit', title: '测小灯泡电阻：补线',
-      prompt: '测小灯泡电阻的实物电路里，电源、开关、电流表、滑动变阻器与灯泡串联，电压表并在灯泡两端。还有两根导线未接：一根要把电压表接到灯泡两端，另一根要把变阻器接成「一上一下」。要求滑片 P 向 B 端移动时灯泡变亮。下列补线方式正确的是（　）',
+      fig: { type: 'ohm', kind: 'lampwire' }, figBefore: true,
+      prompt: '测小灯泡电阻的实物电路如图所示，电源、开关、电流表、滑动变阻器与灯泡串联。还有两根导线未接（图中红色虚线）：一根要把电压表接到灯泡两端，另一根要把变阻器接成「一上一下」。要求滑片 P 向 B 端移动时灯泡变亮。下列补线方式正确的是（　）',
       fields: [{
         type: 'choice', label: '',
         options: [
@@ -2203,7 +2357,8 @@ var PT = (function () {
     },
     {
       id: 'draw.lampcircuit.2', kind: 'lampcircuit', title: '测小灯泡电阻：画电路图',
-      prompt: '根据实物连接画出测小灯泡电阻的电路图：电源、开关、滑动变阻器、小灯泡、电流表串联，电压表并联在小灯泡两端。下列电路图中正确的是（　）',
+      fig: { type: 'ohm', kind: 'circuitdraw' }, figBefore: true,
+      prompt: '根据如图实物连接，画出测小灯泡电阻的电路图：电源、开关、滑动变阻器、小灯泡、电流表串联，电压表并联在小灯泡两端。下列电路图（用文字描述连接关系）正确的是（　）',
       fields: [{
         type: 'choice', label: '',
         options: [
@@ -3571,7 +3726,8 @@ var PT = (function () {
   function genModelTempRes(r) {
     var cases = [
       { title: '玻璃加热后导电',
-        prompt: '常温下玻璃是绝缘体，把玻璃接入电路后小灯泡不亮；用酒精灯把玻璃加热到红炽状态，小灯泡逐渐亮起来。由此可以得出的结论是（　）',
+        fig: { type: 'ohm', kind: 'heatglass' },
+        prompt: '常温下玻璃是绝缘体，把玻璃接入如图所示的电路后小灯泡不亮；用酒精灯把玻璃加热到红炽状态，小灯泡逐渐亮起来。由此可以得出的结论是（　）',
         right: '玻璃的电阻随温度升高而减小，高温下能导电',
         wrong: ['玻璃一直是导体，只是常温下电流太小', '导体和绝缘体之间有绝对界限，永不改变', '加热使玻璃两端的电压变大，电流才变大'],
         tip: '玻璃常温绝缘、高温导电：温度升高时玻璃电阻减小；导体与绝缘体没有绝对界限。',
@@ -3591,6 +3747,7 @@ var PT = (function () {
     return {
       id: 'model.tempres', kind: 'tempres', title: c.title, prompt: c.prompt,
       fields: [choiceField(r, c.right, c.wrong)],
+      fig: c.fig || null, figBefore: !!c.fig,
       tip: c.tip, explain: c.exp, kp: ['温度对电阻的影响', '导体与绝缘体']
     };
   }
@@ -3598,7 +3755,8 @@ var PT = (function () {
   function genModelMeterRole(r) {
     var cases = [
       { title: '三只电表的表种',
-        prompt: '电路中①串联在电源与灯泡之间，②并联在 L₁ 两端，③串联在 L₂ 支路上。要使 L₁、L₂ 都发光，①②③依次是（　）',
+        fig: { type: 'ohm', kind: 'meter3' },
+        prompt: '如图所示的电路中，①、②、③是三只电表（图中只标位置，未标表种）。要使 L₁、L₂ 都能发光，①②③依次应是（　）',
         right: '①电流表、②电压表、③电流表',
         wrong: ['①电压表、②电流表、③电压表', '三只都是电流表', '三只都是电压表'],
         tip: '串联位置放电流表、并联位置放电压表；放反会短路或断路。',
@@ -3606,7 +3764,7 @@ var PT = (function () {
               '②并在 L₁ 两端：这是测电压的位置，只能是电压表（内阻极大）。',
               '若②填电流表会把 L₁ 短路；若①或③填电压表，电路就被断开，灯都不亮。'] },
       { title: '互换电表后的现象',
-        prompt: '原电路里甲表串联测灯泡电流、乙表并联测灯泡电压。若把两表的位置互换（甲表并联、乙表串联），闭合开关后（　）',
+        prompt: '原电路里甲表（电流表）串联测灯泡电流、乙表（电压表）并联测灯泡电压。若把这两只表的位置互换，闭合开关后（　）',
         right: '灯泡几乎不亮，原甲表无示数、原乙表有示数接近电源电压',
         wrong: ['灯泡正常发光，两表示数都不变', '灯泡烧坏，两表示数都为零', '电流表被烧坏，电压表无示数'],
         tip: '电流表内阻极小（近似导线），电压表内阻极大（近似断路）。',
@@ -3614,6 +3772,7 @@ var PT = (function () {
               '原乙表（电压表）串进电路，电路总电阻极大，电流极小；它两端分到接近电源电压。',
               '所以电流表无示数、电压表有示数且接近电源电压。'] },
       { title: '由示数定干路支路',
+        fig: { type: 'circuit', kind: 'parallel' },
         prompt: '并联电路中两只电流表 A₁、A₂ 一处测干路、一处测支路，示数分别为 0.4 A 和 0.3 A。示数较大的那只表所在位置是（　）',
         right: '干路（干路电流等于各支路电流之和）',
         wrong: ['支路（支路电流总比干路大）', '一定是 L₂ 支路', '无法判断，要看灯泡电阻'],
@@ -3626,6 +3785,7 @@ var PT = (function () {
     return {
       id: 'model.meterrole', kind: 'meterrole', title: c.title, prompt: c.prompt,
       fields: [choiceField(r, c.right, c.wrong)],
+      fig: c.fig || null, figBefore: !!c.fig,
       tip: c.tip, explain: c.exp, kp: ['电表类型', '串并联', '并联电流']
     };
   }
@@ -3641,7 +3801,8 @@ var PT = (function () {
               'S₁ 闭合、S₂ 断开时电压表并在 L₁ 两端，读到 U₁ = 3 V。',
               '串联分压 U总 = U₁ + U₂，所以 U₂ = 4.5 − 3 = 1.5 V。'] },
       { title: '滑片右移：三表变化',
-        prompt: '定值电阻 R 与滑动变阻器串联，电流表测电路电流，电压表 V₁ 并在 R 两端、V₂ 并在滑动变阻器两端。滑片向右移动使变阻器接入电阻变大时（　）',
+        fig: { type: 'ohm', kind: 'dynslide' },
+        prompt: '如图，定值电阻 R 与滑动变阻器串联，电流表测电路电流，电压表 V₁ 并在 R 两端、V₂ 并在滑动变阻器两端。滑片向右移动使变阻器接入电阻变大时（　）',
         right: '电流表示数变小，V₁ 变小，V₂ 变大',
         wrong: ['电流表示数变大，V₁ 变大，V₂ 变小', '两个电压表示数都变大', '两电压表示数都不变，只有电流表变'],
         tip: '串联分压：电阻越大分到的电压越多；总电阻变大则电流变小。',
@@ -3649,7 +3810,8 @@ var PT = (function () {
               'V₁ 测 R 两端：U₁ = IR，电流变小所以 V₁ 变小。',
               'V₂ 测变阻器两端：U₂ = U总 − U₁，U₁ 变小所以 V₂ 变大；两电压表示数之和始终等于电源电压。'] },
       { title: '滑片右移：灯泡亮暗',
-        prompt: '灯泡与滑动变阻器串联，变阻器接入的是「左下接线柱 + 滑片」这一段。滑片向右移动时（　）',
+        fig: { type: 'ohm', kind: 'dynslide' },
+        prompt: '如图，灯泡与滑动变阻器串联，变阻器接入的是「左下接线柱 + 滑片」这一段。滑片向右移动时（　）',
         right: '接入电阻变大，电流变小，灯泡变暗',
         wrong: ['接入电阻变小，电流变大，灯泡变亮', '接入电阻不变，灯泡亮度不变', '灯泡被短路，立即熄灭'],
         tip: '看下面接了哪个接线柱：滑片离它越远，接入电阻越大。',
@@ -3661,31 +3823,36 @@ var PT = (function () {
     return {
       id: 'model.dynmeter', kind: 'dynmeter', title: c.title, prompt: c.prompt,
       fields: [choiceField(r, c.right, c.wrong)],
+      fig: c.fig || null, figBefore: !!c.fig,
       tip: c.tip, explain: c.exp, kp: ['动态电路', '串联分压', '滑动变阻器']
     };
   }
 
   function genCalcSensorAlarm(r) {
     var cases = [
-      { prompt: '天然气泄漏报警器：气敏电阻 R₀ 与定值电阻 R=100 Ω 串联，电源电压 4.5 V，报警器（可视为电压表）并联在 R₀ 两端。当报警器示数达到 3 V 时报警。求此时通过 R 的电流和 R₀ 的阻值。',
+      { fig: { type: 'ohm', kind: 'gasalarm' },
+        prompt: '天然气泄漏报警器：气敏电阻 R₀ 与定值电阻 R=100 Ω 串联，电源电压 4.5 V，报警器（可视为电压表）并联在 R₀ 两端。当报警器示数达到 3 V 时报警。求此时通过 R 的电流和 R₀ 的阻值。',
         parts: [['通过 R 的电流', (4.5 - 3) / 100, 'A'], ['R₀ 的阻值', 3 / ((4.5 - 3) / 100), 'Ω']],
         tip: '串联先求另一个电阻两端电压，再用同一电流串起两段。',
         exp: ['R₀ 两端 3 V，则定值电阻 R 两端 U_R = 4.5 − 3 = 1.5 V。',
               '电流 I = U_R/R = 1.5/100 = 0.015 A，串联电路电流处处相等。',
               'R₀ = U₀/I = 3/0.015 = 200 Ω。'] },
-      { prompt: '风力测定装置：定值电阻 R₀=4 Ω 与压敏电阻 R 串联，电源 12 V，电压表并在 R 两端。压敏电阻阻值随风力线性变化：风力 0 N 时 R=16 Ω，风力 800 N 时 R=0 Ω。当电压表示数为 8 V 时，求电路电流、此时 R 的阻值与对应风力。',
+      { fig: { type: 'ohm', kind: 'windforce' },
+        prompt: '风力测定装置：定值电阻 R₀=4 Ω 与压敏电阻 R 串联，电源 12 V，电压表并在 R 两端。压敏电阻阻值随风力线性变化：风力 0 N 时 R=16 Ω，风力 800 N 时 R=0 Ω。当电压表示数为 8 V 时，求电路电流、此时 R 的阻值与对应风力。',
         parts: [['电路电流', (12 - 8) / 4, 'A'], ['压敏电阻 R', 8 / ((12 - 8) / 4), 'Ω'], ['对应风力', (16 - 8) / 16 * 800, 'N']],
         tip: '先由 R₀ 两端电压求电流，再求压敏电阻，最后按线性关系折回风力。',
         exp: ['压敏电阻两端 8 V，则 R₀ 两端 U₀ = 12 − 8 = 4 V。',
               '电流 I = 4/4 = 1 A；R = 8/1 = 8 Ω。',
               'R 从 16 Ω（0 N）线性降到 0 Ω（800 N），8 Ω 正好在中间，对应风力 400 N。'] },
-      { prompt: '身高测量仪：定值电阻 R₁=15 Ω 与滑动变阻器 R₂ 串联，电源 21 V，电压表并在 R₂ 两端、电流表串联。滑片每移动 1 cm，R₂ 接入阻值变化 1 Ω；身高 120 cm 时 R₂ 接入为 0 Ω。当电流表示数为 0.6 A 时，求电压表示数、R₂ 接入阻值与身高。',
+      { fig: { type: 'ohm', kind: 'height' },
+        prompt: '身高测量仪：定值电阻 R₁=15 Ω 与滑动变阻器 R₂ 串联，电源 21 V，电压表并在 R₂ 两端、电流表串联。滑片每移动 1 cm，R₂ 接入阻值变化 1 Ω；身高 120 cm 时 R₂ 接入为 0 Ω。当电流表示数为 0.6 A 时，求电压表示数、R₂ 接入阻值与身高。',
         parts: [['电压表示数', 21 - 0.6 * 15, 'V'], ['R₂ 接入阻值', (21 - 0.6 * 15) / 0.6, 'Ω'], ['身高', 120 + (21 - 0.6 * 15) / 0.6, 'cm']],
         tip: '先算 R₁ 分到的电压，剩下的就是 R₂ 两端电压，再折回长度与身高。',
         exp: ['U₁ = IR₁ = 0.6×15 = 9 V，则电压表示数 U₂ = 21 − 9 = 12 V。',
               'R₂ = U₂/I = 12/0.6 = 20 Ω。',
               '每 1 cm 变 1 Ω，接入 20 Ω 对应滑片上移 20 cm，身高 = 120 + 20 = 140 cm。'] },
-      { prompt: '油量表：电源 6 V，定值电阻 R₀=10 Ω 与滑动变阻器 R 串联，电流表（改装成油量表）串联在电路中。油量最少时 R=20 Ω，油量最多时 R=0 Ω。求油量最少与最多时电流表的示数。',
+      { fig: { type: 'nav', kind: 'fuel' },
+        prompt: '油量表：电源 6 V，定值电阻 R₀=10 Ω 与滑动变阻器 R 串联，电流表（改装成油量表）串联在电路中。油量最少时 R=20 Ω，油量最多时 R=0 Ω。求油量最少与最多时电流表的示数。',
         parts: [['油量最少时电流', 6 / (10 + 20), 'A'], ['油量最多时电流', 6 / 10, 'A']],
         tip: '浮子带动滑片：油量越多，接入电阻越小，电流越大。',
         exp: ['油量最少时 R=20 Ω，总电阻 10+20=30 Ω，I = 6/30 = 0.2 A。',
@@ -3699,6 +3866,7 @@ var PT = (function () {
     return {
       id: 'calc.sensoralarm', kind: 'sensoralarm', title: '传感器报警/测量综合',
       prompt: c.prompt, fields: fields,
+      fig: c.fig || null, figBefore: !!c.fig,
       tip: c.tip, explain: c.exp, kp: ['传感器', '串联分压', '欧姆定律']
     };
   }
@@ -3725,6 +3893,7 @@ var PT = (function () {
     return {
       id: 'calc.replaceRx', kind: 'replaceRx', title: '替换电阻求 Rx',
       prompt: c.prompt, fields: fields,
+      fig: { type: 'ohm', kind: 'dualrange' }, figBefore: true,
       tip: c.tip, explain: c.exp, kp: ['并联分流', '双量程读数', '替换法']
     };
   }
