@@ -268,8 +268,8 @@ ok(textOf(app).includes('按题型混抽'), '模块页没有混抽说明');
 M.go('drill');
 ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基础快练不是每个分组都有随机按钮');
 /* 讲题档位覆盖量（2026-12-07）：模块页头部报 C 档数，题型卡标「图解讲题」 */
-ok(/讲题档位：图解讲题（C 档）7 \/ 60 个题型/.test(textOf(app)),
-  '基础快练页没报「C 档 7 / 60」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
+ok(/讲题档位：图解讲题（C 档）7 \/ 65 个题型/.test(textOf(app)),
+  '基础快练页没报「C 档 7 / 65」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
 const cBadges = badges(app, 'figbadge c');
 ok(cBadges.length === 7, '题型卡上的 C 档「图」标识不是 7 个，实际 ' + cBadges.length);
 ok(cBadges.every((e) => textOf(e) === '图'), 'C 档标识不是一个字「图」（四字会在题型卡里换行）');
@@ -362,10 +362,14 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
     ok(qs2.length >= grp.length && qs2.length <= 2 * grp.length, g + ' 板块随机题数超范围：' + qs2.length);
     ok(Object.keys(gc).length === grp.length && Object.values(gc).every((c) => c === 1 || c === 2), g + ' 板块随机覆盖不全或次数超限');
   });
-  ok(circleTotal === 28, '圆四个板块题型总数不是 28，是 ' + circleTotal);
+  ok(circleTotal === 29, '圆四个板块题型总数不是 29，是 ' + circleTotal);
   /* 11.25 小测补的 5 类必须在基础快练里（换数字也练得会），不能只留在「小测错题」 */
   ['twoans', 'diam45', 'gridcircle', 'shoot', 'eqarc'].forEach((id) => {
     ok(dm.kinds.some((k) => k.id === id), '11.25 的考点没补进基础快练：' + id);
+  });
+  /* 12-12 九上期末卷 + 第15周练习补的 5 类也必须在基础快练（带「不会」详解） */
+  ['hexapothem', 'tanperim', 'conepath', 'rotabout', 'inverseineq'].forEach((id) => {
+    ok(dm.kinds.some((k) => k.id === id && k.learn), '12-12 新补的考点没进基础快练或缺 learn：' + id);
   });
   /* 12.02 周三练习补的 8 类必须都在，且都带「不会」详解 */
   ['longchord', 'tanchord', 'chordfac', 'rotpath', 'linepoint', 'hiddenarc', 'radroot', 'leadfactor'].forEach((id) => {

@@ -6,7 +6,7 @@
 //   node 数学/题库工具/check-sos.mjs --strict 发布前严格体检（额外跑数值现算）
 //
 // 检查：
-//   ① 60 题：总数 / 必做 48 / 选做 12 / 六个池的题数与方案一致；
+//   ① 69 题：总数 / 必做 57 / 选做 12 / 六个池的题数与方案一致；
 //   ② 每题 id 唯一，题干 / 解析 / 口诀 / 考点非空，选项 ≥ 3，ans 在范围内；
 //   ③ 题干含「如图」但没有 qf / optFigs 的题 → 失败（守住"不靠图也能读"）；
 //   ④ 8 道得分点：steps 的 pt 之和 = total，前两步合计 ≥ 5 分；
@@ -51,11 +51,11 @@ console.log('─'.repeat(52));
 
 /* ---------- ① 题量与池 ---------- */
 console.log('① 题量与分池');
-ok(QS.length === 60, '总题量应为 60，实际 ' + QS.length);
+ok(QS.length === 69, '总题量应为 69，实际 ' + QS.length);
 const must = QS.filter(q => q.must).length;
-ok(must === 48, '必做应为 48，实际 ' + must);
+ok(must === 57, '必做应为 57，实际 ' + must);
 ok(QS.length - must === 12, '选做应为 12，实际 ' + (QS.length - must));
-const want = { P1: 11, P2: 12, P3: 8, P4: 8, P5: 18, P6: 3 };
+const want = { P1: 13, P2: 14, P3: 10, P4: 8, P5: 21, P6: 3 };
 for (const [p, n] of Object.entries(want)) {
   const got = QS.filter(q => q.p === p).length;
   ok(got === n, `池 ${p} 应为 ${n} 题，实际 ${got}`);
@@ -147,7 +147,12 @@ const calc = [
   ['r12', Math.PI * 3 * 5, '圆锥侧面积 πrl'],
   ['d8',  2 * 1 + 2024, 'm²−3m = 1 ⟹ 2·1 + 2024'],
   ['b8',  -6, 'S = |k|/2 = 3 且二四象限 ⟹ k = −6'],
-  ['r19', Math.sqrt(3 * 3 + 4 * 4), '切线 ⊥ 半径 ⟹ OP = √(3²+4²)']
+  ['r19', Math.sqrt(3 * 3 + 4 * 4), '切线 ⊥ 半径 ⟹ OP = √(3²+4²)'],
+  /* 2026-12-12 期末卷补题的数值抽检（只放能 toNum 的） */
+  ['d12', -2025 + 1, '韦达 mn+m+n'],
+  ['r21', 90 - 58, '直径圆周角 90° − 58°'],
+  ['r22', 15 * 180 / 20, 'nπ·20/180 = 15π'],
+  ['r20', 2, 'd=4＜r=5 ⟹ 2 个公共点']
 ];
 if (STRICT) {
   console.log('⑦ 数值抽检（现算）');
@@ -155,6 +160,14 @@ if (STRICT) {
     const got = toNum(optOf(id));
     ok(Math.abs(got - want) < 1e-6, `${id} 现算 ${want.toFixed(4)}，答案对不上（${note}）`);
   }
+  /* 文字解集 / 多结论题：选项内容按整串断言（toNum 解析不了） */
+  ok(optOf('d13') === 'x₁ = 0，x₂ = 2', 'd13 丢根陷阱的选项不对');
+  ok(optOf('c14') === '②③④', 'c14 多结论判断的选项不对');
+  ok(optOf('b9') === 'k ＜ 1', 'b9 含参象限的选项不对');
+  ok(optOf('b10') === '−2 ≤ x ＜ 0 或 x ≥ 4', 'b10 图象解不等式的选项不对');
+  ok(optOf('r21') === '32°', 'r21 直径圆周角的选项不对');
+  ok(optOf('c13') === '2', 'c13 等高两点求系数的选项不对');
+  ok(optOf('b10').indexOf('或') > 0, 'b10 解集必须分两段写，中间用「或」');
 } else {
   console.log('⑦ 数值抽检：跳过（发布前用 --strict 跑一遍）');
 }

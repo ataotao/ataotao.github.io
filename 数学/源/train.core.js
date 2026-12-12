@@ -3103,6 +3103,49 @@ var MT = (function () {
         '② D 在圆外：延长 DB 交圆于 E，△DAB ≌ △EAC ⟹ BD = CE；△ADE 等腰直角，DE² = 2AD²；Rt△BEC 中 CD² = DE² + CE² = 2AD² + BD²。',
         '③ D 在圆上：过 A 作 AE ⊥ AD，△AED 等腰直角，DE = √2AD，EB = CD；D 在两端弧上分别得 BD + CD = √2AD 或 BD − CD = √2AD。'],
       kp: ['分类讨论', '全等三角形', '勾股定理']
+    },
+    /* ---- 2026-12-12 九上期末卷 + 第15周练习：3 个新得分点 ---- */
+    {
+      id: 'entry.q122a', group: '圆与扇形', no: '22', title: '22(1) 斜边中线启动旋转探究',
+      prompt: '在 Rt△ABC 中 ∠ACB = 90°，∠ABC = 30°，CE 是斜边 AB 上的中线。<br><span class="muted small">第一步：用「直角三角形斜边中线 = 斜边一半」把 CE 和 AC 连起来。</span>',
+      fields: [
+        { type: 'choice', label: 'CE 与 AC 的关系是', options: ['CE = AC', 'CE = ½AC', 'CE = 2AC', '无法判断'], ans: 0 },
+        { type: 'num', label: '填：CE = AB ×', ans: 0.5 }
+      ],
+      tip: '30° 直角三角形里 AB = 2AC，而斜边中线 CE = AB/2，两式一比就得到 CE = AC——这是后面旋转探究的起点。',
+      explain: ['30° 所对的直角边是斜边的一半：AC = AB/2。',
+        '直角三角形斜边上的中线等于斜边的一半：CE = AB/2。',
+        '所以 CE = AC。后面把 △ACE 看成等边三角形，才接得上旋转 60° 的全等。'],
+      kp: ['直角三角形', '斜边中线', '旋转探究']
+    },
+    {
+      id: 'entry.q123a', group: '函数与解析式', no: '23', title: '23(1) 抛物线待定系数',
+      prompt: '抛物线 y = ax² + bx + 3 与 x 轴交于 A(−2, 0)、B(6, 0)。<br><span class="muted small">第一步：把两个交点代进去，得关于 a、b 的方程组。</span>',
+      fields: [
+        { type: 'num', label: 'a =', ans: -0.25 },
+        { type: 'num', label: 'b =', ans: 1 }
+      ],
+      tip: '与 x 轴的两个交点就是方程 ax²+bx+3=0 的两根；代点比列韦达更快，别漏掉常数项 3。',
+      explain: ['代 x = −2：4a − 2b + 3 = 0。', '代 x = 6：36a + 6b + 3 = 0。',
+        '解方程组：a = −1/4，b = 1。所以抛物线是 y = −¼x² + x + 3。'],
+      fig: { type: 'parabola', a: -0.25, h: 2, k: 4,
+             dots: [[-2, 0, 'A'], [6, 0, 'B'], [0, 3, 'C']] },
+      kp: ['二次函数', '待定系数法']
+    },
+    {
+      id: 'entry.w15q15a', group: '圆与扇形', no: '15', title: '15(2) 三点定圆启动',
+      prompt: '抛物线 y = −x² + 2x + 3 与 x 轴交于 A、B（A 在左），与 y 轴交于 C。<br><span class="muted small">第一步：写出 A、B、C 三点坐标；圆心在 AB 的中垂线上。</span>',
+      fields: [
+        { type: 'num', label: 'A 的横坐标 =', ans: -1 },
+        { type: 'num', label: 'B 的横坐标 =', ans: 3 },
+        { type: 'num', label: 'C 的纵坐标 =', ans: 3 }
+      ],
+      tip: '三点定圆先找两条边的中垂线：AB 在 x 轴上，其中垂线就是 x = 1；再让圆心到 C 的距离等于到 A 的距离。',
+      explain: ['令 y = 0：−x² + 2x + 3 = 0 ⟹ x = −1 或 3，所以 A(−1, 0)、B(3, 0)。',
+        '令 x = 0：y = 3，所以 C(0, 3)。',
+        'AB 中垂线是 x = 1，设圆心 (1, t)：到 A 的距离² = 4 + t²，到 C 的距离² = 1 + (t − 3)²。',
+        '令两式相等得 t = 1，圆心 (1, 1)、半径 √5——后面「以 BP 为直径的圆与 y 轴相切」就从这个圆心出发。'],
+      kp: ['二次函数', '三点定圆', '中垂线']
     }
   ];
 
@@ -3136,6 +3179,129 @@ var MT = (function () {
     if (k === 0.5) return '√3R/2';
     return k + '√3R';
   }
+  /* ===== 2026-12-12 九上期末卷 + 第15周练习补题：5 类新题型 ===== */
+  /* ① 正六边形边心距：R = a，d = √3R/2。第15周第 5/10 题。 */
+  function genHexaPothem(r) {
+    var R = pick(r, [2, 4, 6, 8, 10]);
+    var askD = r() < 0.6;               /* askD：问 d 的系数 k（d = k√3），否则问边长 */
+    var fields = askD
+      ? [{ type: 'num', label: '边心距 = k√3，k =', ans: R / 2 }]
+      : [{ type: 'num', label: '外接圆半径 =', ans: R }];
+    return {
+      id: 'drill.hexapothem', kind: 'hexapothem', title: '正六边形边心距',
+      prompt: '正六边形 ABCDEF 内接于 ⊙O，⊙O 的半径是 ' + R + '。' +
+        (askD ? '求它的边心距，写成 k√3 的形式，求 k。' : '求它的边长。'),
+      fields: fields,
+      tip: '正六边形中心角 60°，中心与相邻两顶点构成等边三角形：半径 = 边长；边心距 = R·cos30° = (√3/2)R。别和正三角形的「边心距 = R/2」混。',
+      explain: ['中心角 = 360° ÷ 6 = 60°，OA = OB = R，所以 △OAB 是等边三角形，边长 AB = R = ' + R + '。',
+        '边心距是中心到边的垂线段：d = R·cos30° = ' + R + ' × √3/2 = ' + (R / 2) + '√3。',
+        '坑：把正六边形当正三角形算成 R/2；正六边形边心距是 √3R/2。'],
+      kp: ['圆的基本性质', '正多边形与圆', '边心距']
+    };
+  }
+
+  /* ② 内切圆切线长求周长：小三角形周长 = 2(p − a) = b + c − a。
+     第15周第 6 题：6-8-10 直角三角形，p−BC=6，剪下的小三角形周长 12。 */
+  function genTanPerim(r) {
+    var tri = pick(r, [[6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [3, 4, 5]]);
+    var bc = tri[0], ac = tri[1], ab = tri[2];
+    var p = (bc + ac + ab) / 2;
+    var peri = 2 * (p - bc);      /* 顶点 A 的对边是 BC */
+    /* 干扰项要与真值「真正不同」：真值 peri = ac+ab−bc；
+       旧写法 ab+ac−bc 与真值恒等、2p−bc 与 peri+bc 恒等，4 选只剩 2 个不同值。 */
+    var opts = shuffle(r, [String(peri), String(2 * p), String(p - bc), String(ac + bc - ab)]);
+    return {
+      id: 'drill.tanperim', kind: 'tanperim', title: '内切圆切线长求周长',
+      prompt: 'Rt△ABC 中 ∠C = 90°，BC = ' + bc + '，AC = ' + ac + '，⊙O 是它的内切圆。' +
+        '沿一条切线 DE 剪下一个小三角形 ADE（D 在 AB 上、E 在 AC 上）。求 △ADE 的周长。',
+      fields: [{ type: 'choice', label: '周长 =', options: opts, ans: opts.indexOf(String(peri)) }],
+      tip: '顶点 A 引出的两条切线长 = 半周长 p − 对边 BC；DE 也是切线，转移后小三角形周长 = 2(p − BC) = AC + AB − BC。',
+      explain: ['AB = √(' + bc + '² + ' + ac + '²) = ' + ab + '，半周长 p = (' + bc + ' + ' + ac + ' + ' + ab + ')/2 = ' + p + '。',
+        'A 点的两条切线长 = p − 对边 BC = ' + p + ' − ' + bc + ' = ' + (p - bc) + '。',
+        'DE 切圆，把 AD、AE、DE 上的切线段互转：AD + AE + DE = 2 × ' + (p - bc) + ' = ' + peri + '。',
+        '坑：想逐段求 AD、AE，其实根本不用；只用「同一点引两条切线相等」。'],
+      kp: ['直线与圆', '切线长定理', '三角形的内切圆']
+    };
+  }
+
+  /* ③ 圆锥侧面最短路径：展开扇形，θ = 360r/l，底圆上 A 与母线 PB 上的 C。
+     第15周第 11 题：r=3、l=9、C 为 PB 中点 ⟹ 最短 = 9√3/2。 */
+  function genConePath(r) {
+    var l = pick(r, [6, 9, 12, 15]), rr = l / 3;    /* θ = 120°，cos60 = 1/2 */
+    /* A、B 是底圆直径两端：展开后 A 与 B 在扇形弧上相隔半周 ⟹ 展开圆心角 = θ/2 = 60° */
+    var theta = 120, half = 60;
+    var cm = l / 2;                                  /* C 为母线 PB 中点 */
+    /* AC² = l² + (l/2)² − 2·l·(l/2)·cos60° = 3l²/4 ⟹ 最短 = (l/2)√3 */
+    var k = l / 2;
+    return {
+      id: 'drill.conepath', kind: 'conepath', title: '圆锥侧面最短路径',
+      prompt: '圆锥的底面直径 AB = ' + (2 * rr) + '，母线 PB = ' + l + '。C 是 PB 的中点。' +
+        '一只蚂蚁从 A 点出发沿圆锥侧面爬到 C 点，最短路程写成 k√3 的形式，求 k。',
+      fields: [{ type: 'num', label: 'k =', ans: k }],
+      tip: '侧面展开成扇形：半径 = 母线 l，弧长 = 底圆周长 2πr，圆心角 θ = 360r/l。A、B 是直径两端，展开后夹角 θ/2；把 A 和 C 连成直线段就是最短路。',
+      explain: ['展开后扇形圆心角 θ = 360 × ' + rr + ' ÷ ' + l + ' = ' + theta + '°；A 与 B 是底圆直径两端，所以展开图上 ∠AOB = θ/2 = ' + half + '°。',
+        'C 在母线 PB 上且是中点：OC = ' + l + '/2 = ' + cm + '，OA = ' + l + '。',
+        '由余弦定理：AC² = ' + l + '² + ' + cm + '² − 2×' + l + '×' + cm + '×cos60° = 3×' + l + '²/4，所以 AC = ' + k + '√3。',
+        '坑：别拿轴截面里的直线当最短——轴截面不在侧面上；必须展开。'],
+      kp: ['圆的基本性质', '圆锥的侧面积', '最短路径']
+    };
+  }
+
+  /* ④ 绕任意点旋转 90° 求坐标：向量旋转 + 加回中心。期末第 8 题。 */
+  function genRotAbout(r) {
+    /* 固定案例表：两套枚举（check 的 s*7919+13 与页面的 s）都从这张表 pick，必然同饱和 */
+    var CASE = [
+      [0,0,3,4],[1,0,-3,4],[1,0,-2,3],[-2,1,4,-2],[0,2,3,-3],
+      [2,-1,-4,-3],[1,0,4,3],[-1,-2,-3,2],[0,0,-4,3],[2,2,2,-4]
+    ];
+    var t = pick(r, CASE);
+    var ax = t[0], ay = t[1], ux = t[2], uy = t[3];
+    var bx = ax + ux, by = ay + uy;
+    var cw = r() < 0.5;
+    var vx = cw ? uy : -uy, vy = cw ? -ux : ux;   /* 顺时针 (u,v)→(v,−u)；逆时针 (−v,u) */
+    var cx = ax + vx, cy = ay + vy;
+    return {
+      id: 'drill.rotabout', kind: 'rotabout', title: '绕任意点旋转 90° 求坐标',
+      prompt: '点 A(' + d(ax) + ', ' + d(ay) + ')、B(' + d(bx) + ', ' + d(by) + ')。' +
+        '把线段 AB 绕点 A ' + (cw ? '顺时针' : '逆时针') + '旋转 90° 得到 AC，求点 C 的坐标。',
+      fields: [
+        { type: 'num', label: 'C 的横坐标 =', ans: cx },
+        { type: 'num', label: 'C 的纵坐标 =', ans: cy }
+      ],
+      tip: '绕任意点旋转三步：① 向量 AB = B − A；② 向量转 90°（顺 (u,v)→(v,−u)，逆 (−v,u)）；③ 加回 A。绕原点时才可直接转坐标。',
+      explain: ['向量 AB = (' + d(bx) + ' − (' + d(ax) + '), ' + d(by) + ' − (' + d(ay) + ')) = (' + d(ux) + ', ' + d(uy) + ')。',
+        (cw ? '顺时针' : '逆时针') + ' 90° 后向量变成 (' + d(vx) + ', ' + d(vy) + ')。',
+        '再把 A 的坐标加回去：C = (' + d(ax) + ' + ' + d(vx) + ', ' + d(ay) + ' + ' + d(vy) + ') = (' + d(cx) + ', ' + d(cy) + ')。'],
+      kp: ['图形的变换', '旋转', '坐标']
+    };
+  }
+
+  /* ⑤ 反比例 + 一次图象解不等式：交点横坐标 p<0<q，k/x ≤ mx+n 的解集。
+     期末第 19 题：交点 x = −2、4 ⟹ −2 ≤ x < 0 或 x ≥ 4。 */
+  function genInverseIneq(r) {
+    var p = -ri(r, 1, 4), q = ri(r, 1, 4), k = ri(r, 2, 6);
+    var m = -k / (p * q), n = k * (p + q) / (p * q);   /* 直线过 (p,k/p)、(q,k/q) */
+    var dir = r() < 0.5;                                /* true：k/x ≤ mx+n */
+    return {
+      id: 'drill.inverseineq', kind: 'inverseineq', title: '反比例 + 一次图象解不等式',
+      prompt: '一次函数 y = ' + frac(m) + 'x ' + (n >= 0 ? '+ ' : '− ') + frac(Math.abs(n)) +
+        ' 与反比例函数 y = ' + k + '/x 的图象交于两点，它们的横坐标分别是 ' + d(p) + ' 和 ' + q + '。' +
+        '根据图象，' + (dir ? 'k/x ≤ mx + n' : 'k/x ≥ mx + n') + ' 的解集是（　）',
+      fields: [{ type: 'choice', label: '', options: shuffle(r, [
+        dir ? (p + ' ≤ x < 0 或 x ≥ ' + q) : ('x ≤ ' + p + ' 或 0 < x ≤ ' + q),
+        dir ? ('x ≤ ' + p + ' 或 0 < x ≤ ' + q) : (p + ' ≤ x < 0 或 x ≥ ' + q),
+        (p + ' ≤ x ≤ ' + q),
+        ('x < ' + p + ' 或 x > ' + q)
+      ]), ans: 0 }],
+      tip: '先按交点横坐标把 x 轴分成几段，再看每段上哪条图象在上；x = 0 是反比例的断点，永远不能取。有等号就看端点是不是交点（是就取）。',
+      explain: ['两图象交点的横坐标是 ' + d(p) + ' 和 ' + q + '，x = 0 是反比例函数的断点。',
+        dir ? '要 k/x ≤ mx+n，就是在图上「双曲线不高于直线」的那几段。' : '要 k/x ≥ mx+n，就是在图上「双曲线不低于直线」的那几段。',
+        '在负半轴与正半轴分别比较，别忘了 0 处断开；交点处有等号，取到端点。',
+        '结论：' + (dir ? (p + ' ≤ x < 0 或 x ≥ ' + q) : ('x ≤ ' + p + ' 或 0 < x ≤ ' + q)) + '。'],
+      kp: ['反比例函数', '一次函数', '图象解不等式']
+    };
+  }
+
   function qzRTxt(k) { return k === 1 ? 'R' : k + 'R'; }
   function genQuizPerpChord(r) {
     var m = pick(r, [2, 4, 8]);              /* 半径 = mR；m/2、m/4 都是整数或 ½ */
@@ -3688,11 +3854,13 @@ var MT = (function () {
   var MODULES = [
     {
       id: 'drill', name: '基础快练', icon: '⚡',
-      desc: '九个板块、60 个题型，限时一次就对：方程与代数 / 二次函数 / 反比例函数 / 圆·概念与角 / 圆·圆周角与张角 / 圆·弦与垂径 / 圆·弧长面积与应用 / 直线与圆 / 图形与变换 / 推理与证明。' +
+      desc: '九个板块、多个题型，限时一次就对：方程与代数 / 二次函数 / 反比例函数 / 圆·概念与角 / 圆·圆周角与张角 / 圆·弦与垂径 / 圆·弧长面积与应用 / 直线与圆 / 图形与变换 / 推理与证明。' +
         '（2026-11-27 按 11.25 圆2 小测补了 5 类：弦与半径求圆周角两解、直径+角平分线求弦、网格里三点定圆、射门角度比较、等弦→等弧→等弦。）' +
         '（2026-12-04 按 12.02 周三练习补了 8 类：最长弦与半径、配方根号解、首项系数不为 1 的因式分解、弦切角、圆心角求弦长、旋转路径长、线上一点定位置关系、隐圆轨迹与最短距离。）' +
-        '大题得分点（关联圆、拱桥、等腰存在性、开区间、等边外接圆弧长、平行弦、尺规找圆心、最短路径、11.25 的 16/17/18 与 12.02 的 13/15/16/17/18 前两步）归「大题前两步」。',
-      newKp: ['最长弦与半径', '配方根号解', '首项系数≠1 因式分解', '弦切角', '圆心角求弦', '旋转路径长', '线上一点定位置', '隐圆最短距离'],
+        '（2026-12-12 按九上期末卷 + 第 15 周练习补 5 类：正六边形边心距、内切圆切线长求周长、圆锥侧面最短路径、绕任意点旋转 90°、反比例 + 一次图象解不等式。）' +
+        '大题得分点（关联圆、拱桥、等腰存在性、开区间、等边外接圆弧长、平行弦、尺规找圆心、最短路径、11.25 的 16/17/18、12.02 的 13/15/16/17/18、期末 22/23、第 15 周 15 前两步）归「大题前两步」。',
+      newKp: ['最长弦与半径', '配方根号解', '首项系数≠1 因式分解', '弦切角', '圆心角求弦', '旋转路径长', '线上一点定位置', '隐圆最短距离',
+        '正六边形边心距', '切线长求周长', '圆锥侧面最短路', '绕点旋转坐标', '反比例图象解不等式'],
       kinds: [
         /* group 只决定模块页怎么分组显示；数组顺序 = 「开始一轮」的混抽顺序 = 今日轮换顺序 */
         /* —— 方程与代数 —— */
@@ -3828,6 +3996,52 @@ var MT = (function () {
             traps: ['轨迹要去掉端点（P 在三角形内部）。', '最短距离是 CM − r，不是 CM；若点在圆内才是 r − CM。'],
             model: '隐圆模型：定线段 AB 对定角 90° ⟹ 动点 P 在以 AB 为直径的圆上；最短路径 = |圆心距 − 半径|。（12.02 第 13 题。）',
             tryIt: '大题前两步 → 13 隐圆轨迹 · 最短距离'
+          } },
+        /* —— 2026-12-12 九上期末卷 + 第 15 周练习补 —— */
+        { id: 'hexapothem', name: '正六边形边心距', group: '直线与圆', gen: genHexaPothem,
+          learn: {
+            kp: '正六边形中心角 60° ⟹ 半径 = 边长；边心距 = (√3/2)R',
+            why: '把正六边形套成正三角形的「边心距 = R/2」，或忘记半径与边长相等。',
+            steps: ['中心角 360°/6 = 60°，△OAB 等边 ⟹ 边长 = R。', '边心距 = R·cos30° = (√3/2)R。'],
+            traps: ['正三角形边心距是 R/2，正六边形是 √3R/2，别混。'],
+            model: '正 n 边形边心距 d = R·cos(180°/n)；n = 6 时 d = √3R/2。（第 15 周第 5 题。）',
+            tryIt: ''
+          } },
+        { id: 'tanperim', name: '内切圆切线长求周长', group: '直线与圆', gen: genTanPerim,
+          learn: {
+            kp: '顶点切线长 = 半周长 − 对边；沿切线剪角的小三角形周长 = 2×切线长',
+            why: '逐段去求 AD、AE、DE，绕远路；或把半周长当成切线长。',
+            steps: ['用勾股或已知三边求半周长 p。', 'A 点切线长 = p − 对边 BC。', 'DE 也是切线，转移切线段 ⟹ 周长 = 2(p − BC)。'],
+            traps: ['要减的是顶点 A 的对边 BC，不是邻边。'],
+            model: '同一点引两条切线相等；剪下的小三角形周长 = AC + AB − BC。（第 15 周第 6 题。）',
+            tryIt: ''
+          } },
+        { id: 'conepath', name: '圆锥侧面最短路径', group: '圆·弧长面积与应用', gen: genConePath,
+          learn: {
+            kp: '侧面展开扇形：半径 = 母线 l，圆心角 θ = 360r/l；展开图上两点连线最短',
+            why: '直接拿轴截面里的线段当最短——那条线不在圆锥侧面上。',
+            steps: ['求展开扇形圆心角 θ = 360r/l。', 'A、B 是底圆直径两端 ⟹ 展开夹角 θ/2。', '在展开图上用余弦定理求 AC。'],
+            traps: ['展开后 A 与 B 的夹角是 θ/2 不是 θ；C 在母线中点，OC = l/2。'],
+            model: '空间最短路径 ⟹ 展开成平面，两点之间线段最短。（第 15 周第 11 题。）',
+            tryIt: ''
+          } },
+        { id: 'rotabout', name: '绕任意点旋转 90° 求坐标', group: '图形与变换', gen: genRotAbout,
+          learn: {
+            kp: '向量旋转 + 加回旋转中心：绕点 A 转，先把 B−A 成向量，转完再加回 A',
+            why: '直接对 B 的坐标套「(x,y)→(y,−x)」——那只适用于绕原点。',
+            steps: ['算向量 AB = B − A。', '顺时针 90°：(u,v)→(v,−u)；逆时针：(−v,u)。', '把 A 的坐标加回去得 C。'],
+            traps: ['旋转中心不是原点时一定要「减、转、加」三步；别忘加回 A。'],
+            model: '绕点 A 旋转 = 平移到原点 → 旋转 → 平移回去。（期末第 8 题。）',
+            tryIt: ''
+          } },
+        { id: 'inverseineq', name: '反比例 + 一次图象解不等式', group: '反比例函数', gen: genInverseIneq,
+          learn: {
+            kp: '用交点横坐标分段，看哪条图象在上方；x = 0 是断点，取不到',
+            why: '把两个交点之间整段当成解，跨过了 x = 0；或漏掉等号端点。',
+            steps: ['标出两交点的横坐标 p < 0 < q。', '分 x≤p、p<x<0、0<x<q、x≥q 四段，看双曲线与直线谁高。', '有等号时交点取到；x = 0 永远不取。'],
+            traps: ['负半轴和正半轴要分开写，中间用「或」；别写成 p ≤ x ≤ q 连通两段。'],
+            model: '图象解不等式：找交点 → 分段 → 看高低 → 写端点。（期末第 19 题。）',
+            tryIt: ''
           } }
       ]
     },
@@ -3955,6 +4169,9 @@ var MT = (function () {
     'drill.longchord': 14, 'drill.tanchord': 183, 'drill.chordfac': 66,
     'drill.rotpath': 71, 'drill.linepoint': 48, 'drill.hiddenarc': 5, 'drill.radroot': 192,
     'drill.leadfactor': 152,
+    /* 2026-12-12 九上期末卷 + 第15周练习新补（实测回填） */
+    'drill.hexapothem': 10, 'drill.tanperim': 5, 'drill.conepath': 4,
+    'drill.rotabout': 20, 'drill.inverseineq': 160,
     'write.vertex': -1, 'write.intercept': -1, 'write.inverse': -1, 'write.profit': -1,
     'write.segment': -1, 'write.piece': -1, 'write.arch': 33, 'write.axis': -1,
     /* 大题前两步：固定得分点，一个得分点一道题 */
@@ -3973,6 +4190,7 @@ var MT = (function () {
     'entry.entry.m1202q13': 1, 'entry.entry.m1202q15': 1, 'entry.entry.m1202q16a': 1,
     'entry.entry.m1202q16b': 1, 'entry.entry.m1202q17': 1, 'entry.entry.m1202q18a': 1,
     'entry.entry.m1202q18b': 1,
+    'entry.entry.q122a': 1, 'entry.entry.q123a': 1, 'entry.entry.w15q15a': 1,
     /* 小测错题（两周合并，2026-11-27）：静态题 1 道，参数化题型按实测 */
     'quiz.b3': 15, 'quiz.b5': 2, 'quiz.b11': 18, 'quiz.b12': 6, 'quiz.b10': 6,
     'quiz.a8': 2, 'quiz.a15': 1, 'quiz.a16': 1, 'quiz.a17': 1, 'quiz.a18': 1,
@@ -3991,10 +4209,12 @@ var MT = (function () {
   var SKELS = {
     /* 基础快练 */
     'drill.factor': 6, 'drill.eq': 12, 'drill.complete': 4, 'drill.missingconst': 3, 'drill.eqdef': 1, 'drill.disc': -1, 'drill.vieta': 12, 'drill.growth': 3, 'drill.areaeq': 2, 'drill.vertexprop': -1, 'drill.vertexmax': -1, 'drill.coef': -1, 'drill.plug': -1, 'drill.shift': -1, 'drill.rangemax': -1, 'drill.fxeq': 3, 'drill.invprop': 9, 'drill.invarea': 4, 'drill.circledef': 1, 'drill.ptcirc': 1, 'drill.circum': 1, 'drill.radiusiso': 2, 'drill.perpchord': 3, 'drill.diam90': 1, 'drill.cycquad': -1, 'drill.circangle': 4, 'drill.arcchord': 3, 'drill.arclen': 3, 'drill.sector': 5, 'drill.cone': 3, 'drill.linecircle': 2, 'drill.tanprop': 2, 'drill.tanjudge': 1, 'drill.tanlen': 3, 'drill.incircle': -1, 'drill.regular': 4, 'drill.rot': 12, 'drill.sym': -1, 'drill.symshape': 3, 'drill.absurd': 6, 'drill.secperim': 1, 'drill.circumcenter': 1, 'drill.chordradius': 1, 'drill.cycqext': 1, 'drill.concentric': 1, 'drill.bowarea': 1, 'drill.circnum': 1, 'drill.twoans': 2, 'drill.diam45': 1, 'drill.gridcircle': 1, 'drill.shoot': 2, 'drill.eqarc': 1, 'drill.longchord': 2, 'drill.tanchord': 3, 'drill.chordfac': 3, 'drill.rotpath': 4, 'drill.linepoint': 1, 'drill.hiddenarc': 1, 'drill.radroot': 4, 'drill.leadfactor': 8,
+    'drill.hexapothem': 2, 'drill.tanperim': 1, 'drill.conepath': 1,
+    'drill.rotabout': 12, 'drill.inverseineq': 12,
     /* 写解析式 */
     'write.vertex': -1, 'write.intercept': -1, 'write.inverse': -1, 'write.profit': -1, 'write.segment': -1, 'write.piece': -1, 'write.arch': 1, 'write.axis': -1,
     /* 大题前两步 */
-    'entry.entry.21.1': 1, 'entry.entry.21.2': 1, 'entry.entry.21.3': 1, 'entry.entry.22.1': 1, 'entry.entry.22.2': 1, 'entry.entry.23.1': 1, 'entry.entry.23.2': 1, 'entry.entry.20.1': 1, 'entry.entry.20.2': 1, 'entry.entry.24.1': 1, 'entry.entry.25.1': 1, 'entry.entry.25.2': 1, 'entry.entry.13.1': 1, 'entry.entry.13.3': 1, 'entry.entry.13.5': 1, 'entry.entry.14.1': 1, 'entry.entry.15.1': 1, 'entry.entry.16.1': 1, 'entry.entry.16.2': 1, 'entry.entry.17.1': 1, 'entry.entry.t01': 1, 'entry.entry.t02': 1, 'entry.entry.t03': 1, 'entry.entry.t05': 1, 'entry.entry.t06': 1, 'entry.entry.t08': 1, 'entry.entry.t11': 1, 'entry.entry.t12': 1, 'entry.entry.t13': 1, 'entry.entry.t21': 1, 'entry.entry.t22': 1, 'entry.entry.w12q7': 1, 'entry.entry.w12q12': 1, 'entry.entry.w12q16': 1, 'entry.entry.w12q17a': 1, 'entry.entry.w12q17b': 1, 'entry.entry.w12q15': 1, 'entry.entry.w13q16': 1, 'entry.entry.w13q17': 1, 'entry.entry.w13q18': 1, 'entry.entry.m1202q13': 1, 'entry.entry.m1202q15': 1, 'entry.entry.m1202q16a': 1, 'entry.entry.m1202q16b': 1, 'entry.entry.m1202q17': 1, 'entry.entry.m1202q18a': 1, 'entry.entry.m1202q18b': 1,
+    'entry.entry.21.1': 1, 'entry.entry.21.2': 1, 'entry.entry.21.3': 1, 'entry.entry.22.1': 1, 'entry.entry.22.2': 1, 'entry.entry.23.1': 1, 'entry.entry.23.2': 1, 'entry.entry.20.1': 1, 'entry.entry.20.2': 1, 'entry.entry.24.1': 1, 'entry.entry.25.1': 1, 'entry.entry.25.2': 1, 'entry.entry.13.1': 1, 'entry.entry.13.3': 1, 'entry.entry.13.5': 1, 'entry.entry.14.1': 1, 'entry.entry.15.1': 1, 'entry.entry.16.1': 1, 'entry.entry.16.2': 1, 'entry.entry.17.1': 1, 'entry.entry.t01': 1, 'entry.entry.t02': 1, 'entry.entry.t03': 1, 'entry.entry.t05': 1, 'entry.entry.t06': 1, 'entry.entry.t08': 1, 'entry.entry.t11': 1, 'entry.entry.t12': 1, 'entry.entry.t13': 1, 'entry.entry.t21': 1, 'entry.entry.t22': 1, 'entry.entry.w12q7': 1, 'entry.entry.w12q12': 1, 'entry.entry.w12q16': 1, 'entry.entry.w12q17a': 1, 'entry.entry.w12q17b': 1, 'entry.entry.w12q15': 1, 'entry.entry.w13q16': 1, 'entry.entry.w13q17': 1, 'entry.entry.w13q18': 1, 'entry.entry.m1202q13': 1, 'entry.entry.m1202q15': 1, 'entry.entry.m1202q16a': 1, 'entry.entry.m1202q16b': 1, 'entry.entry.m1202q17': 1, 'entry.entry.m1202q18a': 1, 'entry.entry.m1202q18b': 1, 'entry.entry.q122a': 1, 'entry.entry.q123a': 1, 'entry.entry.w15q15a': 1,
     /* 小测错题 */
     /* 小测错题（两周合并，2026-11-27） */
     'quiz.b3': 5, 'quiz.b5': 2, 'quiz.b11': 2, 'quiz.b12': 1, 'quiz.b10': 1,
