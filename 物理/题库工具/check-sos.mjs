@@ -32,10 +32,10 @@ if (!badgeCls || !badgeTxt || !badgeCss) fails.push('题目未渲染或未配色
 
 // 内联题图（2026-12-12）：带 fig 字段的题必须在 FIGS 里有对应 SVG，且渲染钩子/样式在场；
 // 图是内联字符串，不读外部文件，守住「单文件零图片依赖」。
-const figsDefined = new Set([...html.matchAll(/^\s{4}([a-zA-Z]+):\s*'<svg /gm)].map(m => m[1]));
+const figsDefined = new Set([...html.matchAll(/^\s{4}([a-zA-Z][a-zA-Z0-9]*):\s*'<svg /gm)].map(m => m[1]));
 const figHook = /figHTML\(q\.fig\)/.test(html) && /\.qfig\{/.test(html);
 if (!figHook) fails.push('题图渲染钩子 figHTML 或 .qfig 样式缺失');
-const wantFigs = ['gasalarm', 'windforce', 'dualrange', 'rheostat', 'lampwire'];
+const wantFigs = ['gasalarm', 'windforce', 'dualrange', 'rheostat', 'lampwire', 'heatglass', 'meter3pos', 'iugraph'];
 for (const f of wantFigs) if (!figsDefined.has(f)) fails.push(`内联 SVG 未定义：${f}`);
 const figRefs = [];
 for (const sec of DATA.sections || []) for (const q of sec.items || []) if (q.fig) figRefs.push(q.fig);

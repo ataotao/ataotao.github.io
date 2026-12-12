@@ -582,7 +582,8 @@ button.act.pri:hover{background:var(--acc2)}
       "玻璃一直是导体，只是常温下电流太小"
      ],
      "a": 0,
-     "exp": "常温下玻璃电阻极大，几乎不导电；\n加热到红炽状态后玻璃电阻显著减小，变成导体，灯泡变亮；\n说明导体与绝缘体没有绝对界限，玻璃的电阻随温度升高而减小。"
+     "exp": "常温下玻璃电阻极大，几乎不导电；\n加热到红炽状态后玻璃电阻显著减小，变成导体，灯泡变亮；\n说明导体与绝缘体没有绝对界限，玻璃的电阻随温度升高而减小。",
+     "fig": "heatglass"
     },
     {
      "id": "e12",
@@ -597,7 +598,8 @@ button.act.pri:hover{background:var(--acc2)}
       "三只都是电压表"
      ],
      "a": 0,
-     "exp": "①串在干路、③串在L2支路：要让电流通过，只能是电流表；\n②并在L1两端：测电压的位置，只能是电压表；\n②填电流表会短路L1，①③填电压表会使电路断开。"
+     "exp": "①串在干路、③串在L2支路：要让电流通过，只能是电流表；\n②并在L1两端：测电压的位置，只能是电压表；\n②填电流表会短路L1，①③填电压表会使电路断开。",
+     "fig": "meter3pos"
     }
    ]
   },
@@ -693,7 +695,8 @@ button.act.pri:hover{background:var(--acc2)}
       "图像斜率越大，电阻越大"
      ],
      "a": 1,
-     "exp": "定值电阻 R 不变，I 与 U 成正比；I-U 图像的斜率等于 1/R，斜率越大电阻越小。"
+     "exp": "定值电阻 R 不变，I 与 U 成正比；I-U 图像的斜率等于 1/R，斜率越大电阻越小。",
+     "fig": "iugraph"
     },
     {
      "id": "o5",
@@ -768,7 +771,7 @@ button.act.pri:hover{background:var(--acc2)}
      "m": 1,
      "kind": "num",
      "tag": "气敏报警",
-     "formula": "I=(U−U0)/R；R0=U0/I",
+     "formula": "U_R=U总−U₀；I=U_R/R；R₀=U₀/I；报警阈值固定 U₀:U_R=3:1.5=2:1，故 R₀=2R",
      "q": "天然气泄漏报警器：气敏电阻R0与定值电阻R=100 Ω串联，电源电压4.5 V，报警器（电压表）并在R0两端；气敏电阻随天然气浓度增大而增大。当报警器示数为3 V时报警。求通过R的电流、此时R0的阻值；若把定值电阻换成150 Ω，报警时R0应为多少？",
      "parts": [
       {
@@ -790,7 +793,7 @@ button.act.pri:hover{background:var(--acc2)}
        "tol": 0.01
       }
      ],
-     "exp": "R0两端3 V，则R两端UR=4.5−3=1.5 V；\nI=UR/R=1.5÷100=0.015 A，串联电流处处相等；\nR0=U0÷I=3÷0.015=200 Ω；换R=150 Ω时 R0=2R=300 Ω（R0越大对应浓度越高，换更小的R可在更低浓度就报警）。"
+     "exp": "①认清 3 V 是谁的电压：报警器（电压表）并在气敏电阻 R₀ 两端，所以 3 V 是 R₀ 两端电压 U₀，不是 R 两端，也不是电源总电压。\n②求 R 两端电压：串联分压，U_R = U总 − U₀ = 4.5 − 3 = 1.5 V。（易错：不能用 4.5÷100 求电流，4.5 V 不是 R 的电压。）\n③求电流：I = U_R / R = 1.5 ÷ 100 = 0.015 A。串联电路电流处处相等，流过 R₀ 的电流也是 0.015 A。\n④求此时 R₀：R₀ = U₀ / I = 3 ÷ 0.015 = 200 Ω。\n⑤换成 R=150 Ω 后：报警条件不变，仍是报警器示数 3 V，即 U₀ 仍为 3 V、U_R 仍为 1.5 V，所以电压比 U₀:U_R = 2:1 不变；串联分压中电压比等于电阻比，故 R₀ = 2R = 2×150 = 300 Ω。\n⑥灵敏度方向：R₀ 随浓度增大而增大；报警需要 U₀ 达到 3 V，即 R₀ 达到 2R。R 越大，报警所需的 R₀ 越大，对应浓度越高，灵敏度越低（所以要更早报警应换更小的 R，而不是 150 Ω）。"
     },
     {
      "id": "o9",
@@ -930,7 +933,7 @@ button.act.pri:hover{background:var(--acc2)}
      "tag": "串并联功率",
      "q": "两个电阻 R1>R2，串联接在电源上，则（　）",
      "options": [
-      "P1\u003cP2",
+      "P1<P2",
       "P1=P2",
       "P1>P2",
       "无法判断"
@@ -1523,17 +1526,20 @@ button.act.pri:hover{background:var(--acc2)}
   function feedback() { return '<div class="fb" data-fb></div>'; }
 
   /* 内联 SVG 题图（2026-12-12 欧姆定律卷补题）：零外部图片依赖，单文件可离线发手机。
-     只给需要「看图」的题配图：o8 气敏电路 / o9 压敏电路+R-F 曲线 / o10 并联电路+双量程表盘。
+     只给需要「看图」的题配图：o4 I-U 图像 / o8 气敏电路 / o9 压敏电路+R-F 曲线 / o10 并联电路+双量程表盘 / e7 变阻器结构 / e11 玻璃加热装置 / e12 三表定位电路 / x6 实物补线。
      改图只动这里；题号→图映射在题目数据的 fig 字段。 */
   var FIGS = {
     gasalarm: '<svg viewBox="0 0 540 190" aria-label="气敏报警电路图"><g stroke="#0f766e" stroke-width="2" fill="none"><path d="M60 55 V95 M60 105 V145"/><path d="M46 95 H74 M52 105 H68" stroke-width="3"/><path d="M60 55 H250 M330 55 H480"/><rect x="250" y="43" width="80" height="24" fill="#e6f4f1"/><path d="M480 55 V145"/><path d="M60 145 H260 M340 145 H480"/><rect x="260" y="133" width="80" height="24" fill="#fdf4e3"/><path d="M250 145 V100 H388 M432 100 H350 V145"/><circle cx="410" cy="100" r="22" fill="#fff"/></g><g font-size="13" fill="#1f2a28" text-anchor="middle"><text x="40" y="82">4.5 V</text><text x="290" y="72">R=100 Ω</text><text x="300" y="178">气敏电阻 R₀（随浓度增大而增大）</text><text x="410" y="105">V</text><text x="410" y="138">报警器</text><text x="246" y="160">+</text><text x="362" y="160">−</text></g></svg>',
     windforce: '<svg viewBox="0 0 620 215" aria-label="风力测定电路与压敏电阻曲线"><g stroke="#0f766e" stroke-width="2" fill="none"><path d="M55 50 V95 M55 105 V150"/><path d="M41 95 H69 M47 105 H63" stroke-width="3"/><path d="M55 50 H150 M220 50 H290"/><rect x="150" y="38" width="70" height="24" fill="#e6f4f1"/><path d="M290 50 V150"/><path d="M55 150 H150 M220 150 H290"/><rect x="150" y="138" width="70" height="24" fill="#fdf4e3"/><path d="M140 150 V105 H234 M266 105 H230 V150"/><circle cx="250" cy="105" r="18" fill="#fff"/></g><g font-size="12.5" fill="#1f2a28" text-anchor="middle"><text x="45" y="80">12 V</text><text x="185" y="56">R₀=4 Ω</text><text x="185" y="180">压敏电阻 R</text><text x="250" y="109">V</text></g><g stroke="#64726f" stroke-width="1.6" fill="none"><path d="M370 170 H590 M370 170 V50"/><path d="M370 65 L575 170" stroke="#0f766e" stroke-width="2.4"/><path d="M472 170 V118 M370 118 H472" stroke-dasharray="4 4"/></g><g font-size="12" fill="#1f2a28"><text x="352" y="58">16</text><text x="352" y="122">8</text><text x="358" y="174">0</text><text x="462" y="186" text-anchor="middle">400</text><text x="570" y="186" text-anchor="middle">800</text><text x="596" y="174">F/N</text><text x="342" y="48">R/Ω</text></g></svg>',
     dualrange: '<svg viewBox="0 0 620 220" aria-label="并联电路与双量程电流表"><g stroke="#0f766e" stroke-width="2" fill="none"><path d="M50 45 V105 M50 115 V165"/><path d="M36 105 H64 M42 115 H58" stroke-width="3"/><path d="M50 45 H300"/><circle cx="90" cy="45" r="15" fill="#fff"/><path d="M160 45 V72 M160 98 V120 M160 140 V165"/><circle cx="160" cy="85" r="13" fill="#fff"/><rect x="145" y="120" width="30" height="20" fill="#e6f4f1"/><path d="M250 45 V100 M250 120 V165"/><rect x="235" y="100" width="30" height="20" fill="#fdf4e3"/><path d="M300 45 V165 M300 165 H50"/></g><g font-size="12.5" fill="#1f2a28" text-anchor="middle"><text x="38" y="80">6 V</text><text x="90" y="49">A</text><text x="160" y="89">A₁</text><text x="160" y="157">R₁=30 Ω</text><text x="250" y="157">R₂</text></g><g font-size="12" fill="#64726f" text-anchor="middle"><text x="465" y="24">两表指针停在同一位置（各占量程 1/3）</text></g><g stroke="#0f766e" stroke-width="2" fill="none"><circle cx="410" cy="105" r="42" fill="#fff"/><path d="M410 105 L378 78"/><circle cx="540" cy="105" r="42" fill="#fff"/><path d="M540 105 L508 78"/></g><g font-size="12.5" fill="#1f2a28" text-anchor="middle"><text x="410" y="162">0~0.6 A：0.2 A</text><text x="540" y="162">0~3 A：1 A</text><text x="410" y="70">A₁</text><text x="540" y="70">A</text></g></svg>',
     rheostat: '<svg viewBox="0 0 560 210" aria-label="滑动变阻器结构：A B 下接线柱、C D 上接线柱、滑片 P"><g stroke="#0f766e" stroke-width="2" fill="none"><rect x="120" y="98" width="300" height="36" rx="5" fill="#fdf4e3"/><path d="M140 98 l12 36 M165 98 l12 36 M190 98 l12 36 M215 98 l12 36 M240 98 l12 36 M265 98 l12 36 M290 98 l12 36 M315 98 l12 36 M340 98 l12 36 M365 98 l12 36 M390 98 l12 36" stroke-width="1.4"/><path d="M120 72 H420" stroke-width="3"/><path d="M280 72 V98" stroke-width="3"/><rect x="270" y="90" width="20" height="12" fill="#0f766e"/><path d="M130 134 V168"/><circle cx="130" cy="173" r="9" fill="#fff"/><path d="M410 134 V168"/><circle cx="410" cy="173" r="9" fill="#fff"/><path d="M120 72 V50"/><circle cx="120" cy="44" r="9" fill="#fff"/><path d="M420 72 V50"/><circle cx="420" cy="44" r="9" fill="#fff"/><path d="M292 60 H368" stroke="#d93025" stroke-width="2"/><path d="M360 54 l10 6 l-10 6 z" fill="#d93025" stroke="none"/></g><g font-size="13" fill="#1f2a28" text-anchor="middle"><text x="130" y="196">A</text><text x="410" y="196">B</text><text x="108" y="32">C</text><text x="432" y="32">D</text><text x="280" y="86">P</text></g><g font-size="12" fill="#d93025" text-anchor="start"><text x="374" y="65">滑片右移</text></g><g font-size="11" fill="#64726f" text-anchor="middle"><text x="270" y="208">（C、D 上接线柱都连到滑片 P）</text></g></svg>',
-    lampwire: '<svg viewBox="0 0 680 300" aria-label="测小灯泡电阻：未完成的实物连线，两根导线待补"><g stroke="#0f766e" stroke-width="2" fill="none"><path d="M55 75 H95 M75 65 V85"/><path d="M55 75 V230 H265"/><path d="M95 75 H175"/><path d="M175 75 l40 -16"/><circle cx="175" cy="75" r="3" fill="#0f766e"/><circle cx="217" cy="75" r="3" fill="#0f766e"/><path d="M217 75 H265"/><circle cx="300" cy="75" r="16" fill="#fff"/><path d="M265 75 H284 M316 75 H360"/><rect x="400" y="100" width="150" height="34" rx="5" fill="#fdf4e3"/><path d="M416 100 l12 34 M442 100 l12 34 M468 100 l12 34 M494 100 l12 34 M520 100 l12 34" stroke-width="1.4"/><path d="M360 75 H420 V100"/><path d="M420 72 H550" stroke-width="3"/><path d="M486 72 V100" stroke-width="3"/><rect x="478" y="94" width="16" height="10" fill="#0f766e"/><path d="M410 134 V160"/><circle cx="410" cy="166" r="7" fill="#fff"/><path d="M540 134 V160"/><circle cx="540" cy="166" r="7" fill="#fff"/><path d="M400 72 V50"/><circle cx="400" cy="44" r="7" fill="#fff"/><path d="M550 72 V50"/><circle cx="550" cy="44" r="7" fill="#fff"/><circle cx="330" cy="230" r="16" fill="#fff"/><path d="M319 219 l22 22 M341 219 l-22 22"/><path d="M346 230 H560 V166"/><circle cx="150" cy="240" r="16" fill="#fff"/><path d="M134 240 H112 M166 240 H204"/></g><g font-size="12" fill="#1f2a28" text-anchor="middle"><text x="75" y="98">电源</text><text x="196" y="48">开关</text><text x="300" y="80">A</text><text x="486" y="88">P</text><text x="388" y="32">C</text><text x="562" y="32">D</text><text x="400" y="184">A</text><text x="550" y="184">B</text><text x="330" y="262">灯泡</text><text x="150" y="245">V</text></g><g stroke="#d93025" stroke-width="2" stroke-dasharray="6 5" fill="none"><path d="M166 240 H265 M265 240 V230"/><path d="M410 166 V210 H346"/><circle cx="166" cy="240" r="4" fill="#d93025"/><circle cx="410" cy="166" r="4" fill="#d93025"/></g><g font-size="12" fill="#d93025" text-anchor="middle"><text x="232" y="268">待补导线 1：电压表并到灯泡两端</text><text x="540" y="204">导线 2：下接线柱接 A 还是 B？</text></g><g font-size="11" fill="#64726f" text-anchor="middle"><text x="340" y="292">要求：滑片 P 向 B 端移动时灯泡变亮</text></g></svg>'
+    lampwire: '<svg viewBox="0 0 680 300" aria-label="测小灯泡电阻：未完成的实物连线，两根导线待补"><g stroke="#0f766e" stroke-width="2" fill="none"><path d="M55 75 H95 M75 65 V85"/><path d="M55 75 V230 H265"/><path d="M95 75 H175"/><path d="M175 75 l40 -16"/><circle cx="175" cy="75" r="3" fill="#0f766e"/><circle cx="217" cy="75" r="3" fill="#0f766e"/><path d="M217 75 H265"/><circle cx="300" cy="75" r="16" fill="#fff"/><path d="M265 75 H284 M316 75 H360"/><rect x="400" y="100" width="150" height="34" rx="5" fill="#fdf4e3"/><path d="M416 100 l12 34 M442 100 l12 34 M468 100 l12 34 M494 100 l12 34 M520 100 l12 34" stroke-width="1.4"/><path d="M360 75 H420 V100"/><path d="M420 72 H550" stroke-width="3"/><path d="M486 72 V100" stroke-width="3"/><rect x="478" y="94" width="16" height="10" fill="#0f766e"/><path d="M410 134 V160"/><circle cx="410" cy="166" r="7" fill="#fff"/><path d="M540 134 V160"/><circle cx="540" cy="166" r="7" fill="#fff"/><path d="M400 72 V50"/><circle cx="400" cy="44" r="7" fill="#fff"/><path d="M550 72 V50"/><circle cx="550" cy="44" r="7" fill="#fff"/><circle cx="330" cy="230" r="16" fill="#fff"/><path d="M319 219 l22 22 M341 219 l-22 22"/><path d="M346 230 H560 V166"/><circle cx="150" cy="240" r="16" fill="#fff"/><path d="M134 240 H112 M166 240 H204"/></g><g font-size="12" fill="#1f2a28" text-anchor="middle"><text x="75" y="98">电源</text><text x="196" y="48">开关</text><text x="300" y="80">A</text><text x="486" y="88">P</text><text x="388" y="32">C</text><text x="562" y="32">D</text><text x="400" y="184">A</text><text x="550" y="184">B</text><text x="330" y="262">灯泡</text><text x="150" y="245">V</text></g><g stroke="#d93025" stroke-width="2" stroke-dasharray="6 5" fill="none"><path d="M166 240 H265 M265 240 V230"/><path d="M410 166 V210 H346"/><circle cx="166" cy="240" r="4" fill="#d93025"/><circle cx="410" cy="166" r="4" fill="#d93025"/></g><g font-size="12" fill="#d93025" text-anchor="middle"><text x="232" y="268">待补导线 1：电压表并到灯泡两端</text><text x="540" y="204">导线 2：下接线柱接 A 还是 B？</text></g><g font-size="11" fill="#64726f" text-anchor="middle"><text x="340" y="292">要求：滑片 P 向 B 端移动时灯泡变亮</text></g></svg>',
+    heatglass: '<svg viewBox="0 0 560 210" aria-label="玻璃加热导电实验装置"><g stroke="#0f766e" stroke-width="2" fill="none"><path d="M60 60 H120 M60 60 V150 M60 150 H250"/><circle cx="160" cy="60" r="16" fill="#fff"/><path d="M150 52 l20 16 M170 52 l-20 16"/><rect x="250" y="138" width="60" height="24" fill="#fdf4e3"/><path d="M310 150 H400 V60 H120"/></g><g font-size="12.5" fill="#1f2a28" text-anchor="middle"><text x="45" y="108">电源</text><text x="160" y="34">小灯泡</text><text x="280" y="130">玻璃</text><text x="165" y="202">常温下灯不亮，加热后逐渐变亮</text></g><g stroke="#d93025" stroke-width="2" fill="none"><path d="M280 170 v8"/><path d="M272 194 q8 -22 16 0 z" fill="#d93025" stroke="none"/></g><g font-size="12" fill="#d93025" text-anchor="start"><text x="330" y="188">酒精灯加热玻璃</text></g></svg>',
+    meter3pos: '<svg viewBox="0 0 620 270" aria-label="三表定位电路：L1与L2并联，①串在干路、②并联在L1两端、③串在L2支路"><g stroke="#0f766e" stroke-width="2" fill="none"><path d="M60 110 V210"/><path d="M46 140 H74" stroke-width="3"/><path d="M52 158 H68"/><path d="M60 110 V50 H127"/><circle cx="145" cy="50" r="18" fill="#fff"/><path d="M163 50 H200"/><path d="M200 50 H314"/><circle cx="330" cy="50" r="16" fill="#fff"/><path d="M319 39 L341 61 M341 39 L319 61"/><path d="M346 50 H520"/><path d="M200 50 V165 H232"/><circle cx="250" cy="165" r="18" fill="#fff"/><path d="M268 165 H364"/><circle cx="380" cy="165" r="16" fill="#fff"/><path d="M369 154 L391 176 M391 154 L369 176"/><path d="M396 165 H520 V50"/><path d="M290 50 V110 H332"/><circle cx="350" cy="110" r="18" fill="#fff"/><path d="M368 110 H410 V50"/></g><g font-size="13" fill="#1f2a28" text-anchor="middle"><text x="145" y="55">①</text><text x="350" y="115">②</text><text x="250" y="170">③</text><text x="330" y="24">L₁</text><text x="380" y="140">L₂</text><text x="32" y="175">电源</text></g><g font-size="11" fill="#64726f" text-anchor="middle"><text x="310" y="258">①②③ 为待填电表位置（A 或 V），导线均真正接入圆圈</text></g></svg>',
+    iugraph: '<svg viewBox="0 0 560 220" aria-label="定值电阻的 I-U 图像：横轴 U/V，纵轴 I/A，过原点的直线"><g stroke="#64726f" stroke-width="1.5" fill="none"><path d="M90 180 H520 M90 180 V30"/><path d="M195 180 v6 M300 180 v6 M405 180 v6 M510 180 v6"/><path d="M90 145 h6 M90 110 h6 M90 75 h6 M90 40 h6"/></g><g stroke="#0f766e" stroke-width="2.4" fill="none"><path d="M90 180 L480 40"/></g><g stroke="#d93025" stroke-width="1.4" stroke-dasharray="5 4" fill="none"><path d="M292 180 V114 H90"/></g><g font-size="12" fill="#1f2a28"><text x="4" y="36">I/A</text><text x="524" y="196">U/V</text><text x="88" y="198">0</text><text x="190" y="198">1</text><text x="295" y="198">2</text><text x="400" y="198">3</text><text x="62" y="149">0.2</text><text x="62" y="114">0.4</text><text x="62" y="79">0.6</text></g><g font-size="12" fill="#0f766e" text-anchor="start"><text x="484" y="44">定值电阻 R</text></g><g font-size="11" fill="#64726f" text-anchor="middle"><text x="360" y="216">虚线示例：U=2 V 时读 I，U/I 恒定即电阻不变</text></g></svg>',
   };
 
-  /* 题图：e7 变阻器结构 / e12… 见 FIGS 字典；o8/o9/o10/x6/e7 各有内联 SVG，零外部图片依赖。 */
+  /* 题图：e7 变阻器结构 / e11 玻璃加热装置 / e12 三表定位电路 / e4… 见 FIGS 字典；o4/o8/o9/o10/e7/e11/e12/x6 共 8 张内联 SVG，零外部图片依赖。 */
   function figHTML(id) {
     if (!id || !FIGS[id]) return '';
     return '<div class="qfig">' + FIGS[id] + '<div class="cap">题图（按题干条件绘制）</div></div>';
