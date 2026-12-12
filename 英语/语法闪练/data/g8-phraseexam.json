@@ -1,0 +1,98 @@
+{
+  "group": "phraseexam",
+  "title": "短语用法月考",
+  "block": 8,
+  "items": [
+    {
+      "id": "pe-001",
+      "topic": "短语动词",
+      "level": 2,
+      "stem": "I dropped my pen on the floor. Could you please ______?",
+      "cn": "我的钢笔掉在地上了。你能帮我把它捡起来吗？",
+      "options": ["pick up it", "pick it up", "pick up them", "pick them up"],
+      "answer": "B",
+      "rule": "动词+副词短语接代词宾语时，代词必须放中间：pick it up。",
+      "trap": "看到 pick up 就把 it 放后面；代词作宾语只能放两词之间。",
+      "src": "2026-12-12 讲义 · pick up",
+      "verified": true
+    },
+    {
+      "id": "pe-002",
+      "topic": "动名词",
+      "level": 1,
+      "stem": "He imagined ______ fun in the sun with his family last summer.",
+      "cn": "他想象着去年夏天和家人一起在阳光下玩乐。",
+      "options": ["have", "to have", "having", "had"],
+      "answer": "C",
+      "rule": "imagine 后接动名词作宾语：imagine doing sth。",
+      "trap": "imagine 不接不定式；看到 imagine 就填 to do 是错的。",
+      "src": "2026-12-12 讲义 · imagine",
+      "verified": true
+    },
+    {
+      "id": "pe-003",
+      "topic": "词形转换",
+      "level": 2,
+      "stem": "We did a ______ of our classmates' favourite books last week.",
+      "cn": "上周我们做了一项关于同学们最喜欢的书的调查。",
+      "options": ["survey", "surveyed", "surveyor", "surveying"],
+      "answer": "A",
+      "rule": "空在冠词 a 后、of 前作名词，用 survey（调查）；do a survey of 是固定搭配。",
+      "trap": "看到 survey 词根就想填 surveyor；这里指「调查」这件事，不是人。",
+      "src": "2026-12-12 讲义 · survey",
+      "verified": true
+    },
+    {
+      "id": "pe-004",
+      "topic": "非谓语辨析",
+      "level": 2,
+      "stem": "Tom had a rest and then went on ______ another board.",
+      "cn": "汤姆休息了一会儿，接着去漆另一块木板。",
+      "options": ["paint", "painting", "to paint", "painted"],
+      "answer": "C",
+      "rule": "go on to do 表接着做另一件事；go on doing 表继续做同一件事。",
+      "trap": "休息后换了一块木板，是另一件事，用 to do 不是 doing。",
+      "src": "2026-12-12 讲义 · go on",
+      "verified": true
+    },
+    {
+      "id": "pe-005",
+      "topic": "不定式",
+      "level": 1,
+      "stem": "The boy pretended ______ asleep when his mum came in.",
+      "cn": "妈妈进来时，那个男孩假装睡着了。",
+      "options": ["be", "being", "to be", "been"],
+      "answer": "C",
+      "rule": "pretend 后接不定式：pretend to do sth（假装做某事）。",
+      "trap": "pretend 不接 doing；asleep 是形容词，前面需要 to be。",
+      "src": "2026-12-12 讲义 · pretend",
+      "verified": true
+    },
+    {
+      "id": "pe-006",
+      "topic": "短语动词",
+      "level": 2,
+      "stem": "He didn't plan to paint the fence, but ended up ______ all the work.",
+      "cn": "他本没打算刷栅栏，结果却把活儿全干完了。",
+      "options": ["finish", "to finish", "finishing", "finished"],
+      "answer": "C",
+      "rule": "end up doing sth 表示结果做了某事，up 后接动名词。",
+      "trap": "end up 不接 to do；but 表转折结果，后用 doing。",
+      "src": "2026-12-12 讲义 · end up",
+      "verified": true
+    },
+    {
+      "id": "pe-007",
+      "topic": "介词短语",
+      "level": 2,
+      "stem": "We had learned 1,000 words ______ last term.",
+      "cn": "到上学期末为止，我们已经学了 1000 个单词。",
+      "options": ["in the end", "at the end of", "by the end of", "in the end of"],
+      "answer": "C",
+      "rule": "by the end of + 过去时间，常配过去完成时；at the end of 只表末尾。",
+      "trap": "没有 in the end of 的说法；had learned 是过去完成时，要用 by。",
+      "src": "2026-12-12 讲义 · in/at/by the end of",
+      "verified": true
+    }
+  ]
+}

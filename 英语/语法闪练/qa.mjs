@@ -185,6 +185,24 @@ ok("卡片显示 hint（数据里有就显示）", await $(`(() => {
   const b = window.FLASH_APP.state().blocks.find(x => x);
   const card = document.querySelector('.bcard[data-block="' + b.block + '"]');
   return !card.querySelector('.bhint') ? true : card.querySelector('.bhint').textContent.length > 0; })()`));
+/* B7/B8 月考专项：题数、月考标签、多空题干渲染 */
+const mount = await $(`(() => {
+  const byNo = {}; (window.FLASH_DATA.blocks || []).forEach(b => byNo[b.block] = b);
+  const b7 = byNo[7], b8 = byNo[8];
+  const tag7 = document.querySelector('.bcard[data-block="7"] .tag-exam');
+  const tag8 = document.querySelector('.bcard[data-block="8"] .tag-exam');
+  const otherTags = [...document.querySelectorAll('.bcard:not([data-block="7"]):not([data-block="8"]) .tag-exam')];
+  const ce4 = b7 && b7.items.find(i => i.id === 'ce-004');
+  return { b7: b7 && b7.items.length, b8: b8 && b8.items.length,
+    tag7: tag7 && tag7.textContent.trim(), tag8: tag8 && tag8.textContent.trim(),
+    otherTags: otherTags.length, ce4Holes: ce4 && (ce4.stem.match(/_{3,}/g) || []).length,
+    ce4Opts: ce4 && ce4.options.length }; })()`);
+ok("B7 月考定语从句卷存在且为 25 题", mount && mount.b7 === 25, JSON.stringify(mount));
+ok("B8 月考短语卷存在且为 7 题", mount && mount.b8 === 7, JSON.stringify(mount));
+ok("B7/B8 卡片标注「2026-12-13 月考重点」", mount && /2026-12-13 月考重点/.test(mount.tag7 || '') &&
+  /2026-12-13 月考重点/.test(mount.tag8 || ''), JSON.stringify(mount));
+ok("月考标签不出现在 B1–B6 卡片上", mount && mount.otherTags === 0, JSON.stringify(mount));
+ok("B7 多空题保留 2 空且仍是 4 选 1", mount && mount.ce4Holes === 2 && mount.ce4Opts === 4, JSON.stringify(mount));
 ok("开始今晚方案按钮可用", !(await $(`document.querySelector('#act-plan').disabled`)));
 ok("清空记录后「只刷我错过的题」禁用并提示", (await $(`document.querySelector('#act-wrong').disabled`)) &&
   /还没有错过/.test(await text("#wrong-hint")));

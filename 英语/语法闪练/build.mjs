@@ -36,13 +36,34 @@ const TOPICS = {
   // 这样同一考点在 B1/B2/B3 与 B6 里能被一起聚合正确率（与 gz 同一套做法）。
   zk: [],
   verbform: ["不规则动词·过去式", "不规则动词·过去分词"],
+  // B7 / B8：2026-12-13 月考专项。考点沿用上面 1–3 组的受控词，不新增考点词。
+  clauseexam: ["定语从句", "主谓一致", "介词"],
+  phraseexam: ["短语动词", "动名词", "词形转换", "非谓语辨析", "不定式", "介词短语"],
 };
 const ALL_TOPICS = new Set(Object.values(TOPICS).flat());
-const GROUP_PREFIX = { clause: "cl", verb: "vb", word: "wd", gz: "gz", zk: "zk", verbform: "vf" };
-const SPEC = {
-  clause: [1, "从句与句子类型"], verb: [2, "动词三件套"], word: [3, "词法速记"],
-  gz: [null, null], zk: [6, "中考卷真题同款"], verbform: [4, "不规则动词闪刷"],
+
+// 每组的附属属性集中一处：键集合从 TOPICS 派生，新增组只需在 TOPICS 加一条 + 在这里补属性。
+// 属性：prefix（id 前缀）/ block（所属 Block，null=不单独成块）/ title / maxHoles（默认 1）。
+const GROUP_ATTR = {
+  clause:     { prefix: "cl", block: 1,    title: "从句与句子类型",     maxHoles: 1 },
+  verb:       { prefix: "vb", block: 2,    title: "动词三件套",         maxHoles: 1 },
+  word:       { prefix: "wd", block: 3,    title: "词法速记",           maxHoles: 1 },
+  gz:         { prefix: "gz", block: null, title: null,                maxHoles: 1 },
+  zk:         { prefix: "zk", block: 6,    title: "中考卷真题同款",     maxHoles: 1 },
+  verbform:   { prefix: "vf", block: 4,    title: "不规则动词闪刷",     maxHoles: 1 },
+  // B7 保留原卷 2–3 空（选项是 "is; which attract" 组合串，判分仍是 A–D 单选）；其余组一题一空。
+  clauseexam: { prefix: "ce", block: 7,    title: "定语从句月考专项",   maxHoles: 3 },
+  phraseexam: { prefix: "pe", block: 8,    title: "短语用法月考专项",   maxHoles: 1 },
 };
+const groupKeys = Object.keys(TOPICS);
+for (const k of groupKeys) if (!GROUP_ATTR[k]) err(`TOPICS 有组 "${k}" 但 GROUP_ATTR 缺属性`);
+for (const k of Object.keys(GROUP_ATTR)) if (!TOPICS[k]) err(`GROUP_ATTR 有组 "${k}" 但 TOPICS 缺词表`);
+
+const GROUP_PREFIX = Object.fromEntries(groupKeys.map((k) => [k, GROUP_ATTR[k]?.prefix]));
+const SPEC = Object.fromEntries(groupKeys.map((k) => [k, [GROUP_ATTR[k]?.block, GROUP_ATTR[k]?.title]]));
+const MAX_HOLES = Object.fromEntries(
+  groupKeys.filter((k) => (GROUP_ATTR[k]?.maxHoles ?? 1) !== 1).map((k) => [k, GROUP_ATTR[k].maxHoles])
+);
 
 const problems = [];
 const warnings = [];
@@ -203,7 +224,8 @@ for (const f of files) {
 
     const stem = String(it.stem ?? "");
     const holes = (stem.match(UNDERSCORE) || []).length;
-    if (holes !== 1) err(`${where}: 题干应恰好有一个 ______ 空（实际 ${holes} 个）`);
+    const maxHoles = MAX_HOLES[group] ?? 1;
+    if (holes < 1 || holes > maxHoles) err(`${where}: 题干应有 1~${maxHoles} 个 ______ 空（实际 ${holes} 个）`);
     if (!stem.trim()) err(`${where}: stem 为空`);
     if (seenStem.has(stem)) err(`${where}: 题干与 ${seenStem.get(stem)} 重复`);
     else seenStem.set(stem, id);
@@ -353,6 +375,7 @@ const blocks = [...new Set(items.map((i) => i.block))]
       title: m.title || its[0]?.blockTitle || `第 ${b} 组`,
       minutes: m.minutes || Math.max(5, Math.round(its.length * 0.5)),
       hint: m.hint || "",
+      examFocus: m.examFocus || "",
       items: its,
     };
   });
@@ -472,7 +495,9 @@ const DOC_ORDER = ["card", "pair", "quick", "plan", "guide"];
 const orderedDocs = {};
 DOC_ORDER.forEach((k) => { if (docs[k]) orderedDocs[k] = docs[k]; });
 
-const bundle = { blocks };
+// blockMeta = blocks.json 的完整清单（含还没出题的 Block），界面据此派生标题表与预期块数，
+// 从此 index.html 不再硬编码 BLOCK_TITLES / EXPECTED_BLOCKS（加新 Block 只改 blocks.json）。
+const bundle = { blocks, blockMeta: meta.blocks || [] };
 const dataScript =
   `window.FLASH_DATA = ${JSON.stringify(bundle, null, 1)};\n` +
   `window.FLASH_NEAR = ${JSON.stringify(near)};\n` +

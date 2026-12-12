@@ -67,6 +67,7 @@ html.drilling body{overflow:hidden}
 .bcard.is-missing .bno{color:#9a9aa8}
 .bcard.is-missing .btl{color:#8c8c99}
 .bcard .tag-miss{align-self:flex-start;font-size:11.5px;color:#8a8a97;background:#e7e7ee;border-radius:999px;padding:2px 9px}
+.bcard .tag-exam{align-self:flex-start;font-size:11px;font-weight:700;color:#fff;background:#d8563f;border-radius:999px;padding:2px 9px;letter-spacing:.2px}
 
 .foot{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px}
 .foot .btn{flex:1 1 auto;min-width:120px;min-height:38px;font-size:13px;font-weight:500;color:var(--ink-2)}
@@ -464,8 +465,10 @@ table.rt-table .rate{font-weight:700}
   "use strict";
 
   var STORE_KEY = "eng9a-flash-v1";
-  var BLOCK_TITLES = { 1: "从句与句子类型", 2: "动词三件套", 3: "词法速记", 4: "不规则动词闪刷", 5: "广州卷真题同款", 6: "中考卷真题同款" };
-  var EXPECTED_BLOCKS = 6;   // 数据里最多出现到 Block 6；多了会自动扩展
+  // 标题表与预期块数从 blocks.json（构建期注入 FLASH_DATA.blockMeta）派生；
+  // 加新 Block 只改 blocks.json，不再在这里硬编码两份。
+  var BLOCK_TITLES = {};
+  var EXPECTED_BLOCKS = 0;
   var LETTERS = "ABCD";
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -480,6 +483,11 @@ table.rt-table .rate{font-weight:700}
     itemById = {};
     var raw = window.FLASH_DATA;
     if (!raw || !Array.isArray(raw.blocks)) return;
+    (raw.blockMeta || []).forEach(function (m) {
+      var no = Number(m && m.block) || 0;
+      if (no > 0 && m.title) BLOCK_TITLES[no] = m.title;
+      if (no > EXPECTED_BLOCKS) EXPECTED_BLOCKS = no;
+    });
     raw.blocks.forEach(function (b) {
       if (!b || !Array.isArray(b.items) || !b.items.length) return;
       var items = b.items.filter(function (it) {
@@ -492,6 +500,7 @@ table.rt-table .rate{font-weight:700}
         title: b.title || BLOCK_TITLES[b.block] || "",
         minutes: Number(b.minutes) || 0,
         hint: typeof b.hint === "string" ? b.hint : "",
+        examFocus: typeof b.examFocus === "string" ? b.examFocus : "",
         items: items
       };
       items.forEach(function (it) {
@@ -960,6 +969,7 @@ table.rt-table .rate{font-weight:700}
         var n2 = b.items.length;
         card.innerHTML = '<div class="bh"><span class="bno">Block ' + no + '</span><span class="btl">' +
           esc(b.title || BLOCK_TITLES[no] || "") + '</span></div>' +
+          (b.examFocus ? '<span class="tag-exam">' + esc(b.examFocus) + '</span>' : "") +
           '<div class="bmeta">' + n2 + " 题 · 预计 " + (b.minutes > 0 ? b.minutes : Math.ceil(n2 * 0.35)) + ' 分钟</div>' +
           '<div class="btopics">考点：' + esc(topics.slice(0, 3).join(" · ")) + (topics.length > 3 ? " …" : "") + "</div>" +
           (b.hint ? '<div class="bhint">' + esc(b.hint) + "</div>" : "") +

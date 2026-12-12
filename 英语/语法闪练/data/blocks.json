@@ -35,6 +35,20 @@
       "title": "中考卷真题同款",
       "minutes": 6,
       "hint": "2026-11-13 中考卷练习：色彩漫步 / 唐诗电影 / 桨板运动"
+    },
+    {
+      "block": 7,
+      "title": "定语从句月考专项",
+      "minutes": 5,
+      "hint": "定语从句过关 25 题：关系代词 / 关系副词 / 所属关系 / 主谓一致",
+      "examFocus": "2026-12-13 月考重点"
+    },
+    {
+      "block": 8,
+      "title": "短语用法月考专项",
+      "minutes": 3,
+      "hint": "讲义 7 条：pick up / imagine / survey / go on / pretend / end up / end of",
+      "examFocus": "2026-12-13 月考重点"
     }
   ]
 }
