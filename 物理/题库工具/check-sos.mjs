@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const FILE = path.join(ROOT, '物理/周末急救包.html');
 const EXPECT = {
-  heat: [10, 7], elec: [10, 7], ohm: [7, 5], power: [7, 5],
-  life: [4, 3], mech: [7, 5], exp: [5, 4],
+  heat: [10, 7], elec: [12, 9], ohm: [10, 8], power: [7, 5],
+  life: [4, 3], mech: [7, 5], exp: [6, 5],
 };
 
 const fails = [];
@@ -74,8 +74,8 @@ for (const sec of DATA.sections || []) {
   rows.push({ name: sec.name, n, mm, oo: n - mm, blanks: blanksInSec });
 }
 
-if (total !== 50) fails.push(`总题量 ${total}，应为 50`);
-if (must !== 36) fails.push(`必做 ${must}，应为 36`);
+if (total !== 56) fails.push(`总题量 ${total}，应为 56`);
+if (must !== 42) fails.push(`必做 ${must}，应为 42`);
 if (opt !== 14) fails.push(`选做 ${opt}，应为 14`);
 
 function printStats(p, name) {

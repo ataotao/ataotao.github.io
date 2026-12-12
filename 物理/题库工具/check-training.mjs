@@ -69,7 +69,9 @@ function runCore() {
      2026-12-02 11.27 小测补了 model rubbing/resistprop/estimate、read resistancebox/iugraph；
      2026-12-05 第14周补了 model fixedpulley/ctrlvar、amount heatcapacity、
      calc meterratio/singleammeter/sensordivider、read sensorpoint） */
-  const want = [['model', 25], ['amount', 13], ['calc', 18], ['draw', 4], ['read', 8]];
+  /* 2026-12-12 欧姆定律卷补题：model +3（tempres/meterrole/dynmeter）、calc +2
+     （sensoralarm/replaceRx）、draw +1（lampcircuit）。nav 不计入这 5 个模块。 */
+  const want = [['model', 28], ['amount', 13], ['calc', 20], ['draw', 5], ['read', 8]];
   const got = PT.modules.map((m) => [m.id, (m.kinds || []).length]);
   const bad = want.filter((w, i) => !got[i] || got[i][0] !== w[0] || got[i][1] !== w[1]);
   if (got.length !== want.length || bad.length) {
@@ -723,7 +725,8 @@ function runUI() {
     pt.go('draw');
     const txt = textOf(dom.app);
     if (!/情境 \d+\/\d+/.test(txt)) throw new Error('题型卡没有「情境 a/b」');
-    if (!/情境覆盖 2\/9/.test(txt)) throw new Error('模块头没有「情境覆盖 2/9」（draw 四类各 2/2/2/3，共 9 个情境）');
+    /* 2026-12-12 补 lampcircuit 2 情境后，draw 五类共 2+2+2+3+2=11 个情境 */
+    if (!/情境覆盖 2\/11/.test(txt)) throw new Error('模块头没有「情境覆盖 2/11」（draw 五类各 2/2/2/3/2，共 11 个情境）');
   });
 
   step('练未覆盖：只出没做过的题', () => {

@@ -2183,6 +2183,42 @@ var PT = (function () {
       explain: ['甲：电压表并联在 L₁ 两端，测的就是 L₁ 的电压 ✓。', '乙：电压表串进了电路，L₁ 不亮；丙：并在电源两端，测的是总电压；丁：并在 L₂ 两端，测的是 L₂ 的电压。'],
       kp: ['电路', '电压表']
     },
+    {
+      id: 'draw.lampcircuit.1', kind: 'lampcircuit', title: '测小灯泡电阻：补线',
+      prompt: '测小灯泡电阻的实物电路里，电源、开关、电流表、滑动变阻器与灯泡串联，电压表并在灯泡两端。还有两根导线未接：一根要把电压表接到灯泡两端，另一根要把变阻器接成「一上一下」。要求滑片 P 向 B 端移动时灯泡变亮。下列补线方式正确的是（　）',
+      fields: [{
+        type: 'choice', label: '',
+        options: [
+          '电压表并在灯泡两端；变阻器接 B 端下接线柱和任一上接线柱',
+          '电压表串在灯泡支路；变阻器接 B 端下接线柱和任一上接线柱',
+          '电压表并在灯泡两端；变阻器接 A 端下接线柱和任一上接线柱',
+          '电压表并在电源两端；变阻器接下面两个接线柱'
+        ], ans: 0
+      }],
+      tip: '电压表并联测灯泡电压；变阻器一上一下，接 B 端时滑片向 B 移接入电阻变小、灯变亮。',
+      explain: ['电压表要并联在灯泡两端，串进去会使灯泡不亮；并在电源两端测的是总电压。',
+                '变阻器必须一上一下接线；接下面两个接线柱等于定值电阻，滑片不起作用。',
+                '接 B 端下接线柱时接入的是 B 端到滑片这段，P 向 B 移动这段变短、电阻变小，电流变大、灯泡变亮 ✓。'],
+      kp: ['测电阻实验', '变阻器接线', '电压表并联']
+    },
+    {
+      id: 'draw.lampcircuit.2', kind: 'lampcircuit', title: '测小灯泡电阻：画电路图',
+      prompt: '根据实物连接画出测小灯泡电阻的电路图：电源、开关、滑动变阻器、小灯泡、电流表串联，电压表并联在小灯泡两端。下列电路图中正确的是（　）',
+      fields: [{
+        type: 'choice', label: '',
+        options: [
+          '电流表与灯泡串联、电压表与灯泡并联、变阻器串联在电路中',
+          '电流表与灯泡并联、电压表与灯泡串联',
+          '电压表并在电源两端，电流表并在灯泡两端',
+          '变阻器与灯泡并联，电压表串联在干路'
+        ], ans: 0
+      }],
+      tip: '电流表串联测电流、电压表并联测电压、变阻器串联调节，三者角色不能互换。',
+      explain: ['电流表内阻极小，必须串联在被测支路；并在灯泡两端会造成短路。',
+                '电压表内阻极大，必须并联在灯泡两端；串进电路会使电路几乎无电流。',
+                '滑动变阻器要与灯泡串联才能改变通过灯泡的电流，从而多次测量 ✓。'],
+      kp: ['电路图', '伏安法测电阻', '电表接法']
+    },
     mkArmItem(
       'draw.arm.1', '画清力臂（斜向力）', 25, 105,
       '杠杆可绕支点 O 转动，在 B 点斜向下施力 F（图中虚线是 F 的作用线）。<b>请从支点 O 出发，向 F 的作用线作垂线，垂足处成直角——这条垂线段就是力臂 l。</b>用鼠标或手指从 O 拖到垂足；画好再提交。',
@@ -3528,11 +3564,176 @@ var PT = (function () {
     };
   }
 
+  /* ================= 欧姆定律单元测试卷补题（2026-12-12）
+     只新增题型 id，不动已有 id（错题键不能失效）；全部文字情境、零图片依赖。
+     固定案例表 pick(r, cases)：pools/页面两套枚举口径同饱和，避免容量表漂移。 ================= */
+
+  function genModelTempRes(r) {
+    var cases = [
+      { title: '玻璃加热后导电',
+        prompt: '常温下玻璃是绝缘体，把玻璃接入电路后小灯泡不亮；用酒精灯把玻璃加热到红炽状态，小灯泡逐渐亮起来。由此可以得出的结论是（　）',
+        right: '玻璃的电阻随温度升高而减小，高温下能导电',
+        wrong: ['玻璃一直是导体，只是常温下电流太小', '导体和绝缘体之间有绝对界限，永不改变', '加热使玻璃两端的电压变大，电流才变大'],
+        tip: '玻璃常温绝缘、高温导电：温度升高时玻璃电阻减小；导体与绝缘体没有绝对界限。',
+        exp: ['常温下玻璃电阻极大，几乎没有电流，灯泡不亮。',
+              '加热到红炽状态后玻璃电阻显著减小，变成导体，电路接通灯泡变亮。',
+              '这说明导体与绝缘体之间没有绝对界限，玻璃的电阻随温度升高而减小。'] },
+      { title: '灯丝冷态与热态电阻',
+        prompt: '白炽灯灯丝（钨丝）不通电时的冷态电阻约为 100 Ω，正常发光时的热态电阻约为 1000 Ω。造成这一差异的原因是（　）',
+        right: '金属导体的电阻随温度升高而增大',
+        wrong: ['电阻是导体本身性质，与温度无关', '灯丝发光时电阻为零，电流才大', '灯丝热胀冷缩后长度变短，所以电阻变大'],
+        tip: '金属导体温度越高电阻越大；玻璃等非金属则相反。',
+        exp: ['灯丝不通电时温度低（冷态），电阻较小；正常发光时灯丝温度两千多摄氏度，电阻显著增大。',
+              '金属导体的电阻随温度升高而增大，所以冷态电阻远小于热态电阻。',
+              '这也解释了开灯瞬间电流很大、灯丝容易在此时烧断。'] }
+    ];
+    var c = pick(r, cases);
+    return {
+      id: 'model.tempres', kind: 'tempres', title: c.title, prompt: c.prompt,
+      fields: [choiceField(r, c.right, c.wrong)],
+      tip: c.tip, explain: c.exp, kp: ['温度对电阻的影响', '导体与绝缘体']
+    };
+  }
+
+  function genModelMeterRole(r) {
+    var cases = [
+      { title: '三只电表的表种',
+        prompt: '电路中①串联在电源与灯泡之间，②并联在 L₁ 两端，③串联在 L₂ 支路上。要使 L₁、L₂ 都发光，①②③依次是（　）',
+        right: '①电流表、②电压表、③电流表',
+        wrong: ['①电压表、②电流表、③电压表', '三只都是电流表', '三只都是电压表'],
+        tip: '串联位置放电流表、并联位置放电压表；放反会短路或断路。',
+        exp: ['①串在干路、③串在 L₂ 支路：这些位置要让电流通过，只能是电流表。',
+              '②并在 L₁ 两端：这是测电压的位置，只能是电压表（内阻极大）。',
+              '若②填电流表会把 L₁ 短路；若①或③填电压表，电路就被断开，灯都不亮。'] },
+      { title: '互换电表后的现象',
+        prompt: '原电路里甲表串联测灯泡电流、乙表并联测灯泡电压。若把两表的位置互换（甲表并联、乙表串联），闭合开关后（　）',
+        right: '灯泡几乎不亮，原甲表无示数、原乙表有示数接近电源电压',
+        wrong: ['灯泡正常发光，两表示数都不变', '灯泡烧坏，两表示数都为零', '电流表被烧坏，电压表无示数'],
+        tip: '电流表内阻极小（近似导线），电压表内阻极大（近似断路）。',
+        exp: ['原甲表（电流表）并联在灯泡两端，等于用导线把灯泡短路，灯泡几乎不亮。',
+              '原乙表（电压表）串进电路，电路总电阻极大，电流极小；它两端分到接近电源电压。',
+              '所以电流表无示数、电压表有示数且接近电源电压。'] },
+      { title: '由示数定干路支路',
+        prompt: '并联电路中两只电流表 A₁、A₂ 一处测干路、一处测支路，示数分别为 0.4 A 和 0.3 A。示数较大的那只表所在位置是（　）',
+        right: '干路（干路电流等于各支路电流之和）',
+        wrong: ['支路（支路电流总比干路大）', '一定是 L₂ 支路', '无法判断，要看灯泡电阻'],
+        tip: '并联：I干 = I₁ + I₂，干路电流一定大于任一支路电流。',
+        exp: ['并联电路中干路电流等于各支路电流之和。',
+              '0.4 A > 0.3 A，所以示数 0.4 A 的表在干路，0.3 A 的表在某一支路。',
+              '另一支路电流 = 0.4 − 0.3 = 0.1 A。'] }
+    ];
+    var c = pick(r, cases);
+    return {
+      id: 'model.meterrole', kind: 'meterrole', title: c.title, prompt: c.prompt,
+      fields: [choiceField(r, c.right, c.wrong)],
+      tip: c.tip, explain: c.exp, kp: ['电表类型', '串并联', '并联电流']
+    };
+  }
+
+  function genModelDynMeter(r) {
+    var cases = [
+      { title: '开关切换后的电压',
+        prompt: '两灯 L₁、L₂ 串联接在电源上，电压表并联在 L₁ 两端。S₁ 断开、S₂ 闭合时电压表测电源两端电压，示数为 4.5 V；S₁ 闭合、S₂ 断开时电压表测 L₁ 两端电压，示数为 3 V。则 L₂ 两端电压为（　）',
+        right: '1.5 V',
+        wrong: ['4.5 V', '3 V', '7.5 V'],
+        tip: '串联分压：U总 = U₁ + U₂，电压表测的是哪段就读哪段的电压。',
+        exp: ['S₁ 断开、S₂ 闭合时电压表并在电源两端，读到的 4.5 V 就是电源电压。',
+              'S₁ 闭合、S₂ 断开时电压表并在 L₁ 两端，读到 U₁ = 3 V。',
+              '串联分压 U总 = U₁ + U₂，所以 U₂ = 4.5 − 3 = 1.5 V。'] },
+      { title: '滑片右移：三表变化',
+        prompt: '定值电阻 R 与滑动变阻器串联，电流表测电路电流，电压表 V₁ 并在 R 两端、V₂ 并在滑动变阻器两端。滑片向右移动使变阻器接入电阻变大时（　）',
+        right: '电流表示数变小，V₁ 变小，V₂ 变大',
+        wrong: ['电流表示数变大，V₁ 变大，V₂ 变小', '两个电压表示数都变大', '两电压表示数都不变，只有电流表变'],
+        tip: '串联分压：电阻越大分到的电压越多；总电阻变大则电流变小。',
+        exp: ['变阻器接入电阻变大 → 总电阻变大 → 电流表示数变小。',
+              'V₁ 测 R 两端：U₁ = IR，电流变小所以 V₁ 变小。',
+              'V₂ 测变阻器两端：U₂ = U总 − U₁，U₁ 变小所以 V₂ 变大；两电压表示数之和始终等于电源电压。'] },
+      { title: '滑片右移：灯泡亮暗',
+        prompt: '灯泡与滑动变阻器串联，变阻器接入的是「左下接线柱 + 滑片」这一段。滑片向右移动时（　）',
+        right: '接入电阻变大，电流变小，灯泡变暗',
+        wrong: ['接入电阻变小，电流变大，灯泡变亮', '接入电阻不变，灯泡亮度不变', '灯泡被短路，立即熄灭'],
+        tip: '看下面接了哪个接线柱：滑片离它越远，接入电阻越大。',
+        exp: ['接左下接线柱，真正接入的是左端到滑片之间的电阻丝。',
+              '滑片向右移动，这段电阻丝变长，接入电阻变大。',
+              '总电阻变大 → 电流变小 → 灯泡变暗。'] }
+    ];
+    var c = pick(r, cases);
+    return {
+      id: 'model.dynmeter', kind: 'dynmeter', title: c.title, prompt: c.prompt,
+      fields: [choiceField(r, c.right, c.wrong)],
+      tip: c.tip, explain: c.exp, kp: ['动态电路', '串联分压', '滑动变阻器']
+    };
+  }
+
+  function genCalcSensorAlarm(r) {
+    var cases = [
+      { prompt: '天然气泄漏报警器：气敏电阻 R₀ 与定值电阻 R=100 Ω 串联，电源电压 4.5 V，报警器（可视为电压表）并联在 R₀ 两端。当报警器示数达到 3 V 时报警。求此时通过 R 的电流和 R₀ 的阻值。',
+        parts: [['通过 R 的电流', (4.5 - 3) / 100, 'A'], ['R₀ 的阻值', 3 / ((4.5 - 3) / 100), 'Ω']],
+        tip: '串联先求另一个电阻两端电压，再用同一电流串起两段。',
+        exp: ['R₀ 两端 3 V，则定值电阻 R 两端 U_R = 4.5 − 3 = 1.5 V。',
+              '电流 I = U_R/R = 1.5/100 = 0.015 A，串联电路电流处处相等。',
+              'R₀ = U₀/I = 3/0.015 = 200 Ω。'] },
+      { prompt: '风力测定装置：定值电阻 R₀=4 Ω 与压敏电阻 R 串联，电源 12 V，电压表并在 R 两端。压敏电阻阻值随风力线性变化：风力 0 N 时 R=16 Ω，风力 800 N 时 R=0 Ω。当电压表示数为 8 V 时，求电路电流、此时 R 的阻值与对应风力。',
+        parts: [['电路电流', (12 - 8) / 4, 'A'], ['压敏电阻 R', 8 / ((12 - 8) / 4), 'Ω'], ['对应风力', (16 - 8) / 16 * 800, 'N']],
+        tip: '先由 R₀ 两端电压求电流，再求压敏电阻，最后按线性关系折回风力。',
+        exp: ['压敏电阻两端 8 V，则 R₀ 两端 U₀ = 12 − 8 = 4 V。',
+              '电流 I = 4/4 = 1 A；R = 8/1 = 8 Ω。',
+              'R 从 16 Ω（0 N）线性降到 0 Ω（800 N），8 Ω 正好在中间，对应风力 400 N。'] },
+      { prompt: '身高测量仪：定值电阻 R₁=15 Ω 与滑动变阻器 R₂ 串联，电源 21 V，电压表并在 R₂ 两端、电流表串联。滑片每移动 1 cm，R₂ 接入阻值变化 1 Ω；身高 120 cm 时 R₂ 接入为 0 Ω。当电流表示数为 0.6 A 时，求电压表示数、R₂ 接入阻值与身高。',
+        parts: [['电压表示数', 21 - 0.6 * 15, 'V'], ['R₂ 接入阻值', (21 - 0.6 * 15) / 0.6, 'Ω'], ['身高', 120 + (21 - 0.6 * 15) / 0.6, 'cm']],
+        tip: '先算 R₁ 分到的电压，剩下的就是 R₂ 两端电压，再折回长度与身高。',
+        exp: ['U₁ = IR₁ = 0.6×15 = 9 V，则电压表示数 U₂ = 21 − 9 = 12 V。',
+              'R₂ = U₂/I = 12/0.6 = 20 Ω。',
+              '每 1 cm 变 1 Ω，接入 20 Ω 对应滑片上移 20 cm，身高 = 120 + 20 = 140 cm。'] },
+      { prompt: '油量表：电源 6 V，定值电阻 R₀=10 Ω 与滑动变阻器 R 串联，电流表（改装成油量表）串联在电路中。油量最少时 R=20 Ω，油量最多时 R=0 Ω。求油量最少与最多时电流表的示数。',
+        parts: [['油量最少时电流', 6 / (10 + 20), 'A'], ['油量最多时电流', 6 / 10, 'A']],
+        tip: '浮子带动滑片：油量越多，接入电阻越小，电流越大。',
+        exp: ['油量最少时 R=20 Ω，总电阻 10+20=30 Ω，I = 6/30 = 0.2 A。',
+              '油量最多时 R=0 Ω，总电阻 10 Ω，I = 6/10 = 0.6 A。',
+              '所以油量表（电流表）示数随油量增多而变大。'] }
+    ];
+    var c = pick(r, cases);
+    var fields = c.parts.map(function (p) {
+      return { type: 'num', label: p[0] + ' =', ans: Math.round(p[1] * 100) / 100, unit: p[2], tol: 0.01 };
+    });
+    return {
+      id: 'calc.sensoralarm', kind: 'sensoralarm', title: '传感器报警/测量综合',
+      prompt: c.prompt, fields: fields,
+      tip: c.tip, explain: c.exp, kp: ['传感器', '串联分压', '欧姆定律']
+    };
+  }
+
+  function genCalcReplaceRx(r) {
+    var cases = [
+      { prompt: '并联电路中 R₁=30 Ω，电流表 A 测干路、A₁ 测 R₁ 支路，两表指针停在同一位置：A₁ 用 0~0.6 A 量程、A 用 0~3 A 量程，指针都指在各自量程的 1/3 处。求 A₁ 示数、A 示数、电源电压、另一支路电阻 R₂；再用未知电阻 Rx 替换 R₂ 后，只有 A 的示数变化且减少了 0.3 A，求 Rx。',
+        parts: [['A₁ 示数', 0.2, 'A'], ['A 示数', 1, 'A'], ['电源电压', 6, 'V'], ['R₂ 阻值', 7.5, 'Ω'], ['Rx 阻值', 12, 'Ω']],
+        tip: '同一指针位置：0~3 A 量程读数是 0~0.6 A 的 5 倍；替换支路时另一支路不受影响。',
+        exp: ['两表同一位置，A₁ 读 0.2 A，则干路 A 读 5×0.2 = 1 A。',
+              '电源电压 U = I₁R₁ = 0.2×30 = 6 V；I₂ = 1 − 0.2 = 0.8 A，R₂ = 6/0.8 = 7.5 Ω。',
+              '替换 R₂（不是 R₁）时 A₁ 不变、只有 A 变：A 新示数 1−0.3 = 0.7 A，I₂′ = 0.7−0.2 = 0.5 A，Rx = 6/0.5 = 12 Ω。'] },
+      { prompt: '并联电路接在 6 V 电源上，R₁=20 Ω，电流表 A₁ 串在 R₁ 支路（0~0.6 A 量程）、A 串在干路（0~3 A 量程），两表指针停在同一位置。求 A₁ 示数、A 示数、R₂；若用 Rx 替换 R₂ 后干路电流减少了 0.6 A，求 Rx。',
+        parts: [['A₁ 示数', 0.3, 'A'], ['A 示数', 1.5, 'A'], ['R₂ 阻值', 5, 'Ω'], ['Rx 阻值', 10, 'Ω']],
+        tip: '并联各支路互不影响：替换 R₂ 时 R₁ 支路电流不变，干路减少量就是 R₂ 支路的减少量。',
+        exp: ['I₁ = U/R₁ = 6/20 = 0.3 A；由两表同一位置知干路 A = 5×0.3 = 1.5 A。',
+              'I₂ = 1.5 − 0.3 = 1.2 A，R₂ = 6/1.2 = 5 Ω。',
+              '替换 R₂ 后干路减少 0.6 A，即 I₂′ = 1.2 − 0.6 = 0.6 A，Rx = 6/0.6 = 10 Ω。'] }
+    ];
+    var c = pick(r, cases);
+    var fields = c.parts.map(function (p) {
+      return { type: 'num', label: p[0] + ' =', ans: Math.round(p[1] * 100) / 100, unit: p[2], tol: 0.01 };
+    });
+    return {
+      id: 'calc.replaceRx', kind: 'replaceRx', title: '替换电阻求 Rx',
+      prompt: c.prompt, fields: fields,
+      tip: c.tip, explain: c.exp, kp: ['并联分流', '双量程读数', '替换法']
+    };
+  }
+
   /* ================= 模块注册表：顺序 = 每日顺序 = 页签顺序 ================= */
   var MODULES = [
     {
       id: 'model', name: '认模型', icon: '🧭',
-      desc: '看图认模型：电压与电池组 / 电阻与材料 / 导体绝缘体 / 串并联 / 表位置 / 电压表测哪段 / 测力计张力 / LED / 电荷 / 四冲程 / 滑轮组；第12周补：扩散、分子力、熔化曲线、能量转化、验电器与电流方向、滑动变阻器；第13周补：电路故障判断、省力/费力杠杆（含杆秤提纽）、热学概念辨析、开关并联短路、电表位置与电压表串接、变阻器接线柱、并联两步计算；11.27 小测补：摩擦起电的正负、电阻是导体本身性质（含单位与 R=U/I）、常见物理量估测、电源短路；第14周补：定滑轮与动滑轮识别（三方向拉力相等）、探究电流与电阻关系的控制变量。',
+      desc: '看图认模型：电压与电池组 / 电阻与材料 / 导体绝缘体 / 串并联 / 表位置 / 电压表测哪段 / 测力计张力 / LED / 电荷 / 四冲程 / 滑轮组；第12周补：扩散、分子力、熔化曲线、能量转化、验电器与电流方向、滑动变阻器；第13周补：电路故障判断、省力/费力杠杆（含杆秤提纽）、热学概念辨析、开关并联短路、电表位置与电压表串接、变阻器接线柱、并联两步计算；11.27 小测补：摩擦起电的正负、电阻是导体本身性质（含单位与 R=U/I）、常见物理量估测、电源短路；第14周补：定滑轮与动滑轮识别（三方向拉力相等）、探究电流与电阻关系的控制变量；12-12 欧姆定律卷补：温度对电阻的影响、三表定位与互换、开关切换/滑片的电表动态。',
       kinds: [
         { id: 'voltage', name: '电压与电池组', gen: genModelVoltage },
         { id: 'resistance', name: '电阻与材料', gen: genModelResistance },
@@ -3558,7 +3759,10 @@ var PT = (function () {
         { id: 'resistprop', name: '电阻是本身性质/单位', gen: genModelResistProp },
         { id: 'estimate', name: '常见物理量估测', gen: genModelEstimate },
         { id: 'fixedpulley', name: '定滑轮与动滑轮', gen: genModelFixedPulley },
-        { id: 'ctrlvar', name: '探究 I-R 的控制变量', gen: genModelCtrlVar }
+        { id: 'ctrlvar', name: '探究 I-R 的控制变量', gen: genModelCtrlVar },
+        { id: 'tempres', name: '温度对电阻的影响', gen: genModelTempRes },
+        { id: 'meterrole', name: '三表定位与表种', gen: genModelMeterRole },
+        { id: 'dynmeter', name: '开关/滑片的电表动态', gen: genModelDynMeter }
       ]
     },
     {
@@ -3582,7 +3786,7 @@ var PT = (function () {
     },
     {
       id: 'calc', name: '算到底', icon: '🧮',
-      desc: '选公式 → 指认量 → 代入算到底，每步单独判分，专治「写了公式就停」；热学、功与功率、滑轮组、杠杆、欧姆定律、串并联 U/I 关系；第12周补：热机效率、熔化热、匀速行驶功率；第14周补：同偏角双量程求电阻比、单电流表测未知电阻、传感器串联分压反求定值电阻。',
+      desc: '选公式 → 指认量 → 代入算到底，每步单独判分，专治「写了公式就停」；热学、功与功率、滑轮组、杠杆、欧姆定律、串并联 U/I 关系；第12周补：热机效率、熔化热、匀速行驶功率；第14周补：同偏角双量程求电阻比、单电流表测未知电阻、传感器串联分压反求定值电阻；12-12 欧姆定律卷补：气敏/压敏/身高/油量传感器综合、替换电阻反求 Rx。',
       kinds: [
         { id: 'qheat', name: 'Q = cmΔt', gen: genCalcHeat },
         { id: 'heatdt', name: '反求 Δt', gen: genCalcHeatDt },
@@ -3601,17 +3805,20 @@ var PT = (function () {
         { id: 'powerdrive', name: '匀速功率 P=Fv', gen: genCalcPowerDrive },
         { id: 'meterratio', name: '同偏角双量程求电阻比', gen: genCalcMeterRatio },
         { id: 'singleammeter', name: '一只电流表测未知电阻', gen: genCalcSingleAmmeter },
-        { id: 'sensordivider', name: '传感器串联分压', gen: genCalcSensorDivider }
+        { id: 'sensordivider', name: '传感器串联分压', gen: genCalcSensorDivider },
+        { id: 'sensoralarm', name: '传感器报警/测量综合', gen: genCalcSensorAlarm },
+        { id: 'replaceRx', name: '替换电阻求 Rx', gen: genCalcReplaceRx }
       ]
     },
     {
       id: 'draw', name: '作图判断', icon: '✏️',
-      desc: '四选一选正确画法，再动手画：画清力臂 / 滑轮组绕绳 n=2、n=3 / 并联电路连线。',
+      desc: '四选一选正确画法，再动手画：画清力臂 / 滑轮组绕绳 n=2、n=3 / 并联电路连线；12-12 欧姆定律卷补：测小灯泡电阻的补线与电路图。',
       kinds: [
         { id: 'lever', name: '力臂作垂线（四选一）' },
         { id: 'armdraw', name: '画清力臂（手绘垂线）' },
         { id: 'rope', name: '滑轮组绕绳' },
-        { id: 'wire', name: '并联电路连线' }
+        { id: 'wire', name: '并联电路连线' },
+        { id: 'lampcircuit', name: '测小灯泡电阻补线/电路图' }
       ],
       items: DRAW
     },
@@ -3646,6 +3853,7 @@ var PT = (function () {
     'model.rheostat': 3, 'model.fault': 4, 'model.levertype': 3, 'model.concept': 4,
     'model.rubbing': 4, 'model.resistprop': 2, 'model.estimate': 3,
     'model.fixedpulley': 5, 'model.ctrlvar': 4,
+    'model.tempres': 2, 'model.meterrole': 3, 'model.dynmeter': 3,
     'amount.heatmass': 48, 'amount.heatrise': 96, 'amount.fuelmass': 32, 'amount.fuelq': 12,
     'amount.pulleyamount': 8, 'amount.pulleyh': 8, 'amount.effamount': 72, 'amount.heatm': 16,
     'amount.seriesI': 4, 'amount.parallelU': 4, 'amount.ccompare': 15, 'amount.resfold': 1,
@@ -3655,7 +3863,8 @@ var PT = (function () {
     'calc.ohm': 165, 'calc.seriesU': 16, 'calc.parallelI': 32, 'calc.heatengineeff': 16,
     'calc.fusionheat': 48, 'calc.powerdrive': 16,
     'calc.meterratio': 3, 'calc.singleammeter': 24, 'calc.sensordivider': 4,
-    'draw.lever': 2, 'draw.armdraw': 2, 'draw.rope': 2, 'draw.wire': 3,
+    'calc.sensoralarm': 4, 'calc.replaceRx': 2,
+    'draw.lever': 2, 'draw.armdraw': 2, 'draw.rope': 2, 'draw.wire': 3, 'draw.lampcircuit': 2,
     'read.ammeter': 52, 'read.voltmeter': 52, 'read.thermometer': 117, 'read.spring': 23,
     'read.dualrange': 8, 'read.resistancebox': -1, 'read.iugraph': 12, 'read.sensorpoint': 3
   };
@@ -3668,13 +3877,13 @@ var PT = (function () {
      改题后跑 `check-*.mjs pools` 会重扫并逐项比对。 */
   var SKELS = {
     /* 认模型 */
-    'model.voltage': 4, 'model.resistance': -1, 'model.conductor': 3, 'model.connection': 5, 'model.tension': 3, 'model.led': 2, 'model.charge': 2, 'model.stroke': 5, 'model.circuit': 3, 'model.meter': 5, 'model.pulley': 2, 'model.diffusion': 2, 'model.interforce': 2, 'model.phasegraph': 3, 'model.energy': 5, 'model.electroscope': 2, 'model.rheostat': 3, 'model.fault': 4, 'model.levertype': 3, 'model.concept': 4, 'model.rubbing': 4, 'model.resistprop': 2, 'model.estimate': 3, 'model.fixedpulley': 3, 'model.ctrlvar': 3,
+    'model.voltage': 4, 'model.resistance': -1, 'model.conductor': 3, 'model.connection': 5, 'model.tension': 3, 'model.led': 2, 'model.charge': 2, 'model.stroke': 5, 'model.circuit': 3, 'model.meter': 5, 'model.pulley': 2, 'model.diffusion': 2, 'model.interforce': 2, 'model.phasegraph': 3, 'model.energy': 5, 'model.electroscope': 2, 'model.rheostat': 3, 'model.fault': 4, 'model.levertype': 3, 'model.concept': 4, 'model.rubbing': 4, 'model.resistprop': 2, 'model.estimate': 3, 'model.fixedpulley': 3, 'model.ctrlvar': 3, 'model.tempres': 2, 'model.meterrole': 3, 'model.dynmeter': 3,
     /* 认量 */
     'amount.heatmass': 1, 'amount.heatrise': 2, 'amount.fuelmass': 2, 'amount.fuelq': 6, 'amount.pulleyamount': 1, 'amount.pulleyh': 1, 'amount.effamount': 1, 'amount.heatm': 2, 'amount.seriesI': 1, 'amount.parallelU': 1, 'amount.ccompare': 1, 'amount.resfold': 1, 'amount.heatcapacity': 1,
     /* 算到底 */
-    'calc.qheat': 3, 'calc.heatdt': 6, 'calc.qfuel': 3, 'calc.qeff': 1, 'calc.workpower': 2, 'calc.pulleycalc': 3, 'calc.effforce': 1, 'calc.lever': 1, 'calc.leversolve': 1, 'calc.ohm': 4, 'calc.seriesU': 1, 'calc.parallelI': 2, 'calc.heatengineeff': 1, 'calc.fusionheat': 1, 'calc.powerdrive': 1, 'calc.meterratio': 1, 'calc.singleammeter': 1, 'calc.sensordivider': 1,
+    'calc.qheat': 3, 'calc.heatdt': 6, 'calc.qfuel': 3, 'calc.qeff': 1, 'calc.workpower': 2, 'calc.pulleycalc': 3, 'calc.effforce': 1, 'calc.lever': 1, 'calc.leversolve': 1, 'calc.ohm': 4, 'calc.seriesU': 1, 'calc.parallelI': 2, 'calc.heatengineeff': 1, 'calc.fusionheat': 1, 'calc.powerdrive': 1, 'calc.meterratio': 1, 'calc.singleammeter': 1, 'calc.sensordivider': 1, 'calc.sensoralarm': 4, 'calc.replaceRx': 2,
     /* 作图判断 */
-    'draw.lever': 2, 'draw.armdraw': 2, 'draw.rope': 2, 'draw.wire': 3,
+    'draw.lever': 2, 'draw.armdraw': 2, 'draw.rope': 2, 'draw.wire': 3, 'draw.lampcircuit': 2,
     /* 读数 */
     'read.ammeter': 1, 'read.voltmeter': 1, 'read.thermometer': 1, 'read.spring': 1, 'read.dualrange': 2,
     'read.resistancebox': -1, 'read.iugraph': 2, 'read.sensorpoint': 1
