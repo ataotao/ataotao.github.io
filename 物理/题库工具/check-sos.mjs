@@ -30,6 +30,18 @@ const badgeTxt = /q\.m\s*\?\s*['"]必做['"]\s*:\s*['"]选做['"]/.test(html);
 const badgeCss = /\.badge\.must\{/.test(html) && /\.badge\.opt\{/.test(html);
 if (!badgeCls || !badgeTxt || !badgeCss) fails.push('题目未渲染或未配色「必做/选做」标签');
 
+// 内联题图（2026-12-12）：带 fig 字段的题必须在 FIGS 里有对应 SVG，且渲染钩子/样式在场；
+// 图是内联字符串，不读外部文件，守住「单文件零图片依赖」。
+const figsDefined = new Set([...html.matchAll(/^\s{4}([a-zA-Z]+):\s*'<svg /gm)].map(m => m[1]));
+const figHook = /figHTML\(q\.fig\)/.test(html) && /\.qfig\{/.test(html);
+if (!figHook) fails.push('题图渲染钩子 figHTML 或 .qfig 样式缺失');
+const wantFigs = ['gasalarm', 'windforce', 'dualrange'];
+for (const f of wantFigs) if (!figsDefined.has(f)) fails.push(`内联 SVG 未定义：${f}`);
+const figRefs = [];
+for (const sec of DATA.sections || []) for (const q of sec.items || []) if (q.fig) figRefs.push(q.fig);
+if (figRefs.length !== wantFigs.length || figRefs.some(f => !wantFigs.includes(f)))
+  fails.push(`fig 字段与期望不符：${figRefs.join(',')}`);
+
 const ids = new Set();
 let total = 0, must = 0, opt = 0, blanks = 0;
 const rows = [];

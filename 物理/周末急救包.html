@@ -50,6 +50,9 @@ nav.modes button.on{color:var(--acc2);border-bottom-color:var(--acc);font-weight
 .q .qn{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--mut);background:#f2efe9;border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
 .q .qt{flex:1;font-size:14.5px;line-height:1.65}
 .q .kind{font-size:11.5px;color:var(--acc2);background:var(--acc-soft);border-radius:5px;padding:1px 7px;flex:0 0 auto}
+.qfig{margin:2px 0 10px;padding:6px 8px;background:#fbfdfc;border:1px solid var(--line);border-radius:10px;overflow:auto}
+.qfig svg{display:block;width:100%;max-width:540px;height:auto;margin:0 auto}
+.qfig .cap{font-size:11.5px;color:var(--mut);text-align:center;margin-top:2px}
 .opts{display:flex;flex-direction:column;gap:6px;margin:6px 0 0}
 .opts button{appearance:none;text-align:left;border:1px solid var(--line);background:#fdfcfa;border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;line-height:1.55}
 .opts button:hover:not(:disabled){border-color:#bcd3c5;background:#f5faf7}
@@ -760,6 +763,7 @@ button.act.pri:hover{background:var(--acc2)}
     },
     {
      "id": "o8",
+     "fig": "gasalarm",
      "m": 1,
      "kind": "num",
      "tag": "气敏报警",
@@ -789,6 +793,7 @@ button.act.pri:hover{background:var(--acc2)}
     },
     {
      "id": "o9",
+     "fig": "windforce",
      "m": 1,
      "kind": "num",
      "tag": "压敏电阻",
@@ -818,6 +823,7 @@ button.act.pri:hover{background:var(--acc2)}
     },
     {
      "id": "o10",
+     "fig": "dualrange",
      "m": 1,
      "kind": "num",
      "tag": "双量程+替换Rx",
@@ -1514,11 +1520,26 @@ button.act.pri:hover{background:var(--acc2)}
   }
   function feedback() { return '<div class="fb" data-fb></div>'; }
 
+  /* 内联 SVG 题图（2026-12-12 欧姆定律卷补题）：零外部图片依赖，单文件可离线发手机。
+     只给需要「看图」的题配图：o8 气敏电路 / o9 压敏电路+R-F 曲线 / o10 并联电路+双量程表盘。
+     改图只动这里；题号→图映射在题目数据的 fig 字段。 */
+  var FIGS = {
+    gasalarm: '<svg viewBox="0 0 540 190" aria-label="气敏报警电路图"><g stroke="#0f766e" stroke-width="2" fill="none"><path d="M60 55 V95 M60 105 V145"/><path d="M46 95 H74 M52 105 H68" stroke-width="3"/><path d="M60 55 H250 M330 55 H480"/><rect x="250" y="43" width="80" height="24" fill="#e6f4f1"/><path d="M480 55 V145"/><path d="M60 145 H260 M340 145 H480"/><rect x="260" y="133" width="80" height="24" fill="#fdf4e3"/><path d="M250 145 V100 H388 M432 100 H350 V145"/><circle cx="410" cy="100" r="22" fill="#fff"/></g><g font-size="13" fill="#1f2a28" text-anchor="middle"><text x="40" y="82">4.5 V</text><text x="290" y="72">R=100 Ω</text><text x="300" y="178">气敏电阻 R₀（随浓度增大而增大）</text><text x="410" y="105">V</text><text x="410" y="138">报警器</text><text x="246" y="160">+</text><text x="362" y="160">−</text></g></svg>',
+    windforce: '<svg viewBox="0 0 620 215" aria-label="风力测定电路与压敏电阻曲线"><g stroke="#0f766e" stroke-width="2" fill="none"><path d="M55 50 V95 M55 105 V150"/><path d="M41 95 H69 M47 105 H63" stroke-width="3"/><path d="M55 50 H150 M220 50 H290"/><rect x="150" y="38" width="70" height="24" fill="#e6f4f1"/><path d="M290 50 V150"/><path d="M55 150 H150 M220 150 H290"/><rect x="150" y="138" width="70" height="24" fill="#fdf4e3"/><path d="M140 150 V105 H234 M266 105 H230 V150"/><circle cx="250" cy="105" r="18" fill="#fff"/></g><g font-size="12.5" fill="#1f2a28" text-anchor="middle"><text x="45" y="80">12 V</text><text x="185" y="56">R₀=4 Ω</text><text x="185" y="180">压敏电阻 R</text><text x="250" y="109">V</text></g><g stroke="#64726f" stroke-width="1.6" fill="none"><path d="M370 170 H590 M370 170 V50"/><path d="M370 65 L575 170" stroke="#0f766e" stroke-width="2.4"/><path d="M472 170 V118 M370 118 H472" stroke-dasharray="4 4"/></g><g font-size="12" fill="#1f2a28"><text x="352" y="58">16</text><text x="352" y="122">8</text><text x="358" y="174">0</text><text x="462" y="186" text-anchor="middle">400</text><text x="570" y="186" text-anchor="middle">800</text><text x="596" y="174">F/N</text><text x="342" y="48">R/Ω</text></g></svg>',
+    dualrange: '<svg viewBox="0 0 620 220" aria-label="并联电路与双量程电流表"><g stroke="#0f766e" stroke-width="2" fill="none"><path d="M50 45 V105 M50 115 V165"/><path d="M36 105 H64 M42 115 H58" stroke-width="3"/><path d="M50 45 H300"/><circle cx="90" cy="45" r="15" fill="#fff"/><path d="M160 45 V72 M160 98 V120 M160 140 V165"/><circle cx="160" cy="85" r="13" fill="#fff"/><rect x="145" y="120" width="30" height="20" fill="#e6f4f1"/><path d="M250 45 V100 M250 120 V165"/><rect x="235" y="100" width="30" height="20" fill="#fdf4e3"/><path d="M300 45 V165 M300 165 H50"/></g><g font-size="12.5" fill="#1f2a28" text-anchor="middle"><text x="38" y="80">6 V</text><text x="90" y="49">A</text><text x="160" y="89">A₁</text><text x="160" y="157">R₁=30 Ω</text><text x="250" y="157">R₂</text></g><g font-size="12" fill="#64726f" text-anchor="middle"><text x="465" y="24">两表指针停在同一位置（各占量程 1/3）</text></g><g stroke="#0f766e" stroke-width="2" fill="none"><circle cx="410" cy="105" r="42" fill="#fff"/><path d="M410 105 L378 78"/><circle cx="540" cy="105" r="42" fill="#fff"/><path d="M540 105 L508 78"/></g><g font-size="12.5" fill="#1f2a28" text-anchor="middle"><text x="410" y="162">0~0.6 A：0.2 A</text><text x="540" y="162">0~3 A：1 A</text><text x="410" y="70">A₁</text><text x="540" y="70">A</text></g></svg>'
+  };
+
+  function figHTML(id) {
+    if (!id || !FIGS[id]) return '';
+    return '<div class="qfig">' + FIGS[id] + '<div class="cap">题图（按题干条件绘制）</div></div>';
+  }
+
   function qHTML(q) {
     var h = '<div class="q" data-card="' + esc(q.id) + '">';
     h += '<div class="qh"><span class="qn">' + q.no + '</span><span class="badge ' + (q.m ? 'must' : 'opt') + '">' + (q.m ? '必做' : '选做') + '</span><span class="qt">' + esc(q.q) + '</span>';
     if (q.tag) h += '<span class="kind">' + esc(q.tag) + '</span>';
     h += doneHTML(q.id) + '</div>';
+    h += figHTML(q.fig);
     if (q.kind === 'choice') {
       h += '<div class="opts">';
       (q.options || []).forEach(function (o, i) {
