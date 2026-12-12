@@ -57,6 +57,14 @@ section.group>h2{font-size:17px;margin:0 0 10px;padding:7px 12px;border-left:4px
 .rt>.rs{font-size:1.12em;line-height:.95;transform:translateY(.1em)}
 .rt>.rd{border-top:1.5px solid currentColor;padding:.06em .07em 0 .05em;margin-left:-.04em}
 .note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0}
+.theorem .fx{font-size:17px;margin-bottom:8px}
+.recite{margin:0;border-top:1px dashed var(--line);padding-top:8px}
+.recite div{font-size:12.5px;line-height:1.65;margin:3px 0;white-space:pre-line}
+.recite b{display:inline-block;min-width:48px;color:var(--brand);font-weight:800;vertical-align:top}
+.recite .law span{color:#25324a}
+.recite .tip span{color:var(--hot)}
+.fig{margin:6px 0 2px;text-align:center}
+.fig svg{width:100%;max-width:340px;height:auto;max-height:150px;display:inline-block}
 .empty{text-align:center;color:var(--muted);padding:46px 10px;font-size:15px}
 .footer{margin-top:36px;text-align:center;font-size:12px;color:#9aa3b5}
 @media(max-width:560px){.top-links{margin-left:0;width:100%}.grid{grid-template-columns:1fr}.fx{font-size:17px}}
@@ -68,6 +76,7 @@ section.group>h2{font-size:17px;margin:0 0 10px;padding:7px 12px;border-left:4px
   section.group>h2{background:#fff;border-color:#333}
   .item{box-shadow:none;border-color:#bbb;padding:8px 10px}
   .grid{display:block;columns:2;column-gap:12px}
+  .fig svg{max-height:120px}
 }
 </style>
 </head>
@@ -80,7 +89,7 @@ section.group>h2{font-size:17px;margin:0 0 10px;padding:7px 12px;border-left:4px
 <div class="wrap">
   <div class="intro">
     <h1>中考数学公式速查表</h1>
-    <p>覆盖数与式、方程与不等式、函数、三角形、四边形与圆、统计与概率及常用方法；手机上可搜，电脑上可打印。（公式里的字母按常规定义，条件写在备注里。）</p>
+    <p>覆盖数与式、方程与不等式、函数、三角形、四边形与圆、统计与概率及常用方法；手机上可搜，电脑上可打印。新增「几何定理背诵」卡组：按「口诀 → 文字 → 几何语言 → 易错」对照记，八上八下性质与判定一起背。（公式里的字母按常规定义，条件写在备注里。）</p>
   </div>
   <div class="tools">
     <input type="search" id="q" placeholder="搜公式名 / 字母 / 备注，如：判别式、顶点、方差" autocomplete="off">
@@ -184,7 +193,7 @@ function texHTML(nodes){
 }
 function tex(s){return texHTML(parseTex(String(s||'')));}
 
-var GROUPS=['数与式','方程与不等式','函数','三角形','四边形与圆','统计与概率','常用方法'];
+var GROUPS=['数与式','方程与不等式','函数','三角形','四边形与圆','统计与概率','常用方法','几何定理背诵'];
 var DATA=[
   /* ---------- 数与式 ---------- */
   {g:'数与式',n:'绝对值',t:'|a|=a\;(a\\ge 0),\quad |a|=-a\;(a<0)',note:'几何意义：数轴上表示 a 的点到原点的距离；|a|≥0。',hot:1},
@@ -273,8 +282,98 @@ var DATA=[
   {g:'常用方法',n:'线段中点坐标',t:'\\left(\\frac{x_1+x_2}{2},\\;\\frac{y_1+y_2}{2}\\right)',note:'横、纵坐标分别取平均；与数轴中点公式是同一件事。'},
   {g:'常用方法',n:'一次函数与方程（组）、不等式',t:'kx+b=0\\;\\Leftrightarrow\\;\\text{与 }x\\text{ 轴交点};\quad kx+b>0\\;\\Leftrightarrow\\;\\text{图象在 }x\\text{ 轴上方}',note:'两个一次函数图象的交点坐标就是对应二元一次方程组的解；看图象比代数运算更快。',hot:1},
   {g:'常用方法',n:'面积法',t:'S=\\frac{1}{2}ah=\\frac{1}{2}ab\\sin C',note:'同一个图形用两种方式表示面积，可以建立等量关系求高、求比值。'},
-  {g:'常用方法',n:'三种数学思想',t:'\\text{数形结合}\\;\\cdot\\;\\text{分类讨论}\\;\\cdot\\;\\text{转化与化归}',note:'含参数、动点、绝对值题要分类；解析式看不出来的关系，画图 often 一眼就清楚。'}
+  {g:'常用方法',n:'三种数学思想',t:'\\text{数形结合}\\;\\cdot\\;\\text{分类讨论}\\;\\cdot\\;\\text{转化与化归}',note:'含参数、动点、绝对值题要分类；解析式看不出来的关系，画图 often 一眼就清楚。'},
+
+  /* ---------- 几何定理背诵（八上 + 八下；Word 素材整理） ---------- */
+  {g:'几何定理背诵',n:'角平分线 · 性质与判定',t:'\\text{角平分线}\\Leftrightarrow\\text{到两边距离相等}',hot:1,
+   mem:'见角平分线 → 往两边作垂线；见等距 → 连角平分线。',
+   w:'性质：角平分线上的点到角两边的距离相等。\n判定：到角两边距离相等的点在这个角的平分线上。',
+   law:'性质：∵OC平分∠AOB，PD⊥AO，PE⊥OB，∴PD=PE。\n判定：∵PD=PE，PD⊥AO，PE⊥OB，∴OC平分∠AOB。',
+   tip:'原文「判定」的文字表述误抄成性质；这里按几何语言更正。'},
+  {g:'几何定理背诵',n:'线段垂直平分线 · 性质与判定',t:'\\text{垂直平分线}\\Leftrightarrow PA=PB',hot:1,
+   mem:'见中点 + 垂直 → 连两端；见两端等距 → 作垂直平分线。',
+   w:'性质：线段垂直平分线上的点与线段两个端点距离相等。\n判定：与线段两个端点距离相等的点在这条线段的垂直平分线上。',
+   law:'性质：∵CD是AB的垂直平分线，∴PA=PB。\n判定：∵PA=PB，∴点P在AB的垂直平分线上。',
+   tip:'这里的距离是点到点的线段长，别写成点到直线的距离。'},
+  {g:'几何定理背诵',n:'全等三角形 · 5 个判定',t:'SSS / SAS / ASA / AAS / HL(Rt△)',hot:1,
+   mem:'三边、边角边、角边角、角角边；直角再加斜边直角边。',
+   w:'判定：SSS、SAS、ASA、AAS；直角三角形另可用 HL（斜边、直角边）。',
+   law:'找条件顺序：公共边 → 公共角 → 平行线带来的等角 → 对顶角。',
+   tip:'SSA 和 AAA 不能判定全等；HL 只能在直角三角形中使用。'},
+  {g:'几何定理背诵',n:'等腰三角形 · 性质与判定',t:'AB=AC \\Rightarrow \\angle B=\\angle C，三线合一',hot:1,
+   mem:'等边对等角；等腰顶角平分线 = 底边中线 = 底边高。',
+   w:'性质 1：等腰三角形两个底角相等（等边对等角）。\n性质 2：顶角平分线、底边中线、底边高互相重合（三线合一）。\n判定：有两个角相等的三角形是等腰三角形（等角对等边）。',
+   law:'性质：∵AB=AC，∴∠B=∠C。\n三线合一：∵AB=AC，∠1=∠2，∴BD=DC，AD⊥BC。\n判定：∵∠B=∠C，∴AB=AC。',
+   tip:'三线合一必须先用「等腰」；只给其中一条线相等不能直接套。'},
+  {g:'几何定理背诵',n:'等边三角形 · 性质与判定',t:'AB=BC=CA \\Leftrightarrow \\angle A=\\angle B=\\angle C=60^\\circ',hot:1,
+   mem:'等边 ⇔ 三边相等 ⇔ 三角相等 ⇔ 等腰 + 一个 60°。',
+   w:'性质：三边相等、三角相等且每个角都是 60°。\n判定：①三边相等；②三角相等；③等腰三角形有一个角是 60°。',
+   law:'∵△ABC是等边三角形，∴AB=AC=BC，∠A=∠B=∠C。\n∵AB=AC，∠B=60°，∴△ABC是等边三角形。',
+   tip:'「等腰 + 60°」里的 60° 可以是顶角也可以是底角，都能推出等边。'},
+  {g:'几何定理背诵',n:'30° 直角三角形',t:'\\angle C=90^\\circ，\\angle A=30^\\circ \\Rightarrow BC=\\frac{1}{2}AB',hot:1,
+   mem:'30° 对边 = 斜边一半；反过来也成立。',
+   w:'性质：直角三角形中，30° 角所对的直角边等于斜边的一半。',
+   law:'∵∠C=90°，∠A=30°，∴BC=½AB。',
+   tip:'必须是对边；斜边是直角所对边，别拿邻边。'},
+  {g:'几何定理背诵',n:'平行四边形 · 性质',t:'\\text{平行四边形：对边平行且相等，对角相等，对角线互相平分}',hot:1,
+   mem:'平四三看：边（平行相等）、角（对角相等）、线（互相平分）。',
+   w:'性质：两组对边分别平行且相等；两组对角分别相等；对角线互相平分。',
+   law:'∵四边形ABCD是平行四边形，∴AB∥CD，AD∥BC，AB=CD，AD=BC，∠A=∠C，∠B=∠D，OA=OC，OB=OD。',
+   tip:'「对角线互相平分」是两条线各分一半，不是「对角线相等」。'},
+  {g:'几何定理背诵',n:'平行四边形 · 判定',t:'\\text{判平四：两组对边平行/相等，或一组平行且相等，或对角线互相平分}',hot:1,
+   mem:'判平四五条：边边、边边（等）、一边平且等、对角相等、线平分。',
+   w:'判定：①两组对边分别平行；②两组对边分别相等；③一组对边平行且相等；④两组对角分别相等；⑤对角线互相平分。',
+   law:'∵AB∥CD，AD∥BC（或 AB=CD，AD=BC 等），∴四边形ABCD是平行四边形。',
+   tip:'「一组对边平行、另一组对边相等」不能判定平四（可能是等腰梯形）。'},
+  {g:'几何定理背诵',n:'矩形 · 性质与判定',t:'\\text{矩形：四角直角，对角线相等}',hot:1,
+   mem:'矩形 = 平四 + 一个直角；性质比平四多一条「对角线相等」。',
+   w:'特有性质：四个角都是直角；对角线相等。\n判定：有一个角是直角的平行四边形；对角线相等的平行四边形；有三个角是直角的四边形。',
+   law:'∵四边形ABCD是矩形，∴∠A=∠B=∠C=∠D=90°，AC=BD。\n∵平行四边形ABCD且AC=BD，∴四边形ABCD是矩形。',
+   tip:'判定写「三个直角」即可；「平四 + 直角」更常用。'},
+  {g:'几何定理背诵',n:'菱形 · 性质与判定',t:'S_{\\text{菱形}}=ah=\\frac{1}{2}d_1d_2',hot:1,
+   mem:'菱形 = 平四 + 邻边相等；对角线垂直且平分对角，面积是对角线乘积的一半。',
+   w:'特有性质：四条边相等；对角线互相垂直，且每条对角线平分一组对角。\n判定：一组邻边相等的平行四边形；对角线互相垂直的平行四边形；四边相等的四边形。\n面积：S=ah=½d₁d₂。',
+   law:'∵四边形ABCD是菱形，∴AB=BC=CD=DA，AC⊥BD，AC平分∠A和∠C，BD平分∠B和∠D。\n∵平行四边形ABCD且AC⊥BD，∴四边形ABCD是菱形。',
+   tip:'对角线「垂直」不等于「相等」；面积公式的 ½ 最容易漏。'},
+  {g:'几何定理背诵',n:'正方形 · 判定',t:'\\text{正方形}=\\text{矩形}+\\text{菱形}',hot:1,
+   mem:'矩形加邻边相等，或菱形加一个直角，就是正方形。',
+   w:'判定：一组邻边相等的矩形是正方形；有一个角是直角的菱形是正方形。',
+   law:'∵矩形ABCD且AB=BC，∴四边形ABCD是正方形。\n∵菱形ABCD且∠A=90°，∴四边形ABCD是正方形。',
+   tip:'正方形同时具备矩形与菱形全部性质；只写「对角线垂直且相等」还不够，要强调互相平分。'},
+  {g:'几何定理背诵',n:'三角形中位线',t:'DE∥BC，DE=\\frac{1}{2}BC',hot:1,
+   mem:'中点连中点 → 平行第三边，长度一半。',
+   w:'三角形的中位线平行于第三边，并且等于第三边的一半。',
+   law:'∵D、E分别是AB、AC的中点，∴DE∥BC，DE=½BC。',
+   tip:'中位线连接两边中点；别和「中线」（顶点到对边中点）混。'},
+  {g:'几何定理背诵',n:'直角三角形斜边中线',t:'CD=\\frac{1}{2}AB',hot:1,
+   mem:'斜边中点连直角顶点 → 三条线等长，中线 = 斜边一半。',
+   w:'直角三角形斜边上的中线等于斜边的一半。',
+   law:'∵∠ACB=90°，D是AB中点，∴CD=½AB（也等于AD=BD）。',
+   tip:'只对斜边上的中线成立；直角边上的中线没有这个结论。'},
+  {g:'几何定理背诵',n:'常用勾股数',t:'3,4,5 / 6,8,10 / 5,12,13 / 7,24,25',hot:1,
+   mem:'两组原始：3-4-5、5-12-13；再记 3-4-5 的 2 倍 6-8-10。',
+   w:'常用勾股数：3,4,5；6,8,10；5,12,13；7,24,25。',
+   law:'∵3²+4²=5²，∴3,4,5 是勾股数；其余同理。',
+   tip:'做题先约公因数，看到 6-8-10 要能立刻认出是 3-4-5 的 2 倍。'}
 ];
+
+/* 几何定理示意图：内联 SVG，与卡片同体；按原文图形重绘，离线可看、打印清晰 */
+var FIGS={
+ '角平分线 · 性质与判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M160 150L50 60M160 150L270 60M160 150L160 35" /><path d="M160 85L128 124M160 85L192 124" stroke-dasharray="4 3"/><path d="M134.3 116.3L142.1 122.6L135.8 130.3" /><path d="M185.7 116.3L177.9 122.6L184.2 130.3" /><path d="M143 136.1A22 22 0 0 1 160 128" /><path d="M160 128A22 22 0 0 1 177 136.1" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="44" y="52">A</text><text x="272" y="52">B</text><text x="150" y="28">C</text><text x="166" y="86">P</text><text x="112" y="122">D</text><text x="196" y="122">E</text><text x="148" y="172">O</text></g></svg>',
+ '线段垂直平分线 · 性质与判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 132L270 132M160 25L160 170" /><path d="M160 62L50 132M160 62L270 132" /><path d="M160 122L150 122L150 132" /><path d="M108.2 102.1L101.8 91.9" /><path d="M218.2 91.9L211.8 102.1" /><path d="M102 127L102 137M108 127L108 137" /><path d="M212 127L212 137M218 127L218 137" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="38" y="150">A</text><text x="272" y="150">B</text><text x="150" y="152">C</text><text x="166" y="60">P</text><text x="166" y="30">l</text></g></svg>',
+ '全等三角形 · 5 个判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 145L40 65L110 65ZM180 145L180 65L250 65Z" /><path d="M35 105L45 105" /><path d="M175 105L185 105" /><path d="M71.5 60L71.5 70M78.5 60L78.5 70" /><path d="M211.5 60L211.5 70M218.5 60L218.5 70" /><path d="M67.3 106.2L74.8 112.8M71.2 101.7L78.8 108.3M75.2 97.2L82.7 103.8" /><path d="M207.3 106.2L214.8 112.8M211.2 101.7L218.8 108.3M215.2 97.2L222.7 103.8" /><path d="M40 74L49 74L49 65" /><path d="M180 74L189 74L189 65" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="28" y="160">A</text><text x="28" y="58">B</text><text x="112" y="58">C</text><text x="168" y="160">A′</text><text x="168" y="58">B′</text><text x="252" y="58">C′</text><text x="140" y="115">≌</text></g></svg>',
+ '等腰三角形 · 性质与判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M160 25L60 150L260 150ZM160 25L160 150" /><path d="M114.7 91.2L105.3 83.8" /><path d="M214.7 83.8L205.3 91.2" /><path d="M117 145L117 155M123 145L123 155" /><path d="M197 145L197 155M203 145L203 155" /><path d="M160 140L170 140L170 150" /><path d="M147.5 40.6A20 20 0 0 0 160 45" /><path d="M160 45A20 20 0 0 0 172.5 40.6" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="150" y="20">A</text><text x="48" y="168">B</text><text x="262" y="168">C</text><text x="152" y="168">D</text><text x="130" y="72">1</text><text x="176" y="72">2</text></g></svg>',
+ '等边三角形 · 性质与判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M160 25L70 150L250 150Z" /><path d="M119.9 91L110.1 84" /><path d="M209.9 84L200.1 91" /><path d="M160 144L160 156" /><path d="M148.3 41.2A20 20 0 0 0 171.7 41.2" /><path d="M80.5 135.4A18 18 0 0 1 88 150" /><path d="M239.5 135.4A18 18 0 0 0 232 150" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="150" y="20">A</text><text x="58" y="168">B</text><text x="252" y="168">C</text><text x="145" y="68">60°</text><text x="84" y="140">60°</text><text x="210" y="140">60°</text></g></svg>',
+ '30° 直角三角形':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M60 40L60 145L240 145Z" /><path d="M60 133L72 133L72 145" /><path d="M60 64A24 24 0 0 0 80.7 52.1" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="48" y="36">A</text><text x="46" y="160">C</text><text x="242" y="160">B</text><text x="64" y="78">30°</text><text x="128" y="168">BC=½AB</text></g></svg>',
+ '平行四边形 · 性质':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 132L110 45L270 45L210 132ZM50 132L270 45M110 45L210 132" /><path d="M75.1 85.1L84.9 91.9" /><path d="M244.9 91.9L235.1 85.1" /><path d="M186.5 39L186.5 51M193.5 39L193.5 51" /><path d="M126.5 126L126.5 138M133.5 126L133.5 138" /><path d="M104 105.3L107.7 114.6M108.7 103.4L112.3 112.7M113.3 101.6L117 110.9" /><path d="M203 66.1L206.7 75.4M207.7 64.3L211.3 73.6M212.3 62.4L216 71.7" /><path d="M135.1 60.2L128.6 67.8M138.9 63.5L132.3 71.1M142.7 66.8L136.1 74.3M146.4 70.1L139.9 77.6" /><path d="M180.1 99.4L173.6 106.9M183.9 102.7L177.3 110.2M187.7 105.9L181.1 113.5M191.4 109.2L184.9 116.8" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="38" y="148">A</text><text x="104" y="36">B</text><text x="272" y="36">C</text><text x="212" y="148">D</text><text x="150" y="84">O</text></g></svg>',
+ '平行四边形 · 判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 132L110 45L270 45L210 132Z" /><path d="M75.1 85.1L84.9 91.9" /><path d="M235.1 85.1L244.9 91.9" /><path d="M186.5 39L186.5 51M193.5 39L193.5 51" /><path d="M126.5 126L126.5 138M133.5 126L133.5 138" /><path d="M75.9 85.7L82.8 84.4L84.1 91.3" /><path d="M235.9 85.7L242.8 84.4L244.1 91.3" /><path d="M186.5 40L191.5 45L186.5 50M193.5 40L198.5 45L193.5 50" /><path d="M126.5 127L131.5 132L126.5 137M133.5 127L138.5 132L133.5 137" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="38" y="148">A</text><text x="104" y="36">B</text><text x="272" y="36">C</text><text x="212" y="148">D</text><text x="88" y="170">两组对边平行且相等</text></g></svg>',
+ '矩形 · 性质与判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M60 135L60 45L260 45L260 135ZM60 135L260 45M60 45L260 135" /><path d="M60 57L72 57L72 45" /><path d="M248 45L248 57L260 57" /><path d="M260 123L248 123L248 135" /><path d="M72 135L72 123L60 123" /><path d="M157.5 84.5L162.5 95.5" /><path d="M162.5 84.5L157.5 95.5" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="48" y="150">A</text><text x="48" y="40">B</text><text x="262" y="40">C</text><text x="262" y="150">D</text><text x="130" y="170">AC=BD</text></g></svg>',
+ '菱形 · 性质与判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M160 25L265 90L160 155L55 90ZM160 25L160 155M55 90L265 90" /><path d="M215.7 52.4L209.3 62.6" /><path d="M215.7 127.6L209.3 117.4" /><path d="M104.3 127.6L110.7 117.4" /><path d="M104.3 52.4L110.7 62.6" /><path d="M160 80L150 80L150 90" /><path d="M144.7 34.5A18 18 0 0 0 160 43" /><path d="M160 43A18 18 0 0 0 175.3 34.5" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="150" y="20">A</text><text x="268" y="94">B</text><text x="150" y="172">C</text><text x="44" y="94">D</text><text x="166" y="86">O</text></g></svg>',
+ '正方形 · 判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M120 145L120 45L220 45L220 145ZM120 145L220 45M120 45L220 145" /><path d="M120 55L130 55L130 45" /><path d="M210 45L210 55L220 55" /><path d="M220 135L210 135L210 145" /><path d="M130 145L130 135L120 135" /><path d="M115 95L125 95" /><path d="M225 95L215 95" /><path d="M167 40L167 50M173 40L173 50" /><path d="M167 140L167 150M173 140L173 150" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="108" y="160">A</text><text x="108" y="40">B</text><text x="222" y="40">C</text><text x="222" y="160">D</text><text x="135" y="172">矩形 + 菱形</text></g></svg>',
+ '三角形中位线':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M160 25L55 150L265 150ZM107.5 87.5L212.5 87.5" /><path d="M138.3 60.1L129.2 52.4" /><path d="M85.8 122.6L76.7 114.9" /><path d="M188.9 50.1L179.7 57.8M192.8 54.7L183.6 62.4" /><path d="M241.4 112.6L232.2 120.3M245.3 117.2L236.1 124.9" /><path d="M160 82.5L165 87.5L160 92.5" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="150" y="20">A</text><text x="43" y="168">B</text><text x="267" y="168">C</text><text x="94" y="82">D</text><text x="218" y="82">E</text><text x="126" y="170">DE=½BC</text></g></svg>',
+ '直角三角形斜边中线':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M60 40L60 145L250 145ZM60 145L155 92.5" /><path d="M60 133L72 133L72 145" /><path d="M110.4 61L104.6 71.5" /><path d="M205.4 113.5L199.6 124" /><path d="M104.6 113.5L110.4 124" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="48" y="36">A</text><text x="46" y="160">C</text><text x="252" y="160">B</text><text x="148" y="84">D</text><text x="104" y="170">CD=AD=BD=½AB</text></g></svg>',
+ '常用勾股数':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M60 55L60 145L180 145Z" /><path d="M60 133L72 133L72 145" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="48" y="52">A</text><text x="182" y="160">B</text><text x="46" y="160">C</text><text x="42" y="105">3</text><text x="115" y="162">4</text><text x="128" y="88">5</text></g></svg>'
+};
 
 var $=function(s,r){return (r||document).querySelector(s);};
 var list=$('#list'),chips=$('#chips'),q=$('#q'),count=$('#count');
@@ -286,9 +385,9 @@ function render(){
     if(active!=='全部'&&d.g!==active)return false;
     if(onlyHot&&!d.hot)return false;
     if(!kw)return true;
-    return norm(d.n+d.t+d.note+d.g).indexOf(kw)>=0;
+    return norm(d.n+d.t+(d.note||'')+(d.mem||'')+(d.w||'')+(d.law||'')+(d.tip||'')+d.g).indexOf(kw)>=0;
   });
-  count.textContent='当前显示 '+hit.length+' / '+DATA.length+' 条公式'+(active==='全部'?'':'（'+active+'）')+(onlyHot?' · 仅高频':'');
+  count.textContent='当前显示 '+hit.length+' / '+DATA.length+' 条'+(active==='全部'?'':'（'+active+'）')+(onlyHot?' · 仅高频':'');
   if(!hit.length){list.innerHTML='<div class="empty">没有匹配的公式，换个关键词试试。</div>';return;}
   var html='';
   GROUPS.forEach(function(g){
@@ -296,6 +395,17 @@ function render(){
     if(!rows.length)return;
     html+='<section class="group"><h2>'+esc(g)+' · '+rows.length+' 条</h2><div class="grid">';
     rows.forEach(function(d){
+      if(d.g==='几何定理背诵'){
+        var lines='';
+        if(d.mem)lines+='<div><b>口诀</b><span>'+esc(d.mem)+'</span></div>';
+        if(d.w)lines+='<div><b>文字</b><span>'+esc(d.w)+'</span></div>';
+        if(d.law)lines+='<div class="law"><b>几何语言</b><span>'+esc(d.law)+'</span></div>';
+        if(d.tip)lines+='<div class="tip"><b>易错</b><span>'+esc(d.tip)+'</span></div>';
+        var fig=FIGS[d.n]?'<div class="fig">'+FIGS[d.n]+'</div>':'';
+        html+='<article class="item theorem"><h3>'+esc(d.n)+(d.hot?'<span class="hot">高频</span>':'')+'</h3>'+
+          fig+'<div class="fx">'+tex(d.t)+'</div><div class="recite">'+lines+'</div></article>';
+        return;
+      }
       html+='<article class="item"><h3>'+esc(d.n)+(d.hot?'<span class="hot">高频</span>':'')+'</h3>'+
         '<div class="fx">'+tex(d.t)+'</div><p class="note">'+esc(d.note)+'</p></article>';
     });
