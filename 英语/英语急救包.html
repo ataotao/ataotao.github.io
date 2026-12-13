@@ -88,6 +88,9 @@ button.act.pri:hover{background:var(--acc2)}
 .steplist{counter-reset:st;list-style:none;padding:0;margin:6px 0}
 .steplist li{padding:6px 0 6px 12px;border-left:2px solid var(--acc-soft);margin-bottom:4px;font-size:13.5px;line-height:1.65}
 .steplist li b{color:var(--acc2)}
+/* 不规则动词表：每条独立成行，原形与两种过去式对齐 */
+.wordgrid .w{display:inline-block;min-width:82px;font-weight:700;color:var(--acc2)}
+.wordgrid .p{color:var(--mut)}
 .printhead{display:none}
 .printpage{background:#fff}
 @media (max-width:600px){
@@ -110,7 +113,9 @@ button.act.pri:hover{background:var(--acc2)}
   .pp-two>div{break-inside:avoid}
   .pp-line{padding:2px 0;border-bottom:1px dotted #ccc}
   .steplist li{font-size:10px;padding:3px 0 3px 8px;margin-bottom:2px}
-  .wordgrid{columns:3;column-gap:12px;font-size:10px;line-height:1.6}
+  .wordgrid{columns:2;column-gap:18px;font-size:10px;line-height:1.8}
+  .wordgrid div{break-inside:avoid;white-space:nowrap}
+  .wordgrid .w{min-width:56px}
   table.gmap{width:100%;border-collapse:collapse;font-size:9.5px}
   table.gmap td,table.gmap th{border:1px solid #ccc;padding:2px 4px;text-align:left}
 }
@@ -191,7 +196,7 @@ button.act.pri:hover{background:var(--acc2)}
   </header>
 
   <div class="lead no-print">
-    <div>时间不多，先做<b>必做 40 个计分点</b>（语法填空 / 语篇填词 / 语法选择 / 句子骨架，约 45 分钟）；有余力再做<b>选做 16 点</b>（从句连接词 / 词形搭配，约 20 分钟）。点选项即判，填空写完点「对答案」。<b>词框里的词点一下即复制</b>，直接粘到填空里。</div>
+    <div>时间不多，先做<b>必做 40 个计分点</b>（语法填空 / 语篇填词 / 语法选择 / 句子骨架，约 45 分钟）；有余力再做<b>选做 16 点</b>（从句连接词 / 词形搭配，约 20 分钟）。点选项即判，填空写完点「对答案」。<b>先点空格、再点词框里的词，即填入该空</b>（同时复制一份备用）；没聚焦空格时只复制。</div>
     <div class="stats">
       <span><b id="stDone">0</b>/56 已过</span>
       <span>必做 <b id="stMust">0</b>/40</span>
@@ -433,6 +438,7 @@ button.act.pri:hover{background:var(--acc2)}
     var done = false;
     function finish(ok) { if (done) return; done = true; cb(ok); }
     function fallback() {
+      var prev = document.activeElement;   // execCommand 要临时聚焦 textarea，用完还给原来的输入框
       var ta = document.createElement('textarea');
       ta.value = text;
       ta.setAttribute('readonly', '');
@@ -445,6 +451,7 @@ button.act.pri:hover{background:var(--acc2)}
         ok = document.execCommand('copy');
       } catch (err) { ok = false; }
       document.body.removeChild(ta);
+      if (prev && prev.focus && document.contains(prev)) { try { prev.focus(); } catch (err) {} }
       finish(ok);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -455,14 +462,39 @@ button.act.pri:hover{background:var(--acc2)}
       } catch (err) { fallback(); }
     } else fallback();
   }
+  // 词框按钮：点词时填进当前聚焦的填空框，同时照旧复制到剪贴板
+  var lastFocus = null, lastAnswerInput = null;
+  function isAnswerInput(el) { return !!(el && el.tagName === 'INPUT' && el.id && el.id.indexOf('in-') === 0); }
+  document.addEventListener('focusin', function (e) {
+    lastFocus = e.target;
+    if (isAnswerInput(e.target)) lastAnswerInput = e.target;
+  });
+  // 鼠标按下时别让按钮抢走焦点，click 时 activeElement 仍是那个空格
+  document.addEventListener('mousedown', function (e) {
+    if (!e.target.closest || !e.target.closest('.bank button.bw')) return;
+    if (isAnswerInput(document.activeElement)) e.preventDefault();
+  }, true);
+  function activeAnswerInput(btn) {
+    var el = document.activeElement;
+    if (isAnswerInput(el)) return el;
+    // 触屏点按钮时焦点可能已落到该按钮：仅当上一个焦点正是空格、且点击的就是这枚词框时回填
+    if (lastFocus === btn && lastAnswerInput && document.contains(lastAnswerInput) && lastAnswerInput.offsetParent !== null) return lastAnswerInput;
+    return null;
+  }
   function copyWord(btn) {
     var w = btn.getAttribute('data-w') || btn.textContent;
+    var inp = activeAnswerInput(btn);
+    if (inp) {
+      inp.value = w;                                  // 程序化赋值不触发 input 事件，自己撤判定色
+      inp.classList.remove('in-ok', 'in-bad', 'in-empty');
+    }
     copyText(w, function (ok) {
-      if (!ok) { toast('复制失败，请手动选中「' + w + '」'); return; }
+      if (!ok) { toast(inp ? ('已填入空格，但复制失败：' + w) : ('复制失败，请手动选中「' + w + '」')); return; }
       btn.className = 'bw copied';
-      toast('已复制：' + w);
+      toast((inp ? '已填入空格并复制：' : '已复制：') + w);
       setTimeout(function () { btn.className = 'bw'; }, 900);
     });
+    if (inp) { try { inp.focus(); inp.setSelectionRange(w.length, w.length); } catch (err) {} }
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -523,7 +555,7 @@ button.act.pri:hover{background:var(--acc2)}
     var h = '<div class="card ' + (m.mode === 'must' ? 'must' : 'opt') + '">';
     h += '<div class="mini-h">' + esc(g.title) + '</div>';
     if (g.bank) h += '<div class="bank">' + g.bank.map(function (w) {
-      return '<button type="button" class="bw" data-act="copy" data-w="' + esc(w) + '" title="点击复制「' + esc(w) + '」">' + esc(w) + '</button>';
+      return '<button type="button" class="bw" data-act="copy" data-w="' + esc(w) + '" title="填入当前空格并复制「' + esc(w) + '」">' + esc(w) + '</button>';
     }).join('') + '</div>';
     if (g.kind !== 'choice') {
       h += passageHTML(g);
@@ -649,7 +681,24 @@ button.act.pri:hover{background:var(--acc2)}
       ['U7 Reading Mark Twain', '关系从句 who / which / that', 'The man who helped us…'],
       ['U8 The power of love', '形容词 / 名词 / 动词 + 介词', 'be proud of / focus on']
     ];
-    var verbs = 'be(was/was been) · become(became/become) · begin(began/begun) · break(broke/broken) · bring(brought/brought) · buy(bought/bought) · catch(caught/caught) · come(came/come) · do(did/done) · feel(felt/felt) · find(found/found) · forget(forgot/forgotten) · get(got/got) · give(gave/given) · go(went/gone) · have(had/had) · keep(kept/kept) · know(knew/known) · leave(left/left) · lose(lost/lost) · make(made/made) · mean(meant/meant) · meet(met/met) · put(put/put) · read(read/read) · say(said/said) · see(saw/seen) · send(sent/sent) · spend(spent/spent) · take(took/taken) · teach(taught/taught) · tell(told/told) · think(thought/thought) · write(wrote/written)';
+    // [原形, 过去式, 过去分词]；be 按课本 P142–143 表作 was/were / been
+    var verbs = [
+      ['be', 'was / were', 'been'], ['become', 'became', 'become'], ['begin', 'began', 'begun'],
+      ['break', 'broke', 'broken'], ['bring', 'brought', 'brought'], ['buy', 'bought', 'bought'],
+      ['catch', 'caught', 'caught'], ['come', 'came', 'come'], ['do', 'did', 'done'],
+      ['feel', 'felt', 'felt'], ['find', 'found', 'found'], ['forget', 'forgot', 'forgotten'],
+      ['get', 'got', 'got'], ['give', 'gave', 'given'], ['go', 'went', 'gone'],
+      ['have', 'had', 'had'], ['keep', 'kept', 'kept'], ['know', 'knew', 'known'],
+      ['leave', 'left', 'left'], ['lose', 'lost', 'lost'], ['make', 'made', 'made'],
+      ['mean', 'meant', 'meant'], ['meet', 'met', 'met'], ['put', 'put', 'put'],
+      ['read', 'read', 'read'], ['say', 'said', 'said'], ['see', 'saw', 'seen'],
+      ['send', 'sent', 'sent'], ['spend', 'spent', 'spent'], ['take', 'took', 'taken'],
+      ['teach', 'taught', 'taught'], ['tell', 'told', 'told'], ['think', 'thought', 'thought'],
+      ['write', 'wrote', 'written']
+    ];
+    var verbsHtml = verbs.map(function (v) {
+      return '<div><span class="w">' + v[0] + '</span><span class="p">' + v[1] + ' / ' + v[2] + '</span></div>';
+    }).join('');
     var p1 = '<div class="printpage"><div class="printhead">英语周末急救包 · 第 1 页：填空判定卡 + 语法地图<span class="r">九上 U1–U8 · 110 分卷</span></div>';
     p1 += '<div class="pp-two"><div><div class="pp-sec"><h3>语法填空 · 先看有没有词框/括号</h3><ol class="steplist">' +
       '<li><b>方框选词</b>：先判缺什么词性，再看逻辑（因果/让步/并列）；每词只用一次。</li>' +
@@ -682,7 +731,7 @@ button.act.pri:hover{background:var(--acc2)}
       '<div class="pp-sec"><h3>词形转换后缀</h3><div class="pp-line">名词：-ment / -tion / -ness / -er　e.g. develop→development</div>' +
       '<div class="pp-line">形容词→副词：-ly　e.g. patient→patiently</div>' +
       '<div class="pp-line">-ed 修饰人 / -ing 修饰物：interested / interesting</div></div>' +
-      '<div class="pp-sec"><h3>高频不规则动词（过去式 / 过去分词）</h3><div class="wordgrid">' + verbs + '</div></div></div></div></div>';
+      '<div class="pp-sec"><h3>高频不规则动词（过去式 / 过去分词）</h3><div class="wordgrid">' + verbsHtml + '</div></div></div></div></div>';
 
     var p2 = '<div class="printpage"><div class="printhead">英语周末急救包 · 第 2 页：答题步骤 + 作文清单<span class="r">考前 10 分钟扫一遍</span></div>';
     p2 += '<div class="pp-two"><div><div class="pp-sec"><h3>语法选择 · 三步</h3><ol class="steplist">' +
