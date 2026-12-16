@@ -27,6 +27,8 @@ eq(scripts.length, 1, '页面应恰有一个内联 <script>');
 const script = scripts[0][1];
 try { new vm.Script(script, { filename: '化学必背.js' }); } catch (e) { fail('页面脚本语法错误：' + e.message); }
 if (/localStorage/.test(script)) fail('本页是纯背诵工具，不应写 localStorage');
+eq(count(html, /data-bibei-drill="/g), 4, '抽背练习入口数（③④⑤ 各一 + ⑧ 全部）');
+if (!/<div class="drill" id="drill" hidden>/.test(html)) fail('缺少抽背练习弹层容器 #drill');
 
 /* ---------- 纯函数：不带 document 跑 ---------- */
 const ctx = vm.createContext({});
@@ -235,6 +237,47 @@ for (const s of [
 if (VQ.some((it) => it.q.includes('K₂MnO₄'))) fail('K₂MnO₄ 中的锰价超出初中要求，不应作为抽背题');
 if (!VQ.some((it) => it.q.includes('NH₄Cl'))) fail('化合价抽背应包含教材内的 NH₄Cl');
 
+/* ③ 必背卡（③④⑤ 共用数据）与屏上抽背练习 */
+const BB = PT.BIBEI;
+eq(BB.length, 3, '必背卡节数');
+eq(BB.map((s) => s.items.length).join(','), '10,4,7', '必背卡各节条数（化合价/写化学式/原子和离子）');
+eq(BB.reduce((n, s) => n + s.items.length, 0), 21, '必背卡总条数');
+BB.forEach((sec, si) => {
+  if (!sec.t || !sec.hint) fail('必背卡节缺标题/提示：' + si);
+  sec.items.forEach((it) => {
+    if (!it.k || !it.v) fail('必背卡条目字段缺失：' + JSON.stringify(it));
+    eq(count(it.q, /_{4}/g), 1, '抽背题面应恰一个挖空：' + it.q);
+    if (!it.a) fail('抽背题缺答案：' + JSON.stringify(it));
+  });
+});
+const flat = PT.bibeiFlat();
+eq(flat.length, 21, '抽背练习卡池条数');
+eq(flat[0].no + '-' + flat[9].no + '-' + flat[10].no + '-' + flat[20].no, '1-10-11-21', '抽背卡编号应连续 1–21');
+flat.forEach((it) => {
+  if (!it.k || !it.v || !it.q || !it.a) fail('抽背卡字段缺失：' + JSON.stringify(it));
+  if (![0, 1, 2].includes(it.si)) fail('抽背卡节索引越界：' + it.si);
+});
+if (!flat.slice(0, 10).every((it) => it.si === 0) || !flat.slice(10, 14).every((it) => it.si === 1) || !flat.slice(14).every((it) => it.si === 2)) {
+  fail('抽背卡分节应为 ③ 10 条 + ④ 4 条 + ⑤ 7 条');
+}
+const qHidden = PT.drillPromptHTML(flat[0], false);
+if (!qHidden.includes('class="drill-blank"') || qHidden.includes('drill-fill')) fail('未看答案时题面只应出空线');
+const qShown = PT.drillPromptHTML(flat[0], true);
+if (!qShown.includes('class="drill-fill"') || !qShown.includes('>' + flat[0].a + '</b>')) fail('看答案后应在空线处回填答案');
+if (qHidden.includes(flat[0].q) || qShown.includes('____')) fail('题面挖空未被替换');
+for (const s of ['H、K、Na、Ag', 'Ca(OH)₂、Al₂(SO₄)₃', '核电荷数 = 质子数 = 核外电子数', '右上角']) {
+  if (!flat.some((it) => it.q.includes(s) || it.a.includes(s) || it.v.includes(s))) fail('抽背卡缺少关键条目：' + s);
+}
+const bibeiV = PT.bibeiCardHTML(0);
+eq(count(bibeiV, /<li>/g), 10, '必背卡·化合价渲染条数');
+if (!bibeiV.includes('必背卡 · 化合价') || !bibeiV.includes('10 条 · 先背这些')) fail('必背卡·化合价标题/条数不对');
+const bibeiF = PT.bibeiCardHTML(1);
+eq(count(bibeiF, /<li>/g), 4, '必背卡·写化学式渲染条数');
+if (!bibeiF.includes('4 条 · 五步法见下卡')) fail('必背卡·写化学式提示不对');
+const bibeiA = PT.bibeiCardHTML(2);
+eq(count(bibeiA, /<li>/g), 7, '必背卡·原子和离子渲染条数');
+if (!bibeiA.includes('7 条 · 先背这些')) fail('必背卡·原子和离子提示不对');
+
 /* ③ 口诀 */
 const RULES = PT.RULES;
 eq(RULES.length, 9, '口诀条数');
@@ -371,6 +414,9 @@ if (!byId.atomDiagram.innerHTML.includes('class="atom-svg"') || !byId.atomDiagra
 if (!byId.atomDiagram.innerHTML.includes('2, 8, 1')) fail('默认应显示 11 号钠（2, 8, 1）');
 eq(count(byId.ionWrap.innerHTML, /class="v"/g), 25, 'DOM 渲染离子可遮格');
 eq(count(byId.memoWrap.innerHTML, /class="card memo"/g), 12, 'DOM 渲染必填清单节数');
+eq(count(byId.bibeiValence.innerHTML, /<li>/g), 10, 'DOM 必背卡·化合价 10 条');
+eq(count(byId.bibeiFormula.innerHTML, /<li>/g), 4, 'DOM 必背卡·写化学式 4 条');
+eq(count(byId.bibeiAtom.innerHTML, /<li>/g), 7, 'DOM 必背卡·原子和离子 7 条');
 eq(count(byId.rules.innerHTML, /class="rule"/g), 9, 'DOM 渲染口诀条数');
 if (!byId.qpool.disabled) fail('给序号模式应锁住范围选择（只考前 20 号）');
 if (!byId['view-table'].classList.contains('active')) fail('深链 #view=table 未落在完整周期表');

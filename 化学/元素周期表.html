@@ -121,11 +121,55 @@ table.data td.narrow{white-space:nowrap}
 .steps.plain{list-style:none;padding-left:2px}
 .tip{font-size:12px;color:var(--sub);font-weight:400;margin-top:2px}
 .why{margin:8px 0 0;padding:8px 12px;background:#f6fafb;border-left:3px solid #bcd6de;border-radius:0 8px 8px 0;font-size:13px;color:#3d5560}
+/* ③④⑤ 分层：先背 / 会用 / 查阅 */
+.tier{display:inline-block;font-size:11px;font-weight:700;line-height:1.75;border-radius:999px;padding:0 8px;white-space:nowrap;vertical-align:1px}
+.tier.core{color:var(--brand);background:var(--brand-soft)}
+.tier.use{color:var(--warn);background:#fbf3e2}
+.tier.ref{color:var(--sub);background:#eef2f4}
+.core-box{margin-top:10px;padding:10px 12px 11px;border-left:3px solid var(--brand);background:#f0f7f8;border-radius:0 10px 10px 0}
+.core-head{display:flex;align-items:center;gap:8px;margin:0 0 7px}
+.core-head h3{font-size:13.5px;margin:0;color:var(--brand)}
+.core-count{margin-left:auto;font-size:11.5px;color:var(--sub);white-space:nowrap}
+/* 必背卡：一卡一条整行（左短标签、右整句 + 例），三节统一 */
+.core-list{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:0;padding:0;list-style:none}
+.core-list li{display:flex;align-items:baseline;gap:12px;padding:9px 13px;background:#fff;border:1px solid #d7e5e9;border-radius:8px;font-size:15px;line-height:1.75}
+.core-list li b{flex:0 0 auto;min-width:5.4em;color:var(--brand);font-weight:700;white-space:nowrap}
+.core-list li span{min-width:0;color:var(--ink)}
+.core-note{margin:8px 2px 0;font-size:12.5px;color:var(--sub);line-height:1.8}
+.fold{margin-top:10px;border:1px dashed #c7d7dc;border-radius:10px;background:#fbfdfd}
+.card>.fold:first-child{margin-top:0}
+.fold>summary{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:13px;font-weight:600;line-height:1.5;color:var(--ink);cursor:pointer;list-style:none;border-radius:10px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:'▸';flex:0 0 auto;color:var(--brand);font-size:12px;transition:transform .15s}
+.fold[open]>summary::before{transform:rotate(90deg)}
+.fold>summary .muted{font-weight:400;font-size:12px}
+.fold-body{padding:2px 12px 10px}
+.fold-body>*:first-child{margin-top:0}
 .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
 .memo-list{display:grid;gap:12px;margin-top:12px}
 .memo-list .card{margin-top:0}
 .badge{display:inline-block;font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
-.memo-table th{width:32%;font-size:12.5px;color:var(--ink);background:#f7fbfc}
+/* ⑥ 必背清单：单元切换 + 关键词/答案两列卡片 */
+.memo-nav{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding:2px 2px 6px;scrollbar-width:thin}
+.mbtn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-size:12.5px;font-weight:600;line-height:1.4;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:border-color .12s,background .12s,color .12s}
+.mbtn:hover{border-color:#c3d3d8;color:var(--ink)}
+.mbtn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.mbtn:focus-visible{outline:2px solid var(--brand-soft);outline-offset:1px}
+.memo-hide{display:none}
+.memo-list .card.memo{padding:0;overflow:hidden}
+.memo-head{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#f3f9fa;border-bottom:1px solid var(--line)}
+.memo-head h3{margin:0;flex:1 1 auto;min-width:0;font-size:15.5px;font-weight:700;line-height:1.5}
+.memo-no{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.memo-tag{flex:0 0 auto;font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap;background:#fff}
+.memo-count{flex:0 0 auto;font-size:11.5px;color:var(--sub);white-space:nowrap}
+.memo-items{display:grid;padding:2px 16px 10px}
+.mi{display:grid;grid-template-columns:minmax(130px,24%) minmax(0,1fr);gap:4px 18px;align-items:start;padding:10px 0;border-top:1px dashed var(--line)}
+.mi:first-child{border-top:0}
+.mi-k{display:flex;gap:7px;align-items:baseline;font-size:14.5px;font-weight:700;line-height:1.65;color:var(--ink)}
+.mi-i{flex:0 0 auto;min-width:17px;font-size:11px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.mi-v{font-size:14px;line-height:1.8;color:#24343d}
+.mi-v .seg{display:block}
+.mi-v .seg+.seg{margin-top:3px}
 .atom-wrap{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center;margin-top:6px}
 .atom-svg{width:200px;height:200px;display:block}
 .atom-svg .shell{fill:none;stroke:#c3d3d8;stroke-width:1}
@@ -164,6 +208,42 @@ table.data td.narrow{white-space:nowrap}
 footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 footer a{color:var(--brand)}
 
+/* 必背卡抽背练习（弹层） */
+.drill{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px}
+.drill[hidden]{display:none}
+.drill-mask{position:absolute;inset:0;background:rgba(18,32,38,.45)}
+.drill-panel{position:relative;width:min(680px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--card);border-radius:16px;padding:16px 18px 18px;box-shadow:0 18px 50px -12px rgba(10,30,40,.45);outline:none}
+.drill-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drill-badge{font-size:11.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.drill-scope{font-size:12.5px;color:var(--sub)}
+.drill-stat{font-size:12.5px;color:var(--sub);margin-left:auto;white-space:nowrap}
+.drill-pos{font-size:12.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.drill-x{flex:0 0 auto;width:30px;height:30px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--sub);font:inherit;font-size:18px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.drill-x:hover{color:var(--ink);border-color:#c3d3d8}
+.drill-prog{height:6px;border-radius:6px;background:#e8eef0;margin:12px 0 14px;overflow:hidden}
+.drill-prog i{display:block;height:100%;background:var(--brand);border-radius:6px;transition:width .2s ease}
+.drill-card{background:#f6fafb;border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;min-height:176px}
+.drill-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
+.drill-sec{font-weight:700;color:var(--brand)}
+.drill-no{margin-left:auto;font-variant-numeric:tabular-nums}
+.drill-k{font-size:15px;font-weight:700;color:var(--brand);margin:10px 0 2px;letter-spacing:.2px}
+.drill-q{font-size:20px;line-height:1.9;margin:4px 0 0;font-weight:600;color:var(--ink);word-break:break-word}
+.drill-blank{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--brand);vertical-align:baseline;margin:0 2px}
+.drill-fill{color:var(--brand);font-weight:800;background:var(--brand-soft);border-radius:4px;padding:0 4px}
+.drill-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.drill-acts .btn{padding:9px 22px;font-size:14px}
+.drill-again{border-color:#e5c78f;color:#8a5a00;background:#fdf6e7}
+.drill-again:hover{background:#fbf0da}
+.drill-keys{margin:12px 0 0;text-align:center;font-size:11.5px;color:var(--sub)}
+.drill-done h3{margin:4px 0 4px;font-size:16px}
+.drill-done p{margin:4px 0 0}
+.drill-misslist{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.drill-misslist li{display:grid;gap:2px;padding:8px 10px;background:#fff;border:1px dashed #d5e3e8;border-radius:10px}
+.dm-sec{font-size:11.5px;color:var(--sub)}
+.drill-misslist b{font-size:14px;color:var(--brand)}
+.drill-misslist span:last-child{font-size:13.5px;color:var(--ink);line-height:1.7}
+body.drill-open{overflow:hidden}
+
 @media(max-width:700px){
   .top-note{display:none}
 }
@@ -179,11 +259,21 @@ footer a{color:var(--brand)}
   .atom-svg{margin:0 auto}
   table.data{font-size:12.5px}
   table.data th,table.data td{padding:5px 6px}
+  .memo-head{padding:9px 12px}
+  .memo-items{padding:0 12px 8px}
+  .mi{grid-template-columns:minmax(0,1fr);gap:2px}
+  .mi-v{padding-left:24px}
+  .core-list li{display:block;padding:8px 12px;font-size:14.5px}
+  .core-list li b{display:block;margin-bottom:1px}
+  .drill{padding:10px}
+  .drill-panel{padding:12px 12px 14px;max-height:calc(100vh - 20px)}
+  .drill-q{font-size:17px}
+  .drill-keys{display:none}
 }
 
 @media print{
   body{background:#fff}
-  .top,.tabs,.tools,.no-print,footer,.hint-line,.legend,.detail,.answer-key{display:none!important}
+  .top,.tabs,.tools,.no-print,footer,.hint-line,.legend,.detail,.answer-key,.drill{display:none!important}
   main{padding:0;max-width:none}
   .view{display:none!important}
   .view.active{display:block!important}
@@ -194,6 +284,19 @@ footer a{color:var(--brand)}
   .write-table td{height:34px}
   h2{font-size:16px}
   .memo-list{gap:8px}
+  .memo-hide{display:block!important}
+  .memo-nav,.mbtn{display:none!important}
+  .memo-list .card.memo{border:1px solid #b9c6cc;margin:0 0 8px}
+  .core-box{background:#f0f7f8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .core-list li{background:#fff!important;break-inside:avoid}
+  .fold{border:0;background:none;margin-top:0}
+  .fold>summary{display:none!important}
+  .fold-body{padding:0}
+  .memo-head{padding:7px 12px;background:#f3f9fa;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .memo-head h3{font-size:13.5px}
+  .memo-items{padding:0 12px 6px}
+  .mi{padding:6px 0;break-inside:avoid}
+  .mi-k,.mi-v{font-size:12.5px;line-height:1.65}
 }
 </style>
 </head>
@@ -255,26 +358,32 @@ footer a{color:var(--brand)}
   <section class="view" id="view-valence">
     <div class="card no-print">
       <h2>常见化合价</h2>
-      <p class="muted small">口诀先背顺，再用两张表核对。<b>单质里元素化合价为 0</b>；化合物里各元素化合价的<b>代数和为 0</b>；原子团整体算一个「价」。表里没写的元素，用「代数和为 0」现算（下面有例子）。</p>
+      <div class="core-box" id="bibeiValence"></div>
+      <p class="core-note"><span class="tier use">会用</span> 变价（Fe +2/+3、Cu +1/+2、C +2/+4、S −2/+4/+6、N −3~+5、Cl −1/+5、Mn +4/+6/+7）不用背：把「化合价 × 原子个数」带正负号加起来应该等于 0，缺哪个价就倒推它；其余原子团（HCO₃⁻、ClO₃⁻、MnO₄⁻、PO₄³⁻）查表。<span class="tier ref">查阅</span> 下面两张表是核对用的，不要求整格背；口诀在 ⑦。</p>
       <div class="row tools">
         <button class="btn" data-mask-toggle="valenceWrap" aria-pressed="false">遮住化合价</button>
         <button class="btn ghost" data-unmask="valenceWrap">全部显示</button>
         <button class="btn" id="printValence">打印本页</button>
+        <button class="btn" type="button" data-bibei-drill="0">抽背练习（10 条）</button>
       </div>
       <p class="hint-line">遮住后逐行自己说，点一下那一格核对；打印时自动恢复显示。练「给物质算化合价」去 ⑧ 抽背。</p>
     </div>
     <div class="card maskable" id="valenceWrap"></div>
     <div class="card">
-      <h3>怎么算未知元素的化合价</h3>
-      <ol class="steps">
-        <li>先写出已知元素（或原子团）的化合价；<b>单质里为 0</b>。</li>
-        <li>设未知元素为 <b>x</b>，数清它在化学式里的原子个数。</li>
-        <li>列式：<b>各元素化合价 × 原子个数的代数和 = 0</b>。</li>
-        <li>解出 x；写答案时带上正负号。</li>
-      </ol>
-      <p class="why"><b>例 1</b> KMnO₄：K 为 +1、O 为 -2 → (+1) + x + 4×(-2) = 0 → x = <b>+7</b>（锰）。</p>
-      <p class="why"><b>例 2</b> NH₄NO₃：铵根整体 +1 → 铵根里的 N：x + 4×(+1) = +1 → x = <b>-3</b>；硝酸根整体 -1 → 硝酸根里的 N：y + 3×(-2) = -1 → y = <b>+5</b>。<span class="muted">同一个化学式里两个氮的化合价不同，这是最容易错的。</span></p>
-      <p class="why"><b>例 3</b> Fe₃O₄：氧 -2 → 3x + 4×(-2) = 0 → x = +8/3。<span class="muted">Fe₃O₄ 是特殊氧化物，初中只要会写、不要求算铁的平均化合价。</span></p>
+      <details class="fold">
+        <summary>怎么算未知元素的化合价（4 步 + 3 个例子）<span class="muted">· 会用即可</span></summary>
+        <div class="fold-body">
+          <ol class="steps">
+            <li>先把知道的化合价写出来（查上面的必背卡）；<b>单质里是 0</b>。</li>
+            <li>不知道的那个价设成 <b>x</b>，数清楚它在化学式里有几个原子。</li>
+            <li>列式：<b>把「化合价 × 原子个数」带正负号全加起来 = 0</b>。</li>
+            <li>解出 x；写答案时别忘了正负号。</li>
+          </ol>
+          <p class="why"><b>例 1</b> KMnO₄：K 为 +1、O 为 -2 → (+1) + x + 4×(-2) = 0 → x = <b>+7</b>（锰）。</p>
+          <p class="why"><b>例 2</b> NH₄NO₃：铵根整体 +1 → 铵根里的 N：x + 4×(+1) = +1 → x = <b>-3</b>；硝酸根整体 -1 → 硝酸根里的 N：y + 3×(-2) = -1 → y = <b>+5</b>。<span class="muted">同一个化学式里两个氮的化合价不同，这是最容易错的。</span></p>
+          <p class="why"><b>例 3</b> Fe₃O₄：氧 -2 → 3x + 4×(-2) = 0 → x = +8/3。<span class="muted">Fe₃O₄ 是特殊氧化物，初中只要会写、不要求算铁的平均化合价。</span></p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -282,18 +391,36 @@ footer a{color:var(--brand)}
   <section class="view" id="view-formula">
     <div class="card no-print">
       <h2>用化合价写化学式</h2>
-      <p class="muted small">五步走：排顺序 → 标化合价 → 交叉 → 约简 → 检验。写完一定用「<b>代数和为 0</b>」复核，再看原子团要不要加括号。</p>
+      <div class="core-box" id="bibeiFormula"></div>
+      <p class="core-note"><span class="tier use">会用</span> 相对分子质量和质量分数要会算、不用背：Mr = 化学式里所有原子的相对原子质量加起来；某元素质量分数 = 这种元素的总质量 ÷ Mr × 100%。<span class="tier ref">查阅</span> 26 条对照表是例子，忘了就照五步法现推；胆矾、尿素等以后才学，先不用背。</p>
       <div class="row tools">
         <button class="btn" data-mask-toggle="formulaWrap" aria-pressed="false">遮住化学式</button>
         <button class="btn ghost" data-unmask="formulaWrap">全部显示</button>
         <button class="btn" id="printFormula">打印默写表</button>
+        <button class="btn" type="button" data-bibei-drill="1">抽背练习（4 条）</button>
       </div>
     </div>
     <div class="card no-print">
-      <h3>五步法</h3>
+      <h3>五步法（照着一步一步做）</h3>
       <ol class="steps plain" id="formulaSteps"></ol>
     </div>
-    <div class="card maskable no-print" id="formulaWrap"></div>
+    <div class="card no-print">
+      <h3>零基础跟着写一遍：氧化铝</h3>
+      <ol class="steps">
+        <li><b>排顺序</b>：铝（金属）在左，氧在右 → 先写 <b>Al O</b>。</li>
+        <li><b>标化合价</b>：查 ③ 的必背卡，Al 是 <b>+3</b>，O 是 <b>−2</b>。</li>
+        <li><b>交叉</b>：数字不管正负，交叉写到对方右下角 → Al 右下写 2、O 右下写 3 → <b>Al₂O₃</b>。</li>
+        <li><b>约简</b>：2 和 3 没有公因数，不用约。</li>
+        <li><b>检验</b>：(+3)×2 + (−2)×3 = 6 − 6 = 0，<b>写对了</b>。</li>
+      </ol>
+      <p class="hint-line">再试一个带括号的：氢氧化钙 → Ca 是 +2、OH 是 −1 → 要 2 个 OH；OH 是一个整体，要加括号 → <b>Ca(OH)₂</b>。</p>
+    </div>
+    <div class="card no-print">
+      <details class="fold">
+        <summary>完整对照表：26 条「名称 → 化学式 → 怎么来的」<span class="muted">· 先自己推再展开对</span></summary>
+        <div class="fold-body maskable" id="formulaWrap"></div>
+      </details>
+    </div>
     <div class="card no-print">
       <h3>易错四条</h3>
       <table class="data">
@@ -307,27 +434,39 @@ footer a{color:var(--brand)}
       </table>
     </div>
     <div class="card no-print">
-      <h3>顺带要会算：相对分子质量</h3>
-      <table class="data">
-        <thead><tr><th>化学式</th><th>相对分子质量 Mr</th><th>某元素质量分数</th></tr></thead>
-        <tbody>
-          <tr><td class="c">H₂O</td><td>1×2 + 16 = <b>18</b></td><td>氢：(1×2)/18×100% ≈ <b>11.1%</b>；氧：16/18×100% ≈ 88.9%</td></tr>
-          <tr><td class="c">CO₂</td><td>12 + 16×2 = <b>44</b></td><td>碳：12/44×100% ≈ <b>27.3%</b></td></tr>
-          <tr><td class="c">CaCO₃</td><td>40 + 12 + 16×3 = <b>100</b></td><td>钙：40/100×100% = <b>40%</b></td></tr>
-          <tr><td class="c">NaOH</td><td>23 + 16 + 1 = <b>40</b></td><td>钠：23/40×100% = <b>57.5%</b></td></tr>
-        </tbody>
-      </table>
-      <p class="why">某元素质量分数 = （该元素相对原子质量 × 原子个数）÷ 相对分子质量 × 100%。常用相对原子质量：H 1、C 12、N 14、O 16、Na 23、Mg 24、Al 27、S 32、Cl 35.5、K 39、Ca 40、Fe 56、Cu 64、Zn 65、Ag 108、Ba 137。</p>
+      <details class="fold">
+        <summary>顺带要会算：相对分子质量与质量分数（4 个例子）<span class="muted">· 会用，不背</span></summary>
+        <div class="fold-body">
+          <table class="data">
+            <thead><tr><th>化学式</th><th>相对分子质量 Mr</th><th>某元素质量分数</th></tr></thead>
+            <tbody>
+              <tr><td class="c">H₂O</td><td>1×2 + 16 = <b>18</b></td><td>氢：(1×2)/18×100% ≈ <b>11.1%</b>；氧：16/18×100% ≈ 88.9%</td></tr>
+              <tr><td class="c">CO₂</td><td>12 + 16×2 = <b>44</b></td><td>碳：12/44×100% ≈ <b>27.3%</b></td></tr>
+              <tr><td class="c">CaCO₃</td><td>40 + 12 + 16×3 = <b>100</b></td><td>钙：40/100×100% = <b>40%</b></td></tr>
+              <tr><td class="c">NaOH</td><td>23 + 16 + 1 = <b>40</b></td><td>钠：23/40×100% = <b>57.5%</b></td></tr>
+            </tbody>
+          </table>
+          <p class="why">某元素质量分数 = （该元素相对原子质量 × 原子个数）÷ 相对分子质量 × 100%。常用相对原子质量：H 1、C 12、N 14、O 16、Na 23、Mg 24、Al 27、S 32、Cl 35.5、K 39、Ca 40、Fe 56、Cu 64、Zn 65、Ag 108、Ba 137。</p>
+        </div>
+      </details>
     </div>
     <div class="card">
       <h2 class="print-only">化学式默写表（名称 → 化学式）</h2>
-      <div class="row tools no-print"><h2>默写表</h2></div>
-      <p class="muted small no-print">打印出来按名称写化学式，写完再对下面的答案。打印时只出空白默写表，对照表与答案都不打印。</p>
-      <div id="formulaWrite"></div>
+      <details class="fold">
+        <summary>默写表：20 个名称 → 写化学式（打印出来练）<span class="muted">· 练到条件反射</span></summary>
+        <div class="fold-body">
+          <p class="muted small no-print">打印出来按名称写化学式，写完再对下面的答案。打印时只出空白默写表，对照表与答案都不打印。</p>
+          <div id="formulaWrite"></div>
+        </div>
+      </details>
     </div>
     <div class="card answer-key no-print">
-      <h3>答案</h3>
-      <div id="formulaKey"></div>
+      <details class="fold">
+        <summary>默写表答案（写完再展开）</summary>
+        <div class="fold-body">
+          <div id="formulaKey"></div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -335,23 +474,34 @@ footer a{color:var(--brand)}
   <section class="view" id="view-atom">
     <div class="card no-print">
       <h2>原子和离子</h2>
-      <p class="muted small">记住三句话：<b>核电荷数 = 质子数 = 核外电子数 = 原子序数</b>（原子不带电时）；<b>相对原子质量 ≈ 质子数 + 中子数</b>；<b>金属失电子带正电，非金属得电子带负电</b>。</p>
+      <div class="core-box" id="bibeiAtom"></div>
+      <p class="core-note"><span class="tier use">会用</span> 看序号或示意图，能说出质子数、电子数、最外层有几个电子；知道化合价就能写离子符号（镁 +2 → Mg²⁺）。<span class="tier ref">查阅</span> 中子数、相对原子质量、下面 20 行表、25 个离子都不用背：要用了查表，或按「相对原子质量 ≈ 质子数 + 中子数」算。</p>
       <div class="row tools">
         <label class="chk">看第
           <select id="atomZ" aria-label="选择原子序数"></select>
           号元素
         </label>
+        <button class="btn" type="button" data-bibei-drill="2">抽背练习（7 条）</button>
       </div>
       <p class="hint-line">结构示意图按人教版画法：圆心写「+质子数」，弧线上的数字是该层电子数。</p>
     </div>
     <div class="card" id="atomDiagram"></div>
     <div class="card">
       <h2 class="print-only">前 20 号原子结构表</h2>
-      <h3 class="no-print">前 20 号原子结构一览</h3>
-      <div id="atomTable"></div>
+      <details class="fold">
+        <summary>前 20 号原子结构一览（查数值用）<span class="muted">· 不用背</span></summary>
+        <div class="fold-body">
+          <div id="atomTable"></div>
+        </div>
+      </details>
       <p class="hint-line no-print">相对原子质量是初中计算用的近似值（Cl 取 35.5）；「常见离子」列初中常写到的，标「—」的是初中不要求写的。</p>
     </div>
-    <div class="card maskable" id="ionWrap"></div>
+    <div class="card">
+      <details class="fold">
+        <summary>常见离子 25 个（名称 → 符号）<span class="muted">· 查阅用，会按化合价写就行</span></summary>
+        <div class="fold-body maskable" id="ionWrap"></div>
+      </details>
+    </div>
     <div class="card">
       <h3>离子符号和化合价，写法不一样</h3>
       <table class="data">
@@ -369,13 +519,14 @@ footer a{color:var(--brand)}
   <section class="view" id="view-memo">
     <div class="card no-print">
       <h2>必背清单（按 11 个单元）</h2>
-      <p class="muted small">每一行右边都是「考试要原样写到」的内容。遮住后自己说，点一下核对。这里只收背诵点；配平、写方程式去「化学方程式专项」，刷题去「化学闪练卡」。</p>
+      <p class="muted small">每一格左边是要点，右边是考试要原样写到的内容；长答案已按「；」拆成一行一条。遮住后自己先背，点一下核对。这里只收背诵点；配平、写方程式去「化学方程式专项」，刷题去「化学闪练卡」。</p>
       <div class="row tools">
         <button class="btn" data-mask-toggle="memoWrap" aria-pressed="false">遮住答案</button>
         <button class="btn ghost" data-unmask="memoWrap">全部显示</button>
         <button class="btn" id="printMemo">打印清单</button>
       </div>
-      <p class="hint-line">按人教版 2024 版 11 单元排；第 3、5 单元大部分已在 ③④⑤ 单独成页，这里只留索引。</p>
+      <div class="memo-nav" id="memoNav" role="tablist" aria-label="按单元查看"></div>
+      <p class="hint-line" id="memoHint">点上方单元只看这一单元，「全部」展开 12 节；打印始终输出全部。第 3、5 单元的细节在 ③④⑤ 单独成页，这里只留索引。</p>
     </div>
     <h2 class="print-only">化学必背清单</h2>
     <div class="memo-list maskable" id="memoWrap"></div>
@@ -417,6 +568,10 @@ footer a{color:var(--brand)}
       </div>
       <p class="muted small" id="quizNote">序号只考前 20 号；铁、铜、银等常见元素只考符号和名称。</p>
       <div class="quiz-box" id="quizBox">点「抽一题」开始。</div>
+      <div class="row tools no-print">
+        <button class="btn primary" type="button" data-bibei-drill="all">抽背 21 条必背卡</button>
+        <span class="muted small">③④⑤ 三张必背卡合成一套随机抽题；空格看答案，「会了 / 不熟」自动筛出要回炉的</span>
+      </div>
     </div>
 
     <div class="card">
@@ -439,6 +594,14 @@ footer a{color:var(--brand)}
     <span>化学 · 化学必背（背诵版）—— 不记作答，不进「今天做什么」</span>
     <a href="../开始.html">← 回开始页</a>
   </footer>
+
+  <!-- 必背卡抽背练习弹层（屏上使用，不打印、不写 localStorage） -->
+  <div class="drill" id="drill" hidden>
+    <div class="drill-mask" data-drill-close></div>
+    <section class="drill-panel" id="drillPanel" role="dialog" aria-modal="true" aria-label="必背卡抽背练习" tabindex="-1">
+      <div id="drillInner"></div>
+    </section>
+  </div>
 </main>
 
 <script>
@@ -660,11 +823,11 @@ var VALENCE_QUIZ = [
    数据：用化合价写化学式
    ===================================================================== */
 var FORMULA_STEPS = [
-  {t:'① 排顺序', b:'正价元素（或原子团）写在左边，负价写在右边；金属在左、非金属在右，氧一般写在右边。'},
-  {t:'② 标化合价', b:'在各元素（或原子团）上方标出已知化合价。先查 ③ 的表，别凭感觉。'},
-  {t:'③ 交叉', b:'把化合价的绝对值交叉写到对方符号的右下角：Al(+3) 与 O(-2) → Al₂O₃。'},
-  {t:'④ 约简', b:'能约成最简整数比的要化简：C(+4) 与 O(-2) 交叉得 C₂O₄ → CO₂。'},
-  {t:'⑤ 检验', b:'各元素化合价 × 原子个数相加必须等于 0；原子团多于 1 个要加括号，如 Ca(OH)₂、Al₂(SO₄)₃。'}
+  {t:'① 排顺序', b:'金属（或正价）写左边，非金属（或负价）写右边；氧一般写最右边。例：氧化铝 → 先写 Al、O。'},
+  {t:'② 标化合价', b:'在元素符号头顶写上化合价（查 ③ 的必背卡）；不确定就先查，别凭感觉。例：Al +3、O −2。'},
+  {t:'③ 交叉', b:'把两个化合价的数字（不管正负号）交叉写到对方的右下角。例：Al +3、O −2 → Al 右下写 2、O 右下写 3 → Al₂O₃。'},
+  {t:'④ 约简', b:'右下角的数字如果有公因数，就同时除以它。例：C +4、O −2 → 交叉得 C₂O₄ → 2 和 4 都除以 2 → CO₂。'},
+  {t:'⑤ 检验', b:'把「化合价 × 原子个数」带正负号加起来，必须是 0。例：Al₂O₃ → (+3)×2 + (−2)×3 = 6 − 6 = 0，对了。别忘了：原子团有 2 个或更多要加括号。'}
 ];
 
 var FORMULA_ROWS = [
@@ -1225,16 +1388,245 @@ function ionHTML() {
     '<div class="two-col">' + table('阳离子（带正电）', ION_ROWS.yang) + table('阴离子（带负电）', ION_ROWS.yin) + '</div>';
 }
 
-/* ---------- ⑥ 必背清单 ---------- */
-function memoHTML() {
-  return MEMO.map(function (sec) {
-    var h = '<div class="card memo"><h3><span class="badge">' + esc(sec.u) + '</span>' + esc(sec.t) + '</h3>' +
-      '<table class="data memo-table"><tbody>';
+/* =====================================================================
+   必背卡（③④⑤ 共 21 条）：屏上必背卡与抽背练习共用这一份数据
+   k = 卡上提示；v = 卡上答案；q = 抽背题面（挖空句，恰一个 ____）；a = 挖空答案
+   ===================================================================== */
+var BIBEI = [
+  { t: '化合价', hint: '先背这些', items: [
+    { k: '单质的价', v: '只有一种元素组成的物质（单质）里，元素的化合价一律是 0。例：O₂ 里氧是 0，Fe 里铁、C 里碳也是 0', q: '只有一种元素组成的物质（单质，如 O₂、Fe、C）里，元素的化合价一律是 ____', a: '0' },
+    { k: '化合物的价', v: '化合物里：把「化合价 × 原子个数」带正负号全加起来，总和必须是 0；原子团（OH、SO₄）看成一个整体。例：H₂O → (+1)×2 + (−2)×1 = 0', q: '化合物里：把「化合价 × 原子个数」带正负号全加起来，总和必须是 ____；原子团看成一个整体', a: '0' },
+    { k: '+1 价', v: 'H、K、Na、Ag。例：NaCl 里 Na 是 +1，H₂O 里 H 是 +1', q: '+1 价的常见元素（4 种）：____', a: 'H、K、Na、Ag' },
+    { k: '+2 价', v: 'Ca、Mg、Ba、Zn。例：CaO 里 Ca 是 +2，MgCl₂ 里 Mg 是 +2', q: '+2 价的常见元素（4 种）：____', a: 'Ca、Mg、Ba、Zn' },
+    { k: '+3 价', v: 'Al。例：Al₂O₃ 里 Al 是 +3', q: '+3 价的常见元素：____', a: 'Al' },
+    { k: '−1 价', v: 'F；Cl 在氯化物里为 −1。例：NaCl 里 Cl 是 −1，NaF 里 F 是 −1', q: '−1 价的常见元素（2 种）：____', a: 'F；Cl（氯化物里）' },
+    { k: '−2 价', v: 'O。例：H₂O、CO₂ 里 O 都是 −2', q: '−2 价的常见元素：____', a: 'O' },
+    { k: '原子团 −1', v: 'OH⁻（氢氧根）、NO₃⁻（硝酸根）。例：NaOH 里 OH 是 −1，NaNO₃ 里 NO₃ 是 −1', q: '−1 价原子团（写符号 + 名称）：____', a: 'OH⁻（氢氧根）、NO₃⁻（硝酸根）' },
+    { k: '原子团 −2', v: 'SO₄²⁻（硫酸根）、CO₃²⁻（碳酸根）。例：CuSO₄ 里 SO₄ 是 −2，CaCO₃ 里 CO₃ 是 −2', q: '−2 价原子团（写符号 + 名称）：____', a: 'SO₄²⁻（硫酸根）、CO₃²⁻（碳酸根）' },
+    { k: '原子团 +1', v: 'NH₄⁺（铵根）。例：NH₄Cl 里 NH₄ 是 +1', q: '+1 价原子团（写符号 + 名称）：____', a: 'NH₄⁺（铵根）' }
+  ] },
+  { t: '写化学式', hint: '五步法见下卡', items: [
+    { k: '原子团加括号', v: '同一个原子团出现 2 个或更多，要加括号括起来；只有 1 个不括。例：Ca(OH)₂ 有 2 个 OH、Al₂(SO₄)₃ 有 3 个 SO₄，都要括；Na₂CO₃ 只有 1 个 CO₃，不括', q: '同一个原子团出现 2 个或更多，要加 ____ 括起来：Ca(OH)₂、Al₂(SO₄)₃（只有 1 个不括）', a: '括号' },
+    { k: '看到「亚」字', v: '「亚」就是低价。例：铁有 +2、+3 两种价，+2 叫亚铁（Fe²⁺）：FeO、FeCl₂、Fe(OH)₂；+3 就直接叫铁', q: '名称里有「亚」就是 ____：铁用 +2 价（Fe²⁺），如 FeO、FeCl₂', a: '低价' },
+    { k: '写完怎么检查', v: '把「每种元素的化合价 × 原子个数」带正负号加起来，结果必须是 0，不是 0 就写错了。例：Al₂O₃ → (+3)×2 + (−2)×3 = 6 − 6 = 0，对了', q: '写完检查：把「每种元素的化合价 × 原子个数」带正负号加起来，结果必须是 ____，不然就写错了', a: '0' },
+    { k: '练到什么程度', v: '下面默写表的 20 个名称，看到名称就能直接写出化学式，不用慢慢推。例：看到「水」写 H₂O，看到「二氧化碳」写 CO₂', q: '默写表的目标：看到名称，能直接写出 ____，不用一步步推', a: '化学式' }
+  ] },
+  { t: '原子和离子', hint: '先背这些', items: [
+    { k: '四个数相等', v: '原子不带电时：核电荷数 = 质子数 = 核外电子数 = 原子序数（其实是同一个数）。例：钠 Na 是 11 号 → 质子 11 个、电子 11 个、核电荷数 +11', q: '原子不带电时：核电荷数 = 质子数 = 核外电子数 = ____（其实是同一个数）', a: '原子序数' },
+    { k: '相对原子质量', v: '相对原子质量 ≈ 质子数 + 中子数（电子太轻，忽略不计）。例：钠有 11 个质子、12 个中子 → 相对原子质量约 23', q: '相对原子质量 ≈ 质子数 + ____（电子太轻，忽略不计）', a: '中子数' },
+    { k: '金属原子', v: '最外层电子一般少于 4 个 → 容易失去电子，变成带正电的离子（阳离子）。例：钠 Na 最外层 1 个电子，失去 1 个 → Na⁺', q: '金属原子最外层电子一般少于 4 个 → 容易 ____，变成带正电的离子（阳离子）', a: '失去电子' },
+    { k: '非金属原子', v: '最外层电子一般多于 4 个 → 容易得到电子，变成带负电的离子（阴离子）。例：氯 Cl 最外层 7 个电子，得到 1 个 → Cl⁻', q: '非金属原子最外层电子一般多于 4 个 → 容易 ____，变成带负电的离子（阴离子）', a: '得到电子' },
+    { k: '什么时候稳定', v: '最外层排满 8 个电子就稳定（氦只有 1 层，排 2 个就满）。例：氖 Ne、氩 Ar 最外层都是 8 个，不容易变', q: '最外层排满 ____ 个电子就稳定（氦只有 1 层，排 2 个就满）', a: '8' },
+    { k: '画结构示意图', v: '先画一个圆，里面写「+质子数」；再一层一层画弧线，从里到外写每层电子数。例：钠的图里写 +11，弧线上依次标 2、8、1', q: '画结构示意图：圆里写「____」，再一层层画弧线、写每层电子数（如钠：+11，2、8、1）', a: '+质子数' },
+    { k: '写离子符号', v: '先写元素符号，把电荷写在右上角：数字在前、正负号在后；数字是 1 就不写。例：镁 +2 → Mg²⁺，氯 −1 → Cl⁻，钠 +1 → Na⁺', q: '写离子符号：电荷写在元素符号的 ____；数字在前、正负号在后；数字 1 不写（如 Mg²⁺、Cl⁻）', a: '右上角' }
+  ] }
+];
+
+function bibeiCardHTML(si) {
+  var sec = BIBEI[si];
+  var h = '<div class="core-head"><h3>必背卡 · ' + esc(sec.t) + '</h3><span class="core-count">' + sec.items.length + ' 条 · ' + esc(sec.hint) + '</span></div><ul class="core-list">';
+  sec.items.forEach(function (it) {
+    h += '<li><b>' + esc(it.k) + '</b><span>' + esc(it.v) + '</span></li>';
+  });
+  return h + '</ul>';
+}
+
+/* ---------- 必背卡抽背练习（屏上弹层；只保留会话内状态，不进存储） ---------- */
+function bibeiFlat() {
+  var out = [], no = 0;
+  BIBEI.forEach(function (sec, si) {
     sec.items.forEach(function (it) {
-      h += '<tr><th>' + esc(it.k) + '</th><td class="v">' + esc(it.v) + '</td></tr>';
+      no += 1;
+      out.push({ si: si, no: no, k: it.k, v: it.v, q: it.q, a: it.a });
     });
-    return h + '</tbody></table></div>';
+  });
+  return out;
+}
+function bibeiShuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i -= 1) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function drillSecLabel(si) { return ['③ 化合价', '④ 写化学式', '⑤ 原子和离子'][si] || ''; }
+function drillScopeLabel(scope) {
+  if (scope === 'all') return '全部 21 条';
+  return drillSecLabel(scope) + ' · ' + BIBEI[scope].items.length + ' 条';
+}
+function drillPromptHTML(it, revealed) {
+  var q = esc(it.q);
+  if (!revealed) return q.replace(/_{4}/, '<span class="drill-blank" aria-hidden="true"></span>');
+  return q.replace(/_{4}/, '<b class="drill-fill">' + esc(it.a) + '</b>');
+}
+
+var drill = { open: false, scope: 'all', deck: [], label: '', pos: 0, revealed: false, mastered: 0, missed: [], lastFocus: null };
+
+function drillStart(scope) {
+  var all = bibeiFlat();
+  var items = scope === 'all' ? all : all.filter(function (it) { return it.si === scope; });
+  drill.scope = scope;
+  drillStartPool(items, drillScopeLabel(scope));
+}
+function drillStartPool(items, label) {
+  drill.deck = bibeiShuffle(items.slice());
+  drill.label = label;
+  drill.pos = 0;
+  drill.revealed = false;
+  drill.mastered = 0;
+  drill.missed = [];
+  drillRender();
+}
+function drillReveal() {
+  if (!drill.open || drill.pos >= drill.deck.length || drill.revealed) return;
+  drill.revealed = true;
+  drillRender();
+}
+function drillMark(ok) {
+  if (!drill.open || drill.pos >= drill.deck.length || !drill.revealed) return;
+  var it = drill.deck[drill.pos];
+  if (ok) drill.mastered += 1; else drill.missed.push(it);
+  drill.pos += 1;
+  drill.revealed = false;
+  drillRender();
+}
+function drillCardHTML(it) {
+  var total = drill.deck.length;
+  var pct = Math.round(drill.pos / total * 100);
+  return '<div class="drill-bar">' +
+      '<span class="drill-badge">抽背练习</span>' +
+      '<span class="drill-scope">' + esc(drill.label) + '</span>' +
+      '<span class="drill-stat">会 ' + drill.mastered + ' · 不熟 ' + drill.missed.length + '</span>' +
+      '<span class="drill-pos">' + (drill.pos + 1) + ' / ' + total + '</span>' +
+      '<button type="button" class="drill-x" data-drill="close" aria-label="关闭抽背练习">×</button>' +
+    '</div>' +
+    '<div class="drill-prog"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="drill-card">' +
+      '<div class="drill-meta"><span class="drill-sec">' + esc(drillSecLabel(it.si)) + '</span><span class="drill-no">原卡 #' + it.no + '</span></div>' +
+      '<div class="drill-k">' + esc(it.k) + '</div>' +
+      '<p class="drill-q' + (drill.revealed ? ' done' : '') + '">' + drillPromptHTML(it, drill.revealed) + '</p>' +
+    '</div>' +
+    '<div class="drill-acts">' +
+      (drill.revealed
+        ? '<button type="button" class="btn drill-again" data-drill="miss">不熟，下一张</button><button type="button" class="btn primary" data-drill="ok">会了，下一张</button>'
+        : '<button type="button" class="btn primary" data-drill="show">看答案</button>') +
+    '</div>' +
+    '<p class="drill-keys">空格 / 回车：看答案　·　看完后：← 不熟、→ 会了　·　Esc 关闭</p>';
+}
+function drillEndHTML() {
+  var total = drill.deck.length;
+  var miss = drill.missed;
+  var h = '<div class="drill-bar">' +
+      '<span class="drill-badge">抽背练习</span>' +
+      '<span class="drill-scope">' + esc(drill.label) + '</span>' +
+      '<span class="drill-pos">' + total + ' / ' + total + '</span>' +
+      '<button type="button" class="drill-x" data-drill="close" aria-label="关闭抽背练习">×</button>' +
+    '</div>';
+  if (!miss.length) {
+    h += '<div class="drill-card drill-done"><h3>全部记住了：' + total + ' / ' + total + '</h3>' +
+      '<p class="muted small">这一轮没有画圈的题。可以再抽一轮换个顺序巩固，或回页面用「遮住…」再过一遍。</p></div>';
+  } else {
+    h += '<div class="drill-card drill-done"><h3>本轮完成：会 ' + drill.mastered + ' / ' + total + '</h3>' +
+      '<p class="muted small">不熟的 ' + miss.length + ' 条列在下面；先只练这几条，再回来全量抽一轮。</p>' +
+      '<ol class="drill-misslist">' + miss.map(function (it) {
+        return '<li><span class="dm-sec">' + esc(drillSecLabel(it.si)) + ' · 原卡 #' + it.no + '</span><b>' + esc(it.k) + '</b><span>' + esc(it.v) + '</span></li>';
+      }).join('') + '</ol></div>';
+  }
+  h += '<div class="drill-acts">' +
+    (miss.length ? '<button type="button" class="btn primary" data-drill="missed">只练不熟的 ' + miss.length + ' 条</button>' : '') +
+    '<button type="button" class="btn' + (miss.length ? '' : ' primary') + '" data-drill="restart">全部再来一轮</button>' +
+    '<button type="button" class="btn ghost" data-drill="close">关闭</button>' +
+    '</div>' +
+    '<p class="drill-keys">空格 / 回车：' + (miss.length ? '只练不熟的 ' + miss.length + ' 条' : '全部再来一轮') + '　·　Esc 关闭</p>';
+  return h;
+}
+function drillRender() {
+  var inner = $('drillInner');
+  if (!inner) return;
+  if (drill.pos >= drill.deck.length) inner.innerHTML = drillEndHTML();
+  else inner.innerHTML = drillCardHTML(drill.deck[drill.pos]);
+  var panel = $('drillPanel');
+  if (panel && document.activeElement !== panel) panel.focus();
+}
+function drillOpen(scope) {
+  var el = $('drill');
+  if (!el) return;
+  drill.lastFocus = document.activeElement;
+  drill.open = true;
+  el.hidden = false;
+  document.body.classList.add('drill-open');
+  drillStart(scope);
+  var panel = $('drillPanel');
+  if (panel) panel.focus();
+}
+function drillClose() {
+  var el = $('drill');
+  if (!el) return;
+  el.hidden = true;
+  drill.open = false;
+  document.body.classList.remove('drill-open');
+  var f = drill.lastFocus;
+  drill.lastFocus = null;
+  if (f && f.focus) f.focus();
+}
+
+/* ---------- ⑥ 必背清单 ---------- */
+function memoTagOf(si) { return si < 7 ? '九上' : (si < 11 ? '九下' : '通用'); }
+
+/* 长答案按「；」「｜」拆成一行一条，方便逐条背；不改变原文，只加换行 */
+function memoValHTML(v) {
+  var s = String(v == null ? '' : v);
+  var segs = s.split(/[；｜]/).map(function (x) { return x.replace(/^\s+|\s+$/g, ''); }).filter(Boolean);
+  if (segs.length <= 1) return '<div class="mi-v v">' + esc(s) + '</div>';
+  return '<div class="mi-v v">' + segs.map(function (x) {
+    return '<span class="seg">' + esc(x) + '</span>';
+  }).join('') + '</div>';
+}
+
+function memoHTML() {
+  return MEMO.map(function (sec, si) {
+    var h = '<section class="card memo" data-memo-sec="' + si + '">' +
+      '<header class="memo-head"><span class="memo-no">' + esc(sec.u) + '</span>' +
+      '<h3>' + esc(sec.t) + '</h3>' +
+      '<span class="memo-count">' + sec.items.length + ' 条</span>' +
+      '<span class="memo-tag">' + memoTagOf(si) + '</span></header>' +
+      '<div class="memo-items">';
+    sec.items.forEach(function (it, i) {
+      h += '<div class="mi"><div class="mi-k"><span class="mi-i">' + (i + 1) + '</span>' + esc(it.k) + '</div>' +
+        memoValHTML(it.v) + '</div>';
+    });
+    return h + '</div></section>';
   }).join('');
+}
+
+var MEMO_NUMS = '①②③④⑤⑥⑦⑧⑨⑩⑪';
+function memoNavHTML() {
+  var h = '<button class="mbtn" role="tab" data-memo-go="all">全部</button>';
+  MEMO.forEach(function (sec, si) {
+    var label = si === 11 ? '跨单元 · 俗名/颜色/之最/安全'
+      : sec.u.replace(/^第\s*(\d+)\s*单元$/, function (_, n) { return MEMO_NUMS.charAt(Number(n) - 1); }) + ' ' + sec.t;
+    h += '<button class="mbtn" role="tab" data-memo-go="' + si + '">' + esc(label) + '</button>';
+  });
+  return h;
+}
+
+var memoSel = '0';
+function applyMemoFilter() {
+  var wrap = $('memoWrap');
+  var nav = $('memoNav');
+  if (wrap) {
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-memo-sec]'), function (sec) {
+      var hide = memoSel !== 'all' && sec.getAttribute('data-memo-sec') !== memoSel;
+      sec.classList.toggle('memo-hide', hide);
+    });
+  }
+  if (nav) {
+    Array.prototype.forEach.call(nav.querySelectorAll('.mbtn'), function (b) {
+      var on = b.getAttribute('data-memo-go') === memoSel;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
 }
 
 /* ---------- ⑦ 口诀 ---------- */
@@ -1302,7 +1694,11 @@ var PT = {
   atomTableHTML: atomTableHTML,
   ionHTML: ionHTML,
   memoHTML: memoHTML,
-  rulesHTML: rulesHTML
+  rulesHTML: rulesHTML,
+  BIBEI: BIBEI,
+  bibeiCardHTML: bibeiCardHTML,
+  bibeiFlat: bibeiFlat,
+  drillPromptHTML: drillPromptHTML
 };
 
 /* =====================================================================
@@ -1448,6 +1844,7 @@ function unmaskAll(id) {
   Array.prototype.forEach.call(document.querySelectorAll('[data-mask-toggle="' + id + '"]'), function (b) {
     b.classList.remove('on');
     b.setAttribute('aria-pressed', 'false');
+    if (id === 'memoWrap') b.textContent = '遮住答案';
   });
 }
 
@@ -1458,10 +1855,13 @@ function bindMaskClick() {
       var id = btn.getAttribute('data-mask-toggle');
       var el = $(id);
       if (!el) return;
+      var fold = closest(el, 'details');
+      if (fold) fold.open = true;
       var on = !el.classList.contains('masked');
       el.classList.toggle('masked', on);
       btn.classList.toggle('on', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (id === 'memoWrap') btn.textContent = on ? '显示答案' : '遮住答案';
       if (!on) {
         Array.prototype.forEach.call(el.querySelectorAll('.v'), function (v) { v.classList.remove('revealed'); });
       }
@@ -1491,6 +1891,11 @@ function init() {
   $('formulaKey').innerHTML = formulaKeyHTML();
   $('ionWrap').innerHTML = ionHTML();
   $('memoWrap').innerHTML = memoHTML();
+  $('memoNav').innerHTML = memoNavHTML();
+  applyMemoFilter();
+  $('bibeiValence').innerHTML = bibeiCardHTML(0);
+  $('bibeiFormula').innerHTML = bibeiCardHTML(1);
+  $('bibeiAtom').innerHTML = bibeiCardHTML(2);
   $('atomTable').innerHTML = atomTableHTML();
 
   var opts = '';
@@ -1500,6 +1905,9 @@ function init() {
   renderAtom(11);
   renderCore();
   bindMaskClick();
+  window.addEventListener('beforeprint', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('details.fold'), function (d) { d.open = true; });
+  });
 
   Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function (b) {
     b.addEventListener('click', function () { showView(b.getAttribute('data-v')); });
@@ -1533,6 +1941,13 @@ function init() {
     var z = Number(card.getAttribute('data-z'));
     coreState.revealed[z] = !coreState.revealed[z];
     renderCore();
+  });
+
+  $('memoNav').addEventListener('click', function (ev) {
+    var b = closest(ev.target, '[data-memo-go]');
+    if (!b) return;
+    memoSel = b.getAttribute('data-memo-go');
+    applyMemoFilter();
   });
 
   $('atomZ').addEventListener('change', function () { renderAtom(Number(this.value) || 11); });
@@ -1589,8 +2004,60 @@ function init() {
 
   ['printQuiz', 'printValence', 'printFormula', 'printMemo'].forEach(function (id) {
     var btn = $(id);
-    if (btn) btn.addEventListener('click', function () { window.print(); });
+    if (btn) btn.addEventListener('click', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('details.fold'), function (d) { d.open = true; });
+      window.print();
+    });
   });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bibei-drill]'), function (b) {
+    b.addEventListener('click', function () {
+      var s = b.getAttribute('data-bibei-drill');
+      drillOpen(s === 'all' ? 'all' : Number(s));
+    });
+  });
+
+  var drillEl = $('drill');
+  if (drillEl) {
+    drillEl.addEventListener('click', function (ev) {
+      if (closest(ev.target, '[data-drill-close]')) { drillClose(); return; }
+      var b = closest(ev.target, '[data-drill]');
+      if (!b) return;
+      var act = b.getAttribute('data-drill');
+      if (act === 'close') drillClose();
+      else if (act === 'show') drillReveal();
+      else if (act === 'ok') drillMark(true);
+      else if (act === 'miss') drillMark(false);
+      else if (act === 'missed') {
+        var items = drill.missed.slice();
+        if (items.length) drillStartPool(items, '只练不熟 · ' + items.length + ' 条');
+      } else if (act === 'restart') drillStart(drill.scope);
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (!drill.open || drillEl.hidden) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); drillClose(); return; }
+      var tag = ev.target && ev.target.tagName;
+      if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') {
+        if (ev.key === ' ' || ev.key === 'Enter') return;
+      }
+      if (drill.pos >= drill.deck.length) {
+        if (ev.key === ' ' || ev.key === 'Enter') {
+          ev.preventDefault();
+          if (drill.missed.length) {
+            var mm = drill.missed.slice();
+            drillStartPool(mm, '只练不熟 · ' + mm.length + ' 条');
+          } else drillStart(drill.scope);
+        }
+        return;
+      }
+      if (!drill.revealed) {
+        if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); drillReveal(); }
+        return;
+      }
+      if (ev.key === ' ' || ev.key === 'Enter' || ev.key === 'ArrowRight') { ev.preventDefault(); drillMark(true); }
+      else if (ev.key === 'ArrowLeft' || ev.key === 'n' || ev.key === 'N') { ev.preventDefault(); drillMark(false); }
+    });
+  }
 
   showView(hashView());
 }
