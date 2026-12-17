@@ -283,7 +283,7 @@ const RULES = PT.RULES;
 eq(RULES.length, 9, '口诀条数');
 RULES.forEach((r) => { if (!r.t || !r.r || !r.b) fail('口诀条字段缺失：' + JSON.stringify(r)); });
 const ruleAll = RULES.map((r) => r.r + r.b).join('\n');
-for (const s of ['氢氦锂铍硼', '钾钙钠镁铝', '一价钾钠氯氢银', '正价在左', '金属失电子']) {
+for (const s of ['氢氦锂铍硼', '钾钙钠镁铝', '一价钾(K)钠(Na)氯(Cl)氢(H)银(Ag)', '正价在左', '金属失电子']) {
   if (!ruleAll.includes(s)) fail('口诀缺少：' + s);
 }
 if (!ruleAll.includes('②') && !ruleAll.includes('③')) fail('口诀应指路到细节视图');
