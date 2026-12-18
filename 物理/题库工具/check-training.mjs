@@ -71,7 +71,7 @@ function runCore() {
      calc meterratio/singleammeter/sensordivider、read sensorpoint） */
   /* 2026-12-12 欧姆定律卷补题：model +3（tempres/meterrole/dynmeter）、calc +2
      （sensoralarm/replaceRx）、draw +1（lampcircuit）。nav 不计入这 5 个模块。 */
-  const want = [['model', 28], ['amount', 13], ['calc', 20], ['draw', 5], ['read', 8]];
+  const want = [['model', 29], ['amount', 13], ['calc', 21], ['draw', 5], ['read', 8]];
   const got = PT.modules.map((m) => [m.id, (m.kinds || []).length]);
   const bad = want.filter((w, i) => !got[i] || got[i][0] !== w[0] || got[i][1] !== w[1]);
   if (got.length !== want.length || bad.length) {
