@@ -196,74 +196,74 @@ function tex(s){return texHTML(parseTex(String(s||'')));}
 var GROUPS=['数与式','方程与不等式','函数','三角形','四边形与圆','统计与概率','常用方法','几何定理背诵'];
 var DATA=[
   /* ---------- 数与式 ---------- */
-  {g:'数与式',n:'绝对值',t:'|a|=a\;(a\\ge 0),\quad |a|=-a\;(a<0)',note:'几何意义：数轴上表示 a 的点到原点的距离；|a|≥0。',hot:1},
-  {g:'数与式',n:'相反数与倒数',t:'a+(-a)=0,\quad a\\cdot\\frac{1}{a}=1\;(a\\ne 0)',note:'0 没有倒数；相反数是自身的是 0，倒数是自身的是 ±1。'},
+  {g:'数与式',n:'绝对值',t:'|a|=a\\;(a\\ge 0),\\quad |a|=-a\\;(a<0)',note:'几何意义：数轴上表示 a 的点到原点的距离；|a|≥0。',hot:1},
+  {g:'数与式',n:'相反数与倒数',t:'a+(-a)=0,\\quad a\\cdot\\frac{1}{a}=1\\;(a\\ne 0)',note:'0 没有倒数；相反数是自身的是 0，倒数是自身的是 ±1。'},
   {g:'数与式',n:'同底数幂相乘',t:'a^m\\cdot a^n=a^{m+n}',note:'底数不变，指数相加；m、n 为正整数（后续可推广到整数）。',hot:1},
-  {g:'数与式',n:'幂的乘方与积的乘方',t:'(a^m)^n=a^{mn},\quad (ab)^n=a^nb^n',note:'幂的乘方指数相乘；积的乘方要把每个因式分别乘方。',hot:1},
-  {g:'数与式',n:'同底数幂相除 · 零指数 · 负指数',t:'a^m\\div a^n=a^{m-n},\quad a^0=1,\quad a^{-p}=\\frac{1}{a^p}\;(a\\ne 0)',note:'零指数与负指数的底数都不能为 0，这是最容易漏的条件。'},
+  {g:'数与式',n:'幂的乘方与积的乘方',t:'(a^m)^n=a^{mn},\\quad (ab)^n=a^nb^n',note:'幂的乘方指数相乘；积的乘方要把每个因式分别乘方。',hot:1},
+  {g:'数与式',n:'同底数幂相除 · 零指数 · 负指数',t:'a^m\\div a^n=a^{m-n},\\quad a^0=1,\\quad a^{-p}=\\frac{1}{a^p}\\;(a\\ne 0)',note:'零指数与负指数的底数都不能为 0，这是最容易漏的条件。'},
   {g:'数与式',n:'平方差公式',t:'(a+b)(a-b)=a^2-b^2',note:'只有「一项相同、一项互为相反数」才能直接用。',hot:1},
   {g:'数与式',n:'完全平方公式',t:'(a\\pm b)^2=a^2\\pm 2ab+b^2',note:'中间项是 ±2ab，不是 ±ab；a²+b²=(a+b)²−2ab。',hot:1},
-  {g:'数与式',n:'因式分解常用式',t:'ma+mb+mc=m(a+b+c),\quad a^2-b^2=(a+b)(a-b)',note:'先提公因式，再看公式法；分解到每个因式都不能再分为止。'},
-  {g:'数与式',n:'分式的基本性质',t:'\\frac{a}{b}=\\frac{a\\cdot m}{b\\cdot m}\;(b\\ne 0,\\;m\\ne 0)',note:'分子分母同乘（除）同一个不为 0 的整式，分式值不变。'},
-  {g:'数与式',n:'二次根式性质',t:'\\sqrt{a^2}=|a|,\quad \\sqrt{ab}=\\sqrt{a}\\sqrt{b}\;(a\\ge 0,\\;b\\ge 0)',note:'√a 本身要求 a≥0；化简 √a² 必须带绝对值，除非已知 a≥0。',hot:1},
-  {g:'数与式',n:'二次根式除法',t:'\\frac{\\sqrt{a}}{\\sqrt{b}}=\\sqrt{\\frac{a}{b}}\;(a\\ge 0,\\;b>0)',note:'分母不能为 0；结果要化成最简二次根式（被开方数不含分母、不含能开方的因数）。'},
+  {g:'数与式',n:'因式分解常用式',t:'ma+mb+mc=m(a+b+c),\\quad a^2-b^2=(a+b)(a-b)',note:'先提公因式，再看公式法；分解到每个因式都不能再分为止。'},
+  {g:'数与式',n:'分式的基本性质',t:'\\frac{a}{b}=\\frac{a\\cdot m}{b\\cdot m}\\;(b\\ne 0,\\;m\\ne 0)',note:'分子分母同乘（除）同一个不为 0 的整式，分式值不变。'},
+  {g:'数与式',n:'二次根式性质',t:'\\sqrt{a^2}=|a|,\\quad \\sqrt{ab}=\\sqrt{a}\\sqrt{b}\\;(a\\ge 0,\\;b\\ge 0)',note:'√a 本身要求 a≥0；化简 √a² 必须带绝对值，除非已知 a≥0。',hot:1},
+  {g:'数与式',n:'二次根式除法',t:'\\frac{\\sqrt{a}}{\\sqrt{b}}=\\sqrt{\\frac{a}{b}}\\;(a\\ge 0,\\;b>0)',note:'分母不能为 0；结果要化成最简二次根式（被开方数不含分母、不含能开方的因数）。'},
 
   /* ---------- 方程与不等式 ---------- */
-  {g:'方程与不等式',n:'一元一次方程',t:'ax+b=0\;(a\\ne 0)\\;\\Rightarrow\\;x=-\\frac{b}{a}',note:'解法：去分母 → 去括号 → 移项 → 合并 → 系数化为 1。'},
-  {g:'方程与不等式',n:'一元二次方程一般式',t:'ax^2+bx+c=0\;(a\\ne 0)',note:'先整理成一般式再判断 a、b、c；b、c 可以是 0，a 不能是 0。',hot:1},
-  {g:'方程与不等式',n:'求根公式',t:'x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}\;(a\\ne 0,\\;\\Delta\\ge 0)',note:'分母是 2a；根号里是 b²−4ac；负号和 ± 都不能丢。',hot:1},
+  {g:'方程与不等式',n:'一元一次方程',t:'ax+b=0\\;(a\\ne 0)\\;\\Rightarrow\\;x=-\\frac{b}{a}',note:'解法：去分母 → 去括号 → 移项 → 合并 → 系数化为 1。'},
+  {g:'方程与不等式',n:'一元二次方程一般式',t:'ax^2+bx+c=0\\;(a\\ne 0)',note:'先整理成一般式再判断 a、b、c；b、c 可以是 0，a 不能是 0。',hot:1},
+  {g:'方程与不等式',n:'求根公式',t:'x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}\\;(a\\ne 0,\\;\\Delta\\ge 0)',note:'分母是 2a；根号里是 b²−4ac；负号和 ± 都不能丢。',hot:1},
   {g:'方程与不等式',n:'根的判别式',t:'\\Delta=b^2-4ac',note:'Δ>0 两个不相等实根；Δ=0 两个相等实根；Δ<0 没有实根。',hot:1},
-  {g:'方程与不等式',n:'韦达定理',t:'x_1+x_2=-\\frac{b}{a},\quad x_1x_2=\\frac{c}{a}',note:'使用前必须确认 a≠0 且 Δ≥0；「和」有负号，「积」没有。',hot:1},
-  {g:'方程与不等式',n:'两根的常用变形',t:'x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2,\quad |x_1-x_2|=\\frac{\\sqrt{\\Delta}}{|a|}',note:'平方和减 2 倍积；差的平方减 4 倍积。含参题求出参数后要回代检验 Δ。'},
+  {g:'方程与不等式',n:'韦达定理',t:'x_1+x_2=-\\frac{b}{a},\\quad x_1x_2=\\frac{c}{a}',note:'使用前必须确认 a≠0 且 Δ≥0；「和」有负号，「积」没有。',hot:1},
+  {g:'方程与不等式',n:'两根的常用变形',t:'x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2,\\quad |x_1-x_2|=\\frac{\\sqrt{\\Delta}}{|a|}',note:'平方和减 2 倍积；差的平方减 4 倍积。含参题求出参数后要回代检验 Δ。'},
   {g:'方程与不等式',n:'增长率 · 降价率模型',t:'a(1+x)^n=b\\;\\text{（增长）},\\quad a(1-x)^n=b\\;\\text{（降价）}',note:'a 是原量，b 是变化 n 次后的量，x 是每次的百分率，中考只考 n=2。解时不要展开：先两边同除 a 再开方（b/a 常凑成完全平方数，如 0.81=0.9²），1±x 只取正根，另一个根按实际意义舍去（降价率不能 ≥100%）。',hot:1},
   {g:'方程与不等式',n:'分式方程验根',t:'\\text{去分母}\\;\\Rightarrow\\;\\text{整式方程}\\;\\Rightarrow\\;\\text{必须验根}',note:'使最简公分母为 0 的根是增根，必须舍去——分式方程不验根直接扣分。',hot:1},
-  {g:'方程与不等式',n:'不等式两边同乘一个数',t:'a>b,\\;c>0\\;\\Rightarrow\\;ac>bc;\quad a>b,\\;c<0\\;\\Rightarrow\\;ac<bc',note:'乘（除）负数时不等号方向必须改变，这是最高频的错点。',hot:1},
+  {g:'方程与不等式',n:'不等式两边同乘一个数',t:'a>b,\\;c>0\\;\\Rightarrow\\;ac>bc;\\quad a>b,\\;c<0\\;\\Rightarrow\\;ac<bc',note:'乘（除）负数时不等号方向必须改变，这是最高频的错点。',hot:1},
   {g:'方程与不等式',n:'一元一次不等式组解集口诀',t:'\\text{同大取大，同小取小；大小小大中间找，大大小小无解}',note:'先在数轴上画每条不等式的解集，再取公共部分最稳。'},
 
   /* ---------- 函数 ---------- */
-  {g:'函数',n:'一次函数',t:'y=kx+b\;(k\\ne 0)',note:'k>0 时 y 随 x 增大而增大；k<0 时减小。b 是与 y 轴交点的纵坐标。',hot:1},
-  {g:'函数',n:'一次函数与坐标轴交点',t:'\\text{与 }y\\text{ 轴：}(0,b),\quad \\text{与 }x\\text{ 轴：}\\left(-\\frac{b}{k},0\\right)',note:'求与 x 轴交点就是令 y=0 解方程；k 在分母，k≠0。'},
-  {g:'函数',n:'正比例函数',t:'y=kx\;(k\\ne 0)',note:'图象是过原点的直线；k 是斜率，也是 y 与 x 的比值。'},
-  {g:'函数',n:'反比例函数',t:'y=\\frac{k}{x}\;(k\\ne 0)',note:'k>0 图象在第一、三象限；k<0 在第二、四象限。x≠0，图象不与坐标轴相交。',hot:1},
+  {g:'函数',n:'一次函数',t:'y=kx+b\\;(k\\ne 0)',note:'k>0 时 y 随 x 增大而增大；k<0 时减小。b 是与 y 轴交点的纵坐标。',hot:1},
+  {g:'函数',n:'一次函数与坐标轴交点',t:'\\text{与 }y\\text{ 轴：}(0,b),\\quad \\text{与 }x\\text{ 轴：}\\left(-\\frac{b}{k},0\\right)',note:'求与 x 轴交点就是令 y=0 解方程；k 在分母，k≠0。'},
+  {g:'函数',n:'正比例函数',t:'y=kx\\;(k\\ne 0)',note:'图象是过原点的直线；k 是斜率，也是 y 与 x 的比值。'},
+  {g:'函数',n:'反比例函数',t:'y=\\frac{k}{x}\\;(k\\ne 0)',note:'k>0 图象在第一、三象限；k<0 在第二、四象限。x≠0，图象不与坐标轴相交。',hot:1},
   {g:'函数',n:'反比例函数 k 的几何意义',t:'S_{\\text{矩形}}=|xy|=|k|',note:'双曲线上一点向两坐标轴作垂线，与原点围成的矩形面积恒为 |k|。',hot:1},
-  {g:'函数',n:'二次函数三种形式',t:'y=ax^2+bx+c=a(x-h)^2+k=a(x-x_1)(x-x_2)\;(a\\ne 0)',note:'一般式看系数，顶点式看顶点，交点式看与 x 轴交点；换形式时 a 不变。'},
+  {g:'函数',n:'二次函数三种形式',t:'y=ax^2+bx+c=a(x-h)^2+k=a(x-x_1)(x-x_2)\\;(a\\ne 0)',note:'一般式看系数，顶点式看顶点，交点式看与 x 轴交点；换形式时 a 不变。'},
   {g:'函数',n:'顶点式与顶点',t:'y=a(x-h)^2+k,\\quad \\text{顶点 }(h,k),\\;\\text{对称轴 }x=h',note:'括号里是 x−h，所以 y=a(x−2)²+3 的顶点是 (2,3)，不是 (−2,3)。',hot:1},
   {g:'函数',n:'交点式与对称轴',t:'y=a(x-x_1)(x-x_2),\\quad x=\\frac{x_1+x_2}{2}',note:'x₁、x₂ 是与 x 轴交点的横坐标；交点坐标写作 (x₁,0)、(x₂,0)。'},
   {g:'函数',n:'抛物线对称轴',t:'x=-\\frac{b}{2a}',note:'是直线 x=… 不是一个数；负号不能丢。用交点式算出的中点应与此一致。',hot:1},
   {g:'函数',n:'抛物线顶点坐标',t:'\\left(-\\frac{b}{2a},\\;\\frac{4ac-b^2}{4a}\\right)',note:'纵坐标分子是 4ac−b²（与 Δ 符号相反），分母是 4a；横坐标分母是 2a，别写串。',hot:1},
-  {g:'函数',n:'抛物线与 x 轴的交点与 Δ',t:'\\Delta>0\\;\\Rightarrow\\;\\text{两个交点};\quad \\Delta=0\\;\\Rightarrow\\;\\text{一个交点};\quad \\Delta<0\\;\\Rightarrow\\;\\text{无交点}',note:'交点个数就是方程 ax²+bx+c=0 的实数根个数。'},
+  {g:'函数',n:'抛物线与 x 轴的交点与 Δ',t:'\\Delta>0\\;\\Rightarrow\\;\\text{两个交点};\\quad \\Delta=0\\;\\Rightarrow\\;\\text{一个交点};\\quad \\Delta<0\\;\\Rightarrow\\;\\text{无交点}',note:'交点个数就是方程 ax²+bx+c=0 的实数根个数。'},
   {g:'函数',n:'图象平移',t:'\\text{左加右减（括号里），上加下减（括号外）}',note:'右移 m：y=a(x−h−m)²+k，顶点横坐标变成 h+m；a 不变，形状不变。',hot:1},
   {g:'函数',n:'函数图象的交点',t:'\\text{两图象交点坐标}=\\text{联立两解析式方程组的解}',note:'交点横坐标是方程的解，纵坐标要再代回解析式求。'},
 
   /* ---------- 三角形 ---------- */
-  {g:'三角形',n:'三角形内角和与外角',t:'\\angle A+\\angle B+\\angle C=180^\\circ,\quad \\text{外角}=\\text{不相邻两内角之和}',note:'外角和是 360°；一个外角大于任何一个与它不相邻的内角。',hot:1},
+  {g:'三角形',n:'三角形内角和与外角',t:'\\angle A+\\angle B+\\angle C=180^\\circ,\\quad \\text{外角}=\\text{不相邻两内角之和}',note:'外角和是 360°；一个外角大于任何一个与它不相邻的内角。',hot:1},
   {g:'三角形',n:'三角形三边关系',t:'|a-b|<c<a+b',note:'任意两边之和大于第三边；判断能否组成三角形，只需检验「较小两边之和 > 最大边」。'},
   {g:'三角形',n:'三角形面积',t:'S=\\frac{1}{2}ah',note:'a 是底，h 是这条底上的高；等底等高的三角形面积相等。',hot:1},
-  {g:'三角形',n:'三角形中位线',t:'DE\\parallel BC,\quad DE=\\frac{1}{2}BC',note:'连接两边中点的线段叫中位线；一个三角形有三条中位线。',hot:1},
+  {g:'三角形',n:'三角形中位线',t:'DE\\parallel BC,\\quad DE=\\frac{1}{2}BC',note:'连接两边中点的线段叫中位线；一个三角形有三条中位线。',hot:1},
   {g:'三角形',n:'勾股定理及逆定理',t:'a^2+b^2=c^2\\;(c\\text{ 为斜边})',note:'逆定理：若三边满足 a²+b²=c²，则该三角形是直角三角形。常用数：3-4-5、5-12-13、6-8-10。',hot:1},
   {g:'三角形',n:'直角三角形斜边中线',t:'\\text{斜边上的中线}=\\frac{1}{2}\\text{斜边}',note:'斜边中点到三个顶点距离相等（它也是外接圆圆心）。'},
   {g:'三角形',n:'30° 角所对直角边',t:'\\text{直角三角形中 }30^\\circ\\text{ 角所对直角边}=\\frac{1}{2}\\text{斜边}',note:'反过来也成立：直角边等于斜边一半，则它所对的角是 30°。'},
   {g:'三角形',n:'全等三角形判定',t:'SSS,\\;SAS,\\;ASA,\\;AAS,\\;\\text{直角三角形 }HL',note:'SSA 和 AAA 不能判定全等；找条件时优先找公共边、公共角、平行线带来的等角。'},
   {g:'三角形',n:'相似三角形性质',t:'\\frac{a\'}{a}=\\frac{b\'}{b}=\\frac{c\'}{c}=k,\\quad \\frac{S\'}{S}=k^2',note:'对应边比 = 相似比 k；周长比 = k；面积比 = k²（最容易漏平方）。',hot:1},
-  {g:'三角形',n:'相似三角形判定',t:'AA:\\;\\text{两角对应相等};\quad SAS:\\;\\text{两边成比例且夹角相等};\quad SSS:\\;\\text{三边成比例}',note:'平行于三角形一边的直线截出的三角形与原三角形相似（A 型、X 型）。'},
-  {g:'三角形',n:'角平分线与垂直平分线',t:'\\text{角平分线上的点到角两边距离相等};\quad \\text{垂直平分线上的点到线段两端距离相等}',note:'这两个性质常用来做「最少 payoff」的辅助线：往两边作垂线、或连两端点。'},
-  {g:'三角形',n:'锐角三角函数',t:'\\sin A=\\frac{a}{c},\quad \\cos A=\\frac{b}{c},\quad \\tan A=\\frac{a}{b}',note:'在直角三角形中，a 是 ∠A 的对边，b 是邻边，c 是斜边。',hot:1},
-  {g:'三角形',n:'三角函数基本关系',t:'\\sin^2 A+\\cos^2 A=1,\quad \\tan A=\\frac{\\sin A}{\\cos A}',note:'∠A 越大，sinA、tanA 越大，cosA 越小；特殊值：30°、45°、60° 必背。'},
-  {g:'三角形',n:'解直角三角形边角关系',t:'a=c\\sin A,\quad b=c\\cos A,\quad a=b\\tan A',note:'已知一边一角（或两边）就能解；应用题先画直角三角形，标出仰角、俯角、坡角。'},
+  {g:'三角形',n:'相似三角形判定',t:'AA:\\;\\text{两角对应相等};\\quad SAS:\\;\\text{两边成比例且夹角相等};\\quad SSS:\\;\\text{三边成比例}',note:'平行于三角形一边的直线截出的三角形与原三角形相似（A 型、X 型）。'},
+  {g:'三角形',n:'角平分线与垂直平分线',t:'\\text{角平分线上的点到角两边距离相等};\\quad \\text{垂直平分线上的点到线段两端距离相等}',note:'这两个性质常用来找辅助线：往两边作垂线、或连两端点。'},
+  {g:'三角形',n:'锐角三角函数',t:'\\sin A=\\frac{a}{c},\\quad \\cos A=\\frac{b}{c},\\quad \\tan A=\\frac{a}{b}',note:'在直角三角形中，a 是 ∠A 的对边，b 是邻边，c 是斜边。',hot:1},
+  {g:'三角形',n:'三角函数基本关系',t:'\\sin^2 A+\\cos^2 A=1,\\quad \\tan A=\\frac{\\sin A}{\\cos A}',note:'∠A 越大，sinA、tanA 越大，cosA 越小；特殊值：30°、45°、60° 必背。'},
+  {g:'三角形',n:'解直角三角形边角关系',t:'a=c\\sin A,\\quad b=c\\cos A,\\quad a=b\\tan A',note:'已知一边一角（或两边）就能解；应用题先画直角三角形，标出仰角、俯角、坡角。'},
 
   /* ---------- 四边形与圆 ---------- */
-  {g:'四边形与圆',n:'多边形内角和',t:'(n-2)\\cdot 180^\\circ,\quad \\text{外角和}=360^\\circ',note:'任意多边形外角和都是 360°；正 n 边形每个外角是 360°/n。',hot:1},
+  {g:'四边形与圆',n:'多边形内角和',t:'(n-2)\\cdot 180^\\circ,\\quad \\text{外角和}=360^\\circ',note:'任意多边形外角和都是 360°；正 n 边形每个外角是 360°/n。',hot:1},
   {g:'四边形与圆',n:'平行四边形',t:'\\text{对边平行且相等，对角相等，对角线互相平分}',note:'判定：两组对边分别平行 / 分别相等 / 一组对边平行且相等 / 对角线互相平分。'},
-  {g:'四边形与圆',n:'矩形 · 菱形 · 正方形',t:'\\text{矩形：四个角都是直角，对角线相等};\quad \\text{菱形：四边相等，对角线垂直平分}',note:'正方形同时具备矩形和菱形的一切性质；对角线相等且垂直平分的是正方形。'},
+  {g:'四边形与圆',n:'矩形 · 菱形 · 正方形',t:'\\text{矩形：四个角都是直角，对角线相等};\\quad \\text{菱形：四边相等，对角线垂直平分}',note:'正方形同时具备矩形和菱形的一切性质；对角线相等且垂直平分的是正方形。'},
   {g:'四边形与圆',n:'梯形中位线',t:'l=\\frac{1}{2}(a+b)',note:'a、b 是上、下底；梯形面积 S=(a+b)h/2=中位线×高。'},
   {g:'四边形与圆',n:'圆的周长与面积',t:'C=2\\pi r,\\quad S=\\pi r^2',note:'半径 r、直径 d=2r；圆周率 π≈3.14，结果按要求保留 π 或取近似。',hot:1},
   {g:'四边形与圆',n:'弧长公式',t:'l=\\frac{n\\pi r}{180}',note:'n 是圆心角的度数（不带 ° 直接代入）；弧长是圆周长的一部分。',hot:1},
   {g:'四边形与圆',n:'扇形面积',t:'S=\\frac{n\\pi r^2}{360}=\\frac{1}{2}lr',note:'l 是该扇形的弧长；第二个公式在已知弧长时最快。',hot:1},
   {g:'四边形与圆',n:'圆锥侧面积与全面积',t:'S_{\\text{侧}}=\\pi rl,\\quad S_{\\text{全}}=\\pi rl+\\pi r^2',note:'r 是底面半径，l 是母线长（不是圆锥的高）；侧面展开是扇形。',hot:1},
   {g:'四边形与圆',n:'垂径定理',t:'\\text{垂直于弦的直径平分这条弦，并且平分弦所对的两条弧}',note:'常作辅助线：过圆心作弦的垂线，再用勾股定理求半径或弦长。'},
-  {g:'四边形与圆',n:'圆周角定理',t:'\\text{同弧所对圆周角}=\\frac{1}{2}\\text{圆心角};\quad \\text{直径所对圆周角}=90^\\circ',note:'同弧所对的圆周角相等；圆内接四边形对角互补。',hot:1},
+  {g:'四边形与圆',n:'圆周角定理',t:'\\text{同弧所对圆周角}=\\frac{1}{2}\\text{圆心角};\\quad \\text{直径所对圆周角}=90^\\circ',note:'同弧所对的圆周角相等；圆内接四边形对角互补。',hot:1},
   {g:'四边形与圆',n:'切线性质',t:'\\text{切线}\\perp\\text{过切点的半径}',note:'证明切线常用两种思路：连半径证垂直；已知垂直则证半径。'},
-  {g:'四边形与圆',n:'点与圆、圆与圆的位置关系',t:'d>r\\;\\Leftrightarrow\\;\\text{点在圆外};\quad d=r\\;\\Leftrightarrow\\;\\text{点在圆上};\quad d<r\\;\\Leftrightarrow\\;\\text{点在圆内}',note:'两圆位置关系用圆心距 d 与 R±r 比较；外切 d=R+r，内切 d=|R−r|。'},
+  {g:'四边形与圆',n:'点与圆、圆与圆的位置关系',t:'d>r\\;\\Leftrightarrow\\;\\text{点在圆外};\\quad d=r\\;\\Leftrightarrow\\;\\text{点在圆上};\\quad d<r\\;\\Leftrightarrow\\;\\text{点在圆内}',note:'两圆位置关系用圆心距 d 与 R±r 比较；外切 d=R+r，内切 d=|R−r|。'},
 
   /* ---------- 统计与概率 ---------- */
   {g:'统计与概率',n:'平均数',t:'\\bar{x}=\\frac{x_1+x_2+\\cdots+x_n}{n}',note:'反映平均水平，容易受极端值影响；每个数据都要算进去。',hot:1},
@@ -272,17 +272,17 @@ var DATA=[
   {g:'统计与概率',n:'方差',t:'s^2=\\frac{1}{n}\\left[(x_1-\\bar{x})^2+\\cdots+(x_n-\\bar{x})^2\\right]',note:'方差越小，数据波动越小、越稳定；先求平均数再代入。',hot:1},
   {g:'统计与概率',n:'标准差',t:'s=\\sqrt{\\frac{1}{n}\\left[(x_1-\\bar{x})^2+\\cdots+(x_n-\\bar{x})^2\\right]}',note:'标准差是方差的算术平方根，单位与原数据相同。'},
   {g:'统计与概率',n:'极差',t:'\\text{极差}=\\text{最大值}-\\text{最小值}',note:'计算最简便，但只用到两个极端数据。'},
-  {g:'统计与概率',n:'频数与频率',t:'\\text{频率}=\\frac{\\text{频数}}{\\text{总数}},\quad \\sum \\text{频率}=1',note:'各小组频数之和 = 数据总数；频率之和 = 1。'},
-  {g:'统计与概率',n:'古典概型概率',t:'P(A)=\\frac{m}{n}\;(0\\le P(A)\\le 1)',note:'n 是等可能结果总数，m 是事件 A 包含的结果数；"等可能"是前提。',hot:1},
+  {g:'统计与概率',n:'频数与频率',t:'\\text{频率}=\\frac{\\text{频数}}{\\text{总数}},\\quad \\sum \\text{频率}=1',note:'各小组频数之和 = 数据总数；频率之和 = 1。'},
+  {g:'统计与概率',n:'古典概型概率',t:'P(A)=\\frac{m}{n}\\;(0\\le P(A)\\le 1)',note:'n 是等可能结果总数，m 是事件 A 包含的结果数；"等可能"是前提。',hot:1},
   {g:'统计与概率',n:'两步概率',t:'P(\\text{两步都发生})=P(\\text{第一步})\\cdot P(\\text{第二步})',note:'用树状图或列表法不重不漏；「放回」与「不放回」会改变第二步的概率。'},
 
   /* ---------- 常用方法 ---------- */
-  {g:'常用方法',n:'数轴上的距离与中点',t:'AB=|a-b|,\quad \\text{中点}=\\frac{a+b}{2}',note:'绝对值保证距离非负；两点的中点就是两数的算术平均数。'},
+  {g:'常用方法',n:'数轴上的距离与中点',t:'AB=|a-b|,\\quad \\text{中点}=\\frac{a+b}{2}',note:'绝对值保证距离非负；两点的中点就是两数的算术平均数。'},
   {g:'常用方法',n:'平面内两点距离',t:'d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}',note:'本质是勾股定理；特殊地，点在坐标轴上时其中一个差为 0。'},
   {g:'常用方法',n:'线段中点坐标',t:'\\left(\\frac{x_1+x_2}{2},\\;\\frac{y_1+y_2}{2}\\right)',note:'横、纵坐标分别取平均；与数轴中点公式是同一件事。'},
-  {g:'常用方法',n:'一次函数与方程（组）、不等式',t:'kx+b=0\\;\\Leftrightarrow\\;\\text{与 }x\\text{ 轴交点};\quad kx+b>0\\;\\Leftrightarrow\\;\\text{图象在 }x\\text{ 轴上方}',note:'两个一次函数图象的交点坐标就是对应二元一次方程组的解；看图象比代数运算更快。',hot:1},
+  {g:'常用方法',n:'一次函数与方程（组）、不等式',t:'kx+b=0\\;\\Leftrightarrow\\;\\text{与 }x\\text{ 轴交点};\\quad kx+b>0\\;\\Leftrightarrow\\;\\text{图象在 }x\\text{ 轴上方}',note:'两个一次函数图象的交点坐标就是对应二元一次方程组的解；看图象比代数运算更快。',hot:1},
   {g:'常用方法',n:'面积法',t:'S=\\frac{1}{2}ah=\\frac{1}{2}ab\\sin C',note:'同一个图形用两种方式表示面积，可以建立等量关系求高、求比值。'},
-  {g:'常用方法',n:'三种数学思想',t:'\\text{数形结合}\\;\\cdot\\;\\text{分类讨论}\\;\\cdot\\;\\text{转化与化归}',note:'含参数、动点、绝对值题要分类；解析式看不出来的关系，画图 often 一眼就清楚。'},
+  {g:'常用方法',n:'三种数学思想',t:'\\text{数形结合}\\;\\cdot\\;\\text{分类讨论}\\;\\cdot\\;\\text{转化与化归}',note:'含参数、动点、绝对值题要分类；解析式看不出来的关系，画图往往一眼就清楚。'},
 
   /* ---------- 几何定理背诵（八上 + 八下；Word 素材整理） ---------- */
   {g:'几何定理背诵',n:'角平分线 · 性质与判定',t:'\\text{角平分线}\\Leftrightarrow\\text{到两边距离相等}',hot:1,
@@ -357,7 +357,7 @@ var DATA=[
    tip:'做题先约公因数，看到 6-8-10 要能立刻认出是 3-4-5 的 2 倍。'}
 ];
 
-/* 几何定理示意图：内联 SVG，与卡片同体；按原文图形重绘，离线可看、打印清晰 */
+/* 内联示意图：几何定理 + 函数图象，与卡片同体；离线可看、打印清晰 */
 var FIGS={
  '角平分线 · 性质与判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M160 150L50 60M160 150L270 60M160 150L160 35" /><path d="M160 85L128 124M160 85L192 124" stroke-dasharray="4 3"/><path d="M134.3 116.3L142.1 122.6L135.8 130.3" /><path d="M185.7 116.3L177.9 122.6L184.2 130.3" /><path d="M143 136.1A22 22 0 0 1 160 128" /><path d="M160 128A22 22 0 0 1 177 136.1" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="44" y="52">A</text><text x="272" y="52">B</text><text x="150" y="28">C</text><text x="166" y="86">P</text><text x="112" y="122">D</text><text x="196" y="122">E</text><text x="148" y="172">O</text></g></svg>',
  '线段垂直平分线 · 性质与判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 132L270 132M160 25L160 170" /><path d="M160 62L50 132M160 62L270 132" /><path d="M160 122L150 122L150 132" /><path d="M108.2 102.1L101.8 91.9" /><path d="M218.2 91.9L211.8 102.1" /><path d="M102 127L102 137M108 127L108 137" /><path d="M212 127L212 137M218 127L218 137" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="38" y="150">A</text><text x="272" y="150">B</text><text x="150" y="152">C</text><text x="166" y="60">P</text><text x="166" y="30">l</text></g></svg>',
@@ -372,7 +372,17 @@ var FIGS={
  '正方形 · 判定':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M120 145L120 45L220 45L220 145ZM120 145L220 45M120 45L220 145" /><path d="M120 55L130 55L130 45" /><path d="M210 45L210 55L220 55" /><path d="M220 135L210 135L210 145" /><path d="M130 145L130 135L120 135" /><path d="M115 95L125 95" /><path d="M225 95L215 95" /><path d="M167 40L167 50M173 40L173 50" /><path d="M167 140L167 150M173 140L173 150" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="108" y="160">A</text><text x="108" y="40">B</text><text x="222" y="40">C</text><text x="222" y="160">D</text><text x="135" y="172">矩形 + 菱形</text></g></svg>',
  '三角形中位线':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M160 25L55 150L265 150ZM107.5 87.5L212.5 87.5" /><path d="M138.3 60.1L129.2 52.4" /><path d="M85.8 122.6L76.7 114.9" /><path d="M188.9 50.1L179.7 57.8M192.8 54.7L183.6 62.4" /><path d="M241.4 112.6L232.2 120.3M245.3 117.2L236.1 124.9" /><path d="M160 82.5L165 87.5L160 92.5" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="150" y="20">A</text><text x="43" y="168">B</text><text x="267" y="168">C</text><text x="94" y="82">D</text><text x="218" y="82">E</text><text x="126" y="170">DE=½BC</text></g></svg>',
  '直角三角形斜边中线':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M60 40L60 145L250 145ZM60 145L155 92.5" /><path d="M60 133L72 133L72 145" /><path d="M110.4 61L104.6 71.5" /><path d="M205.4 113.5L199.6 124" /><path d="M104.6 113.5L110.4 124" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="48" y="36">A</text><text x="46" y="160">C</text><text x="252" y="160">B</text><text x="148" y="84">D</text><text x="104" y="170">CD=AD=BD=½AB</text></g></svg>',
- '常用勾股数':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M60 55L60 145L180 145Z" /><path d="M60 133L72 133L72 145" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="48" y="52">A</text><text x="182" y="160">B</text><text x="46" y="160">C</text><text x="42" y="105">3</text><text x="115" y="162">4</text><text x="128" y="88">5</text></g></svg>'
+ '常用勾股数':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M60 55L60 145L180 145Z" /><path d="M60 133L72 133L72 145" /></g><g font-size="16" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="48" y="52">A</text><text x="182" y="160">B</text><text x="46" y="160">C</text><text x="42" y="105">3</text><text x="115" y="162">4</text><text x="128" y="88">5</text></g></svg>',
+  '一次函数':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 140H302M40 162V18"/><path d="M294 136l6 4-6 4M36 24l4-6 4 6"/><path d="M60 158L280 42"/><path d="M60 42L280 158" stroke-dasharray="5 4"/></g><g font-size="13" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="266" y="48">k&gt;0</text><text x="266" y="160">k&lt;0</text><text x="30" y="156">O</text></g></svg>',
+  '一次函数与坐标轴交点':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 140H302M40 162V18"/><path d="M294 136l6 4-6 4M36 24l4-6 4 6"/><path d="M40 55L250 175"/></g><g font-size="13" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="44" y="50">(0,b)</text><text x="172" y="158">(-b/k,0)</text><text x="30" y="156">O</text></g></svg>',
+  '正比例函数':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 140H302M40 162V18"/><path d="M294 136l6 4-6 4M36 24l4-6 4 6"/><path d="M40 140L285 28"/></g><g font-size="13" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="232" y="48">y=kx</text><text x="30" y="156">O</text></g></svg>',
+  '反比例函数':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 140H302M40 162V18"/><path d="M294 136l6 4-6 4M36 24l4-6 4 6"/><path d="M62 25C95 55 135 60 180 60C225 60 270 100 300 138"/></g><g font-size="13" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="212" y="52">y=k/x</text><text x="146" y="104">k&gt;0</text></g></svg>',
+  '反比例函数 k 的几何意义':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 140H302M40 162V18"/><path d="M294 136l6 4-6 4M36 24l4-6 4 6"/><path d="M62 25C95 55 135 60 180 60C225 60 270 100 300 138"/><path d="M40 60H180V140" stroke-dasharray="4 3"/></g><g font-size="13" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="184" y="55">P</text><text x="90" y="106">S=|k|</text></g></svg>',
+  '顶点式与顶点':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 140H302M40 162V18"/><path d="M294 136l6 4-6 4M36 24l4-6 4 6"/><path d="M80 135Q160 -15 240 135"/><path d="M160 28V140" stroke-dasharray="4 3"/></g><g font-size="13" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="164" y="58">(h,k)</text><text x="164" y="34">x=h</text><text x="30" y="156">O</text></g></svg>',
+  '交点式与对称轴':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 140H302M40 162V18"/><path d="M294 136l6 4-6 4M36 24l4-6 4 6"/><path d="M60 25Q160 290 260 25"/><path d="M160 20V170" stroke-dasharray="4 3"/></g><g font-size="13" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="106" y="134">x₁</text><text x="196" y="134">x₂</text><text x="166" y="34">对称轴</text></g></svg>',
+  '抛物线与 x 轴的交点与 Δ':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 120H120M135 120H185M205 120H305"/><path d="M20 30Q70 250 120 30"/><path d="M135 30Q160 210 185 30"/><path d="M205 30Q250 120 295 30"/></g><g font-size="12" fill="#1b2333" text-anchor="middle" font-family="Cambria Math,Times New Roman,serif"><text x="70" y="150">Δ&gt;0 两个</text><text x="160" y="150">Δ=0 一个</text><text x="250" y="150">Δ&lt;0 无</text></g></svg>',
+  '图象平移':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 140H302"/><path d="M40 135Q110 -5 180 135"/><path d="M130 135Q200 -5 270 135" stroke-dasharray="5 4"/><path d="M150 48H186M180 44l6 4-6 4"/></g><g font-size="13" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="148" y="36">右移 m</text><text x="96" y="62">(h,k)</text><text x="188" y="62">(h+m,k)</text></g></svg>',
+  '函数图象的交点':'<svg viewBox="0 0 320 180"><g stroke="#1b2333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 140H302"/><path d="M80 30Q160 230 240 30"/><path d="M60 91H285"/><circle cx="110" cy="91" r="3" fill="#1b2333" stroke="none"/><circle cx="210" cy="91" r="3" fill="#1b2333" stroke="none"/></g><g font-size="13" fill="#1b2333" font-family="Cambria Math,Times New Roman,serif"><text x="236" y="44">y=f(x)</text><text x="268" y="86">y=c</text><text x="192" y="82">交点</text></g></svg>',
 };
 
 var $=function(s,r){return (r||document).querySelector(s);};
@@ -406,8 +416,9 @@ function render(){
           fig+'<div class="fx">'+tex(d.t)+'</div><div class="recite">'+lines+'</div></article>';
         return;
       }
+      var fig=FIGS[d.n]?'<div class="fig">'+FIGS[d.n]+'</div>':'';
       html+='<article class="item"><h3>'+esc(d.n)+(d.hot?'<span class="hot">高频</span>':'')+'</h3>'+
-        '<div class="fx">'+tex(d.t)+'</div><p class="note">'+esc(d.note)+'</p></article>';
+        fig+'<div class="fx">'+tex(d.t)+'</div><p class="note">'+esc(d.note)+'</p></article>';
     });
     html+='</div></section>';
   });

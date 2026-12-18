@@ -16,17 +16,20 @@ const script = (html.match(/<script>([\s\S]*?)<\/script>/) || [])[1];
 if (!script) fail('公式表缺少 <script> 数据块');
 try { new vm.Script(script); } catch (e) { fail('公式表脚本语法错误：' + e.message); }
 
-const dataM = script.match(/var DATA=(\[[\s\S]*?\]);\s*var \$=/);
+// 12-12 起 DATA 与 $ 之间插了 FIGS 示意图表，不能再靠「紧跟 var $=」定位数组结尾
+const dataM = script.match(/var DATA=(\[[\s\S]*?\n\]);/);
 if (!dataM) fail('找不到 DATA 数组');
 let DATA;
 try { DATA = vm.runInNewContext('(' + dataM[1] + ')'); } catch (e) { fail('DATA 解析失败：' + e.message); }
 if (!Array.isArray(DATA) || DATA.length < 70) fail('公式条目不足 70 条：' + (DATA && DATA.length));
 const groups = new Set();
 DATA.forEach((d, i) => {
-  if (!d.g || !d.n || !d.t || !d.note) fail('第 ' + (i + 1) + ' 条字段缺失：' + JSON.stringify(d));
+  // 几何定理背诵条目用 mem/w/law/tip 四行卡片，其余条目用 note
+  const need = d.g === '几何定理背诵' ? (d.mem && d.w && d.law) : d.note;
+  if (!d.g || !d.n || !d.t || !need) fail('第 ' + (i + 1) + ' 条字段缺失：' + JSON.stringify(d));
   groups.add(d.g);
 });
-if (groups.size !== 7) fail('分组数异常：期望 7，实际 ' + groups.size);
+if (groups.size !== 8) fail('分组数异常：期望 8（含 12-12 新增的几何定理背诵），实际 ' + groups.size);
 const groupsM = script.match(/var GROUPS=(\[[^\]]*\]);/);
 if (!groupsM) fail('找不到 GROUPS 定义');
 const defined = vm.runInNewContext(groupsM[1]);
@@ -47,9 +50,22 @@ try {
   vm.runInNewContext(script, { document: doc, window: { print() {} }, console, Set, Array, Object, String, Math, RegExp, JSON, Number });
 } catch (e) { fail('公式表运行异常：' + e.message); }
 const rendered = els['#list'].innerHTML;
-if ((rendered.match(/class="item"/g) || []).length !== DATA.length) fail('渲染条目数与 DATA 不一致');
+if ((rendered.match(/class="item(?: theorem)?"/g) || []).length !== DATA.length) fail('渲染条目数与 DATA 不一致');
 if (!/class="fr"/.test(rendered) || !/class="rt"/.test(rendered)) fail('分数 / 根号排版未生效');
 if (/\\frac|\\sqrt|\\text/.test(rendered)) fail('页面残留 TeX 源码');
+// 间距命令在 JS 字符串里必须双写反斜杠，否则会被 JS 吞掉，页面显示成字面 "quad" / ";"
+if (/(?<!\\)\\quad/.test(script) || /(?<!\\)\\[;]/.test(script)) fail('DATA 中有未转义的 \\quad / \\;，页面会显示成字面文本');
+if (/quad/.test(rendered.replace(/<[^>]+>/g, ''))) fail('渲染结果残留字面 quad 文本');
+
+/* 内联示意图：函数组 10 张，键名须与 DATA 对应，渲染图数须与匹配数一致 */
+const figsM = script.match(/var FIGS=(\{[\s\S]*?\n\});/);
+if (!figsM) fail('找不到 FIGS 表');
+const FIGS = vm.runInNewContext('(' + figsM[1] + ')');
+const fnFigCount = DATA.filter((d) => d.g === '函数' && FIGS[d.n]).length;
+if (fnFigCount !== 10) fail('函数配图数异常：期望 10，实际 ' + fnFigCount);
+Object.keys(FIGS).forEach((k) => { if (!DATA.some((d) => d.n === k)) fail('FIGS 有孤立键：' + k); });
+const figCount = DATA.filter((d) => FIGS[d.n]).length;
+if ((rendered.match(/<svg/g) || []).length !== figCount) fail('渲染图数与 FIGS 匹配数不一致');
 
 /* 高频筛选：独立开关 + 可与分类叠加 */
 const hotCount = DATA.filter((d) => d.hot).length;
@@ -57,7 +73,7 @@ if (hotCount < 20 || hotCount >= DATA.length) fail('高频条目数异常：' + 
 const chipEls = els['#chips'].children;
 const hotBtn = chipEls.find((x) => x.getAttribute('data-kind') === 'hot');
 if (!hotBtn || hotBtn.textContent.indexOf('高频') < 0) fail('缺少「只看高频」筛选按钮');
-const countItems = () => (els['#list'].innerHTML.match(/class="item"/g) || []).length;
+const countItems = () => (els['#list'].innerHTML.match(/class="item(?: theorem)?"/g) || []).length;
 
 hotBtn.onclick(); // 开
 if (countItems() !== hotCount) fail(`只看高频结果数不对：期望 ${hotCount}，实际 ${countItems()}`);
