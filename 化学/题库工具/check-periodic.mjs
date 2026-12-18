@@ -283,10 +283,16 @@ const RULES = PT.RULES;
 eq(RULES.length, 9, '口诀条数');
 RULES.forEach((r) => { if (!r.t || !r.r || !r.b) fail('口诀条字段缺失：' + JSON.stringify(r)); });
 const ruleAll = RULES.map((r) => r.r + r.b).join('\n');
+// 化合价口诀把符号用 <ruby>钾<rt>K</rt></ruby> 标在字上方；比纯文本时还原成「钾(K)」再校验
+const rulePlain = ruleAll.replace(/<ruby>([\u4e00-\u9fa5])<rt>([A-Za-z]+)<\/rt><\/ruby>/g, '$1($2)');
 for (const s of ['氢氦锂铍硼', '钾钙钠镁铝', '一价钾(K)钠(Na)氯(Cl)氢(H)银(Ag)', '正价在左', '金属失电子']) {
-  if (!ruleAll.includes(s)) fail('口诀缺少：' + s);
+  if (!rulePlain.includes(s)) fail('口诀缺少：' + s);
 }
 if (!ruleAll.includes('②') && !ruleAll.includes('③')) fail('口诀应指路到细节视图');
+// ruby 结构：化合价口诀的字必须全带符号标注，不能漏标或写反（rt 在前）
+eq(count(ruleAll, /<ruby>[\u4e00-\u9fa5]<rt>[A-Za-z]+<\/rt><\/ruby>/g), 18, '化合价口诀 ruby 标注数（钾钠氯氢银氧钙钡镁锌铝硅磷铁碳硫铜汞）');
+if (/<rt>[^<]*<\/rt>(?!<\/ruby>)/.test(ruleAll)) fail('ruby 结构异常：rt 后面应紧跟 </ruby>');
+if (count(PT.rulesHTML(), /class="recite ruby-recite"/g) !== 1) fail('含 ruby 的口诀应加 ruby-recite 类以撑开行高');
 
 /* ④ 周期表 / 卡片 / 搜索 / 详情 */
 const table = PT.tableHTML();

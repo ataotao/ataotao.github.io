@@ -186,6 +186,9 @@ table.data td.narrow{white-space:nowrap}
 .rule-list{display:grid;gap:10px;margin-top:12px}
 .rule{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
 .recite{margin:4px 0 8px;padding:9px 12px;background:#f0f7f8;border-left:3px solid var(--brand);border-radius:0 8px 8px 0;font-size:15px;font-weight:700;line-height:1.85;transition:filter .15s}
+.recite.ruby-recite{line-height:2.15}
+.recite ruby{ruby-align:center;ruby-position:over}
+.recite rt{font-size:.6em;line-height:1.1;font-weight:600;color:var(--brand);letter-spacing:0}
 .rule.masked .recite{filter:blur(6px);cursor:pointer;user-select:none}
 .rule.masked .recite.revealed{filter:none}
 .rule-body{margin:0;font-size:14px;line-height:1.75}
@@ -1066,7 +1069,7 @@ var RULES = [
    r:'从右往左读：<br>某化某，某酸某，几氧化几某。',
    b:'两种元素组成的化合物读「某化某」（NaCl 氯化钠）；含酸根读「某酸某」（Na₂CO₃ 碳酸钠）；氧化物读「氧化某」或「几氧化几某」（CO₂ 二氧化碳、P₂O₅ 五氧化二磷）。「亚」表示低价：FeCl₂ 氯化亚铁。读法细节与易错见 <b>④ 写化学式</b>。'},
   {t:'常见化合价口诀',
-   r:'一价钾(K)钠(Na)氯(Cl)氢(H)银(Ag)，二价氧(O)钙(Ca)钡(Ba)镁(Mg)锌(Zn)；<br>三铝(Al)四硅(Si)五价磷(P)，二三铁(Fe)、二四碳(C)；<br>二四六硫(S)都齐全，铜(Cu)汞(Hg)二价最常见。',
+   r:'一价<ruby>钾<rt>K</rt></ruby><ruby>钠<rt>Na</rt></ruby><ruby>氯<rt>Cl</rt></ruby><ruby>氢<rt>H</rt></ruby><ruby>银<rt>Ag</rt></ruby>，二价<ruby>氧<rt>O</rt></ruby><ruby>钙<rt>Ca</rt></ruby><ruby>钡<rt>Ba</rt></ruby><ruby>镁<rt>Mg</rt></ruby><ruby>锌<rt>Zn</rt></ruby>；<br>三<ruby>铝<rt>Al</rt></ruby>四<ruby>硅<rt>Si</rt></ruby>五价<ruby>磷<rt>P</rt></ruby>，二三<ruby>铁<rt>Fe</rt></ruby>、二四<ruby>碳<rt>C</rt></ruby>；<br>二四六<ruby>硫<rt>S</rt></ruby>都齐全，<ruby>铜<rt>Cu</rt></ruby><ruby>汞<rt>Hg</rt></ruby>二价最常见。',
    b:'单质里元素化合价为 0；化合物里各元素化合价的代数和为 0。口诀只是入门，<b>完整表格、原子团和未知价算法在 ③</b>，别拿口诀硬套所有物质（H₂O₂、Fe₃O₄ 都是例外）。'},
   {t:'用化合价写化学式',
    r:'正价在左，负价在右；<br>交叉约简，代数和为零。',
@@ -1633,7 +1636,7 @@ function applyMemoFilter() {
 function rulesHTML() {
   return RULES.map(function (r, i) {
     return '<div class="rule"><h3>' + (i + 1) + '. ' + esc(r.t) + '</h3>' +
-      '<p class="recite">' + r.r + '</p>' +
+      '<p class="recite' + (r.r.indexOf('<ruby>') >= 0 ? ' ruby-recite' : '') + '">' + r.r + '</p>' +
       '<p class="rule-body">' + r.b + '</p></div>';
   }).join('');
 }
