@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>中考物理必背表 · 公式 + 重点速查</title>
+<style>
+:root{
+  --bg:#f4f8f7; --card:#fff; --ink:#182722; --muted:#63736e; --line:#dce8e4;
+  --brand:#0f8f80; --brand-soft:#e4f4f0; --hot:#c2571f; --hot-soft:#fff0e6;
+  --ext:#7a6ca8; --ext-soft:#f0ecf8;
+  --r:14px; --shadow:0 1px 2px rgba(16,50,42,.05),0 8px 24px rgba(16,50,42,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(244,248,247,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1060px;margin:0 auto;padding:12px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;letter-spacing:.2px}
+.ver{font-size:11px;color:var(--muted);font-weight:700;border:1px solid var(--line);border-radius:20px;padding:1px 8px}
+.top-note{font-size:12px;color:var(--muted)}
+.top-links{margin-left:auto;display:flex;gap:12px;font-size:13px;flex-wrap:wrap}
+a{color:var(--brand)}
+.intro{margin:20px 0 14px}
+.intro h1{font-size:22px;margin:0 0 4px}
+.intro p{margin:4px 0;font-size:13px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}
+input[type=search]{flex:1;min-width:200px;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+input[type=search]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+button.print{font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);cursor:pointer}
+button.print:hover{border-color:var(--brand);color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 18px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-size:13px;padding:5px 12px;border-radius:20px;cursor:pointer}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.chip.hot-filter{border-color:#f2c4a9;color:var(--hot)}
+.chip.hot-filter:hover{border-color:var(--hot);color:var(--hot)}
+.chip.hot-filter.on{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+.chip-sep{width:1px;height:20px;background:var(--line);margin:0 3px;align-self:center}
+.count{font-size:12px;color:var(--muted);margin:0 0 10px}
+section.group{margin:24px 0 0}
+section.group>h2{font-size:17px;margin:0 0 10px;padding:7px 12px;border-left:4px solid var(--brand);background:var(--brand-soft);border-radius:0 10px 10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);break-inside:avoid}
+.item h3{font-size:14px;margin:0 0 8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.id{font-size:11px;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.hot{font-size:11px;font-weight:800;color:var(--hot);background:var(--hot-soft);border-radius:6px;padding:1px 6px}
+.ext{font-size:11px;font-weight:800;color:var(--ext);background:var(--ext-soft);border-radius:6px;padding:1px 6px}
+.fx{margin:0 0 9px;padding:10px 8px;background:#f8fbfa;border:1px solid var(--line);border-radius:10px;text-align:center;overflow-x:auto;
+  font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:16px;line-height:1.9;color:#162b25;white-space:normal}
+.fx sub{font-size:.66em;line-height:0}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0}
+.trap{font-size:12.5px;color:var(--hot);line-height:1.65;margin:5px 0 0;border-top:1px dashed var(--line);padding-top:5px}
+.trap b{font-weight:800}
+.empty{text-align:center;color:var(--muted);padding:46px 10px;font-size:15px}
+details.src{margin-top:26px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+details.src summary{cursor:pointer;font-weight:700;color:var(--brand)}
+details.src li{margin:3px 0}
+.footer{margin-top:28px;text-align:center;font-size:12px;color:#96a5a0}
+@media(max-width:560px){.top-links{margin-left:0;width:100%}.grid{grid-template-columns:1fr}.fx{font-size:15px}}
+@media print{
+  body{background:#fff}
+  header.top,.tools,.chips,details.src,.footer{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .intro{margin:0 0 10px}
+  section.group>h2{background:#fff;border-color:#333}
+  .item{box-shadow:none;border-color:#bbb;padding:8px 10px}
+  .grid{display:block;columns:2;column-gap:12px}
+  .fx{background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <span class="brand">🔬 中考物理必背表</span><span class="ver">速查 · 离线可用</span>
+  <span class="top-note">公式 + 重点 + 21 必做实验 · 按课标与人教教材口径</span>
+  <span class="top-links"><a href="../开始.html">← 首页</a><a href="公式总表.html">题库公式总表</a><a href="周末急救包.html">周末急救包</a></span>
+</div></header>
+<div class="wrap">
+  <div class="intro">
+    <h1>初中中考物理必背表</h1>
+    <p>覆盖人教版八、九年级全部中考板块：运动密度 / 力与压强浮力 / 机械与功 / 内能热 / 电路欧姆 / 电功电热 / 光声 / 实验测量 / 必背概念 / 常量单位。手机上可搜可筛，电脑上可打印成两张 A4。「拓展」条目不是中考必背，「高频」是常考点。</p>
+  </div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="搜公式名 / 字母 / 易错点，如：欧姆、浮力、凸透镜" autocomplete="off">
+    <button class="print" id="print">打印本页 / 存 PDF</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+  <details class="src">
+    <summary>口径与来源（点开）</summary>
+    <p>以《义务教育物理课程标准（2022 年版）》内容要求为纲，人教版八上/八下/九全教材知识点为目，21 个学生必做实验与常用常量为补充；题库里出现但课标不要求的公式（如 E<sub>k</sub>=½mv²、透镜成像公式）标为「拓展」。</p>
+    <ul>
+      <li>教育部《义务教育物理课程标准（2022 年版）》：https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582357585169.pdf</li>
+      <li>人教社八上/八下/九全教材目录：https://www.pep.com.cn/products/jc/czjks/</li>
+      <li>北京教育考试院 2026 初中学业水平考试问答（物理笔试 70 + 实验操作 10）：https://www.bjeea.cn/html/zkzz/faq/2026/0610/88185.html</li>
+      <li>潍坊市教育局 21 个物理必做实验清单：https://jyj.weifang.gov.cn/55332/1306562225.html</li>
+    </ul>
+    <p>说明：公式正文通行结论多数未能从官方目录页直接核到，若与孩子手上教材表述不一致，以教材正文为准。完整调研底稿见仓库 <code>docs/物理中考必背内容-调研-2026-12-18.md</code>。</p>
+  </details>
+  <div class="footer">单文件离线可用 · 数据与页面同体 · 不写任何学习记录</div>
+</div>
+<script>
+/* 数据条目：g=板块 id=编号 n=名称 f=公式（{} 表示下标，\n 换行） tip=含义/条件 trap=易错 hot=高频 ext=拓展 */
+var GROUPS=['运动与密度','力·压强·浮力','机械与功','内能与热','电路与欧姆定律','电功·电功率·电热','光与声','实验与测量','必背概念','常量与单位'];
+var DATA=[
+{g:'运动与密度',id:'F01',n:'速度',f:'v = s / t',tip:'v：速度（m/s 或 km/h）；s：路程；t：时间。初中按匀速直线运动或求平均速度处理。',trap:'km/h 化 m/s 除以 3.6；s 是沿运动方向走过的路程。',hot:true},
+{g:'运动与密度',id:'F02',n:'路程变形',f:'s = v t　　t = s / v',tip:'回声、过桥、相遇问题的总路程要分清是谁走的。',trap:'过桥总路程 = 桥长 + 车长。'},
+{g:'运动与密度',id:'F03',n:'密度',f:'ρ = m / V',tip:'ρ：密度（kg/m³ 或 g/cm³）；m：质量；V：体积。同种物质、同状态下 ρ 为定值。',trap:'ρ 不随 m、V 改变；不能说「越重密度越大」。',hot:true},
+{g:'运动与密度',id:'F04',n:'密度变形与空心',f:'m = ρV　　V = m / ρ',tip:'空心问题：V{材料} = m/ρ{材料}，V{空心} = V{外形} − V{材料}。',trap:'先统一单位再代式。'},
+
+{g:'力·压强·浮力',id:'F05',n:'重力',f:'G = m g',tip:'g 通常取 9.8 N/kg，计算题按题目给定（常见 10 N/kg）。',trap:'g 单位是 N/kg 不是 N；100 g 先化 0.1 kg。',hot:true},
+{g:'力·压强·浮力',id:'F06',n:'同一直线二力合成',f:'同向：F{合} = F{1} + F{2}\n反向：F{合} = |F{1} − F{2}|',tip:'两力作用在同一物体、同一直线上；反向时方向随较大的力。',trap:'别与「相互作用力」混淆，后者作用在两个物体上。'},
+{g:'力·压强·浮力',id:'F07',n:'压强',f:'p = F / S',tip:'p：压强（Pa = N/m²）；F：压力（不一定等于重力）；S：实际接触面积（m²）。',trap:'站立变行走：S 减半、p 加倍；压力 ≠ 重力。',hot:true},
+{g:'力·压强·浮力',id:'F08',n:'压强变形',f:'F = p S　　S = F / p',tip:'1 hPa = 100 Pa。',trap:'面积要化成 m²，cm² 要乘 10⁻⁴。'},
+{g:'力·压强·浮力',id:'F09',n:'液体压强',f:'p{液} = ρ{液} g h',tip:'h 是研究点到自由液面的竖直深度；静止、同种均匀液体。',trap:'h 不是容器高度也不是斜长；与容器形状、液体多少无关。',hot:true},
+{g:'力·压强·浮力',id:'F10',n:'称重法求浮力',f:'F{浮} = G − F{示}',tip:'G：空气中测力计示数；F{示}：浸在液体中时的示数。',trap:'物体须静止、竖直悬挂。'},
+{g:'力·压强·浮力',id:'F11',n:'阿基米德原理',f:'F{浮} = G{排} = ρ{液} g V{排}',tip:'适用于液体和气体；V{排} 是排开液体的体积。',trap:'部分浸入时 V{排} ≠ 物体总体积。',hot:true},
+{g:'力·压强·浮力',id:'F12',n:'V排的判断',f:'浸没：V{排} = V{物}\n部分浸入：V{排} = V{浸}',tip:'溢水杯实验中「排开液体」= 溢出部分 + 液面上升对应体积。',trap:'不是杯中原有液体。'},
+{g:'力·压强·浮力',id:'F13',n:'浮沉条件',f:'上浮 F{浮} > G{物}　下沉 F{浮} < G{物}\n悬浮 F{浮} = G{物} 且 ρ{物} = ρ{液}\n漂浮 F{浮} = G{物} 且 ρ{物} < ρ{液}',tip:'物体浸没在液体中、只受浮力与重力时的判断顺序。',trap:'露出液面后 V{排} 减小，F{浮} 减小直至等于 G{物}。',hot:true},
+{g:'力·压强·浮力',id:'F14',n:'漂浮密度关系',f:'ρ{物} / ρ{液} = V{排} / V{物}',tip:'条件 F{浮} = G{物}；用于冰山露出比例、密度计刻度。',trap:'密度计上疏下密。'},
+
+{g:'机械与功',id:'F15',n:'杠杆平衡',f:'F{1} l{1} = F{2} l{2}',tip:'l 是支点到力的作用线的垂直距离；静止或匀速转动时成立。',trap:'力臂不是「支点到作用点的连线」。',hot:true},
+{g:'机械与功',id:'F16',n:'杠杆变形与最小力',f:'F{1} = F{2} l{2} / l{1}',tip:'阻力一定时，动力臂越长越省力；最小力取离支点最远作用点且力垂直杠杆。',trap:'力臂单位与题目要求统一。'},
+{g:'机械与功',id:'F17',n:'定滑轮',f:'F = G　　s = h',tip:'不计摩擦时成立；只改变力的方向，不省力也不省距离。',trap:'定滑轮相当于等臂杠杆。'},
+{g:'机械与功',id:'F18',n:'动滑轮',f:'F = (G{物} + G{动}) / 2　　s = 2h',tip:'不计绳重与摩擦，但动滑轮重不能漏。',trap:'题目明确「不计滑轮重」时才写 F = G/2。'},
+{g:'机械与功',id:'F19',n:'滑轮组',f:'F = (G{物} + G{动}) / n　　s = n h',tip:'n = 承担动滑轮（和重物）的绳子段数；不计绳重与摩擦。',trap:'n 由绕法决定，不能凭滑轮个数判断。',hot:true},
+{g:'机械与功',id:'F20',n:'反推绳子段数',f:'n = s / h',tip:'已知绳端移动距离与物体上升高度时用，比数图可靠。',trap:'s、h 单位要一致。'},
+{g:'机械与功',id:'F21',n:'功',f:'W = F s',tip:'F 必须沿 s 方向；单位 J。',trap:'水平移动时重力不做功；垂直时 cos90° = 0。'},
+{g:'机械与功',id:'F22',n:'功率',f:'P = W / t',tip:'表示做功快慢；单位 W。',trap:'功率与做功多少、机械效率高低没有必然联系。',hot:true},
+{g:'机械与功',id:'F23',n:'功率变形',f:'P = F v',tip:'v 是沿 F 方向的速度；用于汽车牵引力、绳端拉力功率。',trap:'v 要用 m/s。'},
+{g:'机械与功',id:'F24',n:'功的分解',f:'W{总} = W{有} + W{额}',tip:'额外功用来克服机械自重与摩擦。',trap:'比较效率要回到比值，不能只看总功大小。'},
+{g:'机械与功',id:'F25',n:'机械效率',f:'η = W{有} / W{总} × 100%',tip:'η 无量纲；理想机械可等于 1，实际机械恒小于 1。',trap:'不能写成「效率多少焦」。',hot:true},
+{g:'机械与功',id:'F26',n:'竖直滑轮组效率',f:'η = Gh/(Fs) = G/(nF) = G/(G + G{动})',tip:'不计绳重与摩擦，额外功只用来提升动滑轮。',trap:'同一装置，提升物重越大效率越高。'},
+{g:'机械与功',id:'F27',n:'水平拉物体效率',f:'W{有} = f s　　η = f s/(F s) = f/F',tip:'水平拉动物体时，目的是克服摩擦力。',trap:'有用功不是 Gh。'},
+{g:'机械与功',id:'F28',n:'斜面',f:'W{有} = G h　　W{总} = F L　　η = Gh/(FL)',tip:'L：斜面长；h：斜面高。',trap:'有用功只用 h，总功只用 L。'},
+{g:'机械与功',id:'F29',n:'斜面摩擦',f:'W{额} = f L　　f = W{额} / L',tip:'滑动摩擦力与速度无关，所以斜面效率不随速度变。',trap:'除以斜面长 L，不是除以高度 h。'},
+{g:'机械与功',id:'F30',n:'动能（拓展）',f:'E{k} = ½ m v²',tip:'人教版初中正文一般不作定量要求，作高中衔接拓展。',ext:true},
+{g:'机械与功',id:'F31',n:'重力势能（拓展）',f:'E{p} = m g h',tip:'同上，初中只要求知道动能、势能及相互转化。',ext:true},
+
+{g:'内能与热',id:'F32',n:'比热容热量',f:'Q = c m Δt',tip:'c：J/(kg·℃)；m 用 kg；Δt 是温度变化量。物质状态不变、无物态变化时成立。',trap:'m 用 kg；Δt 取「大减小」为正。',hot:true},
+{g:'内能与热',id:'F33',n:'吸放热展开',f:'Q{吸} = c m (t − t{0})\nQ{放} = c m (t{0} − t)',tip:'t{0} 初温，t 末温。',trap:'反解末温后检查是否超过沸点（标准大气压下水 100 ℃）。'},
+{g:'内能与热',id:'F34',n:'比热容定义式',f:'c = Q / (m Δt)',tip:'c 只由物质种类和状态决定。',trap:'c 与 Q、m、Δt 无关；水结冰后 c 改变。'},
+{g:'内能与热',id:'F35',n:'热平衡',f:'Q{吸} = Q{放}',tip:'条件：忽略散热，两物体最终达到共同温度。',trap:'实际有热损失时 Q{吸} < Q{放}。'},
+{g:'内能与热',id:'F36',n:'燃料燃烧放热',f:'Q{放} = m q',tip:'固/液体燃料：q 单位 J/kg；m 是燃料质量。',trap:'要求完全燃烧。',hot:true},
+{g:'内能与热',id:'F37',n:'气体燃料放热',f:'Q{放} = q V',tip:'气体燃料：q 单位 J/m³，V 是体积。',trap:'燃气表题取两次读数之差；写成 qm 是失分点。'},
+{g:'内能与热',id:'F38',n:'热值定义式',f:'q = Q{放} / m　或　q = Q{放} / V',tip:'热值反映燃料自身的「放热本领」。',trap:'与是否充分燃烧、燃烧多少无关。'},
+{g:'内能与热',id:'F39',n:'热机/锅炉效率',f:'η = Q{吸} / Q{放} = W{有用} / Q{放}',tip:'分母恒为燃料完全燃烧放出的热量；分子看目的（水吸热或输出机械功）。',trap:'分母固定、分子看装置。',hot:true},
+{g:'内能与热',id:'F40',n:'效率链',f:'W{有用} = η Q{放}\nQ{放} = W{有用} / η　　m = Q{放} / q',tip:'先算 W = Pt，再除效率，最后除 q。',trap:'「每台」与「总共」要分清；单位统一用 kg、s、J。'},
+
+{g:'电路与欧姆定律',id:'F41',n:'电流',f:'I = Q{电} / t',tip:'I：A；Q{电}：通过横截面的电荷量（C）；t：s。',trap:'与热量符号 Q 区分。'},
+{g:'电路与欧姆定律',id:'F42',n:'欧姆定律',f:'I = U / R',tip:'同一段导体、温度不变：I 与 U 成正比、与 R 成反比。',trap:'三量必须对应同一导体、同一时刻。',hot:true},
+{g:'电路与欧姆定律',id:'F43',n:'欧姆定律变形',f:'U = I R　　R = U / I',tip:'R = U/I 只是测量式；电阻由材料、长度、横截面积和温度决定。',trap:'不能说「R 与 U 成正比、与 I 成反比」。'},
+{g:'电路与欧姆定律',id:'F44',n:'串联电流',f:'I = I{1} = I{2}',tip:'串联电路处处电流相等。',trap:'与并联电压规律别混。',hot:true},
+{g:'电路与欧姆定律',id:'F45',n:'串联电压',f:'U = U{1} + U{2}',tip:'电源电压等于各用电器两端电压之和。',trap:'电压表并联测量。'},
+{g:'电路与欧姆定律',id:'F46',n:'串联总电阻',f:'R = R{1} + R{2}',tip:'串联相当于增大长度，总电阻大于任一电阻。',trap:'n 个相同电阻串联：R{总} = nR。'},
+{g:'电路与欧姆定律',id:'F47',n:'并联电流',f:'I = I{1} + I{2}',tip:'干路电流等于各支路电流之和。',trap:'电流表串在干路测总电流。',hot:true},
+{g:'电路与欧姆定律',id:'F48',n:'并联电压',f:'U = U{1} = U{2}',tip:'各支路两端电压都等于电源电压。',trap:'支路电压不受另一支路电阻影响（并联）。'},
+{g:'电路与欧姆定律',id:'F49',n:'并联总电阻',f:'1/R = 1/R{1} + 1/R{2}\nR = R{1}R{2}/(R{1} + R{2})',tip:'两电阻并联的简式；并联总电阻小于任一支路电阻。',trap:'不要直接算 (R{1}+R{2})/2。',hot:true},
+{g:'电路与欧姆定律',id:'F50',n:'分压分流',f:'串联分压：U{1}/U{2} = R{1}/R{2}\n并联分流：I{1}/I{2} = R{2}/R{1}',tip:'串联功率比 P{1}/P{2} = R{1}/R{2}；并联功率比 = R{2}/R{1}。',trap:'比例容易写反：串联「阻大压大」，并联「阻小流大」。'},
+
+{g:'电功·电功率·电热',id:'F51',n:'电功',f:'W = U I t',tip:'任何电路都成立；单位 J。',trap:'三量对应同一用电器、同一时间。',hot:true},
+{g:'电功·电功率·电热',id:'F52',n:'电能单位换算',f:'W = P t\n1 kW·h = 3.6×10⁶ J',tip:'P(kW) × t(h) 得 kW·h（度）。',trap:'kW·h 是电能单位，不是功率单位。'},
+{g:'电功·电功率·电热',id:'F53',n:'电功率',f:'P = W / t = U I',tip:'额定功率是用电器在额定电压下的功率；实际电压变，实际功率随之变。',trap:'铭牌值是额定值，不一定等于实际功率。',hot:true},
+{g:'电功·电功率·电热',id:'F54',n:'纯电阻功率式',f:'P = I² R = U² / R',tip:'仅纯电阻电路适用（电热器、白炽灯近似）。',trap:'含电动机等非纯电阻电路不能用。'},
+{g:'电功·电功率·电热',id:'F55',n:'焦耳定律',f:'Q = I² R t',tip:'电流产生热量；任何电路都成立。串联时电流相同，用此式比较最直接。',trap:'并联时先用 I 分流再算，别直接套 U²/R。',hot:true},
+{g:'电功·电功率·电热',id:'F56',n:'纯电阻电热关系',f:'Q = W = U I t = P t',tip:'仅电能全部转化为内能的纯电阻电路成立。',trap:'非纯电阻时 Q < W。'},
+{g:'电功·电功率·电热',id:'F57',n:'电能表读数',f:'W = n / N　（kW·h）',tip:'n：转盘转数/脉冲数；N：表常数 r/(kW·h) 或 imp/(kW·h)。',trap:'再算实际功率用 P = W/t，注意 t 用 h 还是 s。'},
+
+{g:'光与声',id:'F58',n:'光的反射定律',f:'∠反射角 r = ∠入射角 i',tip:'三线共面、两线分居法线两侧；角度都相对于法线。',trap:'镜面转 α，反射光转 2α；角度不是相对镜面。',hot:true},
+{g:'光与声',id:'F59',n:'平面镜成像',f:'像距 = 物距　像高 = 物高',tip:'像与物关于镜面对称，成正立等大虚像。',trap:'像的大小与镜子大小无关；人靠近镜面像不变大。',hot:true},
+{g:'光与声',id:'F60',n:'凸透镜成像规律',f:'u > 2f → 倒立缩小实像，f < v < 2f（照相机）\nu = 2f → 倒立等大实像，v = 2f\nf < u < 2f → 倒立放大实像，v > 2f（投影仪）\nu = f → 不成像\nu < f → 正立放大虚像（放大镜）',tip:'口诀：一焦分虚实，二焦分大小；实像倒立异侧，虚像正立同侧。',trap:'成实像时「物近像远像变大」。',hot:true},
+{g:'光与声',id:'F61',n:'透镜成像公式（拓展）',f:'1/f = 1/u + 1/v',tip:'初中不作定量要求，竞赛/高中口径，别放进必背计算。',ext:true},
+{g:'光与声',id:'F62',n:'声速',f:'v{声} = s / t',tip:'15 ℃空气中约 340 m/s；一般 v{固} > v{液} > v{气}。',trap:'声速与频率无关；真空不能传声。',hot:true},
+{g:'光与声',id:'F63',n:'回声测距',f:'s = v t / 2',tip:'t 是发出声音到听到回声的总时间，2 来自往返。',trap:'人向山靠近时要用相对运动分段。'},
+{g:'光与声',id:'F64',n:'频率',f:'f = N / t',tip:'N：振动次数；t：时间（s）；单位 Hz。',trap:'频率决定音调，振幅决定响度，材料结构决定音色。'},
+
+{g:'实验与测量',id:'F65',n:'剩余法测液体密度',f:'ρ{液} = (m{总} − m{剩}) / V',tip:'先测烧杯+液体总质量，倒出一部分测剩余质量与量筒中体积。',trap:'先测质量后测体积，避免杯壁沾液使误差偏大。'},
+{g:'实验与测量',id:'F66',n:'平均速度',f:'v{平均} = s{总} / t{总}',tip:'用总路程除以总时间。',trap:'不能把各段速度取算术平均。'},
+{g:'实验与测量',id:'F67',n:'伏安法测电阻',f:'R = U / I',tip:'定值电阻多测几组求平均；小灯泡电阻随温度变化，不取平均。',trap:'闭合开关前滑动变阻器置最大阻值。',hot:true},
+{g:'实验与测量',id:'F68',n:'测小灯泡电功率',f:'P = U I',tip:'使 U 分别约为 0.8U{额}、U{额}、1.2U{额}，观察亮度变化。',trap:'不能求平均值当额定功率。',hot:true},
+{g:'实验与测量',id:'E01',n:'用天平测质量',f:'',tip:'必做实验（测量类）：调平 → 左物右码 → 游码读数。',trap:'称量中不能再调平衡螺母。'},
+{g:'实验与测量',id:'E02',n:'测固体和液体密度',f:'',tip:'必做实验（测量类）：天平测质量 + 量筒测体积，ρ=m/V。',trap:'量筒视线与凹液面最低处相平。'},
+{g:'实验与测量',id:'E03',n:'用温度计测温度',f:'',tip:'必做实验（测量类）：玻璃泡全部浸入、不碰容器底壁。',trap:'读数时玻璃泡不能离开被测液体（体温计除外）。'},
+{g:'实验与测量',id:'E04',n:'刻度尺与钟表测长度时间',f:'',tip:'必做实验（测量类）：看量程、分度值、零刻线。',trap:'刻度尺要估读到分度值下一位。'},
+{g:'实验与测量',id:'E05',n:'测量物体运动的速度',f:'',tip:'必做实验（测量类）：测路程与时间，v=s/t。',trap:'斜面坡度要小，便于计时。'},
+{g:'实验与测量',id:'E06',n:'弹簧测力计测力',f:'',tip:'必做实验（测量类）：沿力的方向拉，读数前先看清量程分度值。',trap:'指针要调零，不能超量程。'},
+{g:'实验与测量',id:'E07',n:'电流表测电流',f:'',tip:'必做实验（测量类）：串联接入，正进负出。',trap:'绝不允许不经过用电器直接接电源两极。'},
+{g:'实验与测量',id:'E08',n:'电压表测电压',f:'',tip:'必做实验（测量类）：并联接入，正进负出。',trap:'0~3 V 档分度值 0.1 V，0~15 V 档 0.5 V。'},
+{g:'实验与测量',id:'E09',n:'电流表和电压表测电阻',f:'',tip:'必做实验（测量类）：伏安法 R=U/I，多次测量。',trap:'电表量程要匹配，先大后小试触。'},
+{g:'实验与测量',id:'E10',n:'探究水沸腾前后温度变化',f:'',tip:'必做实验（探究类）：沸腾时吸热但温度不变。',trap:'沸腾前气泡上升变小，沸腾时变大。'},
+{g:'实验与测量',id:'E11',n:'探究滑动摩擦力影响因素',f:'',tip:'必做实验（探究类）：控制变量，压力与接触面粗糙程度。',trap:'匀速拉动时拉力才等于摩擦力。'},
+{g:'实验与测量',id:'E12',n:'探究液体压强影响因素',f:'',tip:'必做实验（探究类）：控制深度与液体密度，用 U 形管压强计。',trap:'改变探头方向验证同深度各方向相等。'},
+{g:'实验与测量',id:'E13',n:'探究浮力大小影响因素',f:'',tip:'必做实验（探究类）：液体密度与排开液体体积。',trap:'与物体浸没深度无关。'},
+{g:'实验与测量',id:'E14',n:'探究杠杆平衡条件',f:'',tip:'必做实验（探究类）：调水平后挂钩码，F₁l₁=F₂l₂。',trap:'实验前调平衡螺母，实验中不能再调。'},
+{g:'实验与测量',id:'E15',n:'探究光的反射定律',f:'',tip:'必做实验（探究类）：纸板探究三线共面，量角器测反射角。',trap:'多次改变入射角找普遍规律。'},
+{g:'实验与测量',id:'E16',n:'探究平面镜成像特点',f:'',tip:'必做实验（探究类）：玻璃板代替镜子，两支相同蜡烛比大小。',trap:'光屏接不到像说明是虚像；玻璃板要竖直。',hot:true},
+{g:'实验与测量',id:'E17',n:'探究凸透镜成像规律',f:'',tip:'必做实验（探究类）：烛焰、透镜、光屏中心调到同一高度。',trap:'成实像时物近像远像变大；u<f 时撤光屏从另一侧看。',hot:true},
+{g:'实验与测量',id:'E18',n:'探究通电螺线管外部磁场',f:'',tip:'必做实验（探究类）：小磁针指向判断磁场方向，安培定则。',trap:'电流方向改变，磁极对调。'},
+{g:'实验与测量',id:'E19',n:'探究电磁感应条件',f:'',tip:'必做实验（探究类）：闭合电路一部分导体做切割磁感线运动。',trap:'「闭合」与「切割」两个条件缺一不可。'},
+{g:'实验与测量',id:'E20',n:'探究串并联电路电流电压特点',f:'',tip:'必做实验（探究类）：串并联 I、U 规律，换不同规格灯泡多次测。',trap:'只测一次就下结论不可靠。'},
+{g:'实验与测量',id:'E21',n:'探究电流与电压、电阻关系',f:'',tip:'必做实验（探究类）：控制变量，得到欧姆定律 I=U/R。',trap:'研究 I 与 R 关系时，要保持定值电阻两端电压不变。',hot:true},
+
+{g:'必背概念',id:'K01',n:'速度与平均速度',f:'',tip:'速度描述运动快慢；平均速度必须用总路程÷总时间。',trap:'不能把分段速度取算术平均。'},
+{g:'必背概念',id:'K02',n:'密度是特性',f:'',tip:'同种物质、同状态下密度一定，是物质的特性而非物体的属性。',trap:'不像「质量随体积变」。'},
+{g:'必背概念',id:'K03',n:'力的作用效果',f:'',tip:'改变形状、改变运动状态；物体间力的作用是相互的。',trap:'作用力与反作用力异体、等大、反向、共线。'},
+{g:'必背概念',id:'K04',n:'二力平衡四条件',f:'',tip:'同一物体、大小相等、方向相反、同一直线。',trap:'与相互作用力的最大区别：是否作用在同一物体上。',hot:true},
+{g:'必背概念',id:'K05',n:'惯性',f:'',tip:'惯性是物体保持原来运动状态的性质，不是力。',trap:'只能说「由于惯性」，不能说「受到惯性作用」。',hot:true},
+{g:'必背概念',id:'K06',n:'滑动摩擦力',f:'',tip:'与压力、接触面粗糙程度有关，与速度、接触面积无关。',trap:'变滑动为滚动可减小摩擦。'},
+{g:'必背概念',id:'K07',n:'增大减小压强',f:'',tip:'增大压力或减小受力面积可增大压强，反之减小。',trap:'刀刃图钉尖是减小 S；铁轨枕木、书包宽带是增大 S。'},
+{g:'必背概念',id:'K08',n:'液体压强特点',f:'',tip:'只与液体密度和深度有关，同一深度各方向相等。',trap:'与容器形状、液体多少无关。',hot:true},
+{g:'必背概念',id:'K09',n:'大气压',f:'',tip:'马德堡半球证明存在；托里拆利首次测出数值；海拔越高气压越低、沸点越低。',trap:'吸管喝饮料靠大气压，不是「吸力」。'},
+{g:'必背概念',id:'K10',n:'流体压强与流速',f:'',tip:'流速越大的位置压强越小。',trap:'站台安全线、机翼升力、两张纸中间吹气靠拢。'},
+{g:'必背概念',id:'K11',n:'浮力产生原因',f:'',tip:'液体对物体上下表面的压力差；方向竖直向上。',trap:'施力物体是液体（或气体）。'},
+{g:'必背概念',id:'K12',n:'浮力题判断顺序',f:'',tip:'先判状态（漂浮/悬浮/浸没）→ 选公式（称重法或阿基米德）→ 核 V{排}。',trap:'状态判错后面全错。'},
+{g:'必背概念',id:'K13',n:'力臂与最小力',f:'',tip:'力臂 = 支点到力的作用线的垂线段。',trap:'最小力：离支点最远作用点 + 力垂直杠杆。'},
+{g:'必背概念',id:'K14',n:'杠杆分类',f:'',tip:'l{1}>l{2} 省力（费距离）；等臂；l{1}<l{2} 费力（省距离）。',trap:'筷子、镊子、钓鱼竿是费力杠杆；天平、定滑轮是等臂。'},
+{g:'必背概念',id:'K15',n:'滑轮组 n',f:'',tip:'n = 吊着动滑轮的绳段数；s = nh，v{绳} = n v{物}。',trap:'绕线口诀「奇动偶定」。'},
+{g:'必背概念',id:'K16',n:'有用功只看目的',f:'',tip:'竖直提升 = Gh；水平克服摩擦 = fs；斜面 = Gh。',trap:'额外功才是克服机械自重和摩擦。'},
+{g:'必背概念',id:'K17',n:'功率与效率',f:'',tip:'功率表示做功快慢，机械效率表示有用功占比。',trap:'两者没有必然联系。'},
+{g:'必背概念',id:'K18',n:'提高机械效率',f:'',tip:'减小机械自重与摩擦；在额定范围内增大提升物重。',trap:'实际机械效率永远达不到 100%。'},
+{g:'必背概念',id:'K19',n:'温度内能热量',f:'',tip:'温度反映分子平均动能；内能与温度、质量、状态都有关；热量是过程量。',trap:'不能说物体「含有多少热量」。'},
+{g:'必背概念',id:'K20',n:'改变内能两途径',f:'',tip:'做功与热传递，效果等效。',trap:'摩擦压缩弯折是做功；加热冷却是热传递。'},
+{g:'必背概念',id:'K21',n:'比热容大的表现',f:'',tip:'吸热能力强、升温慢；图像上线越平缓 c 越大。',trap:'海边昼夜温差小于沙漠，用 c{水} 大解释。'},
+{g:'必背概念',id:'K22',n:'热值与比热容',f:'',tip:'热值比「放热本领」，比热容比「升温难易」。',trap:'选燃料看 q，选冷却剂看 c。'},
+{g:'必背概念',id:'K23',n:'热机四冲程',f:'',tip:'吸气→压缩→做功→排气；只有做功冲程对外做功。',trap:'压缩冲程机械能转化内能，做功冲程相反。'},
+{g:'必背概念',id:'K24',n:'能量守恒',f:'',tip:'能量守恒不等于没有能量损失；转化和转移有方向性。',trap:'散失的内能不能自动全部收回。'},
+{g:'必背概念',id:'K25',n:'识别串并联',f:'',tip:'看是否有分支；串联开关控全部，支路开关只控本支路。',trap:'干路开关控制所有用电器。'},
+{g:'必背概念',id:'K26',n:'电表接法与读数',f:'',tip:'电流表串联、电压表并联；正进负出；先看量程再定分度值。',trap:'0~3 A 档分度值是 0~0.6 A 档的 5 倍。'},
+{g:'必背概念',id:'K27',n:'滑动变阻器',f:'',tip:'「一上一下」接线，闭合开关前置最大阻值。',trap:'作用是保护电路、改变电流和电压。'},
+{g:'必背概念',id:'K28',n:'额定与实际功率',f:'',tip:'额定功率是铭牌值；U{实}<U{额} → P{实}<P{额}，灯变暗。',trap:'电压变，实际功率跟着变。',hot:true},
+{g:'必背概念',id:'K29',n:'家庭电路组成',f:'',tip:'进户线→电能表→总开关→保险装置→用电器/插座；用电器并联。',trap:'开关与所控用电器串联且接在火线上。',hot:true},
+{g:'必背概念',id:'K30',n:'家庭电流过大原因',f:'',tip:'短路或用电器总功率过大（过载）。',trap:'空气开关跳闸、保险丝熔断据此判断。'},
+{g:'必背概念',id:'K31',n:'安全用电',f:'',tip:'不接触低压带电体、不靠近高压带电体；发现触电先断电再施救。',trap:'湿手不碰开关。'},
+{g:'必背概念',id:'K32',n:'反射与折射辨析',f:'',tip:'反射光与入射光在同种介质；折射光进入另一种介质。',trap:'池水变浅、筷子弯折是折射；倒影是反射。'},
+{g:'必背概念',id:'K33',n:'平面镜实验要点',f:'',tip:'玻璃板代替镜子便于定像位；两支相同蜡烛比大小；光屏接不到像说明是虚像。',trap:'玻璃板要竖直放置。'},
+{g:'必背概念',id:'K34',n:'凸透镜实验要点',f:'',tip:'烛焰、透镜、光屏中心同一高度；实像可用光屏承接。',trap:'u<f 时撤去光屏，从另一侧观察虚像。',hot:true},
+{g:'必背概念',id:'K35',n:'声三特性',f:'',tip:'音调看频率、响度看振幅和距离、音色看材料结构。',trap:'「闻其声知其人」靠音色。'},
+{g:'必背概念',id:'K36',n:'控制噪声三途径',f:'',tip:'声源处、传播过程中、人耳处。',trap:'禁鸣属声源处，隔音墙属传播中，耳塞属人耳处。'},
+{g:'必背概念',id:'K37',n:'仪器读数清单',f:'',tip:'刻度尺估读到分度值下一位；量筒视线与凹液面最低处相平；天平看游码左边缘。',trap:'测力计、电流表、电压表先看量程再读分度值。',hot:true},
+{g:'必背概念',id:'K38',n:'探究实验答题模板',f:'',tip:'提出问题→猜想→控制变量→操作记录→由数据得结论→评估改进。',trap:'结论先说「在……一定时」。'},
+{g:'必背概念',id:'K39',n:'力学综合链',f:'',tip:'m → G=mg → W{有}=Gh → W{总}=W{有}/η → P=W{总}/t → F=W{总}/s。',trap:'滑轮组再接 F=(G+G{动})/n、s=nh。'},
+{g:'必背概念',id:'K40',n:'电热综合链',f:'',tip:'W=Pt → Q{放}=W/η → m=Q{放}/q → Q{吸}=cmΔt。',trap:'纯电阻再加 Q=I²Rt、P=U²/R；单位统一 kg、s、J。'},
+
+{g:'常量与单位',id:'C01',n:'重力与质量比值 g',f:'g = 9.8 N/kg',tip:'计算题按题目给定，常见 10 N/kg。',trap:'单位是 N/kg。'},
+{g:'常量与单位',id:'C02',n:'水的密度',f:'1.0×10³ kg/m³ = 1 g/cm³',tip:'教材常用值。',trap:'换算方向别写反。'},
+{g:'常量与单位',id:'C03',n:'水的比热容',f:'c{水} = 4.2×10³ J/(kg·℃)',tip:'冰约 2.1×10³ J/(kg·℃)。',trap:'水结冰 c 改变。'},
+{g:'常量与单位',id:'C04',n:'声速',f:'15 ℃空气约 340 m/s',tip:'一般 v{固}>v{液}>v{气}。',trap:'真空不能传声。'},
+{g:'常量与单位',id:'C05',n:'真空光速',f:'c = 3.0×10⁸ m/s',tip:'空气中近似相同。'},
+{g:'常量与单位',id:'C06',n:'标准大气压',f:'p{0} ≈ 1.013×10⁵ Pa',tip:'= 760 mm 水银柱。'},
+{g:'常量与单位',id:'C07',n:'家庭电路',f:'220 V / 50 Hz',tip:'我国家庭用电电压和频率。'},
+{g:'常量与单位',id:'C08',n:'人体安全电压',f:'不高于 36 V',tip:'教材常用值。'},
+{g:'常量与单位',id:'C09',n:'压强单位',f:'1 Pa = 1 N/m²',tip:'国际单位制。'},
+{g:'常量与单位',id:'C10',n:'功/能单位',f:'1 J = 1 N·m = 1 V·A·s',tip:'国际单位制。'},
+{g:'常量与单位',id:'C11',n:'功率单位',f:'1 W = 1 J/s = 1 V·A',tip:'国际单位制。'},
+{g:'常量与单位',id:'C12',n:'电能换算',f:'1 kW·h = 3.6×10⁶ J',tip:'1 度 = 1 kW·h。',trap:'kW·h 是电能单位。'},
+{g:'常量与单位',id:'C13',n:'气象压强',f:'1 hPa = 100 Pa',tip:'气象常用。'},
+{g:'常量与单位',id:'C14',n:'速度换算',f:'1 m/s = 3.6 km/h',tip:'记住方向。',trap:'km/h 化 m/s 要除以 3.6。'},
+{g:'常量与单位',id:'C15',n:'密度换算',f:'1 g/cm³ = 10³ kg/m³',tip:'记住方向。',trap:'大单位化小单位乘进率。'},
+{g:'常量与单位',id:'C16',n:'长度体积质量',f:'1 km=10³ m；1 m=10² cm=10³ mm\n1 m³=10³ L=10⁶ cm³；1 kg=10³ g',tip:'初中通用换算。'},
+{g:'常量与单位',id:'C17',n:'效率',f:'η 无单位',tip:'用小数或百分数表示，实际机械恒小于 1。'}
+];
+
+/* ---------- 渲染 ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+function fmt(s){return esc(s).replace(/\{([^{}]+)\}/g,'<sub>$1</sub>').replace(/\n/g,'<br>');}
+function norm(s){return String(s||'').toLowerCase().replace(/<[^>]*>/g,'').replace(/\s+/g,'');}
+var $=function(s,r){return (r||document).querySelector(s);};
+var list=$('#list'),chips=$('#chips'),q=$('#q'),count=$('#count');
+var active='全部', onlyHot=false;
+function hit(d,kw){
+  if(active!=='全部'&&d.g!==active)return false;
+  if(onlyHot&&!d.hot)return false;
+  return !kw||norm(d.id+d.n+d.f+d.tip+(d.trap||'')).indexOf(kw)>=0;
+}
+function render(){
+  var kw=norm(q.value);
+  var hitList=DATA.filter(function(d){return hit(d,kw);});
+  var html='';
+  GROUPS.forEach(function(g){
+    var rows=hitList.filter(function(d){return d.g===g;});
+    if(!rows.length)return;
+    html+='<section class="group"><h2>'+esc(g)+' · '+rows.length+' 条</h2><div class="grid">';
+    rows.forEach(function(d){
+      var badges='<span class="id">'+esc(d.id)+'</span>'+(d.hot?'<span class="hot">高频</span>':'')+(d.ext?'<span class="ext">拓展 · 非必背</span>':'');
+      html+='<article class="item"><h3>'+badges+esc(d.n)+'</h3>';
+      if(d.f)html+='<div class="fx">'+fmt(d.f)+'</div>';
+      html+='<p class="note">'+fmt(d.tip)+'</p>';
+      if(d.trap)html+='<p class="trap"><b>易错：</b>'+fmt(d.trap)+'</p>';
+      html+='</article>';
+    });
+    html+='</div></section>';
+  });
+  list.innerHTML=html||'<p class="empty">没有匹配的条目，换个关键词试试</p>';
+  var extra=[];if(active!=='全部')extra.push(active);if(onlyHot)extra.push('仅高频');if(kw)extra.push('搜索「'+q.value.trim()+'」');
+  count.textContent='共 '+DATA.length+' 条，当前显示 '+hitList.length+' 条'+(extra.length?'（'+extra.join(' · ')+'）':'');
+}
+function syncChips(){
+  [].forEach.call(chips.children,function(x){
+    var k=x.getAttribute('data-kind');
+    if(k==='group')x.className='chip'+(x.textContent===active?' on':'');
+    if(k==='hot')x.className='chip hot-filter'+(onlyHot?' on':'');
+  });
+}
+function addChip(text,kind,onclick){
+  var b=document.createElement('button');b.textContent=text;b.className='chip'+(kind==='hot'?' hot-filter':'');
+  b.setAttribute('data-kind',kind);b.onclick=onclick;chips.appendChild(b);return b;
+}
+addChip('全部','group',function(){active='全部';syncChips();render();});
+GROUPS.forEach(function(g){addChip(g,'group',function(){active=g;syncChips();render();});});
+var sep=document.createElement('span');sep.className='chip-sep';sep.setAttribute('data-kind','sep');chips.appendChild(sep);
+addChip('只看高频','hot',function(){onlyHot=!onlyHot;syncChips();render();});
+q.addEventListener('input',render);
+$('#print').onclick=function(){window.print();};
+render();
+</script>
+</body>
+</html>
