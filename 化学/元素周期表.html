@@ -69,6 +69,7 @@ input[type=text]:focus,select:focus{outline:2px solid var(--brand-soft);border-c
 .cc-sym{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:.5px;min-width:40px;text-align:center;min-height:30px}
 .cc-name{font-size:14px;font-weight:600;min-width:44px;text-align:center}
 .cc-py{font-size:11px;color:var(--sub);min-height:15px;min-width:36px;text-align:center}
+.cc-val{font-size:11px;color:var(--brand);font-weight:700;line-height:1.2;text-align:center;letter-spacing:-.2px;min-height:14px}
 .cc-z.masked,.cc-sym.masked,.cc-name.masked,.cc-py.masked{background:#e8eef0;border-radius:6px;color:var(--sub)}
 
 /* ② 完整周期表 */
@@ -258,6 +259,7 @@ body.drill-open{overflow:hidden}
   .cc-sym{font-size:22px;min-width:34px;min-height:26px}
   .cc-name{font-size:13px;min-width:38px}
   .cc-py{font-size:10px;min-width:30px}
+  .cc-val{font-size:9.5px;line-height:1.25;word-break:break-all}
   .atom-wrap{grid-template-columns:1fr}
   .atom-svg{margin:0 auto}
   table.data{font-size:12.5px}
@@ -328,11 +330,12 @@ body.drill-open{overflow:hidden}
     <div class="card intro">
       <h2>先背口诀，再用卡片自测</h2>
       <p class="rhyme" id="rhyme"></p>
-      <p class="muted small">四句各 5 个，按原子序数 1→20 排。背的时候把「序号—符号—名称」连在一起念。</p>
+      <p class="muted small">四句各 5 个，按原子序数 1→20 排。背的时候把「序号—符号—名称—化合价」连在一起念；变价元素把几个价都写上。</p>
       <div class="row tools">
         <button class="btn" data-mask="sym" aria-pressed="false">遮住符号</button>
         <button class="btn" data-mask="name" aria-pressed="false">遮住名称</button>
         <button class="btn" data-mask="z" aria-pressed="false">遮住序号</button>
+        <button class="btn" data-mask="val" aria-pressed="false">遮住化合价</button>
         <button class="btn ghost" id="coreReset">全部显示</button>
       </div>
     </div>
@@ -793,6 +796,11 @@ var VALENCE_ROWS = [
   {el:'Mn', name:'锰',  v:'+4 / +6 / +7', ex:'MnO₂ / K₂MnO₄ / KMnO₄', note:'K₂MnO₄ 了解即可'}
 ];
 
+/* ① 前 20 号卡片上的化合价：③ 表已有的直接复用（变价全列），
+   表里没有的 6 个按初中口径补齐——稀有气体记作 0，Li/Be/B 取唯一的常见价。 */
+var CORE_VALENCE = {He:'0', Li:'+1', Be:'+2', B:'+3', Ne:'0', Ar:'0'};
+VALENCE_ROWS.forEach(function (r) { CORE_VALENCE[r.el] = r.v; });
+
 var RADICAL_ROWS = [
   {s:'OH',  name:'氢氧根',   ion:'OH⁻',   v:'-1', ex:'NaOH、Ca(OH)₂'},
   {s:'NO₃', name:'硝酸根',   ion:'NO₃⁻',  v:'-1', ex:'Cu(NO₃)₂、AgNO₃'},
@@ -1163,11 +1171,14 @@ function coreCardHTML(e, state) {
   var hideS = state.mask.sym && !state.revealed[e.z];
   var hideN = state.mask.name && !state.revealed[e.z];
   var hideZ = state.mask.z && !state.revealed[e.z];
-  return '<button class="core-card" data-z="' + e.z + '" title="' + esc(e.z + ' ' + e.sym + ' ' + e.name) + '">' +
+  var hideV = state.mask.val && !state.revealed[e.z];
+  var val = CORE_VALENCE[e.sym] || '';
+  return '<button class="core-card" data-z="' + e.z + '" title="' + esc(e.z + ' ' + e.sym + ' ' + e.name + (val ? ' 化合价 ' + val : '')) + '">' +
     '<span class="cc-z' + (hideZ ? ' masked' : '') + '">' + (hideZ ? '?' : e.z) + '</span>' +
     '<span class="cc-sym' + (hideS ? ' masked' : '') + '">' + (hideS ? '?' : esc(e.sym)) + '</span>' +
     '<span class="cc-name' + (hideN ? ' masked' : '') + '">' + (hideN ? '?' : esc(e.name)) + '</span>' +
     '<span class="cc-py' + (hideN ? ' masked' : '') + '">' + (hideN ? '' : esc(e.py)) + '</span>' +
+    '<span class="cc-val' + (hideV ? ' masked' : '') + '">' + (hideV ? '?' : esc(val)) + '</span>' +
     '</button>';
 }
 
@@ -1717,7 +1728,7 @@ function closest(node, sel) {
   return null;
 }
 
-var coreState = {mask: {sym: false, name: false, z: false}, revealed: {}};
+var coreState = {mask: {sym: false, name: false, z: false, val: false}, revealed: {}};
 var catFilter = '';
 var onlyCoreFilter = false;
 var drawnCount = 0;
@@ -1928,7 +1939,7 @@ function init() {
   });
 
   $('coreReset').addEventListener('click', function () {
-    coreState.mask = {sym: false, name: false, z: false};
+    coreState.mask = {sym: false, name: false, z: false, val: false};
     coreState.revealed = {};
     Array.prototype.forEach.call(document.querySelectorAll('[data-mask]'), function (b) {
       b.setAttribute('aria-pressed', 'false');
@@ -1940,7 +1951,7 @@ function init() {
   $('coreGrid').addEventListener('click', function (ev) {
     var card = closest(ev.target, '.core-card');
     if (!card) return;
-    if (!coreState.mask.sym && !coreState.mask.name && !coreState.mask.z) return;
+    if (!coreState.mask.sym && !coreState.mask.name && !coreState.mask.z && !coreState.mask.val) return;
     var z = Number(card.getAttribute('data-z'));
     coreState.revealed[z] = !coreState.revealed[z];
     renderCore();

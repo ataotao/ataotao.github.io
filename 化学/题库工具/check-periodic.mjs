@@ -309,9 +309,19 @@ eq(count(core, /class="core-card"/g), 20, '前 20 号卡片数');
 eq(count(core, /class="core-line"/g), 4, '前 20 号应分四句四行');
 const zOrder = [...core.matchAll(/data-z="(\d+)"/g)].map((m) => Number(m[1]));
 eq(zOrder.join(','), Array.from({length: 20}, (_, i) => i + 1).join(','), '卡片顺序应为 1→20（口诀顺序）');
+// 化合价：20 张卡每张都要有值，变价元素的多个价全列（复用 ③ 表 + 补齐稀有气体/Li/Be/B）
+eq(count(core, /<span class="cc-val">/g), 20, '前 20 号卡片都应带化合价');
+const valOfCard = (z) => (core.match(new RegExp('data-z="' + z + '"[\\s\\S]*?<span class="cc-val">([^<]*)<\\/span>')) || [])[1];
+for (const [z, v] of [[1,'+1'],[2,'0'],[3,'+1'],[4,'+2'],[5,'+3'],[6,'+2 / +4'],[7,'-3 / +2 / +4 / +5'],[8,'-2'],[9,'-1'],[10,'0'],[11,'+1'],[12,'+2'],[13,'+3'],[14,'+4'],[15,'+5'],[16,'-2 / +4 / +6'],[17,'-1 / +5'],[18,'0'],[19,'+1'],[20,'+2']]) {
+  eq(valOfCard(z), v, z + ' 号卡片化合价');
+}
 const masked = PT.coreHTML({mask: {sym: true, name: true, z: true}, revealed: {}});
 eq(count(masked, />\?</g), 60, '遮住三类时 20 张卡应有 60 个问号');
 eq(count(PT.coreHTML({mask: {sym: true}, revealed: {3: true}}), />\?</g), 19, '单张卡片翻面后其余 19 张仍遮住');
+const valMasked = PT.coreHTML({mask: {val: true}, revealed: {}});
+eq(count(valMasked, /<span class="cc-val masked">\?<\/span>/g), 20, '遮住化合价时 20 张卡的化合价都应打码');
+eq(count(PT.coreHTML({mask: {val: true}, revealed: {3: true}}), /<span class="cc-val masked">\?<\/span>/g), 19, '单张卡片翻面后其余 19 张化合价仍遮住');
+if (!html.includes('data-mask="val"')) fail('缺少「遮住化合价」按钮');
 const rhyme = PT.rhymeHTML();
 eq(count(rhyme, /<br>/g), 3, '口诀应分四行');
 if (rhyme.indexOf('氢氦锂铍硼') < 0 || rhyme.indexOf('钙') < 0) fail('口诀内容不对');
