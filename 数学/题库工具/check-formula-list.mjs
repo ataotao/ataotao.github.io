@@ -57,6 +57,19 @@ if (/\\frac|\\sqrt|\\text/.test(rendered)) fail('页面残留 TeX 源码');
 if (/(?<!\\)\\quad/.test(script) || /(?<!\\)\\[;]/.test(script)) fail('DATA 中有未转义的 \\quad / \\;，页面会显示成字面文本');
 if (/quad/.test(rendered.replace(/<[^>]+>/g, ''))) fail('渲染结果残留字面 quad 文本');
 
+/* 所有 \命令 必须在 SYM 里有映射（或属于 frac/sqrt/text/bar 四个排版命令），否则会显示成字面命令名 */
+const symM = script.match(/var SYM=\{([\s\S]*?)\n\};/);
+if (!symM) fail('找不到 SYM 表');
+const SYM = vm.runInNewContext('({' + symM[1] + '})');
+const structural = new Set(['frac', 'sqrt', 'text', 'bar']);
+const missingTex = new Set();
+DATA.forEach((d) => {
+  for (const m of String(d.t || '').matchAll(/\\([a-zA-Z]+)/g)) {
+    if (!structural.has(m[1]) && !Object.prototype.hasOwnProperty.call(SYM, '\\' + m[1])) missingTex.add(m[1]);
+  }
+});
+if (missingTex.size) fail('DATA 含未映射的 TeX 命令：' + [...missingTex].map((c) => '\\' + c).join(' '));
+
 /* 内联示意图：函数组 10 张，键名须与 DATA 对应，渲染图数须与匹配数一致 */
 const figsM = script.match(/var FIGS=(\{[\s\S]*?\n\});/);
 if (!figsM) fail('找不到 FIGS 表');
