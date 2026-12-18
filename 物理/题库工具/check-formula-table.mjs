@@ -73,6 +73,11 @@ const countItems = () => (els['#list'].innerHTML.match(/class="item"/g) || []).l
 eq(countItems(), DATA.length, '首屏渲染条目数');
 if (!/<sub>/.test(els['#list'].innerHTML) || !/<br>/.test(els['#list'].innerHTML)) fail('下标 / 换行排版未生效');
 if (/\{[^{}]+\}/.test(els['#list'].innerHTML.replace(/<[^>]+>/g, ''))) fail('页面残留 {} 下标标记');
+// 多行公式须左对齐：含 \n 的条目渲染出 class="fx multi"，单行不得误加
+const multiCount = DATA.filter((d) => d.f && d.f.indexOf('\n') >= 0).length;
+const renderedMulti = (els['#list'].innerHTML.match(/class="fx multi"/g) || []).length;
+eq(renderedMulti, multiCount, '多行公式左对齐类未生效');
+if (html.indexOf('.fx.multi{text-align:left') < 0) fail('缺少 .fx.multi 左对齐样式');
 
 const chipEls = els['#chips'].children;
 const groupBtn = chipEls.find((x) => x.getAttribute('data-kind') === 'group' && x.textContent === '力·压强·浮力');

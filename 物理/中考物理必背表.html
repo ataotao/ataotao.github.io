@@ -49,6 +49,8 @@ section.group>h2{font-size:17px;margin:0 0 10px;padding:7px 12px;border-left:4px
 .ext{font-size:11px;font-weight:800;color:var(--ext);background:var(--ext-soft);border-radius:6px;padding:1px 6px}
 .fx{margin:0 0 9px;padding:10px 8px;background:#f8fbfa;border:1px solid var(--line);border-radius:10px;text-align:center;overflow-x:auto;
   font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:16px;line-height:1.9;color:#162b25;white-space:normal}
+.fx.multi{text-align:left;padding:9px 14px;line-height:2.1}
+.fx.multi br{display:block;content:"";margin-top:1px}
 .fx sub{font-size:.66em;line-height:0}
 .note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0}
 .trap{font-size:12.5px;color:var(--hot);line-height:1.65;margin:5px 0 0;border-top:1px dashed var(--line);padding-top:5px}
@@ -259,7 +261,7 @@ var DATA=[
 {g:'常量与单位',id:'C13',n:'气象压强',f:'1 hPa = 100 Pa',tip:'气象常用。'},
 {g:'常量与单位',id:'C14',n:'速度换算',f:'1 m/s = 3.6 km/h',tip:'记住方向。',trap:'km/h 化 m/s 要除以 3.6。'},
 {g:'常量与单位',id:'C15',n:'密度换算',f:'1 g/cm³ = 10³ kg/m³',tip:'记住方向。',trap:'大单位化小单位乘进率。'},
-{g:'常量与单位',id:'C16',n:'长度体积质量',f:'1 km=10³ m；1 m=10² cm=10³ mm\n1 m³=10³ L=10⁶ cm³；1 kg=10³ g',tip:'初中通用换算。'},
+{g:'常量与单位',id:'C16',n:'长度体积质量',f:'1 km = 10³ m\n1 m = 10² cm = 10³ mm\n1 m³ = 10³ L = 10⁶ cm³\n1 kg = 10³ g',tip:'初中通用换算。'},
 {g:'常量与单位',id:'C17',n:'效率',f:'η 无单位',tip:'用小数或百分数表示，实际机械恒小于 1。'}
 ];
 
@@ -286,7 +288,7 @@ function render(){
     rows.forEach(function(d){
       var badges='<span class="id">'+esc(d.id)+'</span>'+(d.hot?'<span class="hot">高频</span>':'')+(d.ext?'<span class="ext">拓展 · 非必背</span>':'');
       html+='<article class="item"><h3>'+badges+esc(d.n)+'</h3>';
-      if(d.f)html+='<div class="fx">'+fmt(d.f)+'</div>';
+      if(d.f)html+='<div class="fx'+(d.f.indexOf('\n')>=0?' multi':'')+'">'+fmt(d.f)+'</div>';
       html+='<p class="note">'+fmt(d.tip)+'</p>';
       if(d.trap)html+='<p class="trap"><b>易错：</b>'+fmt(d.trap)+'</p>';
       html+='</article>';
