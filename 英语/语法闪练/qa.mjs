@@ -203,6 +203,38 @@ ok("B7/B8 卡片标注「2026-12-13 月考重点」", mount && /2026-12-13 月�
   /2026-12-13 月考重点/.test(mount.tag8 || ''), JSON.stringify(mount));
 ok("月考标签不出现在 B1–B6 卡片上", mount && mount.otherTags === 0, JSON.stringify(mount));
 ok("B7 多空题保留 2 空且仍是 4 选 1", mount && mount.ce4Holes === 2 && mount.ce4Opts === 4, JSON.stringify(mount));
+/* B1 宾语从句缺口考点（2026-12-19 补题）：疑问词+to do / whether to do / 主现从任意 / that 引导 / what's wrong 语序 */
+const b1ObjectClauseGaps = await $(`(() => {
+  const b1 = (window.FLASH_DATA.blocks || []).find(b => b.block === 1);
+  const ids = ['cl-039','cl-040','cl-041','cl-042','cl-043'];
+  const found = ids.map(id => { const it = b1 && b1.items.find(x => x.id === id);
+    return it && { id: it.id, topic: it.topic, holes: (it.stem.match(/_{3,}/g) || []).length, opts: it.options.length }; });
+  return { count: found.filter(Boolean).length, found, total: b1 && b1.items.length }; })()`);
+ok("B1 已补入 5 道宾语从句缺口考点题", b1ObjectClauseGaps && b1ObjectClauseGaps.count === 5, JSON.stringify(b1ObjectClauseGaps));
+ok("B1 新题考点非空且为单空 4 选 1", b1ObjectClauseGaps && b1ObjectClauseGaps.found.every(f => f && f.topic && f.holes === 1 && f.opts === 4), JSON.stringify(b1ObjectClauseGaps));
+ok("补题后 B1 共 43 题", b1ObjectClauseGaps && b1ObjectClauseGaps.total === 43, JSON.stringify(b1ObjectClauseGaps));
+/* 发布前 review 修复的防回归断言（2026-12-19） */
+const b1ObjectClauseReview = await $(`(() => {
+  const b1 = (window.FLASH_DATA.blocks || []).find(b => b.block === 1);
+  const find = id => b1 && b1.items.find(x => x.id === id);
+  const c39 = find('cl-039') || {}, c40 = find('cl-040') || {}, c41 = find('cl-041') || {}, c42 = find('cl-042') || {};
+  return {
+    c39Opts: c39.options || [], c39Answer: c39.answer, c39AnsText: (c39.options || [])[((c39.answer || 'A').charCodeAt(0) - 65)] || '',
+    c40Rule: c40.rule || '', c40Trap: c40.trap || '', c41Rule: c41.rule || '', c41Trap: c41.trap || '',
+    c41Stem: c41.stem || '', c42Stem: c42.stem || ''
+  }; })()`);
+ok("cl-039 单答案：仅 how to deal with them 正确、歧义项已移除", b1ObjectClauseReview &&
+  b1ObjectClauseReview.c39AnsText === 'how to deal with them' &&
+  !b1ObjectClauseReview.c39Opts.includes('what to deal with'), JSON.stringify(b1ObjectClauseReview));
+ok("cl-040/cl-041 的 trap 不复述 rule", b1ObjectClauseReview &&
+  b1ObjectClauseReview.c40Rule !== b1ObjectClauseReview.c40Trap &&
+  b1ObjectClauseReview.c41Rule !== b1ObjectClauseReview.c41Trap &&
+  !/if 后必须是从句/.test(b1ObjectClauseReview.c40Trap) &&
+  !/从句有 last night 就用/.test(b1ObjectClauseReview.c41Trap), JSON.stringify(b1ObjectClauseReview));
+ok("cl-041 用 U1 王贞仪语境、cl-042 去掉超纲 illness", b1ObjectClauseReview &&
+  /Wang Zhenyi/.test(b1ObjectClauseReview.c41Stem) &&
+  /when she was young/.test(b1ObjectClauseReview.c41Stem) &&
+  /because she was ill/.test(b1ObjectClauseReview.c42Stem), JSON.stringify(b1ObjectClauseReview));
 ok("开始今晚方案按钮可用", !(await $(`document.querySelector('#act-plan').disabled`)));
 ok("清空记录后「只刷我错过的题」禁用并提示", (await $(`document.querySelector('#act-wrong').disabled`)) &&
   /还没有错过/.test(await text("#wrong-hint")));

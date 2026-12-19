@@ -749,6 +749,103 @@
       "trap": "Unless 相当于 if not，填进去意思正好相反；代回读一遍。",
       "src": "2026-2027期中·语法选择",
       "verified": true
+    },
+    {
+      "id": "cl-039",
+      "topic": "宾语从句",
+      "level": 2,
+      "stem": "We may face many difficulties in daily life. It's necessary for us to learn ______ wisely.",
+      "cn": "我们在日常生活中可能遇到很多困难。学会如何明智地应对它们是必要的。",
+      "gloss": {
+        "wisely": "明智地"
+      },
+      "options": [
+        "what to deal with them",
+        "how to deal with",
+        "how to deal with them",
+        "what to deal"
+      ],
+      "answer": "C",
+      "rule": "疑问词+to do 可简化宾语从句；deal with 是及物短语，后接宾语才完整。",
+      "trap": "deal 后漏 with、with 后漏宾语都错；what 已作宾语就别再加 them。",
+      "src": "U6 · 宾语从句过关卷 · 考点四",
+      "verified": true
+    },
+    {
+      "id": "cl-040",
+      "topic": "宾语从句",
+      "level": 2,
+      "stem": "I don't know ______ to go to the science show or to stay at home this weekend.",
+      "cn": "我不知道这个周末是去参加科学展演，还是待在家里。",
+      "gloss": {
+        "stay": "待在",
+        "science show": "科学展演"
+      },
+      "options": [
+        "whether",
+        "if",
+        "that",
+        "what"
+      ],
+      "answer": "A",
+      "rule": "whether 可直接接 to do 表示「是否做某事」；if 不能接不定式。",
+      "trap": "看到「是否」别顺手填 if，先看后面是不是 to do，是就用 whether。",
+      "src": "U6 · 宾语从句过关卷 · 考点一",
+      "verified": true
+    },
+    {
+      "id": "cl-041",
+      "topic": "宾语从句时态",
+      "level": 2,
+      "stem": "The story says that Wang Zhenyi ______ the moon clearly when she was young.",
+      "cn": "故事里说王贞仪年轻时把月亮看得很清楚。",
+      "options": [
+        "sees",
+        "has seen",
+        "saw",
+        "will see"
+      ],
+      "answer": "C",
+      "rule": "主句 says 是现在时，从句时态按从句自身时间定；过去时间用过去时。",
+      "trap": "别被主句现在时带偏，先找从句自己的时间状语再定时态。",
+      "src": "U6 · 宾语从句过关卷 · 考点三",
+      "verified": true
+    },
+    {
+      "id": "cl-042",
+      "topic": "宾语从句",
+      "level": 1,
+      "stem": "She told me ______ she could not attend the party because she was ill.",
+      "cn": "她告诉我因为生病，她不能参加那个聚会了。",
+      "options": [
+        "that",
+        "what",
+        "whether",
+        "which"
+      ],
+      "answer": "A",
+      "rule": "told 后接陈述事实用 that 引导，从句主谓宾齐全，that 不作成分。",
+      "trap": "从句不缺成分就别填 what/which；表「是否」才用 whether，这里是陈述事实。",
+      "src": "U6 · 宾语从句过关卷 · 考点一",
+      "verified": true
+    },
+    {
+      "id": "cl-043",
+      "topic": "宾语从句语序",
+      "level": 2,
+      "stem": "Do you know ______? He looks quite calm today.",
+      "cn": "你知道他怎么了吗？他今天看起来很平静。",
+      "options": [
+        "what wrong with him is",
+        "what is wrong with him",
+        "what does wrong with him",
+        "what wrong is with him"
+      ],
+      "answer": "B",
+      "rule": "what's wrong 里 what 是主语、is 是谓语，本身已是陈述语序，作宾从不倒装。",
+      "trap": "别把 what is wrong 倒装成 wrong is；what 作主语时 is 紧跟其后。",
+      "src": "U6 · 宾语从句过关卷 · 考点二",
+      "verified": true
     }
   ]
 }
