@@ -268,8 +268,8 @@ ok(textOf(app).includes('按题型混抽'), '模块页没有混抽说明');
 M.go('drill');
 ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基础快练不是每个分组都有随机按钮');
 /* 讲题档位覆盖量（2026-12-07）：模块页头部报 C 档数，题型卡标「图解讲题」 */
-ok(/讲题档位：图解讲题（C 档）7 \/ 65 个题型/.test(textOf(app)),
-  '基础快练页没报「C 档 7 / 65」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
+ok(/讲题档位：图解讲题（C 档）7 \/ 71 个题型/.test(textOf(app)),
+  '基础快练页没报「C 档 7 / 71」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
 const cBadges = badges(app, 'figbadge c');
 ok(cBadges.length === 7, '题型卡上的 C 档「图」标识不是 7 个，实际 ' + cBadges.length);
 ok(cBadges.every((e) => textOf(e) === '图'), 'C 档标识不是一个字「图」（四字会在题型卡里换行）');
@@ -282,12 +282,17 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
   const et = textOf(app);
   const em = ctx.MT.moduleById('entry');
   const groups = [...new Set(em.items.map((x) => x.group))].filter(Boolean);
-  ok(groups.length === 5, '大题前两步板块数不是 5，是 ' + groups.length);
+  ok(groups.length === 6, '大题前两步板块数不是 6，是 ' + groups.length);
   groups.forEach((g) => ok(et.includes(g), '大题前两步板块标题缺失：' + g));
   ok((et.match(/当前板块随机题练习/g) || []).length >= groups.length, '大题前两步不是每个板块都有随机按钮');
   ok((et.match(/练这个得分点/g) || []).length === em.items.length, '大题前两步没有逐个显示可练的得分点');
   ok(!et.includes('全部得分点混排'), '大题前两步还在用旧的「全部得分点混排」卡片');
   ok(et.includes('15(2) 等边三角形外接圆'), '第 15(2) 得分点没进模块页');
+  /* 12-19 周末作业 16/17 页相似证明启动点必须进「相似与比例线段」板块 */
+  ['entry.simthreepoint', 'entry.simequiv'].forEach((id) => {
+    ok(em.items.some((x) => x.id === id && x.group === '相似与比例线段'),
+      '12-19 相似证明得分点没进大题前两步：' + id);
+  });
   const figItems = em.items.filter((x) => x.fig);
   ok(figItems.length >= 21, '圆与几何得分点的配图不足，只有 ' + figItems.length + ' 张');
   ok(figItems.every((x) => { const svg = ctx.MT.svgFor(x); return svg.indexOf('<svg') === 0 && !/undefined|NaN/.test(svg); }),
@@ -371,6 +376,12 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
   ['hexapothem', 'tanperim', 'conepath', 'rotabout', 'inverseineq'].forEach((id) => {
     ok(dm.kinds.some((k) => k.id === id && k.learn), '12-12 新补的考点没进基础快练或缺 learn：' + id);
   });
+  /* 12-19 周末作业 14–17 页补的 6 类相似三角形必须在基础快练（带「不会」详解），单独成组 */
+  ['simlin', 'simperim', 'simareaA', 'simareaX', 'simareacomb', 'simmaxarea'].forEach((id) => {
+    ok(dm.kinds.some((k) => k.id === id && k.learn && k.group === '相似三角形'),
+      '12-19 新补的相似三角形考点没进基础快练或缺 learn/分组：' + id);
+  });
+  ok(dm.kinds.filter((k) => k.group === '相似三角形').length === 6, '基础快练「相似三角形」板块不是 6 类');
   /* 12.02 周三练习补的 8 类必须都在，且都带「不会」详解 */
   ['longchord', 'tanchord', 'chordfac', 'rotpath', 'linepoint', 'hiddenarc', 'radroot', 'leadfactor'].forEach((id) => {
     const k = dm.kinds.find((x) => x.id === id);

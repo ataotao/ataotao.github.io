@@ -2711,6 +2711,193 @@ var MT = (function () {
     };
   }
 
+  /* =====================================================================
+     相似三角形（2026-12-19，周末作业第 14–17 页）：整章此前无可作答题型，
+     补 6 类可参数化性质题。相似比用互素小整数对，保证有限池可饱和。
+     ===================================================================== */
+  var SIMRATIO = [[1, 2], [1, 3], [2, 3], [2, 5], [3, 4], [3, 5], [4, 5],
+                  [1, 4], [2, 7], [3, 7], [4, 7], [5, 6], [5, 7], [6, 7]];
+  /* simlin 的池子要两套 seed 口径（s*7919+13 与 s）都饱和一致，案例空间压到 <150：
+     5 组比 × k=1..4 × 3 种线段 × 2 方向 = 120 + 反求 5×3 = 15 → 135。 */
+  var SIMLIN_RATIO = [[1, 2], [2, 3], [3, 4], [2, 5], [3, 5]];
+
+  /* ① 相似对应线段比 = 相似比；面积比反求对应高（比开方）。14 页易错点睛、14-1/2/4。 */
+  function genSimLin(r) {
+    var t = pick(r, SIMLIN_RATIO), a = t[0], b = t[1];
+    var mode = ri(r, 0, 1);
+    if (mode === 0) {
+      var k = ri(r, 1, 4), seg = pick(r, ['高', '中线', '角平分线']);
+      var rev = r() < 0.5, small = a * k, big = b * k;
+      var given = rev ? big : small, ans = rev ? small : big;
+      return {
+        id: 'drill.simlin', kind: 'simlin', title: '相似对应线段比=相似比',
+        prompt: '△ABC∽△A′B′C′，相似比为 ' + a + ':' + b + '。BD、B′D′ 是对应' + seg + '，' +
+          (rev ? 'B′D′' : 'BD') + ' = ' + given + '。求 ' + (rev ? 'BD' : 'B′D′') + '。',
+        fields: [{ type: 'num', label: (rev ? 'BD' : 'B′D′') + ' =', ans: ans }],
+        tip: '相似三角形的对应线段（对应高、对应中线、对应角平分线）的比都等于相似比。先把相似比的方向看清：小:大 = ' + a + ':' + b + '。',
+        explain: ['相似比为 ' + a + ':' + b + '，对应' + seg + '之比也为 ' + a + ':' + b + '。',
+          (rev ? '大三角' : '小三角') + '对应' + seg + ' = ' + given + '，所以另一条 = ' + given + ' × ' + (rev ? frac(a / b) : frac(b / a)) + ' = ' + ans + '。',
+          '坑：别用面积比去开方求线段——只有「面积比 → 相似比」才开方；线段之间直接用相似比。'],
+        kp: ['相似三角形', '相似比', '对应线段']
+      };
+    }
+    var mul = ri(r, 1, 3);
+    return {
+      id: 'drill.simlin', kind: 'simlin', title: '相似对应线段比=相似比',
+      prompt: '两个相似三角形的面积之比是 ' + (a * a * mul) + ':' + (b * b * mul) + '，则它们的对应高之比是（填前项与后项）',
+
+      fields: [{ type: 'num', label: '前项 =', ans: a }, { type: 'num', label: '后项 =', ans: b }],
+      tip: '面积比 = 相似比²，所以相似比（也就是对应高之比）= 面积比开方。先把 ' + (a * a * mul) + ':' + (b * b * mul) + ' 约成 ' + (a * a) + ':' + (b * b) + ' 再开方。',
+      explain: ['面积比约分：' + (a * a * mul) + ':' + (b * b * mul) + ' = ' + (a * a) + ':' + (b * b) + '。',
+        '相似比 k = √(' + (a * a) + ') : √(' + (b * b) + ') = ' + a + ':' + b + '。',
+        '对应高、对应中线、对应角平分线的比都 = k = ' + a + ':' + b + '。'],
+      kp: ['相似三角形', '面积比', '相似比']
+    };
+  }
+
+  /* ② X 型相似周长比 = 相似比。14 页 14-3。 */
+  function genSimPerim(r) {
+    var t = pick(r, SIMRATIO), a = t[0], b = t[1], k = ri(r, 1, 8);
+    var p1 = a * k, p2 = b * k, ask = r() < 0.5;
+    return {
+      id: 'drill.simperim', kind: 'simperim', title: 'X 型相似周长比=相似比',
+      prompt: '如图，线段 AB 与 CD 交于点 O，AC∥BD（X 型）。△OAC 的周长为 ' + p1 + '，△OBD 的周长为 ' + p2 + '。求 ' + (ask ? 'AC/BD' : 'BD/AC') + '（写成分数）。',
+      fields: [{ type: 'num', label: '比值 =', ans: ask ? a / b : b / a }],
+      tip: 'AC∥BD ⟹ △OAC∽△OBD；相似三角形周长比 = 相似比 = 对应边比。X 型的对应边是 AC 与 BD，别错配成 AB 与 CD。',
+      explain: ['AC∥BD，且 ∠AOC = ∠BOD（对顶角），所以 △OAC∽△OBD。',
+        '相似三角形周长比 = 相似比：' + p1 + ':' + p2 + ' = ' + a + ':' + b + '。',
+        '对应边 AC 与 BD 的比也 = ' + a + ':' + b + '，所以 ' + (ask ? 'AC/BD' : 'BD/AC') + ' = ' + frac(ask ? a / b : b / a) + '。'],
+      kp: ['相似三角形', 'X 型', '周长比']
+    };
+  }
+
+  /* ③ A 型相似面积比 = 相似比²。14 页 14-5。 */
+  function genSimAreaA(r) {
+    var t = pick(r, SIMRATIO), a = t[0], b = t[1], mode = ri(r, 0, 1);
+    if (mode === 0) {
+      return {
+        id: 'drill.simareaA', kind: 'simareaA', title: 'A 型相似面积比=相似比²',
+        prompt: '在△ABC 中，点 D、E 分别在 AB、AC 上，DE∥BC。若 DE/BC = ' + a + '/' + b + '，则 S△ADE/S△ABC = （写成分数）',
+        fields: [{ type: 'num', label: '面积比 =', ans: (a * a) / (b * b) }],
+        tip: 'DE∥BC ⟹ △ADE∽△ABC，相似比 = DE/BC；面积比 = 相似比²。A 型（一个小三角套在大三角顶上）别和 X 型混。',
+        explain: ['DE∥BC ⟹ △ADE∽△ABC，相似比 k = DE/BC = ' + frac(a / b) + '。',
+          '面积比 = k² = (' + a + '/' + b + ')² = ' + (a * a) + '/' + (b * b) + '。',
+          '坑：面积比要平方，别直接填 ' + frac(a / b) + '。'],
+        kp: ['相似三角形', 'A 型', '面积比']
+      };
+    }
+    return {
+      id: 'drill.simareaA', kind: 'simareaA', title: 'A 型相似面积比=相似比²',
+      prompt: '在△ABC 中，DE∥BC（D 在 AB 上、E 在 AC 上）。若 S△ADE/S△ABC = ' + (a * a) + '/' + (b * b) + '，则 DE/BC = （写成分数）',
+      fields: [{ type: 'num', label: 'DE/BC =', ans: a / b }],
+      tip: '已知面积比反求线段比：相似比 = 面积比开方。',
+      explain: ['面积比 = 相似比² = ' + (a * a) + '/' + (b * b) + '。',
+        '相似比 k = √(' + (a * a) + '/' + (b * b) + ') = ' + a + '/' + b + '。',
+        'DE/BC = k = ' + frac(a / b) + '。'],
+      kp: ['相似三角形', 'A 型', '面积比']
+    };
+  }
+
+  /* ④ X 型相似面积比 = 相似比²。14 页 14-6。 */
+  function genSimAreaX(r) {
+    var t = pick(r, SIMRATIO), a = t[0], b = t[1], mode = ri(r, 0, 1);
+    if (mode === 0) {
+      return {
+        id: 'drill.simareaX', kind: 'simareaX', title: 'X 型相似面积比=相似比²',
+        prompt: '如图，AB∥CD，AC 与 BD 交于点 O。若 CD/AB = ' + a + '/' + b + '，则 S△COD/S△AOB = （写成分数）',
+        fields: [{ type: 'num', label: '面积比 =', ans: (a * a) / (b * b) }],
+        tip: 'AB∥CD ⟹ △AOB∽△COD，相似比 = CD/AB；面积比 = 相似比²。注意 X 型里对应的是 CD 与 AB 这两条平行边。',
+        explain: ['AB∥CD，∠AOB = ∠COD（对顶角），所以 △AOB∽△COD。',
+          '相似比 k = CD/AB = ' + frac(a / b) + '。',
+          '面积比 = k² = (' + a + '/' + b + ')² = ' + (a * a) + '/' + (b * b) + '。'],
+        kp: ['相似三角形', 'X 型', '面积比']
+      };
+    }
+    return {
+      id: 'drill.simareaX', kind: 'simareaX', title: 'X 型相似面积比=相似比²',
+      prompt: '如图，AB∥CD，AC 与 BD 交于点 O。若 S△COD/S△AOB = ' + (a * a) + '/' + (b * b) + '，则 CD/AB = （写成分数）',
+      fields: [{ type: 'num', label: 'CD/AB =', ans: a / b }],
+      tip: '已知面积比反求线段比：相似比 = 面积比开方。',
+      explain: ['面积比 = 相似比² = ' + (a * a) + '/' + (b * b) + '。',
+        '相似比 k = CD/AB = √(' + (a * a) + '/' + (b * b) + ') = ' + a + '/' + b + '。'],
+      kp: ['相似三角形', 'X 型', '面积比']
+    };
+  }
+
+  /* ⑤ 组合图形相似面积比：共角型 / A 型嵌套 / 梯形中位线 + X 型。14-7/8、15-9/10(2)。 */
+  function genSimAreaComb(r) {
+    var mode = ri(r, 0, 2);
+    if (mode === 0) {
+      /* 共角型：∠ACD=∠B ⟹ △ACD∽△ABC；面积比=(CD/BC)²；由部分面积反求差 */
+      var t = pick(r, SIMRATIO), a = t[0], b = t[1], k = ri(r, 1, 4);
+      return {
+        id: 'drill.simareacomb', kind: 'simareacomb', title: '组合图形相似面积比·共角型',
+        prompt: '在△ABC 中，点 D 在 AB 上，∠ACD = ∠B，CD/BC = ' + a + '/' + b + '。若 S△ADC = ' + (a * a * k) + '，求 S△BCD。',
+        fields: [{ type: 'num', label: 'S△BCD =', ans: (b * b - a * a) * k }],
+        tip: '∠A 公共 + ∠ACD=∠B ⟹ △ACD∽△ABC，相似比 = CD/BC。面积比 = 相似比²；先求 S△ABC，再减去 S△ADC。',
+        explain: ['∠A = ∠A，∠ACD = ∠B ⟹ △ACD∽△ABC，相似比 k = CD/BC = ' + frac(a / b) + '。',
+          'S△ADC/S△ABC = k² = ' + (a * a) + '/' + (b * b) + '；S△ADC = ' + (a * a * k) + ' ⟹ S△ABC = ' + (b * b * k) + '。',
+          'S△BCD = S△ABC − S△ADC = ' + (b * b * k) + ' − ' + (a * a * k) + ' = ' + ((b * b - a * a) * k) + '。'],
+        kp: ['相似三角形', '共角型', '面积比']
+      };
+    }
+    if (mode === 1) {
+      /* A 型嵌套：DE∥BC，由小三角面积求梯形（下方四边形）面积 */
+      var t1 = pick(r, SIMRATIO), c = t1[0], e = t1[1], k1 = ri(r, 1, 4);
+      return {
+        id: 'drill.simareacomb', kind: 'simareacomb', title: '组合图形相似面积比·A 型嵌套',
+        prompt: '在△ABC 中，DE∥BC（D 在 AB 上、E 在 AC 上），DE/BC = ' + c + '/' + e + '。若 S△ADE = ' + (c * c * k1) + '，求四边形 DBCE 的面积。',
+        fields: [{ type: 'num', label: 'S 四边形DBCE =', ans: (e * e - c * c) * k1 }],
+        tip: '△ADE∽△ABC，面积比 = (DE/BC)²；用大三角减去小三角就是下方四边形。',
+        explain: ['△ADE∽△ABC，相似比 = DE/BC = ' + frac(c / e) + '，面积比 = ' + (c * c) + '/' + (e * e) + '。',
+          'S△ADE = ' + (c * c * k1) + ' ⟹ S△ABC = ' + (e * e * k1) + '。',
+          'S 四边形DBCE = ' + (e * e * k1) + ' − ' + (c * c * k1) + ' = ' + ((e * e - c * c) * k1) + '。'],
+        kp: ['相似三角形', 'A 型', '面积比']
+      };
+    }
+    /* 梯形中位线 + X 型：EF 是中位线 ⟹ △PMN∽△PAD 比 1/2；高比 1:2，面积比 1:4 */
+    var m = ri(r, 2, 3), s = ri(r, 1, 4);
+    return {
+      id: 'drill.simareacomb', kind: 'simareacomb', title: '组合图形相似面积比·梯形中位线',
+      prompt: '梯形 ABCD 中 AD∥BC，E、F 分别是 AB、CD 的中点，P 在 BC 上，PA、PD 分别交 EF 于 M、N。若 BC = ' + m + '·AD，S△PMN = ' + s + '，求四边形 ABCD 的面积。',
+      fields: [{ type: 'num', label: 'S 四边形ABCD =', ans: 4 * s * (m + 1) }],
+      tip: 'EF 是中位线，EF∥AD∥BC 且在正中间；△PMN∽△PAD，相似比 = PM/PA = 1/2（P 到 EF 与 P 到 AD 的高之比），面积比 = 1/4。',
+      explain: ['EF 是中位线，EF∥AD，且 EF 到 BC、AD 的距离相等 ⟹ △PMN∽△PAD，相似比 = 1/2。',
+        '面积比 = (1/2)² = 1/4；S△PMN = ' + s + ' ⟹ S△PAD = ' + (4 * s) + '。',
+        '设 AD = a，高 = h：S△PAD = a·h/2 = ' + (4 * s) + ' ⟹ a·h = ' + (8 * s) + '。',
+        'S 梯形 = (AD+BC)·h/2 = (' + (m + 1) + ')a·h/2 = ' + (4 * s * (m + 1)) + '。'],
+      kp: ['相似三角形', '梯形中位线', '面积比']
+    };
+  }
+
+  /* ⑥ 平行四边形内嵌相似面积比与最值：S▱/S△ = 2t(1−t)，t = EA/EF。15-12。 */
+  function genSimMaxArea(r) {
+    var m = ri(r, 1, 4), n = ri(r, 1, 4);
+    var mode = ri(r, 0, 1);
+    if (mode === 0) {
+      return {
+        id: 'drill.simmaxarea', kind: 'simmaxarea', title: '平行四边形内嵌相似面积比',
+        prompt: '▱ABCD 的顶点 A、D 分别在△EFG 的边 EF、EG 上，B、C 在 FG 上，且 AD∥FG。若 EA:AF = ' + m + ':' + n + '，求 S▱ABCD/S△EFG（写成分数）。',
+        fields: [{ type: 'num', label: '面积比 =', ans: (2 * m * n) / ((m + n) * (m + n)) }],
+        tip: '设 t = EA/EF = m/(m+n)。△EAD∽△EFG，AD = t·FG，▱ 的高 = (1−t)·△的高；S▱/S△ = 2t(1−t)。',
+        explain: ['t = EA/EF = ' + m + '/(' + m + '+' + n + ') = ' + frac(m / (m + n)) + '。',
+          '△EAD∽△EFG ⟹ AD = t·FG；▱ 的高 = (1−t)·H。',
+          'S▱/S△ = [t·FG·(1−t)H] / [FG·H/2] = 2t(1−t) = ' + frac((2 * m * n) / ((m + n) * (m + n))) + '。'],
+        kp: ['相似三角形', '平行四边形', '面积比']
+      };
+    }
+    return {
+      id: 'drill.simmaxarea', kind: 'simmaxarea', title: '平行四边形内嵌面积最值',
+      prompt: '▱ABCD 内接于△EFG：A、D 在 EF、EG 上，B、C 在 FG 上，AD∥FG。当 A 在 EF 上滑动时，S▱ABCD/S△EFG 的最大值是（写成分数）',
+      fields: [{ type: 'num', label: '最大值 =', ans: 0.5 }],
+      tip: '设 t = EA/EF，则 S▱/S△ = 2t(1−t)。这是开口向下的二次函数，t = 1/2 时取最大 1/2。',
+      explain: ['设 t = EA/EF（0<t<1），由相似得 S▱/S△ = 2t(1−t) = −2t² + 2t。',
+        '二次函数开口向下，顶点 t = −2/(2×(−2)) = 1/2。',
+        '最大值 = 2×(1/2)×(1/2) = 1/2（此时 A、D 分别是 EF、EG 的中点）。'],
+      kp: ['相似三角形', '二次函数最值', '面积比']
+    };
+  }
+
   var ENTRY = [
     {
       id: 'entry.21.1', group: '函数与图象', no: '21', title: '21(1) 求交点',
@@ -3379,6 +3566,34 @@ var MT = (function () {
         'AB 中垂线是 x = 1，设圆心 (1, t)：到 A 的距离² = 4 + t²，到 C 的距离² = 1 + (t − 3)²。',
         '令两式相等得 t = 1，圆心 (1, 1)、半径 √5——后面「以 BP 为直径的圆与 y 轴相切」就从这个圆心出发。'],
       kp: ['二次函数', '三点定圆', '中垂线']
+    },
+    {
+      id: 'entry.simthreepoint', group: '相似与比例线段', no: '16', title: '三点定形·写第一组比例式',
+      prompt: '在▱ABCD 中，E 是 AB 延长线上的一点，DE 交 BC 于点 F。<br><span class="muted small">三点定形：先找出相似三角形，再写出第一组比例式。</span>',
+      fields: [
+        { type: 'choice', label: '由 AB∥CD 得哪两个三角形相似？', ans: 0,
+          options: ['△DCF ∽ △EAD', '△DCF ∽ △EDA', '△DFC ∽ △EAD', '不相似'] }
+      ],
+      tip: '▱ 中 AB∥CD，E 在 AB 延长线上，所以 AE∥DC；又 AD∥BC 给出 ∠ADE = ∠CDF。两个角对应相等即相似。',
+      explain: ['E 在 AB 延长线上，所以 AE∥DC；AB∥CD 是 ▱ 的对边。',
+        '∠DCF = ∠EAD（DC∥AE 的同位角），∠DFC = ∠EDA（DC∥AE 的内错角，或 AD∥BC 转化）。',
+        '所以 △DCF ∽ △EAD（对应顶点 D↔E、C↔A、F↔D），第一组比例式 DC/AE = CF/AD = DF/ED。',
+        '写比例式务必按对应顶点顺序，别把 DC/AE 写成 DC/ED。'],
+      kp: ['相似三角形', '三点定形', '比例式']
+    },
+    {
+      id: 'entry.simequiv', group: '相似与比例线段', no: '17', title: '等线段代换·写相似',
+      prompt: '△ABC 和 △ADE 都是等边三角形，点 D 在 BC 上，DE 交 AC 于点 F。<br><span class="muted small">要证 AD² = AF·AC。第一步：用等边三角形的等线段把 AD 换成 AE，再找相似。</span>',
+      fields: [
+        { type: 'choice', label: '用等线段替换后，应证哪两个三角形相似？', ans: 0,
+          options: ['△AEF ∽ △ACE', '△AEF ∽ △ACF', '△ADF ∽ △ABC', '△ADE ∽ △ABC'] }
+      ],
+      tip: '等边 △ADE 给出 AD = AE = DE、∠ADE = 60°；等边 △ABC 给出 ∠C = 60°。用 AE 替换 AD 后，找含 AE、AF、AC 的两个三角形。',
+      explain: ['等边 △ADE：AD = AE，∠ADE = 60°；等边 △ABC：AC = AB，∠C = ∠ACB = 60°。',
+        '用 AE 替换 AD，待证 AD² = AF·AC 变成 AE² = AF·AC，即 AE/AF = AC/AE。',
+        '∠EAF = ∠CAE（同一个角，F 在 AC 上），∠AEF = 60° = ∠ACE ⟹ △AEF ∽ △ACE。',
+        '由相似 AE/AC = AF/AE ⟹ AE² = AF·AC ⟹ AD² = AF·AC。'],
+      kp: ['相似三角形', '等线段代换', '等边三角形']
     }
   ];
 
@@ -4091,9 +4306,11 @@ var MT = (function () {
         '（2026-11-27 按 11.25 圆2 小测补了 5 类：弦与半径求圆周角两解、直径+角平分线求弦、网格里三点定圆、射门角度比较、等弦→等弧→等弦。）' +
         '（2026-12-04 按 12.02 周三练习补了 8 类：最长弦与半径、配方根号解、首项系数不为 1 的因式分解、弦切角、圆心角求弦长、旋转路径长、线上一点定位置关系、隐圆轨迹与最短距离。）' +
         '（2026-12-12 按九上期末卷 + 第 15 周练习补 5 类：正六边形边心距、内切圆切线长求周长、圆锥侧面最短路径、绕任意点旋转 90°、反比例 + 一次图象解不等式。）' +
-        '大题得分点（关联圆、拱桥、等腰存在性、开区间、等边外接圆弧长、平行弦、尺规找圆心、最短路径、11.25 的 16/17/18、12.02 的 13/15/16/17/18、期末 22/23、第 15 周 15 前两步）归「大题前两步」。',
+        '（2026-12-19 按周末作业 14–17 页补 6 类：相似对应线段比、X 型周长比、A/X 型面积比、组合图形相似面积比、平行四边形内嵌面积最值。）' +
+        '大题得分点（关联圆、拱桥、等腰存在性、开区间、等边外接圆弧长、平行弦、尺规找圆心、最短路径、11.25 的 16/17/18、12.02 的 13/15/16/17/18、期末 22/23、第 15 周 15、周末作业 16/17 前两步）归「大题前两步」。',
       newKp: ['最长弦与半径', '配方根号解', '首项系数≠1 因式分解', '弦切角', '圆心角求弦', '旋转路径长', '线上一点定位置', '隐圆最短距离',
-        '正六边形边心距', '切线长求周长', '圆锥侧面最短路', '绕点旋转坐标', '反比例图象解不等式'],
+        '正六边形边心距', '切线长求周长', '圆锥侧面最短路', '绕点旋转坐标', '反比例图象解不等式',
+        '相似对应线段比', 'X 型周长比', 'A/X 型面积比', '组合图形相似面积', '平行四边形内嵌最值'],
       kinds: [
         /* group 只决定模块页怎么分组显示；数组顺序 = 「开始一轮」的混抽顺序 = 今日轮换顺序 */
         /* —— 方程与代数 —— */
@@ -4275,6 +4492,61 @@ var MT = (function () {
             traps: ['负半轴和正半轴要分开写，中间用「或」；别写成 p ≤ x ≤ q 连通两段。'],
             model: '图象解不等式：找交点 → 分段 → 看高低 → 写端点。（期末第 19 题。）',
             tryIt: ''
+          } },
+        /* —— 相似三角形（2026-12-19 周末作业 14–17 页新增） —— */
+        { id: 'simlin', name: '相似对应线段比=相似比', group: '相似三角形', gen: genSimLin,
+          learn: {
+            kp: '相似三角形对应高/中线/角平分线之比 = 相似比；面积比 → 相似比要开方',
+            why: '把面积比直接当线段比；或把相似比方向搞反（小:大 写成 大:小）。',
+            steps: ['先定相似比 k = 小:大。', '对应线段（高/中线/角平分线）比 = k，直接乘。', '若给的是面积比，先约分、再开方得 k。'],
+            traps: ['面积比才开方；线段之间直接用相似比。'],
+            model: '对应线段比 = k；面积比 = k²。（周末作业 14 页易错点睛 / 14-1、14-2、14-4。）',
+            tryIt: ''
+          } },
+        { id: 'simperim', name: 'X 型相似周长比=相似比', group: '相似三角形', gen: genSimPerim,
+          learn: {
+            kp: '相似三角形周长比 = 相似比 = 对应边比；X 型对应边是两条平行边',
+            why: '把 X 型里 AC 与 BD 的对应边错配成 AB 与 CD。',
+            steps: ['由平行线 + 对顶角确认相似。', '写出周长比 = 相似比。', '对应边比 = 相似比，按对应顶点顺序写。'],
+            traps: ['X 型两条交叉线不是对应边；平行边才是对应边。'],
+            model: '周长比 = 相似比 = 对应边比。（周末作业 14 页 14-3。）',
+            tryIt: ''
+          } },
+        { id: 'simareaA', name: 'A 型相似面积比=相似比²', group: '相似三角形', gen: genSimAreaA,
+          learn: {
+            kp: 'DE∥BC ⟹ △ADE∽△ABC；面积比 = (DE/BC)²',
+            why: '面积比漏平方，直接填线段比；或反过来求线段比时忘了开方。',
+            steps: ['由平行得相似、写出相似比 k。', '面积比 = k²；已知面积比求线段比就开方。'],
+            traps: ['A 型小三角套在顶上，别和 X 型混。'],
+            model: '面积比 = 相似比²。（周末作业 14 页 14-5。）',
+            tryIt: ''
+          } },
+        { id: 'simareaX', name: 'X 型相似面积比=相似比²', group: '相似三角形', gen: genSimAreaX,
+          learn: {
+            kp: 'AB∥CD ⟹ △AOB∽△COD；面积比 = (CD/AB)²',
+            why: '把 X 型对应边配错；或面积比漏平方。',
+            steps: ['由平行 + 对顶角确认相似。', '相似比 = 平行边之比 CD/AB。', '面积比 = 相似比²。'],
+            traps: ['对应的是两条平行边 CD 与 AB，不是交叉线。'],
+            model: '面积比 = 相似比²。（周末作业 14 页 14-6，云南中考。）',
+            tryIt: ''
+          } },
+        { id: 'simareacomb', name: '组合图形相似面积比', group: '相似三角形', gen: genSimAreaComb,
+          learn: {
+            kp: '先证相似 → 面积比 = k² → 由部分面积回代求整体或差',
+            why: '只算出面积比就停手，忘了回代求具体面积；或把梯形中位线的相似比当成 1/3。',
+            steps: ['找相似三角形（共角 / A 型 / 梯形中位线 X 型）。', '写出相似比 k，平方得面积比。', '设未知面积，按面积比列式，回代求解。'],
+            traps: ['梯形中位线 EF 在正中间：△PMN∽△PAD 的相似比是 1/2（高比），不是边长比 1/3。'],
+            model: '面积比 = 相似比²；中位线把高平分。（周末作业 14-7/8、15-9/10(2)。）',
+            tryIt: ''
+          } },
+        { id: 'simmaxarea', name: '平行四边形内嵌相似面积比与最值', group: '相似三角形', gen: genSimMaxArea,
+          learn: {
+            kp: '设 t=EA/EF，由相似得 S▱/S△=2t(1−t)，二次函数最值在 t=1/2',
+            why: '把面积比写成 t(1−t) 漏了系数 2；或最值点取错。',
+            steps: ['设 t = EA/EF，由 △EAD∽△EFG 得 AD = t·FG、▱ 高 = (1−t)H。', 'S▱/S△ = 2t(1−t)。', '开口向下，t=1/2 取最大 1/2。'],
+            traps: ['▱ 面积 = 底×高，△ 面积带 ½，所以比值是 2t(1−t) 不是 t(1−t)。'],
+            model: '相似 + 二次函数最值。（周末作业 15-12，广州模拟改编。）',
+            tryIt: ''
           } }
       ]
     },
@@ -4294,8 +4566,8 @@ var MT = (function () {
     },
     {
       id: 'entry', name: '大题前两步', icon: '🚪',
-      desc: '只写每道大题的前 1–2 个得分点，不求解。补的是「大题空白」这一断点；来源：期中卷 20–25、第 11/12 周卷、错题本，以及 12.02 周三练习的隐圆轨迹、尺规作圆、切线证明、旋转全等、分类讨论。按 5 个板块分组，可单题专项，也可板块随机。',
-      newKp: ['隐圆轨迹', '尺规作圆 + 切线判定', '切线证明第一步', '矩形取线段', '垂直平分 + 矩形', '旋转全等', '分类讨论'],
+      desc: '只写每道大题的前 1–2 个得分点，不求解。补的是「大题空白」这一断点；来源：期中卷 20–25、第 11/12 周卷、错题本、12.02 周三练习的隐圆轨迹/尺规作圆/切线证明/旋转全等/分类讨论，以及 2026-12-19 周末作业 16/17 页的相似证明启动点（三点定形、等线段代换）。按板块分组，可单题专项，也可板块随机。',
+      newKp: ['隐圆轨迹', '尺规作圆 + 切线判定', '切线证明第一步', '矩形取线段', '垂直平分 + 矩形', '旋转全等', '分类讨论', '三点定形写比例式', '等线段代换写相似'],
       items: ENTRY
     },
     /* ---------- 小测错题：两周错题合并（2026-11-27 起，取代临时项目「本周错题」） ----------
@@ -4405,6 +4677,9 @@ var MT = (function () {
     /* 2026-12-12 九上期末卷 + 第15周练习新补（实测回填） */
     'drill.hexapothem': 10, 'drill.tanperim': 5, 'drill.conepath': 4,
     'drill.rotabout': 20, 'drill.inverseineq': 160,
+    /* 2026-12-19 周末作业 14–17 页相似三角形新补（check-training.mjs pools 实测回填） */
+    'drill.simlin': 135, 'drill.simperim': 224, 'drill.simareaA': 28, 'drill.simareaX': 28,
+    'drill.simareacomb': 120, 'drill.simmaxarea': 17,
     'write.vertex': -1, 'write.intercept': -1, 'write.inverse': -1, 'write.profit': -1,
     'write.segment': -1, 'write.piece': -1, 'write.arch': 33, 'write.axis': -1,
     /* 大题前两步：固定得分点，一个得分点一道题 */
@@ -4424,6 +4699,7 @@ var MT = (function () {
     'entry.entry.m1202q16b': 1, 'entry.entry.m1202q17': 1, 'entry.entry.m1202q18a': 1,
     'entry.entry.m1202q18b': 1,
     'entry.entry.q122a': 1, 'entry.entry.q123a': 1, 'entry.entry.w15q15a': 1,
+    'entry.entry.simthreepoint': 1, 'entry.entry.simequiv': 1,
     /* 小测错题（两周合并，2026-11-27）：静态题 1 道，参数化题型按实测 */
     'quiz.b3': 15, 'quiz.b5': 2, 'quiz.b11': 18, 'quiz.b12': 6, 'quiz.b10': 6,
     'quiz.a8': 2, 'quiz.a15': 1, 'quiz.a16': 1, 'quiz.a17': 1, 'quiz.a18': 1,
@@ -4444,10 +4720,13 @@ var MT = (function () {
     'drill.factor': 6, 'drill.eq': 12, 'drill.complete': 4, 'drill.missingconst': 3, 'drill.eqdef': 1, 'drill.disc': -1, 'drill.vieta': 12, 'drill.growth': 3, 'drill.areaeq': 2, 'drill.vertexprop': -1, 'drill.vertexmax': -1, 'drill.coef': -1, 'drill.plug': -1, 'drill.shift': -1, 'drill.rangemax': -1, 'drill.fxeq': 3, 'drill.invprop': 9, 'drill.invarea': 4, 'drill.circledef': 1, 'drill.ptcirc': 1, 'drill.circum': 1, 'drill.radiusiso': 2, 'drill.perpchord': 3, 'drill.diam90': 1, 'drill.cycquad': -1, 'drill.circangle': 4, 'drill.arcchord': 3, 'drill.arclen': 3, 'drill.sector': 5, 'drill.cone': 3, 'drill.linecircle': 2, 'drill.tanprop': 2, 'drill.tanjudge': 1, 'drill.tanlen': 3, 'drill.incircle': -1, 'drill.regular': 4, 'drill.rot': 12, 'drill.sym': -1, 'drill.symshape': 3, 'drill.absurd': 6, 'drill.secperim': 1, 'drill.circumcenter': 1, 'drill.chordradius': 1, 'drill.cycqext': 1, 'drill.concentric': 1, 'drill.bowarea': 1, 'drill.circnum': 1, 'drill.twoans': 2, 'drill.diam45': 1, 'drill.gridcircle': 1, 'drill.shoot': 2, 'drill.eqarc': 1, 'drill.longchord': 2, 'drill.tanchord': 3, 'drill.chordfac': 3, 'drill.rotpath': 4, 'drill.linepoint': 1, 'drill.hiddenarc': 1, 'drill.radroot': 4, 'drill.leadfactor': 8,
     'drill.hexapothem': 2, 'drill.tanperim': 1, 'drill.conepath': 1,
     'drill.rotabout': 12, 'drill.inverseineq': 12,
+    /* 2026-12-19 周末作业 14–17 页相似三角形新补（check-training.mjs pools 实测回填） */
+    'drill.simlin': 7, 'drill.simperim': 2, 'drill.simareaA': 2, 'drill.simareaX': 2,
+    'drill.simareacomb': 3, 'drill.simmaxarea': 2,
     /* 写解析式 */
     'write.vertex': -1, 'write.intercept': -1, 'write.inverse': -1, 'write.profit': -1, 'write.segment': -1, 'write.piece': -1, 'write.arch': 1, 'write.axis': -1,
     /* 大题前两步 */
-    'entry.entry.21.1': 1, 'entry.entry.21.2': 1, 'entry.entry.21.3': 1, 'entry.entry.22.1': 1, 'entry.entry.22.2': 1, 'entry.entry.23.1': 1, 'entry.entry.23.2': 1, 'entry.entry.20.1': 1, 'entry.entry.20.2': 1, 'entry.entry.24.1': 1, 'entry.entry.25.1': 1, 'entry.entry.25.2': 1, 'entry.entry.13.1': 1, 'entry.entry.13.3': 1, 'entry.entry.13.5': 1, 'entry.entry.14.1': 1, 'entry.entry.15.1': 1, 'entry.entry.16.1': 1, 'entry.entry.16.2': 1, 'entry.entry.17.1': 1, 'entry.entry.t01': 1, 'entry.entry.t02': 1, 'entry.entry.t03': 1, 'entry.entry.t05': 1, 'entry.entry.t06': 1, 'entry.entry.t08': 1, 'entry.entry.t11': 1, 'entry.entry.t12': 1, 'entry.entry.t13': 1, 'entry.entry.t21': 1, 'entry.entry.t22': 1, 'entry.entry.w12q7': 1, 'entry.entry.w12q12': 1, 'entry.entry.w12q16': 1, 'entry.entry.w12q17a': 1, 'entry.entry.w12q17b': 1, 'entry.entry.w12q15': 1, 'entry.entry.w13q16': 1, 'entry.entry.w13q17': 1, 'entry.entry.w13q18': 1, 'entry.entry.m1202q13': 1, 'entry.entry.m1202q15': 1, 'entry.entry.m1202q16a': 1, 'entry.entry.m1202q16b': 1, 'entry.entry.m1202q17': 1, 'entry.entry.m1202q18a': 1, 'entry.entry.m1202q18b': 1, 'entry.entry.q122a': 1, 'entry.entry.q123a': 1, 'entry.entry.w15q15a': 1,
+    'entry.entry.21.1': 1, 'entry.entry.21.2': 1, 'entry.entry.21.3': 1, 'entry.entry.22.1': 1, 'entry.entry.22.2': 1, 'entry.entry.23.1': 1, 'entry.entry.23.2': 1, 'entry.entry.20.1': 1, 'entry.entry.20.2': 1, 'entry.entry.24.1': 1, 'entry.entry.25.1': 1, 'entry.entry.25.2': 1, 'entry.entry.13.1': 1, 'entry.entry.13.3': 1, 'entry.entry.13.5': 1, 'entry.entry.14.1': 1, 'entry.entry.15.1': 1, 'entry.entry.16.1': 1, 'entry.entry.16.2': 1, 'entry.entry.17.1': 1, 'entry.entry.t01': 1, 'entry.entry.t02': 1, 'entry.entry.t03': 1, 'entry.entry.t05': 1, 'entry.entry.t06': 1, 'entry.entry.t08': 1, 'entry.entry.t11': 1, 'entry.entry.t12': 1, 'entry.entry.t13': 1, 'entry.entry.t21': 1, 'entry.entry.t22': 1, 'entry.entry.w12q7': 1, 'entry.entry.w12q12': 1, 'entry.entry.w12q16': 1, 'entry.entry.w12q17a': 1, 'entry.entry.w12q17b': 1, 'entry.entry.w12q15': 1, 'entry.entry.w13q16': 1, 'entry.entry.w13q17': 1, 'entry.entry.w13q18': 1, 'entry.entry.m1202q13': 1, 'entry.entry.m1202q15': 1, 'entry.entry.m1202q16a': 1, 'entry.entry.m1202q16b': 1, 'entry.entry.m1202q17': 1,     'entry.entry.m1202q18a': 1, 'entry.entry.m1202q18b': 1, 'entry.entry.q122a': 1, 'entry.entry.q123a': 1, 'entry.entry.w15q15a': 1, 'entry.entry.simthreepoint': 1, 'entry.entry.simequiv': 1,
     /* 小测错题 */
     /* 小测错题（两周合并，2026-11-27） */
     'quiz.b3': 5, 'quiz.b5': 2, 'quiz.b11': 2, 'quiz.b12': 1, 'quiz.b10': 1,
