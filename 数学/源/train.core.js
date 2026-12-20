@@ -212,56 +212,62 @@ var MT = (function () {
     };
   }
 
+  /* 利润建模：按真实中考设问改写（2026-12-20）
+     真实考题（人教版九下 26.4 第2课时 / 中考网「最大利润问题」/ 21cnjy 2025 板块十二 / 2024 烟台）
+     的标准链条：情境化商品 → 每涨(降) 1 元引起销量变化 → 单件利润 × 销量 = 总利润(二次函数)
+     → 求最大利润与定价 → 验取值范围/约束。
+     旧版把字母 a、b 塞进 label 让学生填，学生把 a 当成进价；"每涨 4 元少卖 4 件"口径绕、
+     b 常出分数，且只代一个值不求最值。新版三问都是真题原问法，且由顶点反推初始销量，
+     保证顶点 x* 与最大利润 W* 都是整数。 */
+  var PROFIT_GOODS = [
+    { name: '食用油', unit: '桶', time: '每天' }, { name: '文具', unit: '件', time: '每天' },
+    { name: '篮球', unit: '个', time: '每月' }, { name: 'T恤', unit: '件', time: '每周' },
+    { name: '轮椅', unit: '辆', time: '每天' }, { name: '特产', unit: '件', time: '每天' },
+    { name: '毛巾', unit: '条', time: '每天' }, { name: '樱桃', unit: '千克', time: '每天' },
+    { name: '手工艺品', unit: '个', time: '每天' }, { name: '计算器', unit: '只', time: '每天' },
+    { name: '玩具', unit: '件', time: '每月' }, { name: '水果', unit: '千克', time: '每天' }
+  ];
+
   function genProfit(r) {
-    var cost = ri(r, 20, 60);
-    var price = cost + ri(r, 10, 40);
-    var n = ri(r, 20, 60);
-    var dd = pick(r, [2, 4, 5]);
-    var m = ri(r, 1, 4);
-    var b = m / dd;
-    var a = price - cost;
-    /* 两个方向都要练：涨价（销量减少、售价有上限）与降价（销量增加、不能亏本） */
-    var up = r() < 0.5;
-    var step = ri(r, 1, 4);
-    var x0 = dd * step;
-    if (up) {
-      var cap = Math.floor((n - 5) / b);                  /* 销量别被减成 0 或负数 */
-      if (x0 > dd * Math.floor(cap / dd)) x0 = dd * Math.max(1, Math.floor(cap / dd));
-      var Wup = (a + x0) * (n - b * x0);
-      return {
-        id: 'write.profit', kind: 'profit', title: '利润建模',
-        prompt: '某店每件商品进价 ' + cost + ' 元、售价 ' + price + ' 元，每天可卖 ' + n + ' 件。<br>' +
-          '每涨价 ' + dd + ' 元，每天就少卖 ' + m + ' 件。设每件涨价 x 元。',
-        fields: [
-          { type: 'num', label: '每件盈利 = a + x，a =', ans: a },
-          { type: 'num', label: '每天销量 = ' + n + ' − b·x，b =', ans: b },
-          { type: 'num', label: '涨价 ' + x0 + ' 元时，日盈利 W =', ans: Wup, unit: '元' }
-        ],
-        tip: '涨价 x 元 → 每件多赚 x 元；"每涨 d 元少卖 m 件" → 少卖 (m/d)·x 件，所以销量是减。',
-        explain: [
-          '每件盈利 = 售价 − 进价 + 涨价 = ' + a + ' + x，所以 a = ' + a + '。',
-          '每涨 ' + dd + ' 元少卖 ' + m + ' 件，涨 x 元就少卖 (' + m + '/' + dd + ')x = ' + frac(b) + 'x，所以 b = ' + frac(b) + '。',
-          'W = (' + a + ' + ' + x0 + ')(' + n + ' − ' + frac(b) + '×' + x0 + ') = ' + (a + x0) + ' × ' + (n - b * x0) + ' = ' + frac(Wup) + '（元）。'
-        ],
-        kp: ['二次函数', '建模', '利润']
-      };
-    }
-    if (x0 >= a) x0 = dd * Math.max(1, Math.floor((a - 1) / dd));
-    var W = (a - x0) * (n + b * x0);
+    var g = pick(r, PROFIT_GOODS);
+    var up = r() < 0.5;                            /* 涨价（销量减、售价有上限）或降价（销量增、利润有下限） */
+    var cost = ri(r, 20, 80);
+    var A = ri(r, up ? 10 : 20, up ? 40 : 60);     /* 原来每件盈利 = 售价 − 进价 */
+    var price = cost + A;
+    var k = pick(r, [5, 10, 15, 20]);              /* 每涨(降) 1 元，少(多)卖 k 件 */
+    var xStar = ri(r, 2, 8);                       /* 顶点处的涨(降)价，先定它再反推销量 */
+    if (!up && A <= 2 * xStar + 2) xStar = Math.max(1, Math.floor((A - 2) / 2));
+    var N = up ? k * (2 * xStar + A) : k * (A - 2 * xStar);   /* 由顶点反推：保证 x* 是整数 */
+    var lin = 2 * k * xStar;                       /* 展开后一次项系数：W = −k·x² + lin·x + A·N */
+    var unitProfit = up ? A + xStar : A - xStar;  /* 顶点处的单件盈利 */
+    var sales = up ? N - k * xStar : N + k * xStar;           /* 顶点处的销量 */
+    var WStar = unitProfit * sales;                /* = k(A ± x*)²，必为整数 */
+    /* 约束不卡顶点：涨价时售价上限 ≥ price+x*；降价时利润下限 ≤ A−x* */
+    var capVal = up ? price + xStar + pick(r, [0, 2, 5]) : 0;
+    var minVal = up ? 0 : A - xStar - pick(r, [0, 2, 5]);
+    var limit = up ? '售价不能超过 ' + capVal + ' 元' : '每件利润不低于 ' + minVal + ' 元';
+    var check = up ? '此时售价 ' + (price + xStar) + ' ≤ ' + capVal + ' 元'
+                   : '此时每件盈利 ' + (A - xStar) + ' ≥ ' + minVal + ' 元';
+    var sign = up ? ' + ' : ' − ';
+    var rev = up ? ' − ' : ' + ';
     return {
       id: 'write.profit', kind: 'profit', title: '利润建模',
-      prompt: '某店每件商品进价 ' + cost + ' 元、售价 ' + price + ' 元，每天可卖 ' + n + ' 件。<br>' +
-        '每降价 ' + dd + ' 元，每天就能多卖 ' + m + ' 件。设每件降价 x 元。',
+      prompt: '某商店销售一种' + g.name + '，进价 ' + cost + ' 元/' + g.unit + '，售价 ' + price + ' 元/' + g.unit +
+        '，' + g.time + '可卖 ' + N + ' ' + g.unit + '。<br>' +
+        '市场调查发现：售价每' + (up ? '提高' : '降低') + ' 1 元，' + g.time + (up ? '少卖' : '多卖') + ' ' + k + ' ' + g.unit + '。' +
+        limit + '。设每件' + (up ? '涨' : '降') + '价 x 元。',
       fields: [
-        { type: 'num', label: '每件盈利 = a − x，a =', ans: a },
-        { type: 'num', label: '每天销量 = ' + n + ' + b·x，b =', ans: b },
-        { type: 'num', label: '降价 ' + x0 + ' 元时，日盈利 W =', ans: W, unit: '元' }
+        { type: 'num', label: '原来每件盈利 = 售价 − 进价 =', ans: A, unit: '元' },
+        { type: 'num', label: '利润最大时，每件' + (up ? '涨' : '降') + '价 x =', ans: xStar, unit: '元' },
+        { type: 'num', label: '最大利润 W =', ans: WStar, unit: '元' }
       ],
-      tip: '降价 x 元 → 每件少赚 x 元；"每降 d 元多卖 m 件" → 多卖 (m/d)·x 件。',
+      tip: '这类题四步：①算原来每件盈利；②写 W = 单件盈利 × 销量，它是开口向下的二次函数；③顶点 x = −b/(2a) 处利润最大；④检查 x 是否满足售价/利润约束与销量非负。',
       explain: [
-        '每件盈利 = 售价 − 进价 − 降价 = ' + a + ' − x，所以 a = ' + a + '。',
-        '每降 ' + dd + ' 元多卖 ' + m + ' 件，降价 x 元就多卖 (' + m + '/' + dd + ')x = ' + frac(b) + 'x，所以 b = ' + frac(b) + '。',
-        'W = (' + a + ' − ' + x0 + ')(' + n + ' + ' + frac(b) + '×' + x0 + ') = ' + (a - x0) + ' × ' + (n + b * x0) + ' = ' + frac(W) + '（元）。'
+        '原来每件盈利 = 售价 − 进价 = ' + price + ' − ' + cost + ' = ' + A + '（元）。',
+        '设每件' + (up ? '涨' : '降') + '价 x 元：单件盈利 = ' + A + sign + 'x，' + g.time + '销量 = ' + N + rev + k + 'x。',
+        '总利润 W = 单件盈利 × 销量 = (' + A + sign + 'x)(' + N + rev + k + 'x) = −' + k + 'x² + ' + lin + 'x + ' + (A * N) + '。',
+        'W 是开口向下的二次函数（a = −' + k + ' < 0），顶点处最大：x = −b/(2a) = ' + lin + '/(2×' + k + ') = ' + xStar + '（元），符合' + limit + '（' + check + '）。',
+        '代回：单件盈利 = ' + unitProfit + ' 元，' + g.time + '销量 = ' + sales + ' ' + g.unit + '，所以 W = ' + unitProfit + ' × ' + sales + ' = ' + WStar + '（元）。'
       ],
       kp: ['二次函数', '建模', '利润']
     };
