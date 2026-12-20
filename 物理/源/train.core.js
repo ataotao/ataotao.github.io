@@ -859,6 +859,40 @@ var PT = (function () {
     return s.join('');
   }
 
+  /* 传感器浓度—阻值关系图（2026-12-20）：题型标签写「读图取点」，必须真给曲线。
+     只画题干给定的两个已知点和线性连线；目标浓度只在横轴给刻度，不画目标点、不写答案阻值。 */
+  function svgSensorPoint(f) {
+    var W = 380, H = 268, s = [svgHead(W, H, '传感器阻值—二氧化碳浓度关系图')];
+    var c1 = f.c1, c2 = f.c2, cx = f.cx, v1 = f.v1, v2 = f.v2;
+    var x0 = 62, y0 = 214, x1 = 344, y1 = 34;
+    var cLo = Math.max(0, Math.min(c1, c2, cx) - 0.002), cHi = Math.max(c1, c2, cx) + 0.002;
+    var vHi = Math.max(v1, v2) + 12;
+    function X(c) { return x0 + (c - cLo) / (cHi - cLo) * (x1 - x0); }
+    function Y(v) { return y0 - v / vHi * (y0 - y1); }
+    var v, i, cs = [c1, cx, c2];
+    for (v = 0; v <= vHi; v += 10) {
+      s.push(ln(x0, Y(v), x1, Y(v), '#dfe6f0', 1));
+      s.push(txt(x0 - 8, Y(v) + 3.5, String(v), 9.5, '#6b7280', 'end'));
+    }
+    for (i = 0; i < cs.length; i++) {
+      s.push(ln(X(cs[i]), y1, X(cs[i]), y0, '#dfe6f0', 1, '3 3'));
+      s.push(txt(X(cs[i]), y0 + 16, String(cs[i]), 9.5, '#6b7280', 'middle'));
+    }
+    s.push(ln(x0, y0, x1, y0, '#1b2333', 2));
+    s.push(ln(x0, y0, x0, y1, '#1b2333', 2));
+    s.push(txt(x1, y1 - 10, '浓度 / %', 10, '#1b2333', 'end'));
+    s.push(txt(x0 - 8, y1 - 10, 'R / Ω', 10, '#1b2333', 'end'));
+    /* 只连接两个已知点：目标浓度在两点之间，不外推到负阻值 */
+    s.push('<path d="M' + r1(X(c1)) + ' ' + r1(Y(v1)) + ' L' + r1(X(c2)) + ' ' + r1(Y(v2)) +
+           '" fill="none" stroke="#0f9b8e" stroke-width="2.6"/>');
+    s.push(circle(X(c1), Y(v1), 4, '#d93025', '#ffffff', 1.5));
+    s.push(circle(X(c2), Y(v2), 4, '#d93025', '#ffffff', 1.5));
+    s.push(txt(X(c1) - 6, Y(v1) - 9, c1 + '% → ' + v1 + ' Ω', 10, '#1b2333', 'end'));
+    s.push(txt(X(c2) + 6, Y(v2) + 15, c2 + '% → ' + v2 + ' Ω', 10, '#1b2333', 'start'));
+    s.push(svgTail());
+    return s.join('');
+  }
+
   function svgWireFold() {
     var W = 380, H = 200, s = [svgHead(W, H, '合金导线对折')];
     s.push('<rect x="30" y="72" width="240" height="22" rx="5" fill="#d9b26a" stroke="#1b2333" stroke-width="1.6"/>');
@@ -1114,6 +1148,7 @@ var PT = (function () {
     else if (f.type === 'phasegraph') body = svgPhaseGraph(f);
     else if (f.type === 'wirefold') body = svgWireFold();
     else if (f.type === 'iugraph') body = svgIUGraph(f);
+    else if (f.type === 'sensorpoint') body = svgSensorPoint(f);
     else if (f.type === 'tension') body = svgTension(f);
     else if (f.type === 'circuit') body = svgCircuit(f);
     else if (f.type === 'battery') body = svgBattery(f);
@@ -3444,6 +3479,21 @@ var PT = (function () {
     }
     return null;
   }
+  /* 2026-12-20 补图后的旧错题快照没有 fig / figBefore：read.sensorpoint 按题干枚举 seed 找回同参数变式。
+     题干文案保持原样，否则旧快照匹配不上；已一致 / 题干对不上 / 非本题型都返回 null。 */
+  function sensorFigPatch(w) {
+    if (!w || w.id !== 'read.sensorpoint') return null;
+    var prompt = String(w.prompt || '');
+    for (var seed = 1; seed <= 3000; seed++) {
+      var q;
+      try { q = gen('read', 'sensorpoint', seed); } catch (e) { return null; }
+      if (q.prompt !== prompt) continue;
+      if (!q.fig) return null;
+      if (w.fig && JSON.stringify(w.fig) === JSON.stringify(q.fig) && !!w.figBefore === !!q.figBefore) return null;
+      return { fig: q.fig, figBefore: q.figBefore };
+    }
+    return null;
+  }
   /* 不进 MODULES：保持「今日任务 / 覆盖面 / 题库校验」只认 5 个正式模块 */
   var NAV_MODULE = {
     id: 'nav', name: '导航快速练习', icon: '🧭', daily: false,
@@ -3819,6 +3869,8 @@ var PT = (function () {
       explain: ['浓度从 ' + c1 + '% 到 ' + c2 + '%，变化量 ' + fmtNum(c2 - c1) + '%。',
                 '目标浓度 ' + cx + '% 走过全程的 ' + fmtNum((cx - c1) / (c2 - c1)) + '。',
                 '阻值 = ' + v1 + ' + (' + v2 + ' − ' + v1 + ') × ' + fmtNum((cx - c1) / (c2 - c1)) + ' = ' + fmtNum(vx) + ' Ω。'],
+      /* 题设图：标签写「读图取点」，图上必须真有曲线；只画已知两点，不标目标阻值 */
+      fig: { type: 'sensorpoint', c1: c1, v1: v1, c2: c2, v2: v2, cx: cx }, figBefore: true,
       kp: ['读图取点', '线性关系', '传感器']
     };
   }
@@ -4596,6 +4648,7 @@ var PT = (function () {
     VERSION: VERSION, DAY: DAY,
     modules: MODULES, moduleById: moduleById,
     navModule: NAV_MODULE, navQuiz: NAV_QUIZ, navLearn: navLearn, navFigPatch: navFigPatch,
+    sensorFigPatch: sensorFigPatch,
     gen: gen, judge: judge, ansText: ansText, svgFor: svgFor,
     kindPool: kindPool, kindSkel: kindSkel, sigOf: sigOf, skelOf: skelOf, enumerateKind: enumerateKind,
     parseNum: parseNum, fmtNum: fmtNum, near: near, relTol: relTol,

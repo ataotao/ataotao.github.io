@@ -1377,13 +1377,13 @@
     return s;
   }
   function wrongKey(q) { return q.id + '|' + String(q.prompt).slice(0, 60) + '|' + figSig(q); }
-  /* 旧错题快照补题图（2026-12-20）：12-06 前存的 nav 错题没有 fig / figBefore，回炉时看不到图。
-     按题干补回；fig 变了 wrongKey 跟着变，要重排 key，撞上已有新条目就合并调度字段（同 merge.mjs 口径）。 */
+  /* 旧错题快照补题图（2026-12-20）：nav 旧题与补图前的 read.sensorpoint 错题没有 fig / figBefore，
+     回炉时看不到图。按题干补回；fig 变了 wrongKey 跟着变，要重排 key，撞上已有新条目就合并调度字段（同 merge.mjs 口径）。 */
   function repairWrongBook(map) {
     var n = 0;
     Object.keys(map || {}).forEach(function (k) {
       var w = map[k]; if (!w) return;
-      var p = PT.navFigPatch(w);
+      var p = PT.navFigPatch(w) || PT.sensorFigPatch(w);
       if (!p) return;
       var oldSig = w.fig ? JSON.stringify(w.fig) : '';
       w.fig = p.fig;

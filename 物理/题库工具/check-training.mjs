@@ -329,6 +329,30 @@ function runRegression(PT) {
   const wfSvg = PT.svgFor(gen('amount', 'resfold', 1));
   ok('导线对折图不写 L/2、2S', wfSvg.indexOf('2S') < 0 && wfSvg.indexOf('L/2') < 0);
 
+  /* 12) 传感器曲线读点（2026-12-20）：标签写「读图取点」就必须真给曲线，且是题设图、不泄答案 */
+  const sensorSeen = {};
+  for (let s = 1; s <= 60; s++) {
+    const q = gen('read', 'sensorpoint', s * 7919);
+    if (sensorSeen[q.prompt]) continue;
+    sensorSeen[q.prompt] = true;
+    ok('读点题题干保留原文案（旧错题才能按题干补图）', q.prompt.indexOf('某传感器阻值随二氧化碳浓度线性变化') === 0);
+    ok('读点题挂 sensorpoint 题设图', !!q.fig && q.fig.type === 'sensorpoint' && q.figBefore === true);
+    const svg = PT.svgFor(q);
+    const f = q.fig;
+    ok('传感器图可画且无 NaN', svg.indexOf('<svg') === 0 && !/NaN|undefined/.test(svg));
+    ok('传感器图有双轴标签', svg.indexOf('浓度 / %') >= 0 && svg.indexOf('R / Ω') >= 0);
+    ok('传感器图标出两个已知点', svg.indexOf(String(f.c1) + '% → ' + f.v1 + ' Ω') >= 0 &&
+       svg.indexOf(String(f.c2) + '% → ' + f.v2 + ' Ω') >= 0);
+    ok('传感器图给目标浓度刻度', svg.indexOf('>' + String(f.cx) + '</text>') >= 0);
+    ok('传感器图不写目标阻值', svg.indexOf('>' + q.fields[0].ans + ' Ω') < 0);
+    const patched = PT.sensorFigPatch({ id: 'read.sensorpoint', prompt: q.prompt });
+    ok('旧错题按题干补回同参数图', !!patched && JSON.stringify(patched.fig) === JSON.stringify(q.fig) && patched.figBefore === true);
+    ok('已补图的错题不再重复修', PT.sensorFigPatch({ id: 'read.sensorpoint', prompt: q.prompt, fig: q.fig, figBefore: true }) === null);
+  }
+  ok('传感器读点 3 个案例都在', Object.keys(sensorSeen).length === 3);
+  ok('非本题型不给传感器补图', PT.sensorFigPatch({ id: 'nav.q12c', prompt: 'x' }) === null);
+  ok('题干对不上不给传感器补图', PT.sensorFigPatch({ id: 'read.sensorpoint', prompt: '别的题干' }) === null);
+
   return { n, fails };
 }
 
@@ -1116,27 +1140,32 @@ function runUI() {
     pt.go('today');
   });
 
-  /* 旧错题快照补题图（2026-12-20）：12-06 前存的 q12c/q21b 错题快照没有 fig / figBefore，
+  /* 旧错题快照补题图（2026-12-20）：nav 旧题与补图前的 read.sensorpoint 快照没有 fig / figBefore，
      回炉时看不到图。repairWrongBook 按题干补图并重排 key，回炉答题前就能看到题图。 */
-  step('旧错题快照补题图（电阻箱 / I-U 图像答题前可见）', () => {
+  step('旧错题快照补题图（电阻箱 / I-U 图像 / 传感器曲线答题前可见）', () => {
     const DB = pt.db();
     DB.wrong = {};
-    ['q12c', 'q21b'].forEach((kindId) => {
-      const cur = pt.PT.gen('nav', kindId, 5 * 7919 + 13);
+    const sources = [
+      { cur: pt.PT.gen('nav', 'q12c', 5 * 7919 + 13), mod: 'nav' },
+      { cur: pt.PT.gen('nav', 'q21b', 5 * 7919 + 13), mod: 'nav' },
+      { cur: pt.PT.gen('read', 'sensorpoint', 5 * 7919 + 13), mod: 'read' }
+    ];
+    sources.forEach(({ cur, mod }) => {
       const oldKey = cur.id + '|' + cur.prompt.slice(0, 60) + '|';   /* 旧 key：figSig 为空 */
       DB.wrong[oldKey] = {
-        id: cur.id, qid: 'nav.' + kindId + '.' + cur.title, mod: 'nav', kind: kindId, title: cur.title,
+        id: cur.id, qid: mod === 'nav' ? 'nav.' + cur.kind + '.' + cur.title : cur.id,
+        mod: mod, kind: cur.kind, title: cur.title,
         prompt: cur.prompt, fields: cur.fields, explain: cur.explain, tip: cur.tip, kp: cur.kp,
         ts: Date.now() - 86400e3, due: Date.now() - 1000, n: 1
       };
     });
     const fixed = pt.repairWrongBook(DB.wrong);
-    if (fixed !== 2) throw new Error('repairWrongBook 应修 2 条，实际 ' + fixed);
+    if (fixed !== sources.length) throw new Error('repairWrongBook 应修 ' + sources.length + ' 条，实际 ' + fixed);
     const ws = Object.values(DB.wrong);
-    if (ws.length !== 2) throw new Error('补图重排 key 后条目数变了：' + ws.length);
+    if (ws.length !== sources.length) throw new Error('补图重排 key 后条目数变了：' + ws.length);
     ws.forEach((w) => {
       if (!w.fig || w.figBefore !== true) throw new Error(w.id + ' 补图后仍缺 fig / figBefore');
-      if (!/rbox|iugraph/.test(String(w.fig.kind || w.fig.type))) throw new Error(w.id + ' 补回的图类型不对');
+      if (!/rbox|iugraph|sensorpoint/.test(JSON.stringify(w.fig))) throw new Error(w.id + ' 补回的图类型不对');
       const k = Object.keys(DB.wrong).find((x) => DB.wrong[x] === w);
       if (!/\|.+\|.+\}$/.test(k)) throw new Error('补图后 key 没带上图指纹：' + k);
       pt.startOneWrong(w);
