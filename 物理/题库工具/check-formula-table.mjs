@@ -113,6 +113,8 @@ if (start.indexOf('物理/中考物理必背表.html') < 0) fail('开始.html �
 if (start.indexOf("phyformula: '物理'") < 0) fail('开始.html GROUP_OF 缺少物理组映射');
 const pub = read('工具/assemble-site.sh');
 if (pub.indexOf('pub 物理/中考物理必背表.html') < 0) fail('发布白名单缺少新页面');
+if (pub.indexOf('pub 物理/公式总表.html') < 0) fail('发布白名单缺少 物理/公式总表.html（必背表顶栏链到它，漏了线上 404）');
+if (read('物理/中考物理必背表.html').indexOf('href="公式总表.html"') < 0) fail('中考物理必背表顶栏缺少 公式总表 链接');
 const docReadme = read('物理/使用说明.md');
 if (docReadme.indexOf('中考物理必背表.html') < 0) fail('物理使用说明缺少入口说明');
 

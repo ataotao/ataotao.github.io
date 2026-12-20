@@ -21,6 +21,7 @@ pub 道德与法治/核心考点训练.html 道德与法治/核心考点训练.h
 pub 公式记背/公式记背.html       公式记背/公式记背.html
 pub 化学/化学思维脚手架.html     化学/化学思维脚手架.html
 pub 化学/化学闪练卡.html         化学/化学闪练卡.html
+pub 化学/化学每日五写.html       化学/化学每日五写.html
 pub 化学/化学方程式专项.html     化学/化学方程式专项.html
 pub 化学/元素周期表.html         化学/元素周期表.html
 pub 化学/化学急救包.html     化学/化学急救包.html
@@ -33,6 +34,7 @@ pub 数学/题库图片.js             数学/题库图片.js
 pub 数学/中考数学公式列表.html   数学/中考数学公式列表.html
 pub 数学/错题本.html             数学/错题本.html
 pub 物理/物理思维脚手架.html     物理/物理思维脚手架.html
+pub 物理/公式总表.html           物理/公式总表.html
 pub 物理/物理闪练卡.html         物理/物理闪练卡.html
 pub 物理/周末急救包.html         物理/周末急救包.html
 pub 物理/中考物理必背表.html     物理/中考物理必背表.html

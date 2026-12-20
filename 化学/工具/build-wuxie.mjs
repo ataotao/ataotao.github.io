@@ -122,6 +122,15 @@ need4.forEach((n, i) => {
   need(up[i] >= n, `默认范围（学到九上第 ${defLv} 单元）${title[i]}只有 ${up[i]} 条，凑不够 ${n} 条`);
 });
 
+// 8. 入口与发布：开始页 / 化学闪练卡顶栏都能点到；发布白名单必须带上本页（漏了线上就 404）
+const needRepo = (cond, msg) => { if (!cond) err.push(msg); };
+const repoRead = (p) => fs.readFileSync(path.join(repo, p), 'utf8');
+needRepo(repoRead('开始.html').includes("href: '化学/化学每日五写.html'"), '开始.html 缺少「化学五写」入口链接');
+needRepo(repoRead('工具/trainer/subjects/化学.mjs').includes("href: '化学每日五写.html'"), '化学闪练卡配置缺少「每日五写（手写）」顶栏链接');
+needRepo(repoRead('化学/化学闪练卡.html').includes('href="化学每日五写.html"'), '化学闪练卡产物顶栏缺少 每日五写 链接（改配置后先重建）');
+needRepo(/pub 化学\/化学每日五写\.html\s+化学\/化学每日五写\.html/.test(repoRead('工具/assemble-site.sh')),
+  '发布白名单 工具/assemble-site.sh 缺少本页：pub 化学/化学每日五写.html 化学/化学每日五写.html（漏了线上会 404）');
+
 // 学到「自然界的水」（化学式起始单元）时，5 类问法必须都抽得到
 const water = UNITS.find((u) => u.id === 'water') || { i: 4, n: '自然界的水' };
 const wTypes = [...new Set((data.chem || []).filter((x) => x.u <= water.i).map((x) => x.t))];
