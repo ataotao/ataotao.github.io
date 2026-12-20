@@ -275,4 +275,76 @@ if (cf.length) {
 }
 console.log('系数位：' + coefSlots + ' 个空（「−」按 −1 判）· 其它空位 ' + otherSlots + ' 个 · a = −1 整题 ' + minusOneCases + ' 例');
 
+/* ---------- D. 出题语义回归（2026-12-20 审题修复） ----------
+   每条断言都对应一个真实出过的缺陷；selfTest 只查「有答案、能判分」，查不出
+   双答案、退化图形、题干指向不存在的图、比号写法判错。 */
+const sf = [];
+const genDrill = (kind, n) => {
+  const out = [];
+  for (let s = 1; s <= n; s++) {
+    try { const q = MT.gen('drill', kind, s * 7919 + 13); if (q) out.push(q); } catch (e) {}
+  }
+  return out;
+};
+const drillKinds = MT.moduleById('drill').kinds;
+/* D1 圆中相似：不出现 45°（等腰直角 △CAD≌△CBD 双答案）；第 2 空问「一定」 */
+genDrill('simcircle', 600).forEach((q) => {
+  if (/∠\w+ = 45°/.test(q.prompt)) sf.push('simcircle 仍出 45°（等腰直角会双答案）：' + q.prompt.slice(0, 50));
+  if (!/一定/.test(q.fields[1].label || '')) sf.push('simcircle 第 2 空没写「一定」：' + q.fields[1].label);
+});
+/* D2 认模型：三垂直不出 45°（四个等角选项全真）；旋转型不出 60°（退化）/30°（顺时针干扰为真） */
+let sawK = false;
+genDrill('simmodel', 600).forEach((q) => {
+  if (/∠BAC = 90°/.test(q.prompt)) sawK = true;
+  if (/CD ⊥ AB 于 D/.test(q.prompt)) sf.push('simmodel 三垂直仍是斜边上的高（双垂直）图，不是一线三垂直：' + q.prompt.slice(0, 46));
+  if (/∠BAC = 90°/.test(q.prompt) && /= 45°/.test(q.prompt)) sf.push('simmodel 三垂直仍出 45°：' + q.prompt.slice(0, 50));
+  if (/旋转得到/.test(q.prompt) && /= (30|60)°/.test(q.prompt)) sf.push('simmodel 旋转型仍出 30°/60°：' + q.prompt.slice(0, 50));
+  if (/在图里/.test(q.prompt)) sf.push('simmodel 仍喊「在图里」但无 fig：' + q.prompt.slice(0, 40));
+  if (q.fields[1].options.indexOf('∠A = ∠A（公共角，X 型没有）') >= 0) sf.push('simmodel X 型仍有恒真干扰项 ∠A = ∠A');
+  if (!/一定/.test(q.fields[1].label || '')) sf.push('simmodel 第 2 空没写「一定」：' + q.fields[1].label);
+});
+if (!sawK) sf.push('simmodel 没扫到一线三垂直模型题');
+/* D3 12-19 相似计算题：题干不能再写「如图」（生成器不给 fig） */
+['simperim', 'simareaX'].forEach((kind) => {
+  genDrill(kind, 200).forEach((q) => {
+    if (/如图/.test(q.prompt)) sf.push(kind + ' 仍写「如图」但无 fig：' + q.prompt.slice(0, 40));
+  });
+});
+/* D3b 全量护栏：任何基础快练题提到图，就必须带 fig */
+drillKinds.forEach((k) => {
+  for (let s = 1; s <= 60; s++) {
+    const q = MT.gen('drill', k.id, s * 7919 + 13);
+    if (q && /如图|在图里/.test(q.prompt) && !q.fig) { sf.push(k.id + ' 题干提到图但没 fig：' + q.prompt.slice(0, 40)); break; }
+  }
+});
+/* D4 勾股辨析（求 AB）不能再引用未定义的点 D；比例式提示别自相矛盾 */
+genDrill('simsolve', 600).forEach((q) => {
+  if (/求 AB 的第一步/.test(q.prompt)) {
+    const all = q.fields.map((f) => (f.options || []).join('')).join('');
+    if (/D/.test(all)) sf.push('simsolve 求 AB 题选项引用了未定义的点 D：' + all);
+  }
+  if (/别把 EC 和 AE 配到同一个比里/.test(q.tip || '')) sf.push('simsolve 比例式提示仍自相矛盾：' + q.tip);
+});
+/* D5 比号写法：3:4 / 3：4 / 3∶4 也要判对（simcorr 相似比标签用的就是冒号） */
+[['3:4', 0.75], ['3：4', 0.75], ['3∶4', 0.75], ['3/4', 0.75], ['3／4', 0.75], ['0.75', 0.75], ['2:3', 2 / 3]].forEach(([raw, want]) => {
+  const got = MT.fieldVals({ type: 'num' }, raw);
+  if (!(Math.abs(got - want) < 1e-9)) sf.push('冒号比写法 ' + raw + ' 判成 ' + got + '（应为 ' + want + '）');
+});
+/* D6 simcorr：不再断言「字母没按顺序写」（恒等排列时字母正好按顺序）；标签提示写分数 */
+genDrill('simcorr', 400).forEach((q) => {
+  if (/字母没按顺序写/.test(q.prompt)) sf.push('simcorr 仍有假前提「字母没按顺序写」：' + q.prompt.slice(0, 46));
+  if (!/分数/.test(q.fields[1].label || '')) sf.push('simcorr 相似比标签没提示写分数：' + q.fields[1].label);
+});
+/* D7 学习卡/静态题的文字修正 */
+const scLearn = drillKinds.find((k) => k.id === 'simcorr').learn || {};
+if ((scLearn.steps || []).some((t) => /相似比 = 小:大/.test(t))) sf.push('simcorr 学习卡仍写「相似比 = 小:大」');
+const equiv = MT.moduleById('entry').items.find((it) => /simequiv$/.test(it.id));
+if (equiv && equiv.fields[0].options.indexOf('△ADE ∽ △ABC') >= 0) sf.push('entry.simequiv 仍把真命题「△ADE ∽ △ABC」当干扰项');
+if (sf.length) {
+  console.error('✗ 出题语义回归 ' + sf.length + ' 处失败：');
+  [...new Set(sf)].slice(0, 20).forEach((f) => console.error('  - ' + f));
+  process.exit(1);
+}
+console.log('出题语义回归：圆中相似 / 认模型 / 比例式 / 比号写法 / 恒等排列 / 静态题 全部通过');
+
 console.log('✓ 全部通过');

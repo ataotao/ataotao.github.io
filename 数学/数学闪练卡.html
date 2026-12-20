@@ -321,6 +321,9 @@ var MT = (function () {
     var mv = s.match(/^(-?\d+)([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅐⅛⅜⅝⅞⅑⅒])$/);
     if (mv) return parseFloat(mv[1]) + (mv[1].charAt(0) === '-' ? -VULGAR[mv[2]] : VULGAR[mv[2]]);
     if (/^[-+]?(\d+(\.\d*)?|\.\d+)$/.test(s)) return parseFloat(s);
+    /* 比号写法 3:4 / 3：4 / 3∶4 按 3/4 判（相似比标签就用冒号） */
+    var mr = s.match(/^([-+]?\d+(?:\.\d+)?)[:：∶]([-+]?\d+(?:\.\d+)?)$/);
+    if (mr) { var rd = parseFloat(mr[2]); return rd ? parseFloat(mr[1]) / rd : NaN; }
     var m = s.match(/^([-+]?\d+)\/([-+]?\d+)$/);
     if (m) return parseFloat(m[1]) / parseFloat(m[2]);
     m = s.match(/^([-+]?\d+)\/([-+]?\d+)\s*$/);
@@ -2761,7 +2764,7 @@ var MT = (function () {
     var p1 = a * k, p2 = b * k, ask = r() < 0.5;
     return {
       id: 'drill.simperim', kind: 'simperim', title: 'X 型相似周长比=相似比',
-      prompt: '如图，线段 AB 与 CD 交于点 O，AC∥BD（X 型）。△OAC 的周长为 ' + p1 + '，△OBD 的周长为 ' + p2 + '。求 ' + (ask ? 'AC/BD' : 'BD/AC') + '（写成分数）。',
+      prompt: '线段 AB 与 CD 交于点 O，AC∥BD（X 型）。△OAC 的周长为 ' + p1 + '，△OBD 的周长为 ' + p2 + '。求 ' + (ask ? 'AC/BD' : 'BD/AC') + '（写成分数）。',
       fields: [{ type: 'num', label: '比值 =', ans: ask ? a / b : b / a }],
       tip: 'AC∥BD ⟹ △OAC∽△OBD；相似三角形周长比 = 相似比 = 对应边比。X 型的对应边是 AC 与 BD，别错配成 AB 与 CD。',
       explain: ['AC∥BD，且 ∠AOC = ∠BOD（对顶角），所以 △OAC∽△OBD。',
@@ -2804,7 +2807,7 @@ var MT = (function () {
     if (mode === 0) {
       return {
         id: 'drill.simareaX', kind: 'simareaX', title: 'X 型相似面积比=相似比²',
-        prompt: '如图，AB∥CD，AC 与 BD 交于点 O。若 CD/AB = ' + a + '/' + b + '，则 S△COD/S△AOB = （写成分数）',
+        prompt: 'AB∥CD，AC 与 BD 交于点 O。若 CD/AB = ' + a + '/' + b + '，则 S△COD/S△AOB = （写成分数）',
         fields: [{ type: 'num', label: '面积比 =', ans: (a * a) / (b * b) }],
         tip: 'AB∥CD ⟹ △AOB∽△COD，相似比 = CD/AB；面积比 = 相似比²。注意 X 型里对应的是 CD 与 AB 这两条平行边。',
         explain: ['AB∥CD，∠AOB = ∠COD（对顶角），所以 △AOB∽△COD。',
@@ -2815,7 +2818,7 @@ var MT = (function () {
     }
     return {
       id: 'drill.simareaX', kind: 'simareaX', title: 'X 型相似面积比=相似比²',
-      prompt: '如图，AB∥CD，AC 与 BD 交于点 O。若 S△COD/S△AOB = ' + (a * a) + '/' + (b * b) + '，则 CD/AB = （写成分数）',
+      prompt: 'AB∥CD，AC 与 BD 交于点 O。若 S△COD/S△AOB = ' + (a * a) + '/' + (b * b) + '，则 CD/AB = （写成分数）',
       fields: [{ type: 'num', label: 'CD/AB =', ans: a / b }],
       tip: '已知面积比反求线段比：相似比 = 面积比开方。',
       explain: ['面积比 = 相似比² = ' + (a * a) + '/' + (b * b) + '。',
@@ -2921,12 +2924,12 @@ var MT = (function () {
     var opts = shuffle(r, labels.concat(['无法确定']));
     return {
       id: 'drill.simcorr', kind: 'simcorr', title: '相似对应边配对·长对长/短对短',
-      prompt: '△ABC 与 △DEF 相似，但字母没按顺序写。△ABC 三边：AB=' + s1[0] + '，BC=' + s1[1] + '，AC=' + s1[2] +
+      prompt: '△ABC 与 △DEF 相似，但字母顺序不一定是对应顺序。△ABC 三边：AB=' + s1[0] + '，BC=' + s1[1] + '，AC=' + s1[2] +
         '；△DEF 三边：DE=' + s2[perm[0]] + '，EF=' + s2[perm[1]] + '，FD=' + s2[perm[2]] +
         '。按「长边对长边、短边对短边」，与 ' + name1 + ' 对应的是哪条边？',
       fields: [
         { type: 'choice', label: '对应边 =', options: opts, ans: opts.indexOf(want) },
-        { type: 'num', label: '△ABC : △DEF 的相似比 =', ans: a / b }
+        { type: 'num', label: '△ABC : △DEF 的相似比（写成分数）=', ans: a / b }
       ],
       tip: '相似三角形对应边按大小一一对应：最短边对最短边、最长边对最长边。别按字母位置硬配，先把两个三角形的边各自从小到大排一遍。',
       explain: [
@@ -2944,7 +2947,7 @@ var MT = (function () {
     {
       key: 'diam', desc: 'AB 是 ⊙O 的直径，点 C 在圆上，CD ⊥ AB 于 D',
       first: '∠ACB = 90°（直径所对的圆周角是直角）',
-      badFirst: ['∠AOB = 90°（图中没给圆心角是直角）', 'OA = OC（半径相等，导不出直角）', 'CD 平分 AB（缺垂径条件）'],
+      badFirst: ['∠AOB = 90°（图中没给圆心角是直角）', 'OA = OC（半径相等，导不出直角）', 'AD = BD（缺 AC = BC 条件）'],
       pair: '△ACD ∽ △CBD',
       badPair: ['△ADC ∽ △CBD', '△ACD ∽ △BDC', '△CAD ∽ △CBD'],
       angle: '∠ABC', equal: '∠ACD'
@@ -2966,8 +2969,11 @@ var MT = (function () {
       angle: '∠BAC', equal: '∠BDC'
     }
   ];
+  /* 45° 会让直径/三垂直题变成等腰直角（干扰项同时成立）；旋转型 60° 顶点重合退化、30° 顺时针干扰项为真 */
+  var SIM_ALPHA = [30, 35, 40, 50, 55, 60, 65, 70];
+  var SIM_ROT_ALPHA = [35, 40, 45, 50, 55, 65, 70];
   function genSimCircle(r) {
-    var c = pick(r, CIRC_SIM_CASES), alpha = pick(r, [30, 35, 40, 45, 50, 55, 60, 65, 70]);
+    var c = pick(r, CIRC_SIM_CASES), alpha = pick(r, SIM_ALPHA);
     var fo = shuffle(r, [c.first].concat(c.badFirst));
     var po = shuffle(r, [c.pair].concat(c.badPair));
     return {
@@ -2975,7 +2981,7 @@ var MT = (function () {
       prompt: c.desc + '。已知 ' + c.angle + ' = ' + alpha + '°。<br><span class="muted small">相似藏在圆里：先想「一级结论」是什么，再导角找相似。</span>',
       fields: [
         { type: 'choice', label: '第一步该标的一级结论 =', options: fo, ans: fo.indexOf(c.first) },
-        { type: 'choice', label: '由等角得到哪对三角形相似 =', options: po, ans: po.indexOf(c.pair) },
+        { type: 'choice', label: '由等角一定能得到哪对三角形相似 =', options: po, ans: po.indexOf(c.pair) },
         { type: 'num', label: c.equal + ' = （填度数）', ans: alpha }
       ],
       tip: '圆里找相似，先画一级结论：见直径标 90°；见同弧标圆周角相等。再用「两角对应相等」锁定相似三角形，按对应顶点顺序写。',
@@ -2997,28 +3003,28 @@ var MT = (function () {
       badEq: ['∠ADE = ∠ABC（这是 A 型）', '∠AED = ∠ACB（公共角不是它）', '∠ADE = ∠AED（等腰才对）'],
       angle: '∠ADE', equal: '∠ACB' },
     { name: 'X 型', desc: 'AB 与 CD 交于 O，且 AC∥BD', eq: '∠AOC = ∠BOD（对顶角）',
-      badEq: ['∠A = ∠A（公共角，X 型没有）', '∠AOC = ∠AOD（邻补角）', '∠OAC = ∠ODB（同弧圆周角，这里没有圆）'],
+      badEq: ['∠OAC = ∠OCA（等腰才对）', '∠AOC = ∠AOD（邻补角）', '∠OAC = ∠ODB（同弧圆周角，这里没有圆）'],
       angle: '∠OAC', equal: '∠OBD' },
     { name: '8 字型', desc: '圆内接四边形 ABCD 的对角线 AC、BD 交于 P', eq: '∠BAC = ∠BDC（同弧圆周角）',
       badEq: ['∠BAC = ∠BCA（等腰才对）', '∠APB = ∠BPC（邻补角相等）', '∠BAD = ∠BCD（互补不是相等）'],
       angle: '∠PAB', equal: '∠PDC' },
-    { name: '三垂直', desc: 'Rt△ABC 中 ∠ACB = 90°，CD ⊥ AB 于 D', eq: '∠ACD = ∠ABC（同角的余角相等）',
-      badEq: ['∠ACD = ∠BCD（互余不是相等）', '∠BCD = ∠ABC（对顶角）', '∠A = ∠B（等腰才对）'],
-      angle: '∠ABC', equal: '∠ACD' },
+    { name: '三垂直', desc: '直线 l 经过 Rt△ABC 的直角顶点 A（∠BAC = 90°），BD ⊥ l 于 D，CE ⊥ l 于 E', eq: '∠ABD = ∠CAE（同角的余角相等）',
+      badEq: ['∠ABD = ∠BAD（等腰才对）', '∠ABD = ∠ACE（对顶角）', '∠BAD = ∠CAE（公共角）'],
+      angle: '∠ABD', equal: '∠CAE' },
     { name: '旋转型', desc: '△ABC 与 △ADE 都是等边三角形，绕点 A 旋转得到', eq: '∠DAB = ∠EAC（旋转角相等）',
       badEq: ['∠DAB = ∠DAE（旋转角相等）', '∠DAB = ∠EAB（不对）', '∠DAB = ∠BAC（旋转角相等）'],
       angle: '∠DAB', equal: '∠EAC' }
   ];
   function genSimModel(r) {
-    var c = pick(r, SIMMODEL_CASES), alpha = pick(r, [30, 35, 40, 45, 50, 55, 60, 65, 70]);
+    var c = pick(r, SIMMODEL_CASES), alpha = pick(r, c.name === '旋转型' ? SIM_ROT_ALPHA : SIM_ALPHA);
     var names = SIMMODEL_CASES.map(function (x) { return x.name; });
     var mo = shuffle(r, names), eqo = shuffle(r, [c.eq].concat(c.badEq));
     return {
       id: 'drill.simmodel', kind: 'simmodel', title: '隐藏等角·认基础模型',
-      prompt: c.desc + '。已知 ' + c.angle + ' = ' + alpha + '°。<br><span class="muted small">先在图里标出隐藏的相等角，再提取模型。</span>',
+      prompt: c.desc + '。已知 ' + c.angle + ' = ' + alpha + '°。<br><span class="muted small">先画出图形，标出隐藏的相等角，再提取模型。</span>',
       fields: [
         { type: 'choice', label: '属于哪个基础模型 =', options: mo, ans: mo.indexOf(c.name) },
-        { type: 'choice', label: '要标记的隐藏等角 =', options: eqo, ans: eqo.indexOf(c.eq) },
+        { type: 'choice', label: '要标记的隐藏等角（一定相等） =', options: eqo, ans: eqo.indexOf(c.eq) },
         { type: 'num', label: c.equal + ' = （填度数）', ans: alpha }
       ],
       tip: '先标等角再认模型：A 型、反 A 型靠公共角；X 型靠对顶角；8 字型靠同弧圆周角；三垂直靠同角的余角；旋转型靠旋转角相等。',
@@ -3048,7 +3054,7 @@ var MT = (function () {
           { type: 'choice', label: '先列 =', options: opts, ans: opts.indexOf(right) },
           { type: 'num', label: 'EC =', ans: ec }
         ],
-        tip: '要求 EC，就把 EC 放进比例式的一端：由 △ADE∽△ABC 得 AD/AB = AE/AC，等价于 AD/DB = AE/EC。别把 EC 和 AE 配到同一个比里。',
+        tip: '要求 EC，就把 EC 放进比例式的一端：由 △ADE∽△ABC 得 AD/AB = AE/AC，等价于 AD/DB = AE/EC。EC 要和 AE 在同一个比里且顺序一致：AE/EC = AD/DB，别写成 EC/AE。',
         explain: [
           'DE∥BC ⟹ △ADE∽△ABC ⟹ AD/AB = AE/AC。',
           '平行线分线段成比例：AD/DB = AE/EC = ' + a + '/' + b + '。',
@@ -3081,7 +3087,7 @@ var MT = (function () {
     }
     var p = pick(r, SIMSOLVE_PYTH), x = p[0], y = p[1];
     var right2 = '直接用勾股定理 AB² = AC² + BC²';
-    var opts2 = shuffle(r, [right2, '先证 △ACD∽△CBD 再列比例式', '用相似比 AD/AB = AC/AB', '条件不够，求不出']);
+    var opts2 = shuffle(r, [right2, '先作斜边上的高，再证相似列比例式', '用勾股定理 AC² = AB² + BC²', '条件不够，求不出']);
     return {
       id: 'drill.simsolve', kind: 'simsolve', title: '相似求边还是勾股·辨析',
       prompt: 'Rt△ABC 中 ∠ACB = 90°，AC = ' + x + '，BC = ' + y + '。求 AB 的第一步应该？',
@@ -3840,7 +3846,7 @@ var MT = (function () {
       prompt: '△ABC 和 △ADE 都是等边三角形，点 D 在 BC 上，DE 交 AC 于点 F。<br><span class="muted small">要证 AD² = AF·AC。第一步：用等边三角形的等线段把 AD 换成 AE，再找相似。</span>',
       fields: [
         { type: 'choice', label: '用等线段替换后，应证哪两个三角形相似？', ans: 0,
-          options: ['△AEF ∽ △ACE', '△AEF ∽ △ACF', '△ADF ∽ △ABC', '△ADE ∽ △ABC'] }
+          options: ['△AEF ∽ △ACE', '△AEF ∽ △ACF', '△ADF ∽ △ABC', '△AEF ∽ △ABC'] }
       ],
       tip: '等边 △ADE 给出 AD = AE = DE、∠ADE = 60°；等边 △ABC 给出 ∠C = 60°。用 AE 替换 AD 后，找含 AE、AF、AC 的两个三角形。',
       explain: ['等边 △ADE：AD = AE，∠ADE = 60°；等边 △ABC：AC = AB，∠C = ∠ACB = 60°。',
@@ -4810,7 +4816,7 @@ var MT = (function () {
           learn: {
             kp: '相似三角形对应边按大小一一对应：最短边对最短边、最长边对最长边',
             why: '按字母位置硬配（AB↔DE），把对应边找反、相似比方向写反。',
-            steps: ['把两个三角形的边各自从小到大排序。', '按长短一一对应，写出对应边。', '相似比 = 小:大，按对应边取比值。'],
+            steps: ['把两个三角形的边各自从小到大排序。', '按长短一一对应，写出对应边。', '相似比 = △ABC 的边 : △DEF 的对应边（本题 ABC 较小，就是 小:大），按对应边取比值。'],
             traps: ['字母顺序未必是对应顺序，先排序再看。', '长边对长边、短边对短边，别混。'],
             model: '对应边按长短配对。（12.19 课堂反馈难点①：对应边容易找错和找反。）',
             tryIt: '本板块「相似对应边配对」；按对应顶点写比例式另见「大题前两步 → 三点定形·写第一组比例式」'
@@ -4983,8 +4989,8 @@ var MT = (function () {
     /* 2026-12-19 周末作业 14–17 页相似三角形新补（check-training.mjs pools 实测回填） */
     'drill.simlin': 135, 'drill.simperim': 224, 'drill.simareaA': 28, 'drill.simareaX': 28,
     'drill.simareacomb': 120, 'drill.simmaxarea': 17,
-    /* 2026-12-20 12.19 数学思维课堂反馈新补（check-training.mjs pools 实测回填） */
-    'drill.simcorr': 90, 'drill.simcircle': 27, 'drill.simmodel': 54, 'drill.simsolve': 63,
+    /* 2026-12-20 12.19 数学思维课堂反馈新补；同日审题去掉 45°（直径/三垂直双答案）与旋转型 30°/60° 后退化/假干扰，pools 实测回填 */
+    'drill.simcorr': 90, 'drill.simcircle': 24, 'drill.simmodel': 47, 'drill.simsolve': 63,
     'drill.simvscong': 238,
     'write.vertex': -1, 'write.intercept': -1, 'write.inverse': -1, 'write.profit': -1,
     'write.segment': -1, 'write.piece': -1, 'write.arch': 33, 'write.axis': -1,
