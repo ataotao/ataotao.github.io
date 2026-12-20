@@ -2898,6 +2898,260 @@ var MT = (function () {
     };
   }
 
+  /* =====================================================================
+     2026-12-20 按 12.19 数学思维课堂反馈补 5 类（四个难点 + 课堂重点「判定对比」）：
+       ① 对应边找反 → 长边对长边、短边对短边一一对应；
+       ② 圆中相似被隐藏 → 审题先标「一级结论」，用圆定理导角；
+       ③ 看不到隐藏等角 → 在图中标等角，提取 A / 反A / X / 三垂直 / 8字 / 旋转模型；
+       ④ 列比例式后解方程易错、分不清相似还是勾股 → 从所求结论倒推比例式。
+     ===================================================================== */
+
+  /* ① 对应边配对：把两个相似三角形的边打乱贴字母，逼着按长短一一对应 */
+  var SIMCORR_TRI = [[3, 4, 5], [5, 12, 13], [8, 15, 17]];
+  var SIMCORR_PERM = [[0, 1, 2], [2, 0, 1], [1, 2, 0]];
+  function genSimCorr(r) {
+    var tri = pick(r, SIMCORR_TRI), t = pick(r, SIMLIN_RATIO), a = t[0], b = t[1];
+    var s1 = [tri[0] * a, tri[1] * a, tri[2] * a];
+    var s2 = [tri[0] * b, tri[1] * b, tri[2] * b];
+    var perm = pick(r, SIMCORR_PERM);              /* DE/EF/FD 分别贴 s2[perm[0/1/2]] */
+    var qIdx = r() < 0.5 ? 0 : 2;                  /* 问最短边 AB 或最长边 AC */
+    var name1 = ['AB', 'BC', 'AC'][qIdx];
+    var labels = ['DE', 'EF', 'FD'];
+    var want = labels[perm.indexOf(qIdx)];
+    var opts = shuffle(r, labels.concat(['无法确定']));
+    return {
+      id: 'drill.simcorr', kind: 'simcorr', title: '相似对应边配对·长对长/短对短',
+      prompt: '△ABC 与 △DEF 相似，但字母没按顺序写。△ABC 三边：AB=' + s1[0] + '，BC=' + s1[1] + '，AC=' + s1[2] +
+        '；△DEF 三边：DE=' + s2[perm[0]] + '，EF=' + s2[perm[1]] + '，FD=' + s2[perm[2]] +
+        '。按「长边对长边、短边对短边」，与 ' + name1 + ' 对应的是哪条边？',
+      fields: [
+        { type: 'choice', label: '对应边 =', options: opts, ans: opts.indexOf(want) },
+        { type: 'num', label: '△ABC : △DEF 的相似比 =', ans: a / b }
+      ],
+      tip: '相似三角形对应边按大小一一对应：最短边对最短边、最长边对最长边。别按字母位置硬配，先把两个三角形的边各自从小到大排一遍。',
+      explain: [
+        '△ABC 三边从小到大：' + s1.slice().sort(function (x, y) { return x - y; }).join(' < ') + '；' + name1 + ' = ' + s1[qIdx] + '。',
+        '△DEF 三边从小到大：' + s2.slice().sort(function (x, y) { return x - y; }).join(' < ') + '；' + want + ' = ' + s2[qIdx] + '。',
+        '所以 ' + name1 + ' ↔ ' + want + '，相似比 = ' + a + ':' + b + ' = ' + frac(a / b) + '。',
+        '坑：字母顺序未必是对应顺序——先按长短排序、再对应，别想当然按 AB↔DE 硬配。'
+      ],
+      kp: ['相似三角形', '对应边', '相似比']
+    };
+  }
+
+  /* ② 圆中隐藏相似：先标一级结论，再用圆定理导角 */
+  var CIRC_SIM_CASES = [
+    {
+      key: 'diam', desc: 'AB 是 ⊙O 的直径，点 C 在圆上，CD ⊥ AB 于 D',
+      first: '∠ACB = 90°（直径所对的圆周角是直角）',
+      badFirst: ['∠AOB = 90°（图中没给圆心角是直角）', 'OA = OC（半径相等，导不出直角）', 'CD 平分 AB（缺垂径条件）'],
+      pair: '△ACD ∽ △CBD',
+      badPair: ['△ADC ∽ △CBD', '△ACD ∽ △BDC', '△CAD ∽ △CBD'],
+      angle: '∠ABC', equal: '∠ACD'
+    },
+    {
+      key: 'bow', desc: '四边形 ABCD 内接于 ⊙O，对角线 AC、BD 交于点 P',
+      first: '∠BAC = ∠BDC（同弧 BC 所对的圆周角相等）',
+      badFirst: ['∠BAC = ∠BAD（邻角相等）', '∠APB = 90°（对角线必垂直）', 'AB = CD（弧相等才对）'],
+      pair: '△PAB ∽ △PDC',
+      badPair: ['△PAB ∽ △PCD', '△PBA ∽ △PDC', '△PAB ∽ △PBD'],
+      angle: '∠BAC', equal: '∠BDC'
+    },
+    {
+      key: 'chord', desc: '弦 AB 与弦 CD 交于圆内一点 P',
+      first: '∠BAC = ∠BDC（同弧 BC 所对的圆周角相等）',
+      badFirst: ['∠BAC = ∠ACD（两个角没共弧）', 'PA = PC（相交弦未必平分）', '∠APC = 90°（两弦未必垂直）'],
+      pair: '△PAC ∽ △PDB',
+      badPair: ['△PAC ∽ △PBD', '△PCA ∽ △PDB', '△PAC ∽ △PCD'],
+      angle: '∠BAC', equal: '∠BDC'
+    }
+  ];
+  function genSimCircle(r) {
+    var c = pick(r, CIRC_SIM_CASES), alpha = pick(r, [30, 35, 40, 45, 50, 55, 60, 65, 70]);
+    var fo = shuffle(r, [c.first].concat(c.badFirst));
+    var po = shuffle(r, [c.pair].concat(c.badPair));
+    return {
+      id: 'drill.simcircle', kind: 'simcircle', title: '圆中隐藏相似·先标一级结论',
+      prompt: c.desc + '。已知 ' + c.angle + ' = ' + alpha + '°。<br><span class="muted small">相似藏在圆里：先想「一级结论」是什么，再导角找相似。</span>',
+      fields: [
+        { type: 'choice', label: '第一步该标的一级结论 =', options: fo, ans: fo.indexOf(c.first) },
+        { type: 'choice', label: '由等角得到哪对三角形相似 =', options: po, ans: po.indexOf(c.pair) },
+        { type: 'num', label: c.equal + ' = （填度数）', ans: alpha }
+      ],
+      tip: '圆里找相似，先画一级结论：见直径标 90°；见同弧标圆周角相等。再用「两角对应相等」锁定相似三角形，按对应顶点顺序写。',
+      explain: [
+        '一级结论：' + c.first + '。',
+        '由它导角：' + c.angle + ' = ' + c.equal + ' = ' + alpha + '°；再配一个等角即得 ' + c.pair + '。',
+        '坑：相似三角形在圆里常被弧和半径盖住，不先标一级结论就找不到等角。'
+      ],
+      kp: ['相似三角形', '圆', '一级结论', '圆周角']
+    };
+  }
+
+  /* ③ 隐藏等角 → 基础模型识别（A / 反A / X / 三垂直 / 8字 / 旋转） */
+  var SIMMODEL_CASES = [
+    { name: 'A 型', desc: 'DE∥BC，D 在 AB 上、E 在 AC 上', eq: '∠A = ∠A（公共角）',
+      badEq: ['∠ADE = ∠ACB（这是反 A 型）', '∠AED = ∠ABC（对应顶点错配）', '∠ADE = ∠AED（等腰才对）'],
+      angle: '∠ADE', equal: '∠ABC' },
+    { name: '反 A 型', desc: 'D 在 AB 上、E 在 AC 上，且 ∠ADE = ∠ACB（DE 不平行 BC）', eq: '∠A = ∠A（公共角）',
+      badEq: ['∠ADE = ∠ABC（这是 A 型）', '∠AED = ∠ACB（公共角不是它）', '∠ADE = ∠AED（等腰才对）'],
+      angle: '∠ADE', equal: '∠ACB' },
+    { name: 'X 型', desc: 'AB 与 CD 交于 O，且 AC∥BD', eq: '∠AOC = ∠BOD（对顶角）',
+      badEq: ['∠A = ∠A（公共角，X 型没有）', '∠AOC = ∠AOD（邻补角）', '∠OAC = ∠ODB（同弧圆周角，这里没有圆）'],
+      angle: '∠OAC', equal: '∠OBD' },
+    { name: '8 字型', desc: '圆内接四边形 ABCD 的对角线 AC、BD 交于 P', eq: '∠BAC = ∠BDC（同弧圆周角）',
+      badEq: ['∠BAC = ∠BCA（等腰才对）', '∠APB = ∠BPC（邻补角相等）', '∠BAD = ∠BCD（互补不是相等）'],
+      angle: '∠PAB', equal: '∠PDC' },
+    { name: '三垂直', desc: 'Rt△ABC 中 ∠ACB = 90°，CD ⊥ AB 于 D', eq: '∠ACD = ∠ABC（同角的余角相等）',
+      badEq: ['∠ACD = ∠BCD（互余不是相等）', '∠BCD = ∠ABC（对顶角）', '∠A = ∠B（等腰才对）'],
+      angle: '∠ABC', equal: '∠ACD' },
+    { name: '旋转型', desc: '△ABC 与 △ADE 都是等边三角形，绕点 A 旋转得到', eq: '∠DAB = ∠EAC（旋转角相等）',
+      badEq: ['∠DAB = ∠DAE（旋转角相等）', '∠DAB = ∠EAB（不对）', '∠DAB = ∠BAC（旋转角相等）'],
+      angle: '∠DAB', equal: '∠EAC' }
+  ];
+  function genSimModel(r) {
+    var c = pick(r, SIMMODEL_CASES), alpha = pick(r, [30, 35, 40, 45, 50, 55, 60, 65, 70]);
+    var names = SIMMODEL_CASES.map(function (x) { return x.name; });
+    var mo = shuffle(r, names), eqo = shuffle(r, [c.eq].concat(c.badEq));
+    return {
+      id: 'drill.simmodel', kind: 'simmodel', title: '隐藏等角·认基础模型',
+      prompt: c.desc + '。已知 ' + c.angle + ' = ' + alpha + '°。<br><span class="muted small">先在图里标出隐藏的相等角，再提取模型。</span>',
+      fields: [
+        { type: 'choice', label: '属于哪个基础模型 =', options: mo, ans: mo.indexOf(c.name) },
+        { type: 'choice', label: '要标记的隐藏等角 =', options: eqo, ans: eqo.indexOf(c.eq) },
+        { type: 'num', label: c.equal + ' = （填度数）', ans: alpha }
+      ],
+      tip: '先标等角再认模型：A 型、反 A 型靠公共角；X 型靠对顶角；8 字型靠同弧圆周角；三垂直靠同角的余角；旋转型靠旋转角相等。',
+      explain: [
+        '模型：' + c.name + '——' + c.desc + '。',
+        '隐藏等角：' + c.eq + '，所以 ' + c.angle + ' = ' + c.equal + ' = ' + alpha + '°。',
+        '坑：老师列的六个模型等角来源不同，别把 A 型和反 A 型的对应角、X 型和 8 字型的等角混起来。'
+      ],
+      kp: ['相似三角形', '隐藏等角', '基础模型']
+    };
+  }
+
+  /* ④ 从结论倒推比例式：相似求边 vs 勾股定理 */
+  var SIMSOLVE_PROJ = [[1, 4], [4, 9], [9, 16], [4, 16], [1, 9], [9, 25], [16, 25], [1, 16]];
+  var SIMSOLVE_PYTH = [[3, 4], [6, 8], [5, 12], [9, 12], [8, 15], [12, 16], [7, 24]];
+  function genSimSolve(r) {
+    var mode = ri(r, 0, 2);
+    if (mode === 0) {
+      var a = ri(r, 1, 4), bs = [1, 2, 3, 4].filter(function (v) { return v !== a; });
+      var b = pick(r, bs), k = ri(r, 1, 4), ae = a * k, ec = b * k;
+      var right = 'AD/DB = AE/EC';
+      var opts = shuffle(r, [right, 'AD/AB = EC/AE', 'DB/AD = AE/EC', 'AD/DB = EC/AE']);
+      return {
+        id: 'drill.simsolve', kind: 'simsolve', title: '从结论倒推·列比例式求线段',
+        prompt: '△ABC 中 DE∥BC（D 在 AB 上、E 在 AC 上），AD = ' + a + '，DB = ' + b + '，AE = ' + ae + '。要求 EC，倒推应先列哪个比例式？',
+        fields: [
+          { type: 'choice', label: '先列 =', options: opts, ans: opts.indexOf(right) },
+          { type: 'num', label: 'EC =', ans: ec }
+        ],
+        tip: '要求 EC，就把 EC 放进比例式的一端：由 △ADE∽△ABC 得 AD/AB = AE/AC，等价于 AD/DB = AE/EC。别把 EC 和 AE 配到同一个比里。',
+        explain: [
+          'DE∥BC ⟹ △ADE∽△ABC ⟹ AD/AB = AE/AC。',
+          '平行线分线段成比例：AD/DB = AE/EC = ' + a + '/' + b + '。',
+          'AE = ' + ae + ' = ' + a + '×' + k + '，所以 EC = ' + b + '×' + k + ' = ' + ec + '。',
+          '坑：列完比例式要代对对应边；解比例时交叉相乘别算错。'
+        ],
+        kp: ['相似三角形', '比例式', '倒推']
+      };
+    }
+    if (mode === 1) {
+      var t = pick(r, SIMSOLVE_PROJ), m = t[0], n = t[1];
+      var right1 = '由 △ACD∽△CBD 列 CD/AD = BD/CD';
+      var opts1 = shuffle(r, [right1, '直接在 Rt△ACD 里用勾股定理求 CD', '作 CD 的垂线再证全等', '条件不够，求不出']);
+      return {
+        id: 'drill.simsolve', kind: 'simsolve', title: '相似求边还是勾股·斜边上的高',
+        prompt: 'Rt△ABC 中 ∠ACB = 90°，CD ⊥ AB 于 D，AD = ' + m + '，BD = ' + n + '。求 CD 的第一步应该？',
+        fields: [
+          { type: 'choice', label: '第一步 =', options: opts1, ans: opts1.indexOf(right1) },
+          { type: 'num', label: 'CD =', ans: Math.sqrt(m * n) }
+        ],
+        tip: '求斜边上的高：用相似（射影定理）CD² = AD·BD。已知 AD、BD 时勾股定理不够用（AC、BC 都不知道），别硬套。',
+        explain: [
+          'CD⊥AB ⟹ ∠ADC = ∠CDB = 90°；∠ACD = ∠ABC ⟹ △ACD∽△CBD。',
+          '对应边成比例：CD/AD = BD/CD ⟹ CD² = AD·BD = ' + m + '×' + n + ' = ' + (m * n) + '。',
+          'CD = √' + (m * n) + ' = ' + Math.sqrt(m * n) + '。',
+          '坑：此时勾股定理里有三个未知边，先用相似列比例式。'
+        ],
+        kp: ['相似三角形', '勾股定理', '射影定理']
+      };
+    }
+    var p = pick(r, SIMSOLVE_PYTH), x = p[0], y = p[1];
+    var right2 = '直接用勾股定理 AB² = AC² + BC²';
+    var opts2 = shuffle(r, [right2, '先证 △ACD∽△CBD 再列比例式', '用相似比 AD/AB = AC/AB', '条件不够，求不出']);
+    return {
+      id: 'drill.simsolve', kind: 'simsolve', title: '相似求边还是勾股·辨析',
+      prompt: 'Rt△ABC 中 ∠ACB = 90°，AC = ' + x + '，BC = ' + y + '。求 AB 的第一步应该？',
+      fields: [
+        { type: 'choice', label: '第一步 =', options: opts2, ans: opts2.indexOf(right2) },
+        { type: 'num', label: 'AB =', ans: Math.sqrt(x * x + y * y) }
+      ],
+      tip: '已知两条直角边求斜边，直接用勾股定理；只有出现「斜边上的高 / 分段」或「平行线截边」这类等角结构时，才先证相似列比例式。',
+      explain: [
+        '∠C = 90°，AC 与 BC 是两条直角边，求斜边 AB 用勾股定理。',
+        'AB = √(' + x + '² + ' + y + '²) = √' + (x * x + y * y) + ' = ' + Math.sqrt(x * x + y * y) + '。',
+        '坑：别一看到直角三角形就先找相似；先看已知量和所求量之间有没有比例关系。'
+      ],
+      kp: ['勾股定理', '相似三角形', '方法辨析']
+    };
+  }
+
+  /* ⑤ 相似判定 vs 全等判定对比（12.19 课堂重点）：
+     条件只有「相等」与「成比例」之别；全等是相似比为 1 的特例。 */
+  var SIMCONG_CASES = [
+    { v: '相似（不全等）', b: 'AA：两角对应相等',
+      bad: ['SSS：三边对应相等', 'SAS：两边及夹角对应相等', 'HL：斜边与直角边'],
+      txt: function (a, b, k) { return '∠A = ∠A′，∠B = ∠B′，AB = ' + (a * k) + '，A′B′ = ' + (b * k) + '。'; } },
+    { v: '相似（不全等）', b: 'SSS：三边对应成比例',
+      bad: ['AA：两角对应相等', 'SSS：三边对应相等', 'SAS：两边及夹角对应相等'],
+      txt: function (a, b) { return 'AB:A′B′ = BC:B′C′ = AC:A′C′ = ' + a + ':' + b + '。'; } },
+    { v: '相似（不全等）', b: 'SAS：两边成比例且夹角相等',
+      bad: ['AA：两角对应相等', 'SSS：三边对应相等', 'SSA：两边及其中一边的对角'],
+      txt: function (a, b) { return 'AB/A′B′ = AC/A′C′ = ' + a + '/' + b + '，∠A = ∠A′。'; } },
+    { v: '全等', b: 'SSS：三边对应相等',
+      bad: ['AA：两角对应相等', 'SAS：两边成比例且夹角相等', 'HL：斜边与直角边'],
+      txt: function (a, b, k) { return 'AB = A′B′ = ' + (b * k) + '，BC = B′C′ = ' + (a * k) + '，AC = A′C′ = ' + (b * k) + '。'; } },
+    { v: '全等', b: 'SAS：两边及夹角对应相等',
+      bad: ['AA：两角对应相等', 'SAS：两边成比例且夹角相等', 'SSA：两边及其中一边的对角'],
+      txt: function (a, b, k) { return 'AB = A′B′ = ' + (a * k) + '，AC = A′C′ = ' + (b * k) + '，∠A = ∠A′。'; } },
+    { v: '全等', b: 'ASA：两角及夹边对应相等',
+      bad: ['AA：两角对应相等', 'SAS：两边成比例且夹角相等', 'SSS：三边对应相等'],
+      txt: function (a, b, k) { return '∠A = ∠A′，∠B = ∠B′，AB = A′B′ = ' + (b * k) + '。'; } },
+    { v: '全等', b: 'AAS：两角及其中一角的对边对应相等',
+      bad: ['AA：两角对应相等', 'SAS：两边成比例且夹角相等', 'SSS：三边对应相等'],
+      txt: function (a, b, k) { return '∠A = ∠A′，∠B = ∠B′，BC = B′C′ = ' + (b * k) + '（BC 是 ∠A 的对边）。'; } },
+    { v: '全等', b: 'HL：斜边与一条直角边对应相等',
+      bad: ['AA：两角对应相等', 'SAS：两边成比例且夹角相等', 'SSS：三边对应相等'],
+      txt: function (a, b, k) { return '两个直角三角形，斜边 AB = A′B′ = ' + (b * k) + '，直角边 AC = A′C′ = ' + (a * k) + '。'; } },
+    { v: '条件不足，不能判定', b: '两边成比例但夹角不等，SAS 不成立，不能据此判定相似或全等',
+      bad: ['AA：两角对应相等', 'SAS：两边成比例且夹角相等', 'SSS：三边对应相等'],
+      txt: function (a, b) { return 'AB/A′B′ = AC/A′C′ = ' + a + '/' + b + '，但 ∠A ≠ ∠A′。'; } }
+  ];
+  function genSimVsCong(r) {
+    var c = pick(r, SIMCONG_CASES), t = pick(r, SIMRATIO), a = t[0], b = t[1], k = ri(r, 1, 3);
+    var verdicts = shuffle(r, ['相似（不全等）', '全等', '条件不足，不能判定']);
+    var bases = shuffle(r, [c.b].concat(c.bad));
+    return {
+      id: 'drill.simvscong', kind: 'simvscong', title: '相似判定 vs 全等判定·对比',
+      prompt: '判断 △ABC 与 △A′B′C′ 的关系：' + c.txt(a, b, k) +
+        '<br><span class="muted small">相似 vs 全等：边成比例 → 相似；边相等且满足全等条件 → 全等；只有两角相等时只能证相似。</span>',
+      fields: [
+        { type: 'choice', label: '结论 =', options: verdicts, ans: verdicts.indexOf(c.v) },
+        { type: 'choice', label: '依据 =', options: bases, ans: bases.indexOf(c.b) }
+      ],
+      tip: '全等判定：SSS / SAS / ASA / AAS / HL（边要相等）；相似判定：AA / SSS / SAS（边成比例即可）。角相等只能证相似，证全等还要一组对应边相等。',
+      explain: [
+        '条件：' + c.txt(a, b, k),
+        '对应判定：' + c.b + '，所以结论是「' + c.v + '」。',
+        '坑：把「两边成比例 + 夹角相等」当成全等的 SAS；把「两角相等」当成全等——这两个都只能证相似。'
+      ],
+      kp: ['相似三角形', '全等三角形', '判定对比']
+    };
+  }
+
   var ENTRY = [
     {
       id: 'entry.21.1', group: '函数与图象', no: '21', title: '21(1) 求交点',
@@ -4307,10 +4561,13 @@ var MT = (function () {
         '（2026-12-04 按 12.02 周三练习补了 8 类：最长弦与半径、配方根号解、首项系数不为 1 的因式分解、弦切角、圆心角求弦长、旋转路径长、线上一点定位置关系、隐圆轨迹与最短距离。）' +
         '（2026-12-12 按九上期末卷 + 第 15 周练习补 5 类：正六边形边心距、内切圆切线长求周长、圆锥侧面最短路径、绕任意点旋转 90°、反比例 + 一次图象解不等式。）' +
         '（2026-12-19 按周末作业 14–17 页补 6 类：相似对应线段比、X 型周长比、A/X 型面积比、组合图形相似面积比、平行四边形内嵌面积最值。）' +
+        '（2026-12-20 按 12.19 数学思维课堂反馈补 5 类：相似对应边配对、圆中隐藏相似·一级结论、隐藏等角·认基础模型、从结论倒推比例式/相似与勾股辨析、相似判定 vs 全等判定对比。）' +
+        '【今日重点】12.19 老师反馈的 5 项全在「相似三角形」板块 11 张卡里；配套写第一组比例式的两个启动点另见「大题前两步 → 相似与比例线段」16/17。' +
         '大题得分点（关联圆、拱桥、等腰存在性、开区间、等边外接圆弧长、平行弦、尺规找圆心、最短路径、11.25 的 16/17/18、12.02 的 13/15/16/17/18、期末 22/23、第 15 周 15、周末作业 16/17 前两步）归「大题前两步」。',
       newKp: ['最长弦与半径', '配方根号解', '首项系数≠1 因式分解', '弦切角', '圆心角求弦', '旋转路径长', '线上一点定位置', '隐圆最短距离',
         '正六边形边心距', '切线长求周长', '圆锥侧面最短路', '绕点旋转坐标', '反比例图象解不等式',
-        '相似对应线段比', 'X 型周长比', 'A/X 型面积比', '组合图形相似面积', '平行四边形内嵌最值'],
+        '相似对应线段比', 'X 型周长比', 'A/X 型面积比', '组合图形相似面积', '平行四边形内嵌最值',
+        '相似对应边配对', '圆中隐藏相似·一级结论', '隐藏等角·基础模型', '倒推比例式·相似与勾股辨析', '相似与全等判定对比'],
       kinds: [
         /* group 只决定模块页怎么分组显示；数组顺序 = 「开始一轮」的混抽顺序 = 今日轮换顺序 */
         /* —— 方程与代数 —— */
@@ -4547,6 +4804,52 @@ var MT = (function () {
             traps: ['▱ 面积 = 底×高，△ 面积带 ½，所以比值是 2t(1−t) 不是 t(1−t)。'],
             model: '相似 + 二次函数最值。（周末作业 15-12，广州模拟改编。）',
             tryIt: ''
+          } },
+        /* —— 2026-12-20 按 12.19 数学思维课堂反馈补 5 类 —— */
+        { id: 'simcorr', name: '相似对应边配对·长对长/短对短', group: '相似三角形', gen: genSimCorr,
+          learn: {
+            kp: '相似三角形对应边按大小一一对应：最短边对最短边、最长边对最长边',
+            why: '按字母位置硬配（AB↔DE），把对应边找反、相似比方向写反。',
+            steps: ['把两个三角形的边各自从小到大排序。', '按长短一一对应，写出对应边。', '相似比 = 小:大，按对应边取比值。'],
+            traps: ['字母顺序未必是对应顺序，先排序再看。', '长边对长边、短边对短边，别混。'],
+            model: '对应边按长短配对。（12.19 课堂反馈难点①：对应边容易找错和找反。）',
+            tryIt: '本板块「相似对应边配对」；按对应顶点写比例式另见「大题前两步 → 三点定形·写第一组比例式」'
+          } },
+        { id: 'simcircle', name: '圆中隐藏相似·先标一级结论', group: '相似三角形', gen: genSimCircle,
+          learn: {
+            kp: '圆中藏相似：见直径标 90°，见同弧标圆周角相等，再导角证相似',
+            why: '相似三角形被弧和半径盖住，审题时不标一级结论，找不到等角。',
+            steps: ['审题时先在图上画一级结论（直径 ⟹ 90° / 同弧圆周角相等）。', '用圆定理导角，标出两组对应相等角。', '按对应顶点顺序写出相似三角形。'],
+            traps: ['同弧才相等；同弦两侧互补。', '对应顶点顺序写反，比例式就错。'],
+            model: '直径所对圆周角 = 90°；同弧圆周角相等；两角对应相等 ⟹ 相似。（12.19 课堂反馈难点②。）',
+            tryIt: '本板块「圆中隐藏相似·先标一级结论」；配「圆·圆周角与张角」板块的圆周角定理一起练'
+          } },
+        { id: 'simmodel', name: '隐藏等角·认基础模型', group: '相似三角形', gen: genSimModel,
+          learn: {
+            kp: 'A / 反A / X / 三垂直 / 8字 / 旋转六类模型的隐藏等角来源',
+            why: '看不到公共角、对顶角、同弧圆周角等隐藏等角，提取不出基础模型。',
+            steps: ['先在图上标出隐藏的相等角。', '按等角来源判断属于哪个模型。', '写出对应顶点顺序与相似比。'],
+            traps: ['A 型与反 A 型的对应角不同。', 'X 型靠对顶角，8 字型靠同弧圆周角，别混。'],
+            model: '六类基础模型：A 型 / 反 A 型 / X 型 / 三垂直 / 8 字 / 旋转型。（12.19 课堂反馈难点③。）',
+            tryIt: '本板块「隐藏等角·认基础模型」（六类各一组）；A/X 型计算接本板块前几张卡'
+          } },
+        { id: 'simsolve', name: '从结论倒推比例式·相似与勾股辨析', group: '相似三角形', gen: genSimSolve,
+          learn: {
+            kp: '从所求结论倒推应列哪组对应边比例；相似求边与勾股定理的分工',
+            why: '比例式列错（对应边错位）、交叉相乘算错；看到直角三角形就硬套相似或勾股。',
+            steps: ['从所求线段倒推：要把它放进比例式的哪一端。', '按对应顶点顺序写出比例式。', '交叉相乘解方程；已知两直角边求斜边直接用勾股。'],
+            traps: ['斜边上的高用相似 CD²=AD·BD，不是勾股。', '已知 AD、BD 求 CD 时勾股有三个未知边，不够用。'],
+            model: '平行线分线段成比例 / 射影定理 / 勾股定理。（12.19 课堂反馈难点④。）',
+            tryIt: '本板块「从结论倒推比例式」；写第一组比例式另见「大题前两步 → 三点定形 / 等线段代换」'
+          } },
+        { id: 'simvscong', name: '相似判定 vs 全等判定·对比', group: '相似三角形', gen: genSimVsCong,
+          learn: {
+            kp: '相似判定 AA/SSS/SAS 与全等判定 SSS/SAS/ASA/AAS/HL 的对比',
+            why: '把「两边成比例 + 夹角相等」当成全等 SAS；把「两角相等」当成全等；忘了全等是相似比为 1 的特例。',
+            steps: ['先看条件给的是「边相等」还是「边成比例」。', '边成比例 → 相似判定（AA / SSS / SAS）；边相等且满足全等条件 → 全等（SSS / SAS / ASA / AAS / HL）。', '全等必相似，相似未必全等；只有两角相等时只能证相似。'],
+            traps: ['两角相等只能证相似，证全等还要一组对应边相等。', 'SSA 不是全等也不是相似的判定。'],
+            model: '相似判定 vs 全等判定。（12.19 课堂重点：相似与全等判定的对比。）',
+            tryIt: '本板块「相似判定 vs 全等判定对比」；全等构造见「大题前两步 → 旋转全等」'
           } }
       ]
     },
@@ -4680,6 +4983,9 @@ var MT = (function () {
     /* 2026-12-19 周末作业 14–17 页相似三角形新补（check-training.mjs pools 实测回填） */
     'drill.simlin': 135, 'drill.simperim': 224, 'drill.simareaA': 28, 'drill.simareaX': 28,
     'drill.simareacomb': 120, 'drill.simmaxarea': 17,
+    /* 2026-12-20 12.19 数学思维课堂反馈新补（check-training.mjs pools 实测回填） */
+    'drill.simcorr': 90, 'drill.simcircle': 27, 'drill.simmodel': 54, 'drill.simsolve': 63,
+    'drill.simvscong': 238,
     'write.vertex': -1, 'write.intercept': -1, 'write.inverse': -1, 'write.profit': -1,
     'write.segment': -1, 'write.piece': -1, 'write.arch': 33, 'write.axis': -1,
     /* 大题前两步：固定得分点，一个得分点一道题 */
@@ -4723,6 +5029,9 @@ var MT = (function () {
     /* 2026-12-19 周末作业 14–17 页相似三角形新补（check-training.mjs pools 实测回填） */
     'drill.simlin': 7, 'drill.simperim': 2, 'drill.simareaA': 2, 'drill.simareaX': 2,
     'drill.simareacomb': 3, 'drill.simmaxarea': 2,
+    /* 2026-12-20 12.19 数学思维课堂反馈新补（情境数实测回填） */
+    'drill.simcorr': 2, 'drill.simcircle': 3, 'drill.simmodel': 6, 'drill.simsolve': 3,
+    'drill.simvscong': 9,
     /* 写解析式 */
     'write.vertex': -1, 'write.intercept': -1, 'write.inverse': -1, 'write.profit': -1, 'write.segment': -1, 'write.piece': -1, 'write.arch': 1, 'write.axis': -1,
     /* 大题前两步 */
