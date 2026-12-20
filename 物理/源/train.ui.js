@@ -19,6 +19,7 @@
       return o;
     } catch (e) { return blankDB(); }
   })();
+  if (repairWrongBook(DB.wrong)) save();   /* 旧错题快照补题图（2026-12-20） */
   var SAVE_FAIL = false;
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(DB)); SAVE_FAIL = false; }
@@ -1376,6 +1377,34 @@
     return s;
   }
   function wrongKey(q) { return q.id + '|' + String(q.prompt).slice(0, 60) + '|' + figSig(q); }
+  /* 旧错题快照补题图（2026-12-20）：12-06 前存的 nav 错题没有 fig / figBefore，回炉时看不到图。
+     按题干补回；fig 变了 wrongKey 跟着变，要重排 key，撞上已有新条目就合并调度字段（同 merge.mjs 口径）。 */
+  function repairWrongBook(map) {
+    var n = 0;
+    Object.keys(map || {}).forEach(function (k) {
+      var w = map[k]; if (!w) return;
+      var p = PT.navFigPatch(w);
+      if (!p) return;
+      var oldSig = w.fig ? JSON.stringify(w.fig) : '';
+      w.fig = p.fig;
+      if (p.figBefore !== undefined) w.figBefore = p.figBefore; else delete w.figBefore;
+      if ((w.fig ? JSON.stringify(w.fig) : '') !== oldSig) {
+        var nk = wrongKey(w);
+        if (nk !== k) {
+          var ex = map[nk];
+          delete map[k];
+          if (ex) {
+            Object.keys(w).forEach(function (f) { if (ex[f] == null || ex[f] === '') ex[f] = w[f]; });
+            ex.ts = Math.min(ex.ts || Infinity, w.ts || Infinity);
+            ex.due = Math.min(ex.due || Infinity, w.due || Infinity);
+            ex.n = Math.max(ex.n || 1, w.n || 1);
+          } else map[nk] = w;
+        }
+      }
+      n++;
+    });
+    return n;
+  }
   /* 物理最短有效用时：算到底/作图判断 10 秒，认模型/认量/读数 3 秒 */
   function minSecOf(q) {
     if (q.minSec) return q.minSec;   /* 题目自带档位（导航快速练习的计算题按 10 秒） */
@@ -1636,6 +1665,7 @@
             if (!w || !Array.isArray(w.fields) || !w.fields.length || typeof w.due !== 'number') return;   /* 结构坏的错题跳过 */
             DB.wrong[k] = w;
           });
+          repairWrongBook(DB.wrong);   /* 别的设备导出的旧错题快照可能也不带图 */
           var added = DB.recs.length - before;
           save(); render(); alert('已导入 ' + added + ' 条记录（重复的已跳过）');
         } catch (e) { alert('导入失败：' + e.message); }
@@ -1683,7 +1713,7 @@
   /* 段三：云同步适配层注入宿主接口（DB 读写/通知），报告页「云同步」按钮触发 runSync */
   if (window.__ltSyncUI) window.__ltSyncUI.init({
     getDB: function () { return DB; },
-    setDB: function (d) { DB = d; save(); render(); },
+    setDB: function (d) { DB = d; repairWrongBook(DB.wrong); save(); render(); },
     notify: function (msg) { var el = document.getElementById('syncMsg'); if (el) el.textContent = msg; }
   });
   (function boot() {
@@ -1698,7 +1728,7 @@
     S: S, db: function () { return DB; }, MT: PT, PT: PT,
     startSession: startSession, startWrong: startWrong, startOneWrong: startOneWrong, startExample: startExample,
     startDaily: startDaily, planRound: dayPlan, planPeek: planPreview, roundOf: roundOf, hist: histOf,
-    skipWrong: skipWrong,
+    skipWrong: skipWrong, repairWrongBook: repairWrongBook,
     startArmFocus: startArmFocus, startNocover: startNocover,
     cover: coverOf, coverMod: coverOfMod,
     importJSON: importJSON, clearAll: clearAll,

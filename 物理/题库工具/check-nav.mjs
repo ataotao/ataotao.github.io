@@ -18,7 +18,8 @@
 //   ⑤ 详解六件套：why / steps(≥2) / traps(≥1) / model / tryIt / kp；
 //   ⑥ 变式不退化：数值答案不得等于题干里已经出现的数（剔除 L₁/R₂/A₁、量程范围这类标识）；
 //   ⑦ text 字段：多打空格/全角标点仍判对，无关答案判错；
-//   ⑧ 题干说「如图」就必须有题图，且答题前显示（figBefore）；
+//   ⑧ 题干说「如图」就必须有题图，且答题前显示（figBefore）；电阻箱 / I-U 图像也是题设图；
+//      旧错题快照（缺 fig）由 PT.navFigPatch 按题干补回；
 //   ⑨ minSec 档位：五道计算题 10 秒，其余落模块默认；
 //   ⑩ 分组口径：计算题→进阶，选择/填空→基础（2026-12-02 收紧后不再按失分主观划分）。
 import { readFileSync } from 'node:fs';
@@ -156,8 +157,21 @@ kinds.forEach((k) => {
       else if (/NaN|undefined/.test(svg)) fail(k.id + '：题图 SVG 里出现 NaN/undefined');
     }
     /* 题干已写全条件的补图是答后验证图，不占答题屏（题图显示规范） */
-    if (['q07', 'q12b', 'q12c', 'q20', 'q21b', 'q23', 'q24a', 'q24b'].includes(k.id) && q.figBefore) {
+    if (['q07', 'q12b', 'q20', 'q23', 'q24a', 'q24b'].includes(k.id) && q.figBefore) {
       fail(k.id + '：题干已写全条件，图应是答后验证图，不该 figBefore');
+    }
+    /* 12③ 电阻箱 / 21② I-U 图像是看图作答的题设图，答题前必须显示（2026-12-20 按孩子反馈改） */
+    if (['q12c', 'q21b'].includes(k.id)) {
+      if (!q.fig || !q.figBefore) fail(k.id + '：电阻箱 / I-U 图像是题设图，答题前就要看见（figBefore）');
+      else if (!/rbox|iugraph/.test(String(q.fig.kind || q.fig.type))) fail(k.id + '：题图类型不对（' + (q.fig.kind || q.fig.type) + '）');
+    }
+    if (k.id === 'q12c') {
+      /* 旋钮的读数要能从图上读出来：0–9 十个刻度都在，且不写「= 数字」的答案提示 */
+      const svg = PT.svgFor(q);
+      for (let dg = 0; dg < 10; dg++) {
+        if (svg.indexOf('>' + dg + '</text>') < 0) { fail('q12c：电阻箱图缺刻度 ' + dg); break; }
+      }
+      if (/×1000 = \d|×100 = \d|×10 = \d|×1 = \d/.test(svg)) fail('q12c：电阻箱图把读数写在图上了');
     }
     /* q23 题干说 A1 干路、A2 测 R2 支路；parallel 图的 A₁/A₂ 正好相反，不能复用 */
     if (k.id === 'q23' && q.fig.kind !== 'nav23') {
@@ -229,6 +243,38 @@ kinds.forEach((k) => {
 });
 if (degen) {
   fail('变式退化 ' + degen + ' 例（答案直接写在题干里，可以照抄）：\n    ' + degenSample.join('\n    '));
+}
+
+/* ---------- ⑪ 旧错题快照补题图（2026-12-20） ---------- */
+/* 12-06 前存的 nav 错题没有 fig / figBefore：navFigPatch 要按题干找回同参数变式的图 */
+['q12c', 'q21b'].forEach((id) => {
+  const q = PT.gen('nav', id, 5 * 7919 + 13);
+  const p = PT.navFigPatch({ id: q.id, prompt: q.prompt });
+  if (!p || !p.fig || JSON.stringify(p.fig) !== JSON.stringify(q.fig) || p.figBefore !== true) {
+    fail(id + '：旧错题快照补题图失败（' + JSON.stringify(p) + '）');
+  }
+  /* 已经带图且一致的条目不该再改 */
+  if (PT.navFigPatch(Object.assign({}, q, { fig: q.fig, figBefore: true })) !== null) {
+    fail(id + '：已带图的错题快照不该被重复修补');
+  }
+});
+if (PT.navFigPatch({ id: 'calc.qheat', prompt: 'x' }) !== null) fail('navFigPatch 不该改非 nav 错题');
+if (PT.navFigPatch({ id: 'nav.q12c', prompt: '不存在的旧题干' }) !== null) fail('navFigPatch 题干对不上时应返回 null');
+/* 验证图（答后）的旧条目补图后 figBefore 不能变成 true */
+{
+  const qv = PT.gen('nav', 'q12b', 5 * 7919 + 13);
+  const pv = PT.navFigPatch({ id: qv.id, prompt: qv.prompt });
+  if (!qv.fig || !pv || JSON.stringify(pv.fig) !== JSON.stringify(qv.fig) || pv.figBefore) {
+    fail('q12b：验证图旧条目补图不对（' + JSON.stringify(pv) + '）');
+  }
+}
+/* 旧错题题干里的数值变式（如 0/4/3/2）必须能找到对应图，扫一遍 q12c 的全部取值 */
+{
+  const probes = ['电阻箱四个旋钮依次为 ×1000 = 0、×100 = 6、×10 = 5、×1 = 7。接入电路的阻值是（　）Ω'];
+  probes.forEach((prompt) => {
+    const p = PT.navFigPatch({ id: 'nav.q12c', prompt: prompt });
+    if (!p || !p.fig || p.fig.vals.join(',') !== '0,6,5,7') fail('q12c：旧题干变式补图对不上：' + JSON.stringify(p));
+  });
 }
 
 /* ---------- 输出 ---------- */

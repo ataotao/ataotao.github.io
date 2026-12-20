@@ -876,15 +876,25 @@ var PT = (function () {
   function svgNavFig(f) {
     var W = 360, H = 240, s = [svgHead(W, H, '卷面题图')], kind = f.kind, i;
     if (kind === 'rbox') {
+      /* 电阻箱（看图读数）：四个旋钮一行排开，每个旋钮外圈印 0–9、红针指向当前数字；
+         图上不写「= 数字」，读数要从旋钮上看出来（2026-12-20 改为题设图，答题前显示）。 */
+      W = 360; H = 208;
+      s = [svgHead(W, H, '电阻箱')];
       var vals = f.vals || [0, 2, 2, 7], labels = ['×1000', '×100', '×10', '×1'];
-      var pos = [[105, 82], [255, 82], [105, 168], [255, 168]];
-      s.push('<rect x="32" y="26" width="296" height="190" rx="14" fill="#fff" stroke="#8aa2bd" stroke-width="2"/>');
+      var cx0 = [54, 138, 222, 306], cy0 = 108;
+      s.push('<rect x="10" y="14" width="340" height="180" rx="12" fill="#fff" stroke="#8aa2bd" stroke-width="2"/>');
+      s.push(txt(180, 38, '电阻箱', 12, '#0f9b8e', 'middle', 600));
       for (i = 0; i < 4; i++) {
-        var cx = pos[i][0], cy = pos[i][1], a = (-90 + (vals[i] % 10) * 36) * Math.PI / 180;
-        s.push(circle(cx, cy, 29, '#f8fbff', '#6b7280', 2));
-        s.push(ln(cx, cy, cx + 20 * Math.cos(a), cy + 20 * Math.sin(a), '#d93025', 3));
-        s.push(circle(cx, cy, 4, '#1b2333'));
-        s.push(txt(cx, cy + 48, labels[i] + ' = ' + vals[i], 11, '#1b2333', 'middle', 600));
+        var cx = cx0[i], cy = cy0, d, th;
+        for (d = 0; d < 10; d++) {
+          th = (-90 + d * 36) * Math.PI / 180;
+          s.push(txt(cx + 30 * Math.cos(th), cy + 30 * Math.sin(th) + 3.2, String(d), 9, '#6b7280', 'middle'));
+        }
+        var a = (-90 + (vals[i] % 10) * 36) * Math.PI / 180;
+        s.push(circle(cx, cy, 17, '#f8fbff', '#6b7280', 2));
+        s.push(ln(cx, cy, cx + 20 * Math.cos(a), cy + 20 * Math.sin(a), '#d93025', 2.8));
+        s.push(circle(cx, cy, 3.5, '#1b2333'));
+        s.push(txt(cx, cy + 56, labels[i], 11.5, '#1b2333', 'middle', 600));
       }
     } else if (kind === 'fuel') {
       s.push('<path d="M28 92 L104 92 L96 182 L36 182 Z" fill="#e6f6f4" stroke="#6b7280" stroke-width="2"/>');
@@ -3187,7 +3197,7 @@ var PT = (function () {
         var val = a * 1000 + b * 100 + c * 10 + d;
         return { prompt: '电阻箱四个旋钮依次为 ×1000 = ' + a + '、×100 = ' + b + '、×10 = ' + c + '、×1 = ' + d + '。接入电路的阻值是（　）Ω',
           fields: [nvNum('阻值 =', val, 'Ω')],
-          fig: { type: 'nav', kind: 'rbox', vals: [a, b, c, d] },
+          fig: { type: 'nav', kind: 'rbox', vals: [a, b, c, d] }, figBefore: true,
           explain: ['每个旋钮读数 × 对应倍率后相加。', '0×1000 + ' + b + '×100 + ' + c + '×10 + ' + d + '×1 = ' + val + ' Ω。', '原卷 622 Ω，数值写对了，但 622 后面的单位看不清，要写清 Ω。'] };
       },
       kp: ['电阻箱读数', '单位书写'],
@@ -3317,7 +3327,7 @@ var PT = (function () {
         var R = pick(r, [2.5, 5, 10]), U = pick(r, [5, 10]);
         return { prompt: '某电阻的 I-U 图像是一条过原点的直线，阻值 R = ' + R + ' Ω。当电压 U = ' + U + ' V 时，通过它的电流是（　）A',
           fields: [nvNum('电流 =', U / R, 'A')],
-          fig: { type: 'iugraph', uMax: 10, iMax: 2, lines: [{ R: R, label: 'R = ' + R + ' Ω', color: '#0f9b8e' }] },
+          fig: { type: 'iugraph', uMax: 10, iMax: 2, lines: [{ R: R, label: 'R = ' + R + ' Ω', color: '#0f9b8e' }] }, figBefore: true,
           explain: ['I-U 图像中，同一电压下纵坐标就是电流。', '由 I = U/R = ' + U + ' / ' + R + ' = ' + (U / R) + ' A。', '原卷乙线在 U = 10 V 时 I = 2 A，不是 4 A。'] };
       },
       kp: ['I-U 图像', '欧姆定律'],
@@ -3405,8 +3415,8 @@ var PT = (function () {
         minSec: s.minSec,
         /* 需要看图的复盘题（第 15、17 题）把题图带出来：题干里说「如图」就必须真的给图 */
         fig: body.fig || s.fig,
-        /* 题干已写全条件的补图（12②表盘 / 12③旋钮 / 21②图像 / 24 拓扑）是验证图，答后再显示；
-           只有题设图（15、17a 等题干说「如图」的题）才 figBefore: true。 */
+        /* 题干已写全条件的补图（12②表盘 / 20 概念图 / 24 拓扑）是验证图，答后再显示；
+           题设图（15、17a 等说「如图」的题，以及 12③ 电阻箱、21② I-U 图像）才 figBefore: true。 */
         figBefore: body.figBefore !== undefined ? body.figBefore : s.figBefore,
         ref: s.ref, refLabel: s.refLabel, mine: s.mine, right: s.right
       };
@@ -3414,6 +3424,24 @@ var PT = (function () {
   });
   function navLearn(kind) {
     for (var i = 0; i < NAV_SPECS.length; i++) if (NAV_SPECS[i].id === kind) return NAV_SPECS[i].learn || null;
+    return null;
+  }
+  /* 旧错题快照补题图（2026-12-20）：2026-12-06 前存进错题本的 nav 题没有 fig / figBefore（当时题目还没挂图），
+     回炉时图整个不显示。按题干枚举 seed 找回同参数变式，取 fig / figBefore 给 UI 回填；
+     非 nav、题干对不上（生成器文案改过）或已经一致都返回 null。 */
+  function navFigPatch(w) {
+    if (!w || typeof w.id !== 'string' || w.id.indexOf('nav.') !== 0) return null;
+    var kindId = w.id.slice(4), prompt = String(w.prompt || ''), known = false;
+    for (var j = 0; j < NAV_SPECS.length; j++) if (NAV_SPECS[j].id === kindId) { known = true; break; }
+    if (!known) return null;
+    for (var seed = 1; seed <= 3000; seed++) {
+      var q;
+      try { q = gen('nav', kindId, seed); } catch (e) { return null; }
+      if (q.prompt !== prompt) continue;
+      if (!q.fig) return null;
+      if (w.fig && JSON.stringify(w.fig) === JSON.stringify(q.fig) && !!w.figBefore === !!q.figBefore) return null;
+      return { fig: q.fig, figBefore: q.figBefore };
+    }
     return null;
   }
   /* 不进 MODULES：保持「今日任务 / 覆盖面 / 题库校验」只认 5 个正式模块 */
@@ -4567,7 +4595,7 @@ var PT = (function () {
   return {
     VERSION: VERSION, DAY: DAY,
     modules: MODULES, moduleById: moduleById,
-    navModule: NAV_MODULE, navQuiz: NAV_QUIZ, navLearn: navLearn,
+    navModule: NAV_MODULE, navQuiz: NAV_QUIZ, navLearn: navLearn, navFigPatch: navFigPatch,
     gen: gen, judge: judge, ansText: ansText, svgFor: svgFor,
     kindPool: kindPool, kindSkel: kindSkel, sigOf: sigOf, skelOf: skelOf, enumerateKind: enumerateKind,
     parseNum: parseNum, fmtNum: fmtNum, near: near, relTol: relTol,

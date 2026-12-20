@@ -1116,8 +1116,53 @@ function runUI() {
     pt.go('today');
   });
 
+  /* 旧错题快照补题图（2026-12-20）：12-06 前存的 q12c/q21b 错题快照没有 fig / figBefore，
+     回炉时看不到图。repairWrongBook 按题干补图并重排 key，回炉答题前就能看到题图。 */
+  step('旧错题快照补题图（电阻箱 / I-U 图像答题前可见）', () => {
+    const DB = pt.db();
+    DB.wrong = {};
+    ['q12c', 'q21b'].forEach((kindId) => {
+      const cur = pt.PT.gen('nav', kindId, 5 * 7919 + 13);
+      const oldKey = cur.id + '|' + cur.prompt.slice(0, 60) + '|';   /* 旧 key：figSig 为空 */
+      DB.wrong[oldKey] = {
+        id: cur.id, qid: 'nav.' + kindId + '.' + cur.title, mod: 'nav', kind: kindId, title: cur.title,
+        prompt: cur.prompt, fields: cur.fields, explain: cur.explain, tip: cur.tip, kp: cur.kp,
+        ts: Date.now() - 86400e3, due: Date.now() - 1000, n: 1
+      };
+    });
+    const fixed = pt.repairWrongBook(DB.wrong);
+    if (fixed !== 2) throw new Error('repairWrongBook 应修 2 条，实际 ' + fixed);
+    const ws = Object.values(DB.wrong);
+    if (ws.length !== 2) throw new Error('补图重排 key 后条目数变了：' + ws.length);
+    ws.forEach((w) => {
+      if (!w.fig || w.figBefore !== true) throw new Error(w.id + ' 补图后仍缺 fig / figBefore');
+      if (!/rbox|iugraph/.test(String(w.fig.kind || w.fig.type))) throw new Error(w.id + ' 补回的图类型不对');
+      const k = Object.keys(DB.wrong).find((x) => DB.wrong[x] === w);
+      if (!/\|.+\|.+\}$/.test(k)) throw new Error('补图后 key 没带上图指纹：' + k);
+      pt.startOneWrong(w);
+      if (!pt.S.q || pt.S.q.kind !== w.kind) throw new Error('startOneWrong 没切到 ' + w.kind);
+      if (textOf(dom.app).indexOf('看图作答') < 0) throw new Error(w.kind + ' 回炉答题前没有「看图作答」题图块');
+      let hasSvg = false;
+      (function walk(n) {
+        if (!n) return;
+        if (n._html && String(n._html).indexOf('<svg') === 0) hasSvg = true;
+        (n.children || []).forEach(walk);
+      })(dom.app);
+      if (!hasSvg) throw new Error(w.kind + ' 回炉答题前没渲染出 SVG 题图');
+      /* 答对后 reviewAnswer 要按重排后的 key 找回同一条错题并重排 due */
+      fillCorrect(pt, dom.doc, pt.S.q);
+      pt.submit();
+      if (!pt.S.res || !pt.S.res.ok) throw new Error(w.kind + ' 正确解被判错');
+      const k2 = Object.keys(DB.wrong).find((x) => DB.wrong[x] === w);
+      if (!k2) throw new Error(w.kind + ' 答对后错题条目丢了（重排后的 key 没对上）');
+      if (!(DB.wrong[k2].due > Date.now())) throw new Error(w.kind + ' 答对后没重排 due（reviewAnswer 没找回旧条目）');
+    });
+    DB.wrong = {};
+    pt.go('today');
+  });
+
   const okN = steps.filter(Boolean).length;
-  if (okN !== steps.length || steps.length !== 31) {
+  if (okN !== steps.length || steps.length !== 32) {
     console.error('✗ --ui ' + okN + '/' + steps.length + ' 项通过');
     process.exit(1);
   }
