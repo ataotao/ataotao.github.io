@@ -146,7 +146,7 @@ table.tb td.n,table.tb th.n{text-align:right;font-variant-numeric:tabular-nums}
 .footer{margin-top:36px;text-align:center;font-size:12px;color:#9aa3b5}
 .empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
 kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fff}
-/* 导航快速练习（2026-11-27 电路小测）：小测错题型模块，参照数学闪练卡「小测错题」 */
+/* 考点分组卡片样式（原 nav 模块已删除，样式仍被模块页复用，2026-12-21） */
 .gsec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
 .gsec b{font-size:16px}
 .gsec span{font-size:12px;color:var(--muted)}

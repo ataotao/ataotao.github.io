@@ -900,7 +900,7 @@
 
     // 记录摘要
     var summary = document.getElementById('record-summary');
-    /* 按学科去重：一个学科有多份记录（物理 = 训练 + 导航快速练习；化学三份；数学五份），
+    /* 按学科去重：一个学科有多份记录（物理 = 训练 + 冲刺导航（不写记录）；化学三份；数学五份），
        只算一科，否则「有记录」的数目会虚高。subject 只到「一份记录」，要再经 GROUP_OF 收到学科 */
     var total = 0, seen = {}, keys = 0;
     RECORD_KEYS.forEach(function (item) {
