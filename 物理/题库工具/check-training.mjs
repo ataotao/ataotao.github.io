@@ -70,7 +70,7 @@ function runCore() {
      2026-12-05 第14周补了 model fixedpulley/ctrlvar、amount heatcapacity、
      calc meterratio/singleammeter/sensordivider、read sensorpoint） */
   /* 2026-12-12 欧姆定律卷补题：model +3（tempres/meterrole/dynmeter）、calc +2
-     （sensoralarm/replaceRx）、draw +1（lampcircuit）。nav 不计入这 5 个模块。 */
+     （sensoralarm/replaceRx）、draw +1（lampcircuit）。nav 模块已于 2026-12-21 删除。 */
   /* 2026-12-21 月考补漏：model +2(atom/photo2circuit)、amount +1(effratio)、
      calc +2(csolve/inforead)、read +2(datatable/average) */
   const want = [['model', 31], ['amount', 14], ['calc', 23], ['draw', 5], ['read', 10]];
@@ -352,7 +352,7 @@ function runRegression(PT) {
     ok('已补图的错题不再重复修', PT.sensorFigPatch({ id: 'read.sensorpoint', prompt: q.prompt, fig: q.fig, figBefore: true }) === null);
   }
   ok('传感器读点 3 个案例都在', Object.keys(sensorSeen).length === 3);
-  ok('非本题型不给传感器补图', PT.sensorFigPatch({ id: 'nav.q12c', prompt: 'x' }) === null);
+  ok('非本题型不给传感器补图', PT.sensorFigPatch({ id: 'model.atom', prompt: 'x' }) === null);
   ok('题干对不上不给传感器补图', PT.sensorFigPatch({ id: 'read.sensorpoint', prompt: '别的题干' }) === null);
 
   return { n, fails };
@@ -1142,20 +1142,17 @@ function runUI() {
     pt.go('today');
   });
 
-  /* 旧错题快照补题图（2026-12-20）：nav 旧题与补图前的 read.sensorpoint 快照没有 fig / figBefore，
-     回炉时看不到图。repairWrongBook 按题干补图并重排 key，回炉答题前就能看到题图。 */
-  step('旧错题快照补题图（电阻箱 / I-U 图像 / 传感器曲线答题前可见）', () => {
+  /* 旧错题快照补题图（2026-12-20）：补图前的 read.sensorpoint 快照没有 fig / figBefore，
+     回炉时看不到图。repairWrongBook 按题干补图并重排 key，回炉答题前就能看到题图。
+     2026-12-21 nav 模块删除：nav 旧快照走 shim（返回 null），不再在这里造 nav 题。 */
+  step('旧错题快照补题图（传感器曲线答题前可见）', () => {
     const DB = pt.db();
     DB.wrong = {};
-    const sources = [
-      { cur: pt.PT.gen('nav', 'q12c', 5 * 7919 + 13), mod: 'nav' },
-      { cur: pt.PT.gen('nav', 'q21b', 5 * 7919 + 13), mod: 'nav' },
-      { cur: pt.PT.gen('read', 'sensorpoint', 5 * 7919 + 13), mod: 'read' }
-    ];
+    const sources = [ { cur: pt.PT.gen('read', 'sensorpoint', 5 * 7919 + 13), mod: 'read' } ];
     sources.forEach(({ cur, mod }) => {
       const oldKey = cur.id + '|' + cur.prompt.slice(0, 60) + '|';   /* 旧 key：figSig 为空 */
       DB.wrong[oldKey] = {
-        id: cur.id, qid: mod === 'nav' ? 'nav.' + cur.kind + '.' + cur.title : cur.id,
+        id: cur.id, qid: cur.id,
         mod: mod, kind: cur.kind, title: cur.title,
         prompt: cur.prompt, fields: cur.fields, explain: cur.explain, tip: cur.tip, kp: cur.kp,
         ts: Date.now() - 86400e3, due: Date.now() - 1000, n: 1

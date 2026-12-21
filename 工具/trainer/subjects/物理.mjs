@@ -29,7 +29,6 @@ export default {
   tabs: [
     { go: 'today', n: '今日' }, { go: 'model', n: '认模型' }, { go: 'amount', n: '认量' },
     { go: 'calc', n: '算到底' }, { go: 'draw', n: '作图判断' }, { go: 'read', n: '读数' },
-    { go: 'nav', n: '导航快速练习' },
     { go: 'wrong', n: '错题本' }, { go: 'report', n: '报告' }
   ],
   head: {

@@ -86,9 +86,9 @@
   渲染只用 `planPreview` 预览、`startDaily` 才落盘 —— 别把 `dayPlan` 放回渲染路径，否则看一眼卡片就把下一轮冻死。
   作答记录带 `daily` / `round`（卡片进度只认这两个字段）；`S.sess.round` 是「本轮记录对象」不是轮次序号，
   轮次序号一律用 `S.sess.planRound`。改这块要跑 `check-training.mjs --ui`（含今日任务 6 条断言）
-  另：`nav`（导航快速练习，11.27 小测的 22 个考点）故意不进 `PT.modules`，所以 `check-training` / `pools`
-  **不覆盖它**，要靠 `node 物理/题库工具/check-nav.mjs` —— 它守判分自洽、详解六件套、题图、`minSec` 档位、
-  分组口径与「答案不能照抄题干」；改 nav 的题或约束后必须跑（已接入 `deploy.yml` 校验步骤）
+  原 `nav`（导航快速练习，11.27 小测复盘卡）已于 2026-12-21 删除：模块数据、页签、深链、`check-nav.mjs`
+  与 `deploy.yml` 校验行一并移除；只留 `navLearn` / `navFigPatch` 两个空 shim 供旧错题快照兼容。
+  那批考点已由 `物理/物理三周冲刺-快捷导航.html` 的正式题型直达承接，别再恢复第 6 个页签。
 - `公式记背/` —— 公式与需要背诵的内容
 - `工具/` —— 生成/处理题表的脚本与工具
 - `工具/dsh-plugin/` —— 「训练台」DSH 插件（只读面板：六科体检 + 学习记录统计）
