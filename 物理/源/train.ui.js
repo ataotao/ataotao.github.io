@@ -1717,10 +1717,23 @@
     notify: function (msg) { var el = document.getElementById('syncMsg'); if (el) el.textContent = msg; }
   });
   (function boot() {
-    var m = (location.hash || '').match(/view=([a-z]+)/);
+    var hash = location.hash || '';
+    var m = hash.match(/view=([a-z]+)/);
     var v = m && m[1];
     var allowed = { today: 1, model: 1, amount: 1, calc: 1, draw: 1, read: 1, nav: 1, wrong: 1, report: 1 };
     go(allowed[v] ? v : 'today');
+    /* 快捷导航深链：#view=calc&kind=csolve[&act=example][&n=6]
+       act=example 先看例题；n 限定题量（1–20，默认 6 / 作图 4）。
+       只认模块里真实存在的题型，非法参数静默落回模块页，不让外部链接把做题状态搞坏。 */
+    if (['model', 'amount', 'calc', 'draw', 'read'].indexOf(v) < 0) return;
+    var km = hash.match(/kind=([A-Za-z0-9_]+)/);
+    if (!km) return;
+    var mod = PT.moduleById(v);
+    if (!mod || !(mod.kinds || []).some(function (k) { return k.id === km[1]; })) return;
+    var am = hash.match(/act=([a-z]+)/);
+    if (am && am[1] === 'example') { startExample(v, km[1]); return; }
+    var nm = hash.match(/n=(\d+)/);
+    startSession(v, km[1], nm ? Math.min(20, Math.max(1, parseInt(nm[1], 10))) : (v === 'draw' ? 4 : 6));
   })();
 
   /* 调试/自测钩子：不参与界面，供 node 里的 DOM 桩测试使用 */

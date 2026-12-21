@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理期末三周冲刺 · 快捷导航</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1b1f24; --muted: #6b7280;
+    --line: #e3e6eb; --brand: #2563eb; --brand-soft: #eff5ff;
+    --ok: #15803d; --ok-soft: #eaf7ee; --warn: #b45309; --warn-soft: #fff5e6;
+    --bad: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+  header { padding: 22px 24px; border-radius: 14px; color: #fff;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; opacity: .9; font-size: 14px; }
+  .tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 12px; }
+  .toolbar { position: sticky; top: 0; z-index: 5; margin: 14px 0 20px; padding: 10px 12px;
+    background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 12px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; backdrop-filter: blur(6px); }
+  .toolbar b { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  a.btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none;
+    font-size: 13px; white-space: nowrap; }
+  a.btn:hover { border-color: var(--brand); color: var(--brand); }
+  a.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  a.btn.primary:hover { background: #1d4ed8; color: #fff; }
+  a.btn.ok { background: var(--ok-soft); border-color: #bbf7d0; color: var(--ok); }
+  a.btn.warn { background: var(--warn-soft); border-color: #fed7aa; color: var(--warn); }
+  a.mini { font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px dashed #b8bfc9; }
+  a.mini:hover { color: var(--brand); border-color: var(--brand); }
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 26px; }
+  .flow div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .flow b { display: block; font-size: 13px; margin-bottom: 2px; }
+  .flow span { font-size: 12px; color: var(--muted); }
+  h2.week { margin: 30px 0 12px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+  h2.week small { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .days { display: grid; gap: 10px; }
+  .day { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    display: grid; grid-template-columns: 84px 1fr; gap: 14px; }
+  .day.today { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+  .date { font-weight: 700; font-size: 17px; color: var(--brand); }
+  .date small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .theme { font-weight: 700; margin-bottom: 4px; }
+  .goal { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .kind { display: inline-flex; align-items: center; gap: 5px; background: var(--brand-soft);
+    border-radius: 8px; padding: 4px 8px 4px 10px; }
+  .kind .nm { font-size: 12px; color: #334155; }
+  .kind a.btn { padding: 3px 9px; font-size: 12px; }
+  details { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details ul { margin: 10px 0 0; padding-left: 20px; }
+  details li { margin: 5px 0; font-size: 14px; }
+  .note { margin-top: 20px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  code { background: #eef1f5; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  @media (max-width: 620px) { .day { grid-template-columns: 1fr; gap: 6px; } .date { font-size: 15px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>物理期末三周冲刺 · 快捷导航</h1>
+  <p>12/22 – 1/11 · 每天 30 分钟 · 点按钮直接开练，不用在模块里翻找</p>
+  <div class="tags">
+    <span class="tag">月考 15 / 90</span><span class="tag">目标 45+</span>
+    <span class="tag">今日任务 15′</span><span class="tag">专项 10′</span><span class="tag">错题 5′</span>
+  </div>
+</header>
+
+<div class="toolbar">
+  <b>每天三步</b>
+  <a class="btn primary" href="物理闪练卡.html#view=today">① 今日任务</a>
+  <a class="btn" href="#daylist">② 当日专项（往下找日期）</a>
+  <a class="btn ok" href="物理闪练卡.html#view=wrong">③ 错题回炉</a>
+  <a class="btn" href="物理闪练卡.html#view=report">报告 / 导出</a>
+  <a class="btn warn" href="../开始.html">首页</a>
+</div>
+
+<div class="flow">
+  <div><b>① 今日任务 · 15 分钟</b><span>点上方按钮，只做当天冻结题单；跳过会递补但不算完成。</span></div>
+  <div><b>② 专项补漏 · 10 分钟</b><span>按下面日期点「练 6」，第一次接触先点「例题」。</span></div>
+  <div><b>③ 错题回炉 · 5 分钟</b><span>1/3/7/14 天到期的必须做完，答错当天订正。</span></div>
+  <div><b>④ 周末小测</b><span>12/28 重做月考错题；1/4 跑导航 22 考点；1/8 限时整套卷。</span></div>
+</div>
+
+<div id="daylist">
+
+<h2 class="week">第 1 周 · 补空白 <small>12/22 – 12/28：把“没见过”变成“见过”</small></h2>
+<div class="days">
+
+  <div class="day" data-date="12-22">
+    <div class="date">12/22<small>周二</small></div>
+    <div><div class="theme">原子结构与电荷</div>
+      <div class="goal">原子核由质子和中子构成；带电体也能吸引不带电的轻小物体。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">原子结构与电荷</span>
+          <a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=atom">练 6</a>
+          <a class="mini" href="物理闪练卡.html#view=model&amp;kind=atom&amp;act=example">例题</a></span>
+        <a class="btn" href="物理闪练卡.html#view=nav">导航 22 考点（q01/q03）</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-23">
+    <div class="date">12/23<small>周三</small></div>
+    <div><div class="theme">效率比值与能量守恒</div>
+      <div class="goal">η = 吸热 ÷(吸热＋损失)；有用能量一定小于放出的总能量。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">效率比值</span>
+          <a class="btn primary" href="物理闪练卡.html#view=amount&amp;kind=effratio">练 6</a>
+          <a class="mini" href="物理闪练卡.html#view=amount&amp;kind=effratio&amp;act=example">例题</a></span>
+        <span class="kind"><span class="nm">热效率 η</span>
+          <a class="btn" href="物理闪练卡.html#view=calc&amp;kind=qeff">练 6</a></span>
+        <span class="kind"><span class="nm">热机效率（弱 0/4）</span>
+          <a class="btn" href="物理闪练卡.html#view=calc&amp;kind=heatengineeff">练 6</a>
+          <a class="mini" href="物理闪练卡.html#view=calc&amp;kind=heatengineeff&amp;act=example">例题</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-24">
+    <div class="date">12/24<small>周四</small></div>
+    <div><div class="theme">实验表格与平均值</div>
+      <div class="goal">表头写“物理量 / 单位”；多次测量取平均减小误差。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">数据表格规范</span>
+          <a class="btn primary" href="物理闪练卡.html#view=read&amp;kind=datatable">练 6</a>
+          <a class="mini" href="物理闪练卡.html#view=read&amp;kind=datatable&amp;act=example">例题</a></span>
+        <span class="kind"><span class="nm">多次测量平均值</span>
+          <a class="btn primary" href="物理闪练卡.html#view=read&amp;kind=average">练 6</a>
+          <a class="mini" href="物理闪练卡.html#view=read&amp;kind=average&amp;act=example">例题</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-25">
+    <div class="date">12/25<small>周五</small></div>
+    <div><div class="theme">信息给予阅读题</div>
+      <div class="goal">先划材料原句，再答“相当于电源 / 内能→电能 / 串联电流相等”。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">信息给予阅读</span>
+          <a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=inforead">练 6</a>
+          <a class="mini" href="物理闪练卡.html#view=calc&amp;kind=inforead&amp;act=example">例题</a></span>
+        <span class="kind"><span class="nm">能量转化与元件角色</span>
+          <a class="btn" href="物理闪练卡.html#view=model&amp;kind=energy">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-26">
+    <div class="date">12/26<small>周六</small></div>
+    <div><div class="theme">电路还原与并联分流</div>
+      <div class="goal">并联 I干 = I₁＋I₂；已知干路求支路用减。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">实物图还原电路</span>
+          <a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=photo2circuit">练 6</a>
+          <a class="mini" href="物理闪练卡.html#view=model&amp;kind=photo2circuit&amp;act=example">例题</a></span>
+        <span class="kind"><span class="nm">并联分流</span>
+          <a class="btn" href="物理闪练卡.html#view=calc&amp;kind=parallelI">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-27">
+    <div class="date">12/27<small>周日</small></div>
+    <div><div class="theme">反求比热容</div>
+      <div class="goal">c = Q/(m·Δt)，分母是 m·Δt，不是 Q放。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">反求比热容 c</span>
+          <a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=csolve">练 6</a>
+          <a class="mini" href="物理闪练卡.html#view=calc&amp;kind=csolve&amp;act=example">例题</a></span>
+        <span class="kind"><span class="nm">热量题认量</span>
+          <a class="btn" href="物理闪练卡.html#view=amount&amp;kind=heatmass">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-28">
+    <div class="date">12/28<small>周一</small></div>
+    <div><div class="theme">限时小测 · 月考错题重做</div>
+      <div class="goal">25 分钟重做 1/4/6/8/10/11/12(3)/13/14/15/16；订正写错因，不写原因等于没订正。</div>
+      <div class="acts">
+        <a class="btn warn" href="物理闪练卡.html#view=wrong">错题本 · 回炉与订正</a>
+        <a class="btn" href="物理闪练卡.html#view=report">导出本周记录</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<h2 class="week">第 2 周 · 通电路与计算链 <small>12/29 – 1/4：把“会一点”连成完整一步</small></h2>
+<div class="days">
+
+  <div class="day" data-date="12-29">
+    <div class="date">12/29<small>周二</small></div>
+    <div><div class="theme">串并联识别与电表位置</div>
+      <div class="goal">沿导线找电流路径，确认电压表两根线搭在谁两端。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">串并联与表位置</span><a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=circuit">练 6</a></span>
+        <span class="kind"><span class="nm">电压表测哪段</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=meter">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-30">
+    <div class="date">12/30<small>周三</small></div>
+    <div><div class="theme">滑片动态与电表变化</div>
+      <div class="goal">滑片动 → 接入电阻变 → 总电阻变 → 电流变 → 谁分压变，逐段说出来。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">滑动变阻器动态（弱）</span><a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=rheostat">练 6</a><a class="mini" href="物理闪练卡.html#view=model&amp;kind=rheostat&amp;act=example">例题</a></span>
+        <span class="kind"><span class="nm">开关/滑片电表动态</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=dynmeter">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-31">
+    <div class="date">12/31<small>周四</small></div>
+    <div><div class="theme">电路故障定位</div>
+      <div class="goal">电压表恒为 0、电流表有示数 ⇒ 电压表所测部分短路（写对象，别写“电阻箱短路”）。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">电路故障（弱 0/2）</span><a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=fault">练 6</a><a class="mini" href="物理闪练卡.html#view=model&amp;kind=fault&amp;act=example">例题</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-01">
+    <div class="date">1/1<small>元旦</small></div>
+    <div><div class="theme">欧姆定律计算链</div>
+      <div class="goal">U₀ = U总 − U_R，再把 U₀ 代入 I = U/R；W = UIt 先换秒。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">欧姆定律 I=U/R</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=ohm">练 6</a></span>
+        <span class="kind"><span class="nm">串联分压</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=seriesU">练 6</a></span>
+        <span class="kind"><span class="nm">电功与电功率</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=electricpower">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-02">
+    <div class="date">1/2<small>周六</small></div>
+    <div><div class="theme">传感器报警与元件限额</div>
+      <div class="goal">先写“谁变谁不变”，再判断能否达到目标电流；串联取最小电流、并联取最小电压。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">传感器报警综合</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=sensoralarm">练 6</a></span>
+        <span class="kind"><span class="nm">一只电流表测 Rx</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=singleammeter">练 6</a></span>
+        <span class="kind"><span class="nm">串并联元件限额</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=circuitlimit">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-03">
+    <div class="date">1/3<small>周日</small></div>
+    <div><div class="theme">信息题与读图回炉</div>
+      <div class="goal">信息题按四问顺序写满：角色 → 能量 → 串联电流 → 代入计算，不留白。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">信息给予阅读</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=inforead">练 6</a></span>
+        <span class="kind"><span class="nm">传感器曲线读点</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=sensorpoint">练 6</a></span>
+        <span class="kind"><span class="nm">实物图还原电路</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=photo2circuit">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-04">
+    <div class="date">1/4<small>周一</small></div>
+    <div><div class="theme">限时小测 · 导航 22 考点</div>
+      <div class="goal">15 分钟跑一遍；低于 60% 的考点，下周每天带 2 题。</div>
+      <div class="acts">
+        <a class="btn warn" href="物理闪练卡.html#view=nav">导航快速练习 · 22 考点</a>
+        <a class="btn ok" href="物理闪练卡.html#view=wrong">本周错题回炉</a>
+        <a class="btn" href="物理闪练卡.html#view=report">导出并记录正确率</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<h2 class="week">第 3 周 · 套卷与得分规范 <small>1/5 – 1/11：不学新题型，只把分写稳</small></h2>
+<div class="days">
+
+  <div class="day" data-date="01-05">
+    <div class="date">1/5<small>周二</small></div>
+    <div><div class="theme">计算题四行写法</div>
+      <div class="goal">公式 → 认量（带单位）→ 代入 → 结果；不会算完也把前两步写出来。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">反求比热容</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=csolve">练 6</a></span>
+        <span class="kind"><span class="nm">热效率</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=qeff">练 6</a></span>
+        <span class="kind"><span class="nm">电功与电功率</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=electricpower">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-06">
+    <div class="date">1/6<small>周三</small></div>
+    <div><div class="theme">读数与表格规范</div>
+      <div class="goal">读数先确认量程 / 分度值；表格四列齐全、表头带单位。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">数据表格</span><a class="btn primary" href="物理闪练卡.html#view=read&amp;kind=datatable">练 6</a></span>
+        <span class="kind"><span class="nm">平均值</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=average">练 6</a></span>
+        <span class="kind"><span class="nm">双量程读数</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=dualrange">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-07">
+    <div class="date">1/7<small>周四</small></div>
+    <div><div class="theme">信息题不准空题</div>
+      <div class="goal">写出第一句材料依据也有分；四问按顺序写满。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">信息给予阅读</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=inforead">练 6</a></span>
+        <a class="btn ok" href="物理闪练卡.html#view=wrong">全部到期错题</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-08">
+    <div class="date">1/8<small>周五</small></div>
+    <div><div class="theme">限时 60 分钟整套卷</div>
+      <div class="goal">月考卷重做或期末模拟；按考试顺序做，不会的先跳，最后统一回炉。</div>
+      <div class="acts">
+        <a class="btn" href="../公式记背/公式记背.html">考前公式卡</a>
+        <a class="btn ok" href="物理闪练卡.html#view=wrong">做完回炉错题</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-09">
+    <div class="date">1/9<small>周六</small></div>
+    <div><div class="theme">只订正，不开新题</div>
+      <div class="goal">按错题题型各补 3 题；订正写“我错在哪一步”，不是抄答案。</div>
+      <div class="acts">
+        <a class="btn warn" href="物理闪练卡.html#view=wrong">错题本 · 逐条订正</a>
+        <a class="btn" href="物理闪练卡.html#view=report">看弱项统计</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-10">
+    <div class="date">1/10<small>周日</small></div>
+    <div><div class="theme">轻量收尾</div>
+      <div class="goal">今日任务 + 全部到期错题；不再学新题型。</div>
+      <div class="acts">
+        <a class="btn primary" href="物理闪练卡.html#view=today">今日任务</a>
+        <a class="btn ok" href="物理闪练卡.html#view=wrong">错题回炉</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-11">
+    <div class="date">1/11<small>周一</small></div>
+    <div><div class="theme">只看不做 · 早睡</div>
+      <div class="goal">错题本 + 公式卡 15 分钟，不做新题。</div>
+      <div class="acts">
+        <a class="btn ok" href="物理闪练卡.html#view=wrong">翻错题本</a>
+        <a class="btn" href="../公式记背/公式记背.html">公式卡</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<details open>
+  <summary>考场直接照抄的得分模板</summary>
+  <ul>
+    <li><b>选择题：</b>见“一定 / 全部 / 等于”先警惕；带电体吸引 → 先想“对方可能不带电”；吸热∶损失 → 分母先相加；动态电路 → 先画电流路径。</li>
+    <li><b>填空：</b>问“由什么组成”答到质子/中子层级；方向写“逆时针”不写“逆电流”；能量关系写“E &lt; Q放，因为有能量损失”。</li>
+    <li><b>计算：</b>公式 → 认量（带单位）→ 代入 → 结果。常用：c = Q/(mΔt)、Q = cmΔt、U₀ = U − U_R、I = U₀/R、W = UIt。</li>
+    <li><b>实验：</b>表格列“实验次数 / U(V) / I(A) / R(Ω)”；故障写“电压表所测部分短路”；测多次写“取平均值减小误差”。</li>
+    <li><b>阅读题：</b>①相当于什么元件 ②什么能转化为什么能 ③串联电流相等 ④按材料关系代入。任何一问不会也写第一句材料原话。</li>
+  </ul>
+</details>
+
+<details>
+  <summary>每周检查点</summary>
+  <ul>
+    <li>每天今日任务完成率 ≥ 90%，错题到期清零率 100%。</li>
+    <li>第 1 周末：7 类新题型各至少做过 3 题，正确率 ≥ 70%。</li>
+    <li>第 2 周末：<code>model.fault</code> / <code>model.rheostat</code> / <code>calc.heatengineeff</code> 从 0% 提到 ≥ 60%。</li>
+    <li>第 3 周末：限时整套卷 ≥ 45 分，信息给予题不再空白。</li>
+  </ul>
+</details>
+
+<div class="note">
+  按钮打开的是本机 <code>物理闪练卡.html</code>，深链格式 <code>#view=模块&amp;kind=题型</code>，加 <code>&amp;act=example</code> 先看例题。
+  练习记录仍写在闪练卡里（键 <code>physTrain_v1</code>），本页只是导航，不存记录。
+  详细依据见 <code>docs/物理月考失分分析-2026-12-21.md</code> 与 <code>docs/物理期末三周冲刺计划-2026-12-21.md</code>。
+</div>
+</div>
+
+<script>
+(function () {
+  /* 只在计划日期范围内标“今天”；范围外不误导，仍可按日期自行点。 */
+  var days = document.querySelectorAll('.day[data-date]');
+  var now = new Date(), key = ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  for (var i = 0; i < days.length; i++) {
+    if (days[i].getAttribute('data-date') === key) {
+      days[i].classList.add('today');
+      var tag = document.createElement('small');
+      tag.textContent = ' ← 今天';
+      tag.style.color = 'var(--brand)';
+      days[i].querySelector('.date').appendChild(tag);
+      break;
+    }
+  }
+})();
+</script>
+</body>
+</html>

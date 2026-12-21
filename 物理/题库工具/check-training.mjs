@@ -4,7 +4,7 @@
 // 用法：
 //   node 物理/题库工具/check-training.mjs           每类 200 题，跑 PT.selfTest
 //   node 物理/题库工具/check-training.mjs 500       每类 500 题
-//   node 物理/题库工具/check-training.mjs --ui      最小 DOM 桩驱动 window.__pt（24 项冒烟）
+//   node 物理/题库工具/check-training.mjs --ui      最小 DOM 桩驱动 window.__pt（35 项冒烟）
 //
 // 默认模式从 HTML 里抽出 <script id="core">（纯逻辑层，不碰 DOM），在 node vm 里跑
 // PT.selfTest：每个生成器各出 N 题，断言
@@ -71,7 +71,9 @@ function runCore() {
      calc meterratio/singleammeter/sensordivider、read sensorpoint） */
   /* 2026-12-12 欧姆定律卷补题：model +3（tempres/meterrole/dynmeter）、calc +2
      （sensoralarm/replaceRx）、draw +1（lampcircuit）。nav 不计入这 5 个模块。 */
-  const want = [['model', 29], ['amount', 13], ['calc', 21], ['draw', 5], ['read', 8]];
+  /* 2026-12-21 月考补漏：model +2(atom/photo2circuit)、amount +1(effratio)、
+     calc +2(csolve/inforead)、read +2(datatable/average) */
+  const want = [['model', 31], ['amount', 14], ['calc', 23], ['draw', 5], ['read', 10]];
   const got = PT.modules.map((m) => [m.id, (m.kinds || []).length]);
   const bad = want.filter((w, i) => !got[i] || got[i][0] !== w[0] || got[i][1] !== w[1]);
   if (got.length !== want.length || bad.length) {
@@ -359,7 +361,7 @@ function runRegression(PT) {
 /* ============================================================
    --ui 模式：最小 DOM 桩
    ============================================================ */
-function makeDom() {
+function makeDom(hash = '#view=today') {
   const byId = {};
   const created = [];
 
@@ -455,7 +457,7 @@ function makeDom() {
   const ctx = {
     console,
     document: doc,
-    location: { hash: '#view=today' },
+    location: { hash },
     scrollTo() { },
     localStorage: {
       getItem(k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
@@ -1190,8 +1192,36 @@ function runUI() {
     pt.go('today');
   });
 
+  /* 快捷导航深链：另起一个 DOM 桩，验证 #view=模块&kind=题型 会直接开练 */
+  function bootWith(hash) {
+    const d = makeDom(hash);
+    vm.createContext(d.ctx);
+    vm.runInContext(coreM[1], d.ctx, { filename: '物理闪练卡.core.js' });
+    const review = html.match(/<script id="review">([\s\S]*?)<\/script>/);
+    vm.runInContext(review[1], d.ctx, { filename: '物理闪练卡.review.js' });
+    vm.runInContext(uiM[1], d.ctx, { filename: '物理闪练卡.ui.js' });
+    return d.ctx.__pt;
+  }
+  step('深链直接开练指定题型', function () {
+    const p = bootWith('#view=calc&kind=csolve&n=4');
+    if (p.S.view !== 'practice' || !p.S.sess || p.S.sess.mod !== 'calc' || p.S.sess.kind !== 'csolve') {
+      throw new Error('深链没有进入 calc.csolve：view=' + p.S.view);
+    }
+    if (p.S.sess.total !== 4) throw new Error('深链 n=4 没生效：total=' + p.S.sess.total);
+  });
+  step('深链 act=example 先看例题', function () {
+    const p = bootWith('#view=model&kind=atom&act=example');
+    if (p.S.view !== 'practice' || !p.S.example || !p.S.q || !/原子|电荷|质子|电子/.test(p.S.q.prompt)) {
+      throw new Error('深链没有打开原子结构例题');
+    }
+  });
+  step('深链非法题型静默落回模块页', function () {
+    const p = bootWith('#view=read&kind=nosuchkind');
+    if (p.S.view !== 'read' || p.S.sess) throw new Error('非法 kind 污染了做题状态：view=' + p.S.view);
+  });
+
   const okN = steps.filter(Boolean).length;
-  if (okN !== steps.length || steps.length !== 32) {
+  if (okN !== steps.length || steps.length !== 35) {
     console.error('✗ --ui ' + okN + '/' + steps.length + ' 项通过');
     process.exit(1);
   }
