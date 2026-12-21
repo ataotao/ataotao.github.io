@@ -2158,13 +2158,17 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     var base = fresh.slice(0, 2);
     old.forEach(function (id) { if (base.length < (want.base || 4) && base.indexOf(id) < 0) base.push(id); });
     fresh.forEach(function (id) { if (base.length < (want.base || 4) && base.indexOf(id) < 0) base.push(id); });
-    /* set：basic 1 + advanced 1（固定各一，不按日期轮换） */
+    /* set：从全部 quickSets 中按日期种子轮换抽 want.set（默认 2）套，每套再随机抽一个题型；
+       2026-12-22 起不再固定只取前两套（否则新加的复盘卡永远进不了今日任务）。 */
     var setIds = [], rnd = seeded(seed ^ 0x5bf03635);
-    (CFG.quickSets || []).forEach(function (set) {
-      if (setIds.length >= (want.set || 2)) return;
-      var sk = set.kinds || [];
-      if (sk.length) setIds.push(sk[Math.floor(rnd() * sk.length)]);
-    });
+    var qsets = (CFG.quickSets || []).filter(function (s) { return s.kinds && s.kinds.length; });
+    var wantSet = Math.min(want.set || 2, qsets.length), off = qsets.length ? Math.floor(rnd() * qsets.length) : 0;
+    for (var qi = 0; qi < wantSet; qi++) {
+      var qs2 = qsets[(off + qi) % qsets.length], sk = qs2.kinds || [];
+      var used = base.concat(setIds), avail = sk.filter(function (k) { return used.indexOf(k) < 0; });
+      var pool = avail.length ? avail : sk;   /* 避开 base 与已抽中的题型，实在避不开再重复 */
+      setIds.push(pool[Math.floor(rnd() * pool.length)]);
+    }
     /* wrong：到期题；不足先补「练过但最久没练」的旧题型，旧的不够（空历史首日）再补新题型凑满 8 题。
        base 已经先占了 2 个新题型名额，所以候补动新题型不会挤掉判据 2。 */
     var due = dueWrong().slice(0, want.wrong || 0);

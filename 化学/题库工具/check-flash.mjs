@@ -121,7 +121,9 @@ const FROZEN_PROMPTS = [
   '配平：Fe₃O₄ ＋ ___CO 高温 3Fe ＋ 4CO₂，CO 前的系数是（填数字）',
   '配平：2KMnO₄ Δ K₂MnO₄ ＋ MnO₂ ＋ ___O₂，O₂ 前的系数是（填数字）',
   '配平：C₂H₅OH ＋ ___O₂ 点燃 2CO₂ ＋ 3H₂O，O₂ 前的系数是（填数字）',
-  '配平：___Al ＋ 3CuSO₄ Al₂(SO₄)₃ ＋ 3Cu，Al 前的系数是（填数字）'
+  '配平：___Al ＋ 3CuSO₄ Al₂(SO₄)₃ ＋ 3Cu，Al 前的系数是（填数字）',
+  '配平：___Fe₂O₃ ＋ 3CO 高温 2Fe ＋ 3CO₂，Fe₂O₃ 前的系数是（填数字）',
+  '配平：C₂H₄ ＋ ___O₂ 点燃 2CO₂ ＋ 2H₂O，O₂ 前的系数是（填数字）'
 ];
 const balanceQs = new Map();
 for (let i = 1; i <= 600; i++) {
@@ -145,8 +147,8 @@ for (const [p, d] of balanceQs) {
   if (d && d.indexOf('⟦') >= 0) marked++;
 }
 const kclo3Display = balanceQs.get(FROZEN_PROMPTS[1]) || '';
-if (marked !== 5 || kclo3Display.indexOf('⟦MnO₂|△⟧') < 0 || kclo3Display.indexOf('O₂↑') < 0) {
-  console.error('✗ 配平题富排版 display 异常：期望 5 道带标记、KClO₃ 上 MnO₂ 下 △ 且标 ↑');
+if (marked !== 7 || kclo3Display.indexOf('⟦MnO₂|△⟧') < 0 || kclo3Display.indexOf('O₂↑') < 0) {
+  console.error('✗ 配平题富排版 display 异常：期望 7 道带标记、KClO₃ 上 MnO₂ 下 △ 且标 ↑（实测带标记 ' + marked + ' 道）');
   process.exit(1);
 }
 /* KMnO₄ 题答案为 1：配平填空「系数是几」答 1 是人教 P122 T6 配套习题口径，不是出题错误；

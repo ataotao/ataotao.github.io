@@ -498,6 +498,16 @@ if (name === '化学') {
   const nOld = baseIds.length - nNew;
   if (nNew < 2 || nOld < 2) fail('base 槽不是 2 新 + 2 旧：新 ' + nNew + ' / 旧 ' + nOld);
 
+  /* set 槽轮换（2026-12-22）：跨 40 天应能抽到全部 quickSets 的题型，不再只取前两套 */
+  const setSeen = new Set();
+  for (let d = 1; d <= 40; d++) {
+    const dayS = '2027-01-' + (d < 10 ? '0' + d : d);
+    kindIds(D.planForDay(dayS, hist, 1), 'set').forEach(function (id) { setSeen.add(id); });
+  }
+  const setMiss = (SUB.quickSets || []).filter(function (s) { return !(s.kinds || []).some(function (k) { return setSeen.has(k); }); });
+  if (setMiss.length) fail('今日任务 set 槽 40 天内没覆盖全部复盘卡：缺 ' + setMiss.map(function (s) { return s.id; }).join('/'));
+  if ((SUB.quickSets || []).length < 4) fail('化学 quickSets 应含 4 套（basic/advanced/exam12/compre），实际 ' + (SUB.quickSets || []).length);
+
   /* 跳过递补：不写 recs、不进分母、total+1、题量不缩水；skipMarks 3 天降权 */
   T.action('reset');
   D.startDaily();
