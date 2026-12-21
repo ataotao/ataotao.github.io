@@ -2531,7 +2531,7 @@ var CH = (function () {
       prompt: it.q + ' 先填相对质量，再求结果。',
       fields: [nf(it.a1, '相对质量', '', 0.01), nf(it.a2, 'x =', it.u, 0.011)],
       tip: '计算五步：设未知 → 写方程式并配平 → 标相对质量（相对分子质量×系数）→ 列比例 → 求解写单位。相对质量之比 = 实际质量之比；结果按题目给的精度写，别提前取整。',
-      explain: it.why,
+      explain: [it.why],
       kp: ['根据化学方程式的计算', '相对质量比', '分步书写']
     };
   }
@@ -3157,7 +3157,7 @@ var CH = (function () {
         var tag = k.mod + '.' + k.kind + '#' + i;
         if (!q.prompt || /undefined|\bNaN\b|\[object/.test(q.prompt)) fails.push(tag + ' 题干异常: ' + q.prompt);
         if (!q.fields || !q.fields.length) { fails.push(tag + ' 无字段'); continue; }
-        if (!q.tip || !q.explain || !q.explain.length || !q.kp || !q.kp.length) fails.push(tag + ' 解析/考点缺失');
+        if (!q.tip || !Array.isArray(q.explain) || !q.explain.length || !Array.isArray(q.kp) || !q.kp.length) fails.push(tag + ' 解析/考点缺失（explain、kp 必须是数组）');
         q.fields.forEach(function (f, fi) {
           if (f.type === 'choice') {
             if (!f.options || f.options.length < 2) fails.push(tag + ' 选项不足');

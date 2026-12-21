@@ -9,7 +9,7 @@
     --bg: #f6f7f9; --card: #ffffff; --ink: #1b1f24; --muted: #6b7280;
     --line: #e3e6eb; --brand: #2563eb; --brand-soft: #eff5ff;
     --ok: #15803d; --ok-soft: #eaf7ee; --warn: #b45309; --warn-soft: #fff5e6;
-    --bad: #b91c1c;
+    --bad: #b91c1c; --exam: #9a3412; --exam-soft: #fff7ed;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
@@ -33,6 +33,7 @@
   a.btn.primary:hover { background: #1d4ed8; color: #fff; }
   a.btn.ok { background: var(--ok-soft); border-color: #bbf7d0; color: var(--ok); }
   a.btn.warn { background: var(--warn-soft); border-color: #fed7aa; color: var(--warn); }
+  a.btn.exam { background: var(--exam-soft); border-color: #fed7aa; color: var(--exam); }
   a.mini { font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px dashed #b8bfc9; }
   a.mini:hover { color: var(--brand); border-color: var(--brand); }
   .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 26px; }
@@ -49,11 +50,21 @@
   .date small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); margin-top: 2px; }
   .theme { font-weight: 700; margin-bottom: 4px; }
   .goal { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-  .acts { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
-  .kind { display: inline-flex; align-items: center; gap: 5px; background: var(--brand-soft);
+  .acts { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; }
+  .kind { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; background: var(--brand-soft);
     border-radius: 8px; padding: 4px 8px 4px 10px; }
   .kind .nm { font-size: 12px; color: #334155; }
   .kind a.btn { padding: 3px 9px; font-size: 12px; }
+  /* 回原题：每个练习点下方一条橙色标注，点开即看月考卷该题原图 */
+  .back { display: block; width: 100%; margin-top: 3px; font-size: 11.5px; line-height: 1.45;
+    color: var(--exam); background: var(--exam-soft); border-radius: 5px; padding: 2px 6px; }
+  .back b { font-weight: 700; color: #7c2d12; }
+  .back a { color: var(--exam); text-decoration: none; border-bottom: 1px dashed #fb923c; }
+  .back a:hover { color: #c2410c; border-bottom-style: solid; }
+  .back .gap { color: var(--muted); }
+  .examrow { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
+    font-size: 12px; color: var(--exam); }
+  .examrow b { color: #7c2d12; }
   details { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
   summary { cursor: pointer; font-weight: 700; }
   details ul { margin: 10px 0 0; padding-left: 20px; }
@@ -61,16 +72,33 @@
   .note { margin-top: 20px; font-size: 12px; color: var(--muted); line-height: 1.7; }
   code { background: #eef1f5; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
   @media (max-width: 620px) { .day { grid-template-columns: 1fr; gap: 6px; } .date { font-size: 15px; } }
+  /* 原卷弹窗 */
+  .veil { position: fixed; inset: 0; z-index: 50; display: none; background: rgba(15,23,42,.72);
+    align-items: center; justify-content: center; padding: 18px; }
+  .veil.on { display: flex; }
+  .viewer { background: #fff; border-radius: 14px; max-width: 980px; width: 100%; max-height: 92vh;
+    display: flex; flex-direction: column; overflow: hidden; }
+  .viewer .vhead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .viewer .vhead .cap { flex: 1 1 260px; font-weight: 700; }
+  .viewer .vbody { overflow: auto; padding: 14px; text-align: center; background: #f3f4f6; }
+  .viewer img { max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+  .viewer .vfoot { padding: 8px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .pager { display: flex; gap: 6px; align-items: center; }
+  .pager button { font: inherit; font-size: 12px; padding: 3px 9px; border: 1px solid var(--line);
+    background: #fff; border-radius: 6px; cursor: pointer; }
+  .pager button:hover { border-color: var(--brand); color: var(--brand); }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>物理期末三周冲刺 · 快捷导航</h1>
-  <p>12/22 – 1/11 · 每天 30 分钟 · 点按钮直接开练，不用在模块里翻找</p>
+  <p>12/22 – 1/11 · 每天 30 分钟 · 每个练习点都标了月考原题，练完立刻回卷重做</p>
   <div class="tags">
     <span class="tag">月考 15 / 90</span><span class="tag">目标 45+</span>
     <span class="tag">今日任务 15′</span><span class="tag">专项 10′</span><span class="tag">错题 5′</span>
+    <span class="tag">橙色 = 回原题</span>
   </div>
 </header>
 
@@ -80,12 +108,13 @@
   <a class="btn" href="#daylist">② 当日专项（往下找日期）</a>
   <a class="btn ok" href="物理闪练卡.html#view=wrong">③ 错题回炉</a>
   <a class="btn" href="物理闪练卡.html#view=report">报告 / 导出</a>
+  <a class="btn exam" href="#" id="openPaper">📄 月考原卷 8 页</a>
   <a class="btn warn" href="../开始.html">首页</a>
 </div>
 
 <div class="flow">
   <div><b>① 今日任务 · 15 分钟</b><span>点上方按钮，只做当天冻结题单；跳过会递补但不算完成。</span></div>
-  <div><b>② 专项补漏 · 10 分钟</b><span>按下面日期点「练 6」，第一次接触先点「例题」。</span></div>
+  <div><b>② 专项补漏 · 10 分钟</b><span>按下面日期点「练 6」，第一次接触先点「例题」。<b>练完点橙色标注回看月考原题</b>，当场再做一遍。</span></div>
   <div><b>③ 错题回炉 · 5 分钟</b><span>1/3/7/14 天到期的必须做完，答错当天订正。</span></div>
   <div><b>④ 周末小测</b><span>12/28 重做月考错题；1/4 限时跑核心电路题型；1/8 限时整套卷。</span></div>
 </div>
@@ -102,9 +131,15 @@
       <div class="acts">
         <span class="kind"><span class="nm">原子结构与电荷</span>
           <a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=atom">练 6</a>
-          <a class="mini" href="物理闪练卡.html#view=model&amp;kind=atom&amp;act=example">例题</a></span>
-        <a class="btn" href="物理闪练卡.html#view=model&amp;kind=rubbing">摩擦起电正负（原 q03）</a>
-        <a class="btn" href="物理闪练卡.html#view=model&amp;kind=electroscope">验电器与电流方向（原 q01）</a>
+          <a class="mini" href="物理闪练卡.html#view=model&amp;kind=atom&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q11a.webp" data-page="p04.webp" data-cap="11(2)(3)(4) 原子结构填空 · 0/3">11(2)(3)(4) 质子/中子、电子带电性、电流方向（0/3）</a></span>
+        </span>
+        <span class="kind"><a class="btn" href="物理闪练卡.html#view=model&amp;kind=rubbing">摩擦起电正负</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q01.webp" data-page="p01.webp" data-cap="选择 1 带电体吸引轻小物体 · 0/3">选择 1「两棒都吸引泡沫球 M」概念辨析（0/3）</a></span>
+        </span>
+        <span class="kind"><a class="btn" href="物理闪练卡.html#view=model&amp;kind=electroscope">验电器与电流方向</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q11a.webp" data-page="p04.webp" data-cap="11(4) 电流方向规定 · 0/1">11(4) 电子绕核运动 → 填电流方向「顺/逆时针」（0/1）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -116,12 +151,18 @@
       <div class="acts">
         <span class="kind"><span class="nm">效率比值</span>
           <a class="btn primary" href="物理闪练卡.html#view=amount&amp;kind=effratio">练 6</a>
-          <a class="mini" href="物理闪练卡.html#view=amount&amp;kind=effratio&amp;act=example">例题</a></span>
+          <a class="mini" href="物理闪练卡.html#view=amount&amp;kind=effratio&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q06.webp" data-page="p02.webp" data-cap="选择 6 加热效率 · 0/3">选择 6「吸热∶损失＝1∶2 求效率」比值陷阱（0/3）</a></span>
+        </span>
         <span class="kind"><span class="nm">热效率 η</span>
-          <a class="btn" href="物理闪练卡.html#view=calc&amp;kind=qeff">练 6</a></span>
+          <a class="btn" href="物理闪练卡.html#view=calc&amp;kind=qeff">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q06.webp" data-page="p02.webp" data-cap="选择 6 加热效率 · 0/3">选择 6 加热效率</a> · <a href="#" data-img="q12.webp" data-page="p05.webp" data-cap="12(3) E 与 Q放 比较 · 0/1">12(3) E 与 Q放 比较</a></span>
+        </span>
         <span class="kind"><span class="nm">热机效率（弱 0/4）</span>
           <a class="btn" href="物理闪练卡.html#view=calc&amp;kind=heatengineeff">练 6</a>
-          <a class="mini" href="物理闪练卡.html#view=calc&amp;kind=heatengineeff&amp;act=example">例题</a></span>
+          <a class="mini" href="物理闪练卡.html#view=calc&amp;kind=heatengineeff&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q12.webp" data-page="p05.webp" data-cap="12(3) E 小于 Q放 及判断依据 · 0/1">12(3)「E ___ Q放，依据是___」（0/1）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -133,10 +174,14 @@
       <div class="acts">
         <span class="kind"><span class="nm">数据表格规范</span>
           <a class="btn primary" href="物理闪练卡.html#view=read&amp;kind=datatable">练 6</a>
-          <a class="mini" href="物理闪练卡.html#view=read&amp;kind=datatable&amp;act=example">例题</a></span>
+          <a class="mini" href="物理闪练卡.html#view=read&amp;kind=datatable&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q15a.webp" data-page="p07.webp" data-cap="15(4)① 设计数据表格 · 空白">15(4)① 自己设计表格，含 U/I/R 三列、3 行以上（空白）</a></span>
+        </span>
         <span class="kind"><span class="nm">多次测量平均值</span>
           <a class="btn primary" href="物理闪练卡.html#view=read&amp;kind=average">练 6</a>
-          <a class="mini" href="物理闪练卡.html#view=read&amp;kind=average&amp;act=example">例题</a></span>
+          <a class="mini" href="物理闪练卡.html#view=read&amp;kind=average&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q15b.webp" data-page="p07.webp" data-cap="15(5) 多次测量取平均值 · 空白">15(5)「对多个测量值进行___以减小误差」（空白）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -148,9 +193,13 @@
       <div class="acts">
         <span class="kind"><span class="nm">信息给予阅读</span>
           <a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=inforead">练 6</a>
-          <a class="mini" href="物理闪练卡.html#view=calc&amp;kind=inforead&amp;act=example">例题</a></span>
+          <a class="mini" href="物理闪练卡.html#view=calc&amp;kind=inforead&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q16a.webp" data-page="p08.webp" data-cap="16 热电偶阅读（整题空白）">16 热电偶阅读四问（整题空白，0 分）</a></span>
+        </span>
         <span class="kind"><span class="nm">能量转化与元件角色</span>
-          <a class="btn" href="物理闪练卡.html#view=model&amp;kind=energy">练 6</a></span>
+          <a class="btn" href="物理闪练卡.html#view=model&amp;kind=energy">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q16a.webp" data-page="p08.webp" data-cap="16(1) 热电偶相当于什么元件、能量转化">16(1) 元件角色与能量转化</a> · <a href="#" data-img="q12.webp" data-page="p05.webp" data-cap="12(2) 汽油化学能 · 对">12(2) 汽油化学能（已对）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -162,9 +211,13 @@
       <div class="acts">
         <span class="kind"><span class="nm">实物图还原电路</span>
           <a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=photo2circuit">练 6</a>
-          <a class="mini" href="物理闪练卡.html#view=model&amp;kind=photo2circuit&amp;act=example">例题</a></span>
+          <a class="mini" href="物理闪练卡.html#view=model&amp;kind=photo2circuit&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q11b.webp" data-page="p04.webp" data-cap="11(5) 由实物图画电路图 · 0">11(5) 按图丁实物在方框内画电路图（0 分）</a></span>
+        </span>
         <span class="kind"><span class="nm">并联分流</span>
-          <a class="btn" href="物理闪练卡.html#view=calc&amp;kind=parallelI">练 6</a></span>
+          <a class="btn" href="物理闪练卡.html#view=calc&amp;kind=parallelI">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q11b.webp" data-page="p04.webp" data-cap="11(5)末问 并联电流 0.5-0.3=0.2A · 0">11(5)末问 I<sub>P</sub>=0.5 A、I<sub>Q</sub>=0.3 A 求灯泡电流（写成 0.8）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -176,9 +229,13 @@
       <div class="acts">
         <span class="kind"><span class="nm">反求比热容 c</span>
           <a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=csolve">练 6</a>
-          <a class="mini" href="物理闪练卡.html#view=calc&amp;kind=csolve&amp;act=example">例题</a></span>
+          <a class="mini" href="物理闪练卡.html#view=calc&amp;kind=csolve&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q13.webp" data-page="p05.webp" data-cap="13(2) 反求钢冰比热容 · 0">13(2) 由水放热反求「钢冰」比热容（0 分）</a></span>
+        </span>
         <span class="kind"><span class="nm">热量题认量</span>
-          <a class="btn" href="物理闪练卡.html#view=amount&amp;kind=heatmass">练 6</a></span>
+          <a class="btn" href="物理闪练卡.html#view=amount&amp;kind=heatmass">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q13.webp" data-page="p05.webp" data-cap="13(1) 求水放出的热量 · 0">13(1) 0.3 kg 水 25℃→15℃ 求 Q放（0 分）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -188,6 +245,7 @@
     <div><div class="theme">限时小测 · 月考错题重做</div>
       <div class="goal">25 分钟重做 1/4/6/8/10/11/12(3)/13/14/15/16；订正写错因，不写原因等于没订正。</div>
       <div class="acts">
+        <a class="btn exam js-paper" href="#">📄 打开月考原卷（8 页）</a>
         <a class="btn warn" href="物理闪练卡.html#view=wrong">错题本 · 回炉与订正</a>
         <a class="btn" href="物理闪练卡.html#view=report">导出本周记录</a>
       </div>
@@ -204,8 +262,12 @@
     <div><div class="theme">串并联识别与电表位置</div>
       <div class="goal">沿导线找电流路径，确认电压表两根线搭在谁两端。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">串并联与表位置</span><a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=circuit">练 6</a></span>
-        <span class="kind"><span class="nm">电压表测哪段</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=meter">练 6</a></span>
+        <span class="kind"><span class="nm">串并联与表位置</span><a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=circuit">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q02.webp" data-page="p01.webp" data-cap="选择 2 串并联识别 · 0/3">选择 2「两个用电器串联的是」（0/3）</a> · <a href="#" data-img="q03.webp" data-page="p02.webp" data-cap="选择 3 电压表测哪段 · 0/3">选择 3</a></span>
+        </span>
+        <span class="kind"><span class="nm">电压表测哪段</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=meter">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q03.webp" data-page="p02.webp" data-cap="选择 3 电压表测量对象与读数 · 0/3">选择 3 四图中电压表测谁 + 读数（0/3）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -215,8 +277,12 @@
     <div><div class="theme">滑片动态与电表变化</div>
       <div class="goal">滑片动 → 接入电阻变 → 总电阻变 → 电流变 → 谁分压变，逐段说出来。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">滑动变阻器动态（弱）</span><a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=rheostat">练 6</a><a class="mini" href="物理闪练卡.html#view=model&amp;kind=rheostat&amp;act=example">例题</a></span>
-        <span class="kind"><span class="nm">开关/滑片电表动态</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=dynmeter">练 6</a></span>
+        <span class="kind"><span class="nm">滑动变阻器动态（弱）</span><a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=rheostat">练 6</a><a class="mini" href="物理闪练卡.html#view=model&amp;kind=rheostat&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q08.webp" data-page="p03.webp" data-cap="选择 8 铅笔芯电阻动态 · 0/3">选择 8 铅笔芯与定值电阻串联，V 变大 A 变小（0/3）</a> · <a href="#" data-img="q14.webp" data-page="p06.webp" data-cap="14(1) 地磅滑片动态 · 部分">14(1)</a> · <a href="#" data-img="q15a.webp" data-page="p07.webp" data-cap="15(2) 滑片置最大阻值端 · 0">15(2)</a></span>
+        </span>
+        <span class="kind"><span class="nm">开关/滑片电表动态</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=dynmeter">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q14.webp" data-page="p06.webp" data-cap="14(1) 电流表/电压表示数变化 · 部分得分">14(1) 车驶入秤台后 A 表、V 表示数变化（部分得分）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -226,7 +292,9 @@
     <div><div class="theme">电路故障定位</div>
       <div class="goal">电压表恒为 0、电流表有示数 ⇒ 电压表所测部分短路（写对象，别写“电阻箱短路”）。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">电路故障（弱 0/2）</span><a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=fault">练 6</a><a class="mini" href="物理闪练卡.html#view=model&amp;kind=fault&amp;act=example">例题</a></span>
+        <span class="kind"><span class="nm">电路故障（弱 0/2）</span><a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=fault">练 6</a><a class="mini" href="物理闪练卡.html#view=model&amp;kind=fault&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q09.webp" data-page="p03.webp" data-cap="选择 9 LED + 故障判断 · 0/3">选择 9 LED 亮、灯不亮、A₂&gt;A₁ 判故障（0/3）</a> · <a href="#" data-img="q15a.webp" data-page="p07.webp" data-cap="15(3) 电压表恒为 0 的故障 · 0">15(3) 电压表始终 0、电流表可变（0）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -236,9 +304,15 @@
     <div><div class="theme">欧姆定律计算链</div>
       <div class="goal">U₀ = U总 − U_R，再把 U₀ 代入 I = U/R；W = UIt 先换秒。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">欧姆定律 I=U/R</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=ohm">练 6</a></span>
-        <span class="kind"><span class="nm">串联分压</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=seriesU">练 6</a></span>
-        <span class="kind"><span class="nm">电功与电功率</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=electricpower">练 6</a></span>
+        <span class="kind"><span class="nm">欧姆定律 I=U/R</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=ohm">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q14.webp" data-page="p06.webp" data-cap="14(2)① 求电流表示数 · 0">14(2)① 红笔批注 U₀=9−3=6 V 后求 I（0）</a> · <a href="#" data-img="q10.webp" data-page="p03.webp" data-cap="选择 10 调滑片能否到 0.4A · 0/3">选择 10</a></span>
+        </span>
+        <span class="kind"><span class="nm">串联分压</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=seriesU">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q14.webp" data-page="p06.webp" data-cap="14(2)① 串联分压求 U₀ · 0">14(2)① 电源电压 9 V、R₀=100 Ω，先求 R₀ 两端电压（0）</a></span>
+        </span>
+        <span class="kind"><span class="nm">电功与电功率</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=electricpower">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q14.webp" data-page="p06.webp" data-cap="14(2)③ 通电 100s 总电功 · 空白">14(2)③ 通电 100 s 电路做的总电功（空白）</a> · <a href="#" data-img="q07.webp" data-page="p02.webp" data-cap="选择 7 W=UIt · 3/3 已对">选择 7（已对）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -248,9 +322,15 @@
     <div><div class="theme">传感器报警与元件限额</div>
       <div class="goal">先写“谁变谁不变”，再判断能否达到目标电流；串联取最小电流、并联取最小电压。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">传感器报警综合</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=sensoralarm">练 6</a></span>
-        <span class="kind"><span class="nm">一只电流表测 Rx</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=singleammeter">练 6</a></span>
-        <span class="kind"><span class="nm">串并联元件限额</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=circuitlimit">练 6</a></span>
+        <span class="kind"><span class="nm">传感器报警综合</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=sensoralarm">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q14.webp" data-page="p06.webp" data-cap="14 地磅电路（滑片/电压表） · 3 分">14 地磅电路：滑片随秤台移动、电压表测上半段（3 分）</a></span>
+        </span>
+        <span class="kind"><span class="nm">一只电流表测 Rx</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=singleammeter">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<span class="gap">原卷无这一变式，同源题看</span> <a href="#" data-img="q15a.webp" data-page="p07.webp" data-cap="15 伏安法测电阻 · 1 分">15 伏安法测未知电阻（1 分）</a></span>
+        </span>
+        <span class="kind"><span class="nm">串并联元件限额</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=circuitlimit">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q10.webp" data-page="p03.webp" data-cap="选择 10 只调滑片能否把 0.2A 升到 0.4A · 0/3">选择 10 8 V 电源下只移滑片能否升到 0.4 A（0/3）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -260,9 +340,15 @@
     <div><div class="theme">信息题与读图回炉</div>
       <div class="goal">信息题按四问顺序写满：角色 → 能量 → 串联电流 → 代入计算，不留白。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">信息给予阅读</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=inforead">练 6</a></span>
-        <span class="kind"><span class="nm">传感器曲线读点</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=sensorpoint">练 6</a></span>
-        <span class="kind"><span class="nm">实物图还原电路</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=photo2circuit">练 6</a></span>
+        <span class="kind"><span class="nm">信息给予阅读</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=inforead">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q16a.webp" data-page="p08.webp" data-cap="16 热电偶阅读 · 0 分">16 热电偶四问（0 分）</a></span>
+        </span>
+        <span class="kind"><span class="nm">传感器曲线读点</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=sensorpoint">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q16b.webp" data-page="p08.webp" data-cap="16(4) 温差电压线性外推 · 0">16(4) 温差 50℃→0.75 mV，反推 1.5 mV 时高温端温度（0）</a> <span class="gap">（原卷为文字关系，非曲线图）</span></span>
+        </span>
+        <span class="kind"><span class="nm">实物图还原电路</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=photo2circuit">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q11b.webp" data-page="p04.webp" data-cap="11(5) 画电路图 · 0">11(5) 按图丁画电路图（0 分）</a></span>
+        </span>
       </div>
     </div>
   </div>
@@ -270,14 +356,20 @@
   <div class="day" data-date="01-04">
     <div class="date">1/4<small>周一</small></div>
     <div><div class="theme">限时小测 · 核心电路题型</div>
-      <div class="goal">每组各练 6 题，15 分钟内跑完；低于 60% 的题型下周每天带 2 题。</div>
+      <div class="goal">每组各练 6 题，15 分钟内跑完；低于 60% 的题型下周每天带 2 题。练完点橙色链接回卷对应题。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">串并联与表位置</span><a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=circuit">练 6</a></span>
-        <span class="kind"><span class="nm">电压表测哪段</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=meter">练 6</a></span>
-        <span class="kind"><span class="nm">电路故障</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=fault">练 6</a></span>
-        <span class="kind"><span class="nm">双量程读数</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=dualrange">练 6</a></span>
-        <span class="kind"><span class="nm">电阻箱读数</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=resistancebox">练 6</a></span>
-        <span class="kind"><span class="nm">I-U 图像读点</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=iugraph">练 6</a></span>
+        <span class="kind"><span class="nm">串并联与表位置</span><a class="btn primary" href="物理闪练卡.html#view=model&amp;kind=circuit">练 6</a>
+          <span class="back"><a href="#" data-img="q02.webp" data-page="p01.webp" data-cap="选择 2 · 0/3">选2</a> / <a href="#" data-img="q03.webp" data-page="p02.webp" data-cap="选择 3 · 0/3">选3</a></span></span>
+        <span class="kind"><span class="nm">电压表测哪段</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=meter">练 6</a>
+          <span class="back"><a href="#" data-img="q03.webp" data-page="p02.webp" data-cap="选择 3 · 0/3">选3</a> / <a href="#" data-img="q14.webp" data-page="p06.webp" data-cap="14(1) · 部分">14(1)</a></span></span>
+        <span class="kind"><span class="nm">电路故障</span><a class="btn" href="物理闪练卡.html#view=model&amp;kind=fault">练 6</a>
+          <span class="back"><a href="#" data-img="q09.webp" data-page="p03.webp" data-cap="选择 9 · 0/3">选9</a> / <a href="#" data-img="q15a.webp" data-page="p07.webp" data-cap="15(3) · 0">15(3)</a></span></span>
+        <span class="kind"><span class="nm">双量程读数</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=dualrange">练 6</a>
+          <span class="back"><a href="#" data-img="q03.webp" data-page="p02.webp" data-cap="选择 3 电压表读数 · 0/3">选3</a> / <a href="#" data-img="q15b.webp" data-page="p07.webp" data-cap="15(4)② 伏安法读数 · 空白">15(4)②</a></span></span>
+        <span class="kind"><span class="nm">电阻箱读数</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=resistancebox">练 6</a>
+          <span class="back"><span class="gap">原卷无电阻箱；同源看</span> <a href="#" data-img="q15b.webp" data-page="p07.webp" data-cap="15(4)② 电表读数 · 空白">15(4)②</a></span></span>
+        <span class="kind"><span class="nm">I-U 图像读点</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=iugraph">练 6</a>
+          <span class="back"><span class="gap">原卷无 I-U 图，属图象读数拓展</span></span></span>
         <a class="btn ok" href="物理闪练卡.html#view=wrong">本周错题回炉</a>
         <a class="btn" href="物理闪练卡.html#view=report">导出并记录正确率</a>
       </div>
@@ -294,9 +386,12 @@
     <div><div class="theme">计算题四行写法</div>
       <div class="goal">公式 → 认量（带单位）→ 代入 → 结果；不会算完也把前两步写出来。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">反求比热容</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=csolve">练 6</a></span>
-        <span class="kind"><span class="nm">热效率</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=qeff">练 6</a></span>
-        <span class="kind"><span class="nm">电功与电功率</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=electricpower">练 6</a></span>
+        <span class="kind"><span class="nm">反求比热容</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=csolve">练 6</a>
+          <span class="back"><a href="#" data-img="q13.webp" data-page="p05.webp" data-cap="13(2) 反求比热容 · 0">13(2)</a></span></span>
+        <span class="kind"><span class="nm">热效率</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=qeff">练 6</a>
+          <span class="back"><a href="#" data-img="q06.webp" data-page="p02.webp" data-cap="选择 6 · 0/3">选6</a> / <a href="#" data-img="q12.webp" data-page="p05.webp" data-cap="12(3) · 0">12(3)</a></span></span>
+        <span class="kind"><span class="nm">电功与电功率</span><a class="btn" href="物理闪练卡.html#view=calc&amp;kind=electricpower">练 6</a>
+          <span class="back"><a href="#" data-img="q14.webp" data-page="p06.webp" data-cap="14(2)③ 总电功 · 空白">14(2)③</a> / <a href="#" data-img="q07.webp" data-page="p02.webp" data-cap="选择 7 · 3/3">选7</a></span></span>
       </div>
     </div>
   </div>
@@ -306,9 +401,12 @@
     <div><div class="theme">读数与表格规范</div>
       <div class="goal">读数先确认量程 / 分度值；表格四列齐全、表头带单位。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">数据表格</span><a class="btn primary" href="物理闪练卡.html#view=read&amp;kind=datatable">练 6</a></span>
-        <span class="kind"><span class="nm">平均值</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=average">练 6</a></span>
-        <span class="kind"><span class="nm">双量程读数</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=dualrange">练 6</a></span>
+        <span class="kind"><span class="nm">数据表格</span><a class="btn primary" href="物理闪练卡.html#view=read&amp;kind=datatable">练 6</a>
+          <span class="back"><a href="#" data-img="q15a.webp" data-page="p07.webp" data-cap="15(4)① 设计表格 · 空白">15(4)①</a></span></span>
+        <span class="kind"><span class="nm">平均值</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=average">练 6</a>
+          <span class="back"><a href="#" data-img="q15b.webp" data-page="p07.webp" data-cap="15(5) 取平均值 · 空白">15(5)</a></span></span>
+        <span class="kind"><span class="nm">双量程读数</span><a class="btn" href="物理闪练卡.html#view=read&amp;kind=dualrange">练 6</a>
+          <span class="back"><a href="#" data-img="q03.webp" data-page="p02.webp" data-cap="选择 3 · 0/3">选3</a> / <a href="#" data-img="q15b.webp" data-page="p07.webp" data-cap="15(4)② · 空白">15(4)②</a></span></span>
       </div>
     </div>
   </div>
@@ -318,7 +416,8 @@
     <div><div class="theme">信息题不准空题</div>
       <div class="goal">写出第一句材料依据也有分；四问按顺序写满。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">信息给予阅读</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=inforead">练 6</a></span>
+        <span class="kind"><span class="nm">信息给予阅读</span><a class="btn primary" href="物理闪练卡.html#view=calc&amp;kind=inforead">练 6</a>
+          <span class="back"><a href="#" data-img="q16a.webp" data-page="p08.webp" data-cap="16(1)(2)(3) 热电偶阅读 · 0">16(1)(2)(3)</a> / <a href="#" data-img="q16b.webp" data-page="p08.webp" data-cap="16(4) 温差电压外推 · 0">16(4)</a></span></span>
         <a class="btn ok" href="物理闪练卡.html#view=wrong">全部到期错题</a>
       </div>
     </div>
@@ -329,6 +428,7 @@
     <div><div class="theme">限时 60 分钟整套卷</div>
       <div class="goal">月考卷重做或期末模拟；按考试顺序做，不会的先跳，最后统一回炉。</div>
       <div class="acts">
+        <a class="btn exam js-paper" href="#">📄 月考原卷 8 页（可翻页）</a>
         <a class="btn" href="../公式记背/公式记背.html">考前公式卡</a>
         <a class="btn ok" href="物理闪练卡.html#view=wrong">做完回炉错题</a>
       </div>
@@ -372,6 +472,26 @@
 </div>
 
 <details open>
+  <summary>练习点 ↔ 月考原题 速查表（同一题会对应多个练习点）</summary>
+  <ul>
+    <li><b>选择 1</b>（带电体吸引轻小物体，概念辨析 0/3）→ <code>model.rubbing</code>、<code>model.atom</code>　<span>第 1 页</span></li>
+    <li><b>选择 2 / 3</b>（串并联识别、电压表测哪段并读数，各 0/3）→ <code>model.circuit</code>、<code>model.meter</code>、<code>read.dualrange</code>　<span>第 1–2 页</span></li>
+    <li><b>选择 4</b>（R=ρL/S 反推横截面积，0/3）→ 本计划未排专项，套卷时顺带重做　<span>第 2 页</span></li>
+    <li><b>选择 6</b>（吸热∶损失＝1∶2 求 η，0/3）→ <code>amount.effratio</code>、<code>calc.qeff</code>　<span>第 2 页</span></li>
+    <li><b>选择 8</b>（铅笔芯电阻动态链，0/3）→ <code>model.rheostat</code>、<code>model.dynmeter</code>　<span>第 3 页</span></li>
+    <li><b>选择 9</b>（LED + 故障判断，0/3）→ <code>model.fault</code>　<span>第 3 页</span></li>
+    <li><b>选择 10</b>（只调滑片受 8 V 上限，0/3）→ <code>model.circuitlimit</code>、<code>calc.ohm</code>　<span>第 3 页</span></li>
+    <li><b>11(2)(3)(4)</b>（质子/中子/电子、电流方向，0/3）→ <code>model.atom</code>、<code>model.electroscope</code>　<span>第 4 页</span></li>
+    <li><b>11(5)</b>（实物图→电路图、并联电流相减，0）→ <code>model.photo2circuit</code>、<code>calc.parallelI</code>　<span>第 4 页</span></li>
+    <li><b>12(3)</b>（E &lt; Q放 及依据，0/1）→ <code>calc.heatengineeff</code>、<code>calc.qeff</code>、<code>model.energy</code>　<span>第 5 页</span></li>
+    <li><b>13(1)(2)(3)</b>（Q放、反求 c、差异原因，0）→ <code>amount.heatmass</code>、<code>calc.csolve</code>　<span>第 5 页</span></li>
+    <li><b>14(1)(2)</b>（滑片动态、U₀=U−U_R、最大阻值、100 s 电功，3 分）→ <code>model.rheostat</code>、<code>model.dynmeter</code>、<code>calc.seriesU</code>、<code>calc.ohm</code>、<code>calc.electricpower</code>、<code>calc.sensoralarm</code>　<span>第 6 页</span></li>
+    <li><b>15(1)–(5)</b>（伏安法：原理、滑片、故障、表格、读数、平均值，1 分）→ <code>model.fault</code>、<code>read.datatable</code>、<code>read.average</code>、<code>read.dualrange</code>、<code>calc.singleammeter</code>　<span>第 7 页</span></li>
+    <li><b>16(1)–(4)</b>（热电偶阅读四问，0 分）→ <code>calc.inforead</code>、<code>model.energy</code>、<code>read.sensorpoint</code>　<span>第 8 页</span></li>
+  </ul>
+</details>
+
+<details open>
   <summary>考场直接照抄的得分模板</summary>
   <ul>
     <li><b>选择题：</b>见“一定 / 全部 / 等于”先警惕；带电体吸引 → 先想“对方可能不带电”；吸热∶损失 → 分母先相加；动态电路 → 先画电流路径。</li>
@@ -385,18 +505,33 @@
 <details>
   <summary>每周检查点</summary>
   <ul>
-    <li>每天今日任务完成率 ≥ 90%，错题到期清零率 100%。</li>
-    <li>第 1 周末：7 类新题型各至少做过 3 题，正确率 ≥ 70%。</li>
-    <li>第 2 周末：<code>model.fault</code> / <code>model.rheostat</code> / <code>calc.heatengineeff</code> 从 0% 提到 ≥ 60%。</li>
+    <li>每天今日任务完成率 ≥ 90%，错题到期清零率 100%；每个专项练完都用橙色链接回卷重做对应原题。</li>
+    <li>第 1 周末：7 类新题型各至少做过 3 题，正确率 ≥ 70%；月考 11(2)(3)(4)、13(2)、16 能独立重做。</li>
+    <li>第 2 周末：<code>model.fault</code> / <code>model.rheostat</code> / <code>calc.heatengineeff</code> 从 0% 提到 ≥ 60%；14 题能分步写到最后。</li>
     <li>第 3 周末：限时整套卷 ≥ 45 分，信息给予题不再空白。</li>
   </ul>
 </details>
 
 <div class="note">
-  按钮打开的是本机 <code>物理闪练卡.html</code>，深链格式 <code>#view=模块&amp;kind=题型</code>，加 <code>&amp;act=example</code> 先看例题。
-  练习记录仍写在闪练卡里（键 <code>physTrain_v1</code>），本页只是导航，不存记录。
-  详细依据见 <code>docs/物理月考失分分析-2026-12-21.md</code> 与 <code>docs/物理期末三周冲刺计划-2026-12-21.md</code>。
+  橙色「回原题」点开的是 <code>物理/images/试卷/2026-12-月考/</code> 里该题的裁剪图，弹窗里可一键切到整页；顶栏「月考原卷 8 页」可连续翻页。
+  原卷是当时拍的扫描件，<b>带手写作答</b>——让孩子重做时遮住手写部分，只看印刷的题目和图。
+  练习按钮打开本机 <code>物理闪练卡.html</code>，深链格式 <code>#view=模块&amp;kind=题型</code>，加 <code>&amp;act=example</code> 先看例题；记录仍写在闪练卡里（键 <code>physTrain_v1</code>），本页不存记录。
+  依据见 <code>docs/物理月考失分分析-2026-12-21.md</code> 与 <code>docs/物理期末三周冲刺计划-2026-12-21.md</code>。
 </div>
+</div>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-label="月考原题">
+  <div class="viewer">
+    <div class="vhead">
+      <span class="cap" id="vcap"></span>
+      <span class="pager"><button id="vprev" type="button">← 上一页</button><span id="vno"></span><button id="vnext" type="button">下一页 →</button></span>
+      <a class="btn exam" id="vfull" href="#" target="_blank" rel="noopener">看整页原卷</a>
+      <a class="btn" id="vnew" href="#" target="_blank" rel="noopener">新标签放大</a>
+      <button class="btn" id="vclose" type="button">关闭</button>
+    </div>
+    <div class="vbody"><img id="vimg" alt="月考原题"></div>
+    <div class="vfoot">扫描件含当次手写作答，重做时遮住手写部分。按 ← / → 翻页，Esc 关闭。</div>
+  </div>
 </div>
 
 <script>
@@ -414,6 +549,58 @@
       break;
     }
   }
+
+  /* 原卷弹窗：橙色链接打开题目裁剪图；顶栏打开整卷 8 页并可翻页 */
+  var base = 'images/试卷/2026-12-月考/';   /* 相对本页（物理/ 目录），不是仓库根 */
+  var allPages = [];
+  for (var p = 1; p <= 8; p++) allPages.push('p' + ('0' + p).slice(-2) + '.webp');
+  var veil = document.getElementById('veil');
+  var vimg = document.getElementById('vimg'), vcap = document.getElementById('vcap');
+  var vno = document.getElementById('vno'), vfull = document.getElementById('vfull');
+  var vnew = document.getElementById('vnew');
+  var list = [], at = 0, titles = [];
+
+  vimg.onerror = function () {
+    vimg.alt = '图片加载失败：' + vimg.src + '（可点「新标签放大」查看）';
+  };
+  function show() {
+    vimg.src = encodeURI(base + list[at]);
+    vcap.textContent = titles[at] || '月考原卷';
+    vno.textContent = (at + 1) + ' / ' + list.length;
+    document.getElementById('vprev').style.visibility = list.length > 1 ? 'visible' : 'hidden';
+    document.getElementById('vnext').style.visibility = list.length > 1 ? 'visible' : 'hidden';
+    vfull.href = encodeURI(base + (list[at].indexOf('p0') === 0 ? list[at] : (window.__page || 'p01.webp')));
+    vnew.href = encodeURI(base + list[at]);
+    veil.classList.add('on');
+  }
+  function openOne(a) {
+    var img = a.getAttribute('data-img');
+    var page = a.getAttribute('data-page') || 'p01.webp';
+    var cap = a.getAttribute('data-cap') || '月考原题';
+    list = [img]; titles = [cap]; at = 0; window.__page = page; show();
+  }
+  function openPaper() {
+    list = allPages.slice(); titles = allPages.map(function (f, i) { return '月考原卷 · 第 ' + (i + 1) + ' 页 / 共 8 页'; });
+    at = 0; window.__page = allPages[0]; show();
+  }
+  function close() { veil.classList.remove('on'); vimg.removeAttribute('src'); }
+
+  document.addEventListener('click', function (e) {
+    var paper = e.target.closest ? e.target.closest('#openPaper, .js-paper') : null;
+    if (paper) { e.preventDefault(); openPaper(); return; }
+    var a = e.target.closest ? e.target.closest('a[data-img]') : null;
+    if (a) { e.preventDefault(); openOne(a); return; }
+  });
+  document.getElementById('vclose').onclick = close;
+  document.getElementById('vprev').onclick = function () { at = (at - 1 + list.length) % list.length; show(); };
+  document.getElementById('vnext').onclick = function () { at = (at + 1) % list.length; show(); };
+  veil.addEventListener('click', function (e) { if (e.target === veil) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!veil.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') { at = (at - 1 + list.length) % list.length; show(); }
+    if (e.key === 'ArrowRight') { at = (at + 1) % list.length; show(); }
+  });
 })();
 </script>
 </body>
