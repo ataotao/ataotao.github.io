@@ -49,6 +49,18 @@
     border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 13px; }
   .qgroup a:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
   .qgroup a.hot { border-color: #f0c36a; background: var(--warn-soft); color: #7a4500; font-weight: 600; }
+  .qref { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 6px; background: #fff7ea;
+    color: #8a4b00; font-size: 10.5px; font-weight: 600; line-height: 1.6; border: 1px solid #f0c36a; white-space: nowrap; }
+  .kind .qref { margin-left: 0; }
+  .examlist { margin: 22px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .examlist h2 { margin: 0 0 4px; font-size: 17px; }
+  .examlist .er { padding: 7px 0; border-top: 1px dashed var(--line); font-size: 13px; }
+  .examlist .er:first-of-type { border-top: 0; }
+  .examlist .en { display: inline-block; min-width: 64px; font-weight: 700; color: var(--brand); }
+  .examlist .et { color: var(--muted); margin-right: 6px; }
+  .examlist a { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line);
+    background: #fff; color: var(--ink); text-decoration: none; font-size: 12px; }
+  .examlist a:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
   h2.week { margin: 30px 0 12px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
   h2.week small { font-weight: 400; color: var(--muted); font-size: 13px; }
   .days { display: grid; gap: 10px; }
@@ -103,7 +115,8 @@
 
 <div class="quick">
   <h2>按薄弱点直达</h2>
-  <div class="hint">橙色 = 12 月月考新增/失分最重的题型；点一下打开闪练卡，直接按题型练 10 题（返回本页用浏览器后退）。</div>
+  <div class="hint">橙色 = 12 月月考新增/失分最重的题型；点一下打开闪练卡，直接按题型练 10 题（返回本页用浏览器后退）。
+    每个练习点后面带 <span class="qref">Q15(2)④</span> 小橙标 = 对应 12 月月考卷的题号与小问（Q 是第几题，(2) 是第(2)小题，④ 是第④空）；练完马上翻卷子重做这一空，再下面还有「原卷题号 → 练习题型」对照表。</div>
 
   <div class="qgroup">
     <div class="gt">化学方程式（本次 7 处方程式空、8 分全丢）</div>
@@ -164,6 +177,28 @@
     <a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=allotrope">碳的单质</a>
     <a href="化学闪练卡.html#view=mod&amp;m=water&amp;k=mf">元素质量分数</a>
   </div>
+</div>
+
+<div class="examlist" id="examlist">
+  <h2>12月月考原卷题号 → 对应练习题型</h2>
+  <div class="hint" style="font-size:12px;color:var(--muted);margin-bottom:6px">练完一个专项，就翻回 12 月月考卷（或答题卡）重做对应的原题，再做一遍下面这个题型巩固；一题一练配对走。</div>
+  <div class="er"><span class="en">Q1</span><span class="et">空气成分 / 空间站补氧气</span><a href="化学闪练卡.html#view=mod&amp;m=air&amp;k=comp">空气的成分</a></div>
+  <div class="er"><span class="en">Q2</span><span class="et">青砖青色 → 氧化物（FeO）</span><a href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=colorclass">物质颜色与分类</a><a href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=classify">物质分类判断</a></div>
+  <div class="er"><span class="en">Q3</span><span class="et">探究铜绿的实验操作</span><a href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=labfill">实验基本操作填空</a><a href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=labbasic">基本实验操作</a></div>
+  <div class="er"><span class="en">Q4</span><span class="et">化学用语与含义</span><a href="化学闪练卡.html#view=mod&amp;m=struct&amp;k=ion">离子符号的书写</a><a href="化学闪练卡.html#view=mod&amp;m=water&amp;k=formula">化学式的书写</a></div>
+  <div class="er"><span class="en">Q5</span><span class="et">氦-3 原子核 / 结构示意图 / 相对原子质量</span><a href="化学闪练卡.html#view=mod&amp;m=struct&amp;k=atom">原子的构成</a><a href="化学闪练卡.html#view=mod&amp;m=struct&amp;k=atomfig">原子结构示意图判读</a><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=compre1">综合填空①·元素与化学式</a></div>
+  <div class="er"><span class="en">Q6</span><span class="et">化学方程式书写规范</span><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=judge">书写正误</a><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=balance">配平</a><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqcorrect">方程式改错</a></div>
+  <div class="er"><span class="en">Q7</span><span class="et">电解水结论辨析</span><a href="化学闪练卡.html#view=mod&amp;m=water&amp;k=electro">电解水</a><a href="化学闪练卡.html#view=mod&amp;m=water&amp;k=electrodesign">电解水实验与组成探究</a></div>
+  <div class="er"><span class="en">Q8</span><span class="et">劳动中的化学（铅笔芯 / 木炭 / 晒衣服 / 天然气灶）</span><a href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=labor">劳动项目中的化学</a><a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=creduce">碳的化学性质</a><a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=allotrope">碳的单质</a></div>
+  <div class="er"><span class="en">Q9</span><span class="et">甲醛催化氧化微观示意图</span><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=reactionmicro">微观反应示意图与催化剂</a><a href="化学闪练卡.html#view=mod&amp;m=struct&amp;k=micsvg">微观粒子示意图</a></div>
+  <div class="er"><span class="en">Q10</span><span class="et">白磷燃烧装置与结论评价</span><a href="化学闪练卡.html#view=mod&amp;m=fuel&amp;k=combustion">燃烧与灭火</a><a href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=experfig">四图实验说法判断</a></div>
+  <div class="er"><span class="en">Q11</span><span class="et">宏观事实的微观解释（乒乓球 / 分子间隔）</span><a href="化学闪练卡.html#view=mod&amp;m=water&amp;k=microexplain">宏观现象的微观解释</a><a href="化学闪练卡.html#view=mod&amp;m=water&amp;k=microfill">微观解释关键词填空</a></div>
+  <div class="er"><span class="en">Q12</span><span class="et">四图实验说法（催化剂 / 汞 / 验纯 / 木炭还原 CuO）</span><a href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=experfig">四图实验说法判断</a><a href="化学闪练卡.html#view=mod&amp;m=air&amp;k=o2prep">氧气的制取</a></div>
+  <div class="er"><span class="en">Q13</span><span class="et">《茶经》传统文化基础：(1)①相对原子质量 (1)②Cu²⁺电子数 (2)风供氧 (3)放出 (4)过滤</span><a href="化学闪练卡.html#view=mod&amp;m=struct&amp;k=ptable">元素周期表单元格</a><a href="化学闪练卡.html#view=mod&amp;m=struct&amp;k=ioncount">离子核外电子数</a><a href="化学闪练卡.html#view=mod&amp;m=fuel&amp;k=combustion">燃烧与灭火</a><a href="化学闪练卡.html#view=mod&amp;m=fuel&amp;k=heat">能量变化</a><a href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=opname">实验操作名称</a><a href="化学闪练卡.html#view=mod&amp;m=water&amp;k=purify">水的净化</a></div>
+  <div class="er"><span class="en">Q14</span><span class="et">碳中和流程：(1)碳替代 (2)微观间隔 (3)雾状目的+NaOH+CO₂ (4)循环物质 (5)CO₂+H₂ (6)1.4 t</span><a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=lowcarbon">碳循环与低碳</a><a href="化学闪练卡.html#view=mod&amp;m=water&amp;k=microexplain">宏观现象的微观解释</a><a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=flowchart">工艺流程图</a><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqwrite">方程式默写</a><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqcalc">方程式计算</a><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=calcstep">方程式计算·分步</a></div>
+  <div class="er"><span class="en">Q15</span><span class="et">大理石+盐酸表格与压强曲线：(1)①方程式 ②因素 ③t 范围 (2)④先加 a + 石灰水方程式 ⑤pq 段现象</span><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=tablerange">控制变量表格与取值范围</a><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=table">控制变量表格补全</a><a href="化学闪练卡.html#view=mod&amp;m=fuel&amp;k=pressurecurve">压强传感器曲线</a><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqwrite">方程式默写</a><a href="化学闪练卡.html#view=mod&amp;m=ab&amp;k=carbonate">碳酸盐检验</a></div>
+  <div class="er"><span class="en">Q16</span><span class="et">海水制氢：(1)Zn+H₂SO₄ + 发生/收集装置 (2)①Zn+H₂O ②曲线结论 ③M=Zn (3)优点</span><a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=co2dev">气体制取与收集装置</a><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqwrite">方程式默写</a><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=multicurve">多曲线对比结论</a><a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=flowchart">工艺流程图</a><a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=compre3">综合填空③·气体制取与性质</a></div>
+  <div class="er"><span class="en">Q17</span><span class="et">CO 还原 Fe₂O₃ 探究：(1)先通气目的 (2)方程式 (3)①氧质量分数 ②检验方案 (4)③800℃ ④x=33.6</span><a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=co">一氧化碳</a><a href="化学闪练卡.html#view=mod&amp;m=metal&amp;k=refine">金属的冶炼</a><a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqwrite">方程式默写</a><a href="化学闪练卡.html#view=mod&amp;m=metal&amp;k=inspectdesign">资料型检验方案</a><a href="化学闪练卡.html#view=mod&amp;m=metal&amp;k=tgacurve">热重曲线</a><a href="化学闪练卡.html#view=mod&amp;m=water&amp;k=mf">元素质量分数</a><a href="化学闪练卡.html#view=mod&amp;m=metal&amp;k=compre5">综合填空⑤·金属冶炼与探究</a></div>
 </div>
 
 <div id="daylist">
@@ -540,6 +575,84 @@
       break;
     }
   }
+
+  /* 每个练习点（按薄弱点直达 + 21 天计划里的「练 6」）后面自动补「对应 12 月月考哪一题」小橙标。
+     QREF：key = 单元/题型（与深链 m=..&k=.. 一致），value = 12 月月考卷题号（Q 题号；(n) 小题；①②③ 空）。 */
+  var QREF = {
+    'eq/eqwrite': 'Q14(3)(5)、Q15(1)①/(2)④、Q16(1)(2)①、Q17(2)',
+    'eq/eqcorrect': 'Q6、Q15(1)①、Q17(2)',
+    'eq/judge': 'Q6',
+    'eq/balance': 'Q6、Q15(1)①、Q17(2)',
+    'eq/calcstep': 'Q14(6)、Q17(4)④',
+    'eq/eqcalc': 'Q14(6)、Q17(4)④',
+    'eq/tablerange': 'Q15(1)②③',
+    'eq/table': 'Q15(1)②③',
+    'eq/multicurve': 'Q16(2)②',
+    'eq/unknown': 'Q14(5)',
+    'eq/compre1': 'Q13(1)(2)、Q5',
+    'carbon/flowchart': 'Q14(3)(4)(5)、Q16(2)①③',
+    'carbon/lowcarbon': 'Q14(1)',
+    'carbon/co': 'Q17(1)(2)',
+    'carbon/co2': 'Q14(3)、Q15(2)④',
+    'carbon/co2dev': 'Q16(1)',
+    'carbon/co2setup': 'Q15(2)④、Q16(1)',
+    'carbon/compre3': 'Q15(2)、Q16(1)',
+    'carbon/creduce': 'Q8',
+    'carbon/allotrope': 'Q8',
+    'fuel/pressurecurve': 'Q15(2)④⑤',
+    'fuel/combustion': 'Q10、Q13(2)',
+    'fuel/heat': 'Q13(3)',
+    'fuel/compre4': 'Q10、Q13(2)(3)、Q15(1)②③、Q16(2)②',
+    'metal/tgacurve': 'Q17(4)③④',
+    'metal/inspectdesign': 'Q17(3)①(3)②',
+    'metal/refine': 'Q17(2)',
+    'metal/compre5': 'Q17',
+    'struct/ioncount': 'Q13(1)②',
+    'intro/colorclass': 'Q2',
+    'intro/classify': 'Q2',
+    'intro/opname': 'Q13(4)',
+    'intro/labfill': 'Q3、Q13(4)',
+    'intro/labor': 'Q8',
+    'intro/experfig': 'Q10、Q12',
+    'water/microexplain': 'Q11、Q14(2)',
+    'water/microfill': 'Q11、Q14(2)',
+    'water/electro': 'Q7',
+    'water/electrodesign': 'Q7',
+    'water/purify': 'Q13(4)',
+    'water/mf': 'Q17(3)①',
+    'water/compre2': 'Q13(4)、Q14(2)',
+    'air/o2prep': 'Q12',
+    'air/comp': 'Q1',
+    'intro/labbasic': 'Q3',
+    'struct/ion': 'Q4',
+    'water/formula': 'Q4',
+    'struct/atom': 'Q5',
+    'struct/atomfig': 'Q5',
+    'struct/ptable': 'Q13(1)①',
+    'eq/reactionmicro': 'Q9',
+    'struct/micsvg': 'Q9',
+    'ab/carbonate': 'Q15(2)⑤',
+    'ab/plan': 'Q10'
+  };
+  var alinks = document.querySelectorAll('a[href*="化学闪练卡.html#view=mod"]');
+  Array.prototype.forEach.call(alinks, function (a) {
+    /* 原卷题号对照表里的链接本身已经带 Q 号，不再重复贴小橙标 */
+    if (a.closest && a.closest('.examlist')) return;
+    var m = (a.getAttribute('href') || '').match(/m=([a-z0-9]+)(?:&amp;|&)k=([a-z0-9]+)/);
+    if (!m) return;
+    var qr = QREF[m[1] + '/' + m[2]];
+    if (!qr) return;
+    var s = document.createElement('span');
+    s.className = 'qref';
+    s.textContent = qr;
+    s.title = '对应 12 月月考卷 ' + qr;
+    if (a.classList.contains('btn')) {
+      /* 21 天计划里的「练 6」：标签放在同一个 .kind 块里、按钮后面 */
+      if (a.parentNode && a.parentNode.classList.contains('kind')) a.parentNode.appendChild(s);
+    } else {
+      a.appendChild(s);
+    }
+  });
 })();
 </script>
 </body>
