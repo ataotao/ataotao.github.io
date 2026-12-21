@@ -230,5 +230,48 @@ if (!CH.judge(qtext, ['Al3+']).ok || CH.judge(qtext, ['Al²⁺']).ok) {
   console.error('✗ 文本判分（符号）异常'); process.exit(1);
 }
 
+/* 方程式输入判分（type: 'eq'，2026-12-22 加）：
+   写法宽容（= / →、全角、加数项顺序、条件写括号内外），但化学式 / 配平 / 条件 / ↑↓ 缺一判错。 */
+const qeq = { fields: [{ type: 'eq', ans: 'CaCO₃+2HCl=CaCl₂+H₂O+CO₂↑', mark: '↑', conds: [] }] };
+for (const [v, want] of [
+  ['CaCO3+2HCl=CaCl2+H2O+CO2↑', true],
+  ['CaCO3 + 2HCl → CaCl2 + H2O + CO2↑', true],
+  ['2HCl+CaCO3=H2O+CO2↑+CaCl2', true],
+  ['CaCO₃＋2HCl＝CaCl₂＋H₂O＋CO₂↑', true],
+  ['CaCO3+2HCl=CaCl2+H2O+CO2', false],      /* 缺 ↑ */
+  ['CaCO3+HCl=CaCl2+H2O+CO2↑', false],      /* 未配平 */
+  ['CaCO3+2HCl=CaCl2+H2O+CO↑', false]       /* 化学式错 */
+]) {
+  if (CH.judge(qeq, [v]).ok !== want) { console.error(`✗ 方程式判分 ${v} 期望 ${want}`); process.exit(1); }
+}
+const qeqc = { fields: [{ type: 'eq', ans: '3CO+Fe₂O₃=2Fe+3CO₂（高温）', mark: '', conds: [['高温']] }] };
+for (const [v, want] of [
+  ['3CO+Fe2O3=2Fe+3CO2（高温）', true],
+  ['3CO+Fe2O3 —高温→ 2Fe+3CO2', true],
+  ['3CO+Fe2O3=2Fe+3CO2', false],            /* 缺条件 */
+  ['CO+Fe2O3=2Fe+3CO2（高温）', false]        /* 未配平 */
+]) {
+  if (CH.judge(qeqc, [v]).ok !== want) { console.error(`✗ 方程式条件判分 ${v} 期望 ${want}`); process.exit(1); }
+}
+/* 生成物里的 MnO₂ 不能被当条件剥掉：漏写 MnO₂ 必须判错；MnO₂ 作催化剂写在等号上则要判对 */
+const qeqk = { fields: [{ type: 'eq', ans: '2KMnO₄=K₂MnO₄+MnO₂+O₂↑（加热）', mark: '↑', conds: [['加热', '△']] }] };
+for (const [v, want] of [
+  ['2KMnO4=K2MnO4+MnO2+O2↑（加热）', true],
+  ['2KMnO4=K2MnO4+MnO2+O2↑', false],
+  ['2KMnO4=K2MnO4+O2↑（加热）', false],
+  ['2KMnO4 —加热→ K2MnO4+MnO2+O2↑', true]
+]) {
+  if (CH.judge(qeqk, [v]).ok !== want) { console.error(`✗ 生成物 MnO₂ 判分 ${v} 期望 ${want}`); process.exit(1); }
+}
+const qeqh = { fields: [{ type: 'eq', ans: '2H₂O₂=2H₂O+O₂↑（催化剂）', mark: '↑', conds: [['催化', 'mno2', '二氧化锰']] }] };
+for (const [v, want] of [
+  ['2H2O2=2H2O+O2↑（MnO2）', true],
+  ['2H2O2=MnO2=2H2O+O2↑', true],
+  ['2H2O2=2H2O+O2↑', false],
+  ['2H2O2=2H2O+O2（催化剂）', false]
+]) {
+  if (CH.judge(qeqh, [v]).ok !== want) { console.error(`✗ 催化剂书写变体判分 ${v} 期望 ${want}`); process.exit(1); }
+}
+
 console.log(`✓ 化学闪练卡自检通过：${r.modules} 个单元 / ${r.kinds} 类题型，每类 ${N} 题共 ${r.count} 题`);
 console.log('  生成器 / 题干 / 答案 / 判分 / 考点解析 / 归一化边界全部通过');

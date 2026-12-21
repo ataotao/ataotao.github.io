@@ -1392,8 +1392,8 @@ export function uiScript(cfg) {
           '<input class="' + icls + '" id="' + IP + i + '" autocomplete="off" placeholder="' + esc(T.inputPlaceholder) + '"' +
           (S.answered ? ' value="' + esc((S.vals || [])[i] || '') + '" readonly' : '') + '>' +
           (f.unit ? '<span class="unit">' + esc(f.unit) + '</span>' : '') + '</div>';
-        /* 化学特殊符号键盘：仅文本输入题显示（离子/元素符号书写），数字题不显示 */
-        if (f.type === 'text' && !S.answered) body += symkeysHtml(IP + i);
+        /* 化学特殊符号键盘：文本/方程式输入题显示（离子符号、化学方程式），数字题不显示 */
+        if ((f.type === 'text' || f.type === 'eq') && !S.answered) body += symkeysHtml(IP + i);
       }
     });
     if (!S.answered) {
@@ -1725,7 +1725,11 @@ export function uiScript(cfg) {
     if (v === 'today') go('today'); else if (v === 'wrong') go('wrong');
     else if (v === 'report') go('report');
     else if (v === 'task' && CFG.daily) go('today');   /* 别名，停今日页 */
-    else if (v === 'mod' && p.m) go('mod', p.m, p.k || null);
+    else if (v === 'mod' && p.m) {
+      go('mod', p.m, p.k || null);
+      /* 深链「带 k 直接开练」对 hashchange 也成立（导航页在本页已打开时再点也生效） */
+      if (p.k) startRound(p.m, p.k, 10);
+    }
   });
 
   /* 段三：云同步适配层注入宿主接口（DB 读写/通知），按钮 data-act="sync" 触发 */

@@ -529,6 +529,16 @@ if (name === '化学') {
   if (T.S.view !== 'today') fail('非法 view 没回今日');
   sandbox.location.hash = '';
 
+  /* 深链 #view=mod&m=..&k=.. 直接按题型开练 10 题；eq 字段渲染符号键盘（2026-12-22） */
+  T.action('reset');
+  T.S.sess = null;
+  sandbox.location.hash = '#view=mod&m=eq&k=eqwrite';
+  T.boot();
+  if (T.S.view !== 'quiz' || !T.S.q || T.S.q.kind !== 'eqwrite' || T.S.sess.total !== 10) fail('深链 mod+kind 没直接开练：' + T.S.view);
+  if (app.innerHTML.indexOf('data-symkeys') < 0) fail('方程式输入题没渲染符号键盘');
+  sandbox.location.hash = '';
+  T.action('reset');
+
   /* 续做走会话快照：做 3/8 退出 → 题单卡显示「继续 3/8」→ 点继续只做剩 5 题 */
   T.action('reset');
   D.startDaily();

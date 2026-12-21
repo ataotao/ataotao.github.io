@@ -230,7 +230,8 @@ details.how .m{color:var(--mut);font-size:12.5px}
   var dayNo = Math.floor((new Date(today.getFullYear(), today.getMonth(), today.getDate()) - new Date(2026, 8, 1)) / 864e5) + 1;
   if (dayNo < 1) dayNo = 1;
   ST.days[dayKey] = ST.days[dayKey] || {};
-  var LV = (ST.lv >= 1 && ST.lv <= UMAX) ? ST.lv : DEF_LV;
+  /* 只有手动选过范围才记住 ST.lv；老记录里旧默认值（例如 6）不再把默认范围钉死，默认始终跟九上末单元 */
+  var LV = (ST.lvSet && ST.lv >= 1 && ST.lv <= UMAX) ? ST.lv : DEF_LV;
   /* 每天、每个范围各存一份对错：切范围不会把标记错位到别的题上 */
   function recFor(lv) {
     var d = ST.days[dayKey];
@@ -497,6 +498,7 @@ details.how .m{color:var(--mut);font-size:12.5px}
     sel.onchange = function () {
       LV = +sel.value;
       ST.lv = LV;
+      ST.lvSet = 1;
       REC = recFor(LV);
       save();
       render();

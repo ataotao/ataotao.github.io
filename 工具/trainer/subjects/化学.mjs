@@ -58,6 +58,16 @@ const quickSets = [
       'eq/reactionmicro', 'ab/plan', 'intro/experfig', 'air/diffusion',
       'eq/table', 'carbon/co2setup', 'water/electrodesign', 'life/deterioration'
     ]
+  },
+  {
+    id: 'exam12', icon: '🩺', name: '12月月考补漏',
+    desc: '12 月月考失分题型（18.5/60）：方程式默写、流程图、控制变量表、压强/热重曲线、检验方案、离子电子数、颜色分类、操作名称。',
+    kinds: [
+      'eq/eqwrite', 'carbon/flowchart', 'eq/tablerange', 'eq/multicurve',
+      'fuel/pressurecurve', 'metal/tgacurve', 'metal/inspectdesign',
+      'struct/ioncount', 'intro/colorclass', 'intro/opname',
+      'water/microexplain', 'fuel/combustion', 'intro/labor'
+    ]
   }
 ];
 const key = 'chemflash_v1';

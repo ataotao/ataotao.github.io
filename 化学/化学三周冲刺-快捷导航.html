@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学期末三周冲刺 · 快捷导航</title>
+<style>
+  :root {
+    --bg: #f4f8f9; --card: #ffffff; --ink: #16242b; --muted: #64748b;
+    --line: #dfe8ea; --brand: #0e7490; --brand-dark: #0b4a5c; --brand-soft: #e4f2f6;
+    --ok: #15803d; --ok-soft: #eaf7ee; --warn: #b45309; --warn-soft: #fff5e6;
+    --bad: #b91c1c; --bad-soft: #fdeceb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+  header { padding: 22px 24px; border-radius: 14px; color: #fff;
+    background: linear-gradient(135deg, #0b4a5c, #0e7490); }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; opacity: .92; font-size: 14px; }
+  .tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 12px; }
+  .toolbar { position: sticky; top: 0; z-index: 5; margin: 14px 0 16px; padding: 10px 12px;
+    background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 12px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; backdrop-filter: blur(6px); }
+  .toolbar b { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  a.btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none;
+    font-size: 13px; white-space: nowrap; }
+  a.btn:hover { border-color: var(--brand); color: var(--brand); }
+  a.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  a.btn.primary:hover { background: #0b6479; color: #fff; }
+  a.btn.ok { background: var(--ok-soft); border-color: #bbf7d0; color: var(--ok); }
+  a.btn.warn { background: var(--warn-soft); border-color: #fed7aa; color: var(--warn); }
+  a.mini { font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px dashed #b8c4cc; }
+  a.mini:hover { color: var(--brand); border-color: var(--brand); }
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .flow div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .flow b { display: block; font-size: 13px; margin-bottom: 2px; }
+  .flow span { font-size: 12px; color: var(--muted); }
+  .quick { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 22px; }
+  .quick h2 { margin: 0 0 4px; font-size: 17px; }
+  .quick .hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .qgroup { padding: 8px 0; border-top: 1px dashed var(--line); }
+  .qgroup:first-of-type { border-top: 0; }
+  .qgroup .gt { font-size: 12px; font-weight: 700; color: var(--brand); margin-bottom: 2px; }
+  .qgroup a { display: inline-block; margin: 3px 4px 0 0; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 13px; }
+  .qgroup a:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+  .qgroup a.hot { border-color: #f0c36a; background: var(--warn-soft); color: #7a4500; font-weight: 600; }
+  h2.week { margin: 30px 0 12px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+  h2.week small { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .days { display: grid; gap: 10px; }
+  .day { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    display: grid; grid-template-columns: 84px 1fr; gap: 14px; }
+  .day.today { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+  .date { font-weight: 700; font-size: 17px; color: var(--brand); }
+  .date small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .theme { font-weight: 700; margin-bottom: 4px; }
+  .goal { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .kind { display: inline-flex; align-items: center; gap: 5px; background: var(--brand-soft);
+    border-radius: 8px; padding: 4px 8px 4px 10px; }
+  .kind .nm { font-size: 12px; color: #334155; }
+  .kind a.btn { padding: 3px 9px; font-size: 12px; }
+  details { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details ul { margin: 10px 0 0; padding-left: 20px; }
+  details li { margin: 5px 0; font-size: 14px; }
+  .note { margin-top: 20px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  code { background: #eaf1f3; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  @media (max-width: 620px) { .day { grid-template-columns: 1fr; gap: 6px; } .date { font-size: 15px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>化学期末三周冲刺 · 快捷导航</h1>
+  <p>12/22 – 1/11 · 每天 30 分钟 · 按 12 月月考失分点补漏，点按钮直接开练</p>
+  <div class="tags">
+    <span class="tag">12月月考 18.5 / 60</span><span class="tag">单选 12/24 · 非选择题 6.5/36</span>
+    <span class="tag">目标 40+</span><span class="tag">今日任务 15′</span><span class="tag">专项 10′</span><span class="tag">错题 5′</span>
+  </div>
+</header>
+
+<div class="toolbar">
+  <b>每天三步</b>
+  <a class="btn primary" href="化学闪练卡.html#view=today">① 今日任务</a>
+  <a class="btn" href="#daylist">② 当日专项（往下找日期）</a>
+  <a class="btn ok" href="化学闪练卡.html#view=wrong">③ 错题回炉</a>
+  <a class="btn" href="化学闪练卡.html#view=report">报告 / 导出</a>
+  <a class="btn" href="化学每日五写.html">化学五写（手写）</a>
+  <a class="btn warn" href="../开始.html">首页</a>
+</div>
+
+<div class="flow">
+  <div><b>① 今日任务 · 15 分钟</b><span>点上方按钮，只做当天冻结的 8 题（新题型会被优先排到）。</span></div>
+  <div><b>② 专项补漏 · 10 分钟</b><span>按下面日期点「练 6」，先自己写再看解析；方程式题用符号键盘输入 ↑↓ 与条件。</span></div>
+  <div><b>③ 错题回炉 · 5 分钟</b><span>1/3/7/14 天到期的必须做完，答错当天在错题本里写下错因。</span></div>
+  <div><b>④ 周末小测</b><span>12/28 重做月考错题；1/4 限时跑核心新题型；1/8 限时整套卷。</span></div>
+</div>
+
+<div class="quick">
+  <h2>按薄弱点直达</h2>
+  <div class="hint">橙色 = 12 月月考新增/失分最重的题型；点一下打开闪练卡，直接按题型练 10 题（返回本页用浏览器后退）。</div>
+
+  <div class="qgroup">
+    <div class="gt">化学方程式（本次 7 处方程式空、8 分全丢）</div>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqwrite">方程式默写（输入）</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=judge">书写正误</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=balance">配平</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqcalc">方程式计算</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=unknown">推未知化学式</a>
+  </div>
+
+  <div class="qgroup">
+    <div class="gt">流程与曲线（本次丢 12 分）</div>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=flowchart">工艺流程图</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=tablerange">控制变量表格与范围</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=multicurve">多曲线对比结论</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=fuel&amp;k=pressurecurve">压强传感器曲线</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=metal&amp;k=tgacurve">热重曲线</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=table">控制变量表格补全</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=co2setup">CO₂ 制取与性质综合</a>
+  </div>
+
+  <div class="qgroup">
+    <div class="gt">实验与探究</div>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=metal&amp;k=inspectdesign">资料型检验方案</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=co2dev">气体制取与收集装置</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=co">一氧化碳（先通气防爆）</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=ab&amp;k=plan">实验方案能否达到目的</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=experfig">四图实验说法判断</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=ab&amp;k=carbonate">碳酸盐检验</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=metal&amp;k=refine">金属的冶炼</a>
+  </div>
+
+  <div class="qgroup">
+    <div class="gt">基础概念（单点丢分，一错就是 2 分）</div>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=colorclass">物质颜色与分类</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=opname">实验操作名称</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=struct&amp;k=ioncount">离子核外电子数</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=water&amp;k=microexplain">宏观现象的微观解释</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=water&amp;k=electro">电解水</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=fuel&amp;k=combustion">燃烧条件与能量变化</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=labor">劳动项目中的化学</a>
+    <a class="hot" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=creduce">碳的化学性质</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=classify">物质分类判断</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=water&amp;k=purify">水的净化</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=allotrope">碳的单质</a>
+    <a href="化学闪练卡.html#view=mod&amp;m=water&amp;k=mf">元素质量分数</a>
+  </div>
+</div>
+
+<div id="daylist">
+
+<h2 class="week">第 1 周 · 补漏洞 <small>12/22 – 12/28：先把方程式和基础概念的分捡回来</small></h2>
+<div class="days">
+
+  <div class="day" data-date="12-22">
+    <div class="date">12/22<small>周二</small></div>
+    <div><div class="theme">方程式默写① · 制气与碳</div>
+      <div class="goal">CaCO₃+HCl、CO₂+Ca(OH)₂、NaOH+CO₂、Zn+H₂SO₄ 这 4 个必须能默写：化学式 → 配平 → 条件 → ↑↓。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">方程式默写（输入）</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqwrite">练 6</a></span>
+        <a class="btn" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=co2">CO₂ 性质</a>
+        <a class="btn" href="化学每日五写.html">每日五写（手写 2 个）</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-23">
+    <div class="date">12/23<small>周三</small></div>
+    <div><div class="theme">方程式默写② · 还原与燃料</div>
+      <div class="goal">CO+Fe₂O₃、CO+CuO、C+CuO、CO₂+H₂、CH₄ 燃烧；注意「反应物有气体不标 ↑」。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">方程式默写（输入）</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqwrite">练 6</a></span>
+        <span class="kind"><span class="nm">碳的化学性质</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=creduce">练 6</a></span>
+        <span class="kind"><span class="nm">金属冶炼</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=metal&amp;k=refine">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-24">
+    <div class="date">12/24<small>周四</small></div>
+    <div><div class="theme">方程式默写③ · 水、金属、酸碱盐</div>
+      <div class="goal">电解水、H₂O₂ 分解、KMnO₄ 分解、Fe+HCl、Fe+CuSO₄、NaOH+CuSO₄、Fe₂O₃+HCl。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">方程式默写（输入）</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqwrite">练 6</a></span>
+        <span class="kind"><span class="nm">书写正误</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=judge">练 6</a></span>
+        <span class="kind"><span class="nm">配平</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=balance">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-25">
+    <div class="date">12/25<small>周五</small></div>
+    <div><div class="theme">分类颜色 · 操作名称 · 离子电子数</div>
+      <div class="goal">先圈限定词「氧化物 / 盐」；问操作填「过滤」不填「漏斗」；Cu²⁺ = 29−2 = 27。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">物质颜色与分类</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=colorclass">练 6</a></span>
+        <span class="kind"><span class="nm">实验操作名称</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=opname">练 6</a></span>
+        <span class="kind"><span class="nm">离子核外电子数</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=struct&amp;k=ioncount">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-26">
+    <div class="date">12/26<small>周六</small></div>
+    <div><div class="theme">微观解释 · 电解水 · 燃烧条件</div>
+      <div class="goal">「从微观角度」必须落到分子间隔 / 分子运动；电解水是纯净物；风只提供氧气。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">宏微观解释</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=water&amp;k=microexplain">练 6</a></span>
+        <span class="kind"><span class="nm">电解水（含结论辨析）</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=water&amp;k=electro">练 6</a></span>
+        <span class="kind"><span class="nm">燃烧与灭火</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=fuel&amp;k=combustion">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-27">
+    <div class="date">12/27<small>周日</small></div>
+    <div><div class="theme">碳单质 · 劳动中的化学</div>
+      <div class="goal">常温下碳不活泼、木炭靠吸附；铅笔芯靠石墨软滑；晒衣服是蒸发不是分解；「都会放热」错。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">碳的单质</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=allotrope">练 6</a></span>
+        <span class="kind"><span class="nm">劳动项目中的化学</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=labor">练 6</a></span>
+        <span class="kind"><span class="nm">能量变化</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=fuel&amp;k=heat">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-28">
+    <div class="date">12/28<small>周一</small></div>
+    <div><div class="theme">第 1 周小测 · 月考错题重做</div>
+      <div class="goal">重做选择 2/7/8/9/10/11 与 13/14；再各练 3 题：方程式默写、颜色分类、操作名称、离子电子数。订正写错因，不写原因等于没订正。</div>
+      <div class="acts">
+        <a class="btn warn" href="化学闪练卡.html#view=wrong">错题本 · 回炉与订正</a>
+        <a class="btn" href="化学闪练卡.html#view=report">导出本周记录</a>
+        <a class="btn" href="化学每日五写.html">每日五写</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<h2 class="week">第 2 周 · 通题型 <small>12/29 – 1/4：把流程、曲线、实验探究连成完整一步</small></h2>
+<div class="days">
+
+  <div class="day" data-date="12-29">
+    <div class="date">12/29<small>周二</small></div>
+    <div><div class="theme">工艺流程图① · CO₂ 捕捉与海水制氢</div>
+      <div class="goal">沿「返回 / 循环」箭头找可循环物质（NaOH、CaO/Ca(OH)₂、Zn），不要填 CO₂；流程中每一步写方程式。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">工艺流程图</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=flowchart">练 6</a></span>
+        <span class="kind"><span class="nm">碳循环与低碳</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=lowcarbon">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-30">
+    <div class="date">12/30<small>周三</small></div>
+    <div><div class="theme">工艺流程图② + 方程式巩固</div>
+      <div class="goal">流程图里的空，除了填物质还要会写方程式：配平、条件、↑↓ 一个都不能少。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">工艺流程图</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=flowchart">练 6</a></span>
+        <span class="kind"><span class="nm">方程式默写</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqwrite">练 6</a></span>
+        <span class="kind"><span class="nm">方程式计算</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqcalc">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-31">
+    <div class="date">12/31<small>周四</small></div>
+    <div><div class="theme">控制变量数据表与取值范围</div>
+      <div class="goal">先找「研究了哪些因素」（看表头两列）；t 的范围用同形状比浓度、同浓度比形状上下夹逼，不要拿最大最小瞎猜。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">控制变量表格与范围</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=tablerange">练 6</a></span>
+        <span class="kind"><span class="nm">控制变量表格补全</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=table">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-01">
+    <div class="date">1/1<small>周五 · 元旦</small></div>
+    <div><div class="theme">多曲线对比说结论</div>
+      <div class="goal">斜率看快慢 / 活动性，平台看产量；同一横坐标下比高低——结论必须带「当……一定时」。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">多曲线对比结论</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=multicurve">练 6</a></span>
+        <span class="kind"><span class="nm">CO₂ 制取与性质综合</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=co2setup">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-02">
+    <div class="date">1/2<small>周六</small></div>
+    <div><div class="theme">压强传感器曲线（三颈烧瓶）</div>
+      <div class="goal">压强迅速减小 = 气体被吸收（石灰水 / NaOH）；迅速增大 = 有气体生成（加酸、H₂O₂ 分解）；走平 = 反应物耗尽。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">压强传感器曲线</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=fuel&amp;k=pressurecurve">练 6</a></span>
+        <span class="kind"><span class="nm">CO₂ 制取与性质综合</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=co2setup">练 6</a></span>
+        <span class="kind"><span class="nm">碳酸盐检验</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=ab&amp;k=carbonate">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-03">
+    <div class="date">1/3<small>周日</small></div>
+    <div><div class="theme">热重曲线 + 计算精度</div>
+      <div class="goal">Fe₂O₃ → Fe₃O₄（约 450℃）→ FeO（约 600℃）→ Fe（约 800℃）；x 用 Fe 元素守恒 ×112/160，保留一位小数不取整（33.6 不写 34）。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">热重曲线</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=metal&amp;k=tgacurve">练 6</a></span>
+        <span class="kind"><span class="nm">方程式计算</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqcalc">练 6</a></span>
+        <span class="kind"><span class="nm">元素质量分数</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=water&amp;k=mf">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-04">
+    <div class="date">1/4<small>周一</small></div>
+    <div><div class="theme">第 2 周小测 · 限时跑核心新题型</div>
+      <div class="goal">每组各练 6 题，15 分钟内跑完：方程式默写、工艺流程图、控制变量表格、压强曲线、热重曲线；低于 60% 的题型下周每天带 2 题。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">方程式默写</span><a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqwrite">练 6</a></span>
+        <span class="kind"><span class="nm">工艺流程图</span><a class="btn" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=flowchart">练 6</a></span>
+        <span class="kind"><span class="nm">控制变量表格</span><a class="btn" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=tablerange">练 6</a></span>
+        <span class="kind"><span class="nm">压强曲线</span><a class="btn" href="化学闪练卡.html#view=mod&amp;m=fuel&amp;k=pressurecurve">练 6</a></span>
+        <span class="kind"><span class="nm">热重曲线</span><a class="btn" href="化学闪练卡.html#view=mod&amp;m=metal&amp;k=tgacurve">练 6</a></span>
+        <a class="btn ok" href="化学闪练卡.html#view=wrong">本周错题回炉</a>
+        <a class="btn" href="化学闪练卡.html#view=report">导出并记录正确率</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<h2 class="week">第 3 周 · 套卷与得分规范 <small>1/5 – 1/11：不学新题型，只把分写稳</small></h2>
+<div class="days">
+
+  <div class="day" data-date="01-05">
+    <div class="date">1/5<small>周二</small></div>
+    <div><div class="theme">资料型检验方案 + 实验评价</div>
+      <div class="goal">检验方案四步：取样 → 加试剂 → 现象 → 结论；资料每条性质对应一步。评价题先问「有没有对照、变量是否唯一」。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">资料型检验方案</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=metal&amp;k=inspectdesign">练 6</a></span>
+        <span class="kind"><span class="nm">实验方案能否达到目的</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=ab&amp;k=plan">练 6</a></span>
+        <span class="kind"><span class="nm">四图实验说法判断</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=intro&amp;k=experfig">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-06">
+    <div class="date">1/6<small>周三</small></div>
+    <div><div class="theme">装置选择（H₂ / O₂ / CO₂）</div>
+      <div class="goal">发生装置看反应物状态 + 是否加热：Zn+稀硫酸 → 固液常温；收集看密度 + 溶解性：H₂ 密度小 → 向下排空气（要干燥）。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">气体制取与收集装置</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=co2dev">练 6</a></span>
+        <span class="kind"><span class="nm">CO₂ 制取与性质综合</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=carbon&amp;k=co2setup">练 6</a></span>
+        <span class="kind"><span class="nm">氧气的制取</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=air&amp;k=o2prep">练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-07">
+    <div class="date">1/7<small>周四</small></div>
+    <div><div class="theme">方程式回炉 + 计算规范</div>
+      <div class="goal">方程式四查：化学式 → 配平 → 条件 → ↑↓；计算题「设 → 方程式 → 关系式 → 比例 → 结果（带单位、保留小数）」。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">方程式默写</span>
+          <a class="btn primary" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqwrite">练 6</a></span>
+        <span class="kind"><span class="nm">方程式计算</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=eqcalc">练 6</a></span>
+        <span class="kind"><span class="nm">含杂质计算</span>
+          <a class="btn" href="化学闪练卡.html#view=mod&amp;m=eq&amp;k=impure">练 6</a></span>
+        <a class="btn ok" href="化学闪练卡.html#view=wrong">全部到期错题</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-08">
+    <div class="date">1/8<small>周五</small></div>
+    <div><div class="theme">限时 60 分钟整套卷</div>
+      <div class="goal">月考卷重做或期末模拟；按考试顺序做，不会的先跳，最后统一回炉。填空题一定写满，方程式不会也先写化学式拿步骤分。</div>
+      <div class="acts">
+        <a class="btn" href="化学方程式专项.html">化学方程式专项</a>
+        <a class="btn" href="元素周期表.html">化学必背（周期表/化合价）</a>
+        <a class="btn ok" href="化学闪练卡.html#view=wrong">做完回炉错题</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-09">
+    <div class="date">1/9<small>周六</small></div>
+    <div><div class="theme">只订正，不开新题</div>
+      <div class="goal">按错题题型各补 3 题；订正写「我错在哪一步」（审题 / 概念 / 方程式 / 读图 / 计算），不是抄答案。</div>
+      <div class="acts">
+        <a class="btn warn" href="化学闪练卡.html#view=wrong">错题本 · 逐条订正</a>
+        <a class="btn" href="化学闪练卡.html#view=report">看弱项统计</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-10">
+    <div class="date">1/10<small>周日</small></div>
+    <div><div class="theme">轻量收尾</div>
+      <div class="goal">今日任务 + 全部到期错题；不再学新题型。手写 2 个最常错的方程式。</div>
+      <div class="acts">
+        <a class="btn primary" href="化学闪练卡.html#view=today">今日任务</a>
+        <a class="btn ok" href="化学闪练卡.html#view=wrong">错题回炉</a>
+        <a class="btn" href="化学每日五写.html">化学五写</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-11">
+    <div class="date">1/11<small>周一</small></div>
+    <div><div class="theme">只看不做 · 早睡</div>
+      <div class="goal">错题本 + 下方的「考场直接照抄的得分模板」15 分钟，不做新题。</div>
+      <div class="acts">
+        <a class="btn ok" href="化学闪练卡.html#view=wrong">翻错题本</a>
+        <a class="btn" href="#template">得分模板</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<details open id="template">
+  <summary>考场直接照抄的得分模板</summary>
+  <ul>
+    <li><b>化学方程式：</b>化学式 → 配平 → 条件 → ↑↓。反应物没有气体、生成物有气体才标 ↑；溶液中生成沉淀才标 ↓。常见条件：点燃 / 高温 / 通电 / 催化剂 / 加热△。写完逐项自查，四关全过才给满分。</li>
+    <li><b>微观解释：</b>先写「分子在不断运动 / 分子之间有间隔 / 分子本身不变」，再落到本题。题目说「从微观角度」，答案里必须出现「分子」或「原子」，只写宏观过程不给分。</li>
+    <li><b>实验目的（喷成雾状 / 粉碎 / 搅拌 / 通入空气）：</b>「增大接触面积，使反应更快、更充分」；防爆题：「排尽装置内空气，防止 CO 与空气混合（加热 / 点燃）爆炸」。</li>
+    <li><b>工艺流程图：</b>找「返回 / 循环」箭头上的物质 = 可循环物质（不是目标产品）；每个方框的「进入 → 出来」写反应方程式；分离固体和液体 = 过滤，得到固体 = 蒸发。</li>
+    <li><b>控制变量：</b>研究谁就只改谁；写结论带「当……一定时」；求 t 范围用相邻实验上下夹逼（同形状比浓度、同浓度比形状）。</li>
+    <li><b>检验方案：</b>取样 → 加试剂 → 现象 → 结论；资料里每条性质对应一步操作和一个现象；先排除干扰（CO₃²⁻ 也显碱性、CO₂ 也能使石灰水变浑浊）。</li>
+    <li><b>读图：</b>压强曲线先看「迅速减小 = 气体被吸收，迅速增大 = 有气体生成」；热重曲线先看平台对应什么固体，再用 Fe 元素守恒算质量；多曲线先看斜率（快慢）再看平台（产量）。</li>
+    <li><b>计算：</b>设 → 方程式 → 关系式 → 比例 → 结果（带单位）。CO₂~CO 用 44∶28；Fe₂O₃~2Fe 用 160∶112；保留一位小数，不取整。</li>
+    <li><b>审题：</b>先圈「正确 / 不正确 / 错误」「从微观角度」「填操作名称 / 仪器名称」「化学方程式 / 现象 / 目的」；问操作不填仪器，问氧化物先排除盐（FeSO₄、KMnO₄）。</li>
+  </ul>
+</details>
+
+<details>
+  <summary>每周检查点</summary>
+  <ul>
+    <li>每天今日任务完成率 ≥ 90%，错题到期清零率 100%。</li>
+    <li>第 1 周末：<code>eq.eqwrite</code> 至少练 15 题、正确率 ≥ 70%（方程式不再空白）；<code>intro.colorclass</code> / <code>intro.opname</code> / <code>struct.ioncount</code> 各 ≥ 70%。</li>
+    <li>第 2 周末：<code>carbon.flowchart</code> / <code>eq.tablerange</code> / <code>fuel.pressurecurve</code> / <code>metal.tgacurve</code> 各做 ≥ 6 题，正确率 ≥ 60%。</li>
+    <li>第 3 周末：限时整套卷 ≥ 40 分；非选择题不再出现整道空白，检验方案与流程图题都能写满三行。</li>
+  </ul>
+</details>
+
+<div class="note">
+  按钮打开的是本机 <code>化学闪练卡.html</code>，深链格式 <code>#view=mod&amp;m=单元&amp;k=题型</code>（带 <code>k</code> 直接按题型开练 10 题）。
+  练习记录仍写在闪练卡里（键 <code>chemflash_v1</code>），本页只是导航，不存记录。
+  闪练卡首页另有「12月月考补漏」复盘卡（10 题轮换），可作为每天专项的补充。
+  依据见 <code>docs/化学月考失分分析-2026-12-22.md</code> 与 <code>docs/化学期末三周冲刺计划-2026-12-22.md</code>。
+</div>
+</div>
+
+<script>
+(function () {
+  /* 只在计划日期范围内标“今天”；范围外不误导，仍可按日期自行点。 */
+  var days = document.querySelectorAll('.day[data-date]');
+  var now = new Date(), key = ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  for (var i = 0; i < days.length; i++) {
+    if (days[i].getAttribute('data-date') === key) {
+      days[i].classList.add('today');
+      var tag = document.createElement('small');
+      tag.textContent = ' ← 今天';
+      tag.style.color = 'var(--brand)';
+      days[i].querySelector('.date').appendChild(tag);
+      break;
+    }
+  }
+})();
+</script>
+</body>
+</html>
