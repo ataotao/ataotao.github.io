@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>请假三天补学 · 圆与相似（12.20–12.22）</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1b1f24; --muted: #6b7280; --line: #e3e6eb;
+    --brand: #3b6fe0; --brand-soft: #eef3ff; --ok: #15803d; --ok-soft: #eaf7ee;
+    --warn: #b45309; --warn-soft: #fff5e6; --bad: #b91c1c; --bad-soft: #fef2f2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.65 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 22px 16px 64px; }
+  header { padding: 22px 24px; border-radius: 14px; color: #fff;
+    background: linear-gradient(135deg, #1e40af, #3b6fe0); }
+  header h1 { margin: 0 0 6px; font-size: 25px; }
+  header p { margin: 0; opacity: .92; font-size: 14px; }
+  .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 12px; }
+  .prog { margin-top: 14px; background: rgba(255,255,255,.18); border-radius: 999px; height: 8px; overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 0; background: #fff; border-radius: 999px; transition: width .3s; }
+  .prog-txt { margin-top: 6px; font-size: 12px; opacity: .95; }
+  .tabs { position: sticky; top: 0; z-index: 5; margin: 14px 0 20px; padding: 8px;
+    background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 12px;
+    display: flex; flex-wrap: wrap; gap: 6px; backdrop-filter: blur(6px); }
+  .tabs button { border: 0; background: transparent; color: var(--muted); cursor: pointer;
+    padding: 7px 14px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; }
+  .tabs button.on { background: var(--brand); color: #fff; }
+  .tabs button:hover:not(.on) { background: var(--brand-soft); color: var(--brand); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  h2 { margin: 0 0 10px; font-size: 19px; }
+  h3 { margin: 0 0 8px; font-size: 16px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+  .daygrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .day { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .day .dh { font-weight: 700; color: var(--brand); font-size: 15px; margin-bottom: 4px; }
+  .day ul { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; }
+  .day li { margin: 4px 0; }
+  a.btn, button.btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none;
+    font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  a.btn:hover, button.btn:hover { border-color: var(--brand); color: var(--brand); }
+  a.btn.primary, button.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  a.btn.primary:hover, button.btn.primary:hover { background: #2858c4; color: #fff; }
+  button.btn.ok { background: var(--ok-soft); border-color: #bbf7d0; color: var(--ok); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: var(--brand-soft); color: var(--brand); margin-right: 6px; }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.bad { background: var(--bad-soft); color: var(--bad); }
+  .note { background: var(--warn-soft); border: 1px solid #fed7aa; color: var(--warn);
+    border-radius: 10px; padding: 10px 14px; font-size: 13.5px; margin-bottom: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .figure { background: #fbfcfe; border: 1px solid var(--line); border-radius: 10px; padding: 8px;
+    text-align: center; }
+  .figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .figure figcaption { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .steps { margin: 8px 0 0; padding-left: 22px; }
+  .steps li { margin: 6px 0; }
+  .hintbox, .solbox { display: none; margin-top: 10px; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+  .hintbox { background: var(--warn-soft); border: 1px solid #fed7aa; }
+  .solbox { background: var(--ok-soft); border: 1px solid #bbf7d0; }
+  .hintbox.on, .solbox.on { display: block; }
+  .qitem { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .qitem:last-child { border-bottom: 0; }
+  .qfields { margin: 10px 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .qfields label { font-size: 14px; }
+  .qfields input[type=text] { width: 110px; padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; }
+  .qfields select { padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; background: #fff; }
+  .fb { margin-top: 8px; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; display: none; }
+  .fb.on { display: block; }
+  .fb.ok { background: var(--ok-soft); color: var(--ok); }
+  .fb.bad { background: var(--bad-soft); color: var(--bad); }
+  .print-only { display: none; }
+  .kv { font-size: 13.5px; color: #334155; }
+  .kv b { color: var(--ink); }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; font-size: 12pt; }
+    .tabs, .no-print, header .prog, header .prog-txt { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    header { background: #fff; color: #000; border: 1px solid #999; padding: 10px 14px; }
+    .card, .day { border: 1px solid #bbb; break-inside: avoid; }
+    .print-only { display: block; }
+    .hintbox, .solbox, .fb { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>请假三天补学 · 圆与相似</h1>
+  <p>对应 12.20–12.22 老师发来的三份内容：图形研究5「圆与相似（一）角角相似」、教材 31 章相似 P36、综合题探究 P15</p>
+  <div class="tags">
+    <span class="tag">先自己想 → 再看提示 → 再看解答</span>
+    <span class="tag">看过提示不算独立掌握</span>
+    <span class="tag" id="hTag">独立过关 0 / 10</span>
+  </div>
+  <div class="prog"><i id="pBar"></i></div>
+  <div class="prog-txt" id="pTxt">进度会保存在本机浏览器，换设备不同步</div>
+</header>
+
+<div class="tabs" id="tabs">
+  <button data-tab="plan" class="on">学习路径</button>
+  <button data-tab="method">方法讲解</button>
+  <button data-tab="problems">逐题精讲（10 题）</button>
+  <button data-tab="quiz">过关自测（10 题）</button>
+  <button data-tab="print">清单与打印</button>
+</div>
+
+<div class="note" id="q15note">
+  <b>关于第 15 题（双标杆测山峰高度）：</b>老师发来的图片在「可以看到峰顶……」处截断，条件不完整，本工具<b>不录入、不出题</b>，等拿到完整题干再补。
+</div>
+
+<div id="view"></div>
+</div>
+
+<script>
+/* =====================================================================
+   请假三天补学 · 圆与相似（2026-12-22）
+   数据全部来自老师发来的三张学习材料；第 15 题题干不完整，明确不录入。
+   记录键 mathleave_v1：只记真实作答与是否看过提示，不替孩子判定「已掌握」。
+   ===================================================================== */
+(function () {
+  'use strict';
+  var KEY = 'mathleave_v1';
+  var db = {};
+  try { db = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { db = {}; }
+  if (!db.prob || typeof db.prob !== 'object') db.prob = {};
+  if (!db.quiz || typeof db.quiz !== 'object') db.quiz = {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
+
+  var FLAMP = '数学闪练卡.html#view=drill&kind=';
+  var DAYS = [
+    { d: '第 1 天 · 图形研究 5（P42）', t: '圆与相似（一）角角相似',
+      items: ['方法技巧：利用圆的性质证角度相等，进而构造相似三角形解题',
+        '类型一 构射影型相似：2026 深圳中考（切线判定 + 求 BC）',
+        '类型二 构 A 型相似：2026 四川南充模拟（求 DB、AB）',
+        '类型三 构转型相似：2026 武汉武昌模拟改编（求 BD）'] },
+    { d: '第 2 天 · 教材 31 章（P36）', t: '相似 · 教材习题 10–14',
+      items: ['Q10 在圆与交线图中找相似三角形并说明理由',
+        'Q11 垂径 + 射影：证 PC² = PA·PB',
+        'Q12 位似作图：以 O 为中心、相似比 1/2，有几种画法',
+        'Q13 直角三角形木板裁矩形，怎样裁面积最大',
+        'Q14 正五边形对角线相等与对角线长',
+        'Q15 题干图片不完整 → 暂不录入'] },
+    { d: '第 3 天 · 综合题探究（P15）', t: '相似 · 面积比与最值',
+      items: ['Q11 2026 河北中考：梯形 + 翻折 + 相似面积比',
+        'Q12 2026 广州中考模拟改编：平行四边形内嵌相似的面积比与最大值'] }
+  ];
+
+  /* ---------- 方法卡 ---------- */
+  var METHODS = [
+    { id: 'm1', title: '一级结论 → 导角 → 角角相似', src: '图形研究5 方法技巧 / Q10 / Q11',
+      kp: '圆里找相等的角，靠三件事：见直径标 90°、见同弧标圆周角相等、见圆内接四边形标外角=内对角（对角互补）。',
+      why: '相似三角形常被弧、半径、延长线盖住，直接盯「哪两个三角形像」很难；先把圆给的一级结论标到图上，等角就会自己冒出来。',
+      cond: '两角对应相等 ⟹ 两三角形相似（AA）。写相似时按对应顶点顺序写，顺序错则比例式全错。',
+      trap: '「同弧」才圆周角相等，同弦两侧是互补；圆内接四边形互补的是对角，不是邻角。',
+      svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
+        '<circle cx="105" cy="72" r="44" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+        '<line x1="61" y1="72" x2="149" y2="72" stroke="#3b6fe0" stroke-width="2"/>' +
+        '<line x1="112" y1="30" x2="112" y2="114" stroke="#b45309" stroke-width="2"/>' +
+        '<path d="M61 72 L112 30 L149 72" fill="none" stroke="#334155" stroke-width="1.4"/>' +
+        '<circle cx="105" cy="72" r="2.2" fill="#334155"/><circle cx="112" cy="72" r="2.2" fill="#b45309"/>' +
+        '<text x="52" y="77" font-size="12">A</text><text x="152" y="77" font-size="12">B</text>' +
+        '<text x="113" y="25" font-size="12">C</text><text x="113" y="126" font-size="12">D</text>' +
+        '<text x="98" y="66" font-size="11" fill="#334155">O</text><text x="116" y="68" font-size="11" fill="#b45309">P</text>' +
+        '<text x="168" y="46" font-size="11" fill="#3b6fe0">直径 → 90°</text>' +
+        '<text x="168" y="64" font-size="11" fill="#b45309">垂径 → PC=PD</text>' +
+        '<text x="168" y="82" font-size="11" fill="#334155">射影 → PC²=PA·PB</text></svg>'
+    },
+    { id: 'm2', title: '三类构造：射影型 / A 型 / 转型', src: '图形研究5 类型一、二、三',
+      kp: '射影型：直角 + 斜边高 → 三个直角三角形两两相似；A 型：平行/等角套在小三角顶上；转型：用「同角的余角」或旋转角造出第二组等角。',
+      why: '三类的差别只在「第二组等角从哪来」：射影型靠高造直角，A 型靠公共角 + 平行，转型靠圆/等腰导出的余角相等。',
+      cond: '射影型必须有直角与斜边上的高；A 型要有平行线或 ∠ADE=∠ACB；转型要先用圆定理或等腰把角转到可比较的位置。',
+      trap: '反 A 型不平行，别把 ∠ADE 与 ∠ABC 当对应角；转型相似写对对应顶点再列比例。',
+      svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
+        '<text x="12" y="22" font-size="12" font-weight="700" fill="#1e40af">射影型</text>' +
+        '<path d="M20 115 L20 40 L110 115 Z" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+        '<path d="M20 40 L58.5 115" fill="none" stroke="#3b6fe0" stroke-width="1.6"/>' +
+        '<text x="102" y="132" font-size="11">CD²=AD·BD</text>' +
+        '<text x="138" y="22" font-size="12" font-weight="700" fill="#1e40af">A 型</text>' +
+        '<path d="M140 115 L140 35 L235 115 Z" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+        '<path d="M140 63 L189 63" fill="none" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<text x="152" y="56" font-size="11" fill="#3b6fe0">DE∥BC</text>' +
+        '<text x="150" y="132" font-size="11">小:大 = DE:BC</text></svg>'
+    },
+    { id: 'm3', title: '位似：中心、相似比、两种画法', src: '教材 31 章 Q12',
+      kp: '位似是特殊相似：对应点连线都过位似中心 O；OA′ = |k|·OA；以原点为中心时 (x,y)→(kx,ky)。',
+      why: '相似比 1/2 只规定了大小，没规定方向：A′ 可放在射线 OA 上（同侧），也可放在反向延长线上（异侧），因此有 2 种画法。',
+      cond: 'k > 0 同侧，k < 0 异侧；相似比按「新图:原图」读。坐标位似时两个坐标都要乘 k。',
+      trap: '只画同侧漏掉异侧；把 1:2 乘反；k<0 时只给横坐标变号。',
+      svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
+        '<line x1="16" y1="72" x2="245" y2="72" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
+        '<polygon points="52,42 74,72 52,102 30,72" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+        '<polygon points="103,57 114,72 103,87 92,72" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<polygon points="197,87 208,72 197,57 186,72" fill="#fff5e6" stroke="#b45309" stroke-width="1.8"/>' +
+        '<circle cx="150" cy="72" r="3" fill="#b91c1c"/>' +
+        '<text x="144" y="62" font-size="12" fill="#b91c1c">O</text>' +
+        '<text x="42" y="36" font-size="11">原图</text>' +
+        '<text x="90" y="50" font-size="11" fill="#3b6fe0">同侧 k=+½</text>' +
+        '<text x="180" y="104" font-size="11" fill="#b45309">异侧 k=−½</text></svg>'
+    },
+    { id: 'm4', title: '相似 + 二次函数：面积最值', src: '教材 31 章 Q13、综合题探究 Q12',
+      kp: '设一个位置参数为 t，先由相似把底（或高）写成 t 的一次式，面积就是 t 的二次函数，顶点处取最值。',
+      why: '最值题的难点不是配方，而是「面积写成谁的函数」：先用一个变量 t 表示所有相关线段，再列 S(t)。',
+      cond: 'Q13：设矩形高 x，HG∥AB ⟹ △CHG∽△CAB，S = (c/h)·x(h−x)，x=h/2 时 S_max = ab/4；Q12：设 t=EA/EF，S▱/S△ = 2t(1−t)，t=1/2 时最大 1/2。',
+      trap: 'Q13 的最大面积不是把矩形贴直角顶点；Q12 比值带系数 2（▱ 底×高，△ 有 ½），别漏。',
+      svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
+        '<path d="M35 120 L35 25 L215 120 Z" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+        '<polygon points="92,86 162,86 182,105 72,105" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.6"/>' +
+        '<line x1="35" y1="25" x2="215" y2="120" stroke="#334155" stroke-width="1.6"/>' +
+        '<text x="22" y="26" font-size="11">C</text><text x="22" y="126" font-size="11">A</text>' +
+        '<text x="218" y="126" font-size="11">B</text>' +
+        '<text x="108" y="80" font-size="11" fill="#3b6fe0">HG∥AB</text>' +
+        '<text x="108" y="118" font-size="11" fill="#3b6fe0">EF 在斜边上</text></svg>'
+    }
+  ];
+
+  /* ---------- 逐题精讲（10 题，全部来自三张完整材料） ---------- */
+  var PROBLEMS = [
+    { id: 'd1q1', day: '第 1 天', tag: '类型一 · 构射影型相似', src: '2026 深圳中考 · 图形研究5 P42 第 1 题',
+      title: 'AB 是 ⊙O 的直径，C 在 ⊙O 上，连接 OC 并延长至 D，使 ∠CBD = ∠ACO。(1) 证 BD 是 ⊙O 的切线；(2) 若 CD=4，BD=6，求 BC。',
+      svg: '<svg viewBox="0 0 250 165" width="250" height="165">' +
+        '<circle cx="95" cy="65" r="38" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+        '<line x1="95" y1="27" x2="95" y2="103" stroke="#334155" stroke-width="1.6"/>' +
+        '<line x1="95" y1="65" x2="161" y2="103" stroke="#3b6fe0" stroke-width="1.7"/>' +
+        '<line x1="95" y1="103" x2="161" y2="103" stroke="#b45309" stroke-width="2"/>' +
+        '<line x1="95" y1="27" x2="128" y2="84" stroke="#94a3b8" stroke-width="1.2"/>' +
+        '<line x1="95" y1="103" x2="128" y2="84" stroke="#334155" stroke-width="1.4"/>' +
+        '<text x="88" y="22" font-size="12">A</text><text x="88" y="114" font-size="12">B</text>' +
+        '<text x="86" y="62" font-size="12">O</text><text x="132" y="86" font-size="12">C</text>' +
+        '<text x="166" y="108" font-size="12">D</text>' +
+        '<text x="172" y="45" font-size="11" fill="#3b6fe0">O、C、D 共线</text>' +
+        '<text x="172" y="64" font-size="11" fill="#b45309">BD 为切线</text></svg>',
+      hint: '第 (1) 问：OA=OC 给 ∠ACO=∠OAC；AB 直径给 ∠ACB=90°，于是 ∠OAC+∠OBC=90°。把 ∠CBD 代换进去看 ∠OBD。第 (2) 问：连 OB 得 Rt△OBD，先求半径 R；再作 BM⊥OD 于 M（射影型相似），在 Rt△BMC 中用勾股求 BC。',
+      steps: [
+        '<b>(1) 切线判定：</b>OA=OC ⟹ ∠ACO = ∠OAC。AB 是直径 ⟹ ∠ACB = 90° ⟹ ∠OAC + ∠OBC = 90°（直角三角形两锐角互余）。',
+        '又 ∠CBD = ∠ACO，所以 ∠OBD = ∠OBC + ∠CBD = ∠OBC + ∠OAC = 90°，即 OB ⊥ BD。OB 是半径且 B 在圆上 ⟹ <b>BD 是 ⊙O 的切线</b>。',
+        '<b>(2) 先求半径：</b>连 OB，∠OBD=90°，OD = OC + CD = R + 4。由勾股：(R+4)² = R² + 6² ⟹ 8R + 16 = 36 ⟹ <b>R = 5/2，OD = 13/2</b>。（也就是切割线定理 BD² = CD·(CD+2R) = 4×9 = 36。）',
+        '<b>作射影型相似：</b>作 BM ⊥ OD 于 M。Rt△OBD 中由射影定理：OM = OB²/OD = (5/2)² ÷ (13/2) = 25/26，BM = OB·BD/OD = (5/2)·6 ÷ (13/2) = 30/13。',
+        'C 在 OD 上且 OC = 5/2，所以 CM = OC − OM = 5/2 − 25/26 = 20/13。Rt△BMC 中：BC = √(BM² + CM²) = √((30/13)² + (20/13)²) = √(1300/169) = <b>10√13/13</b>（≈ 2.77）。'
+      ],
+      ans: 'BD 是切线；BC = 10√13/13',
+      trap: 'O、C、D 共线，A 不在这条线上，所以切割线的远端交点是 C 的对径点 E（DE = CD + 2R），不是 A。先证切线再用射影定理作 BM，别直接对 △BCD 用勾股。',
+      flash: 'simproj'
+    },
+    { id: 'd1q2', day: '第 1 天', tag: '类型二 · 构 A 型相似', src: '2026 四川南充中考模拟 · 图形研究5 P42 第 2 题',
+      title: '⊙O 的两条弦 CB、DE 的延长线交于点 A，BD = BC，∠DBC = 60°，AE = 3，DE = 4。求 (1) DB 的长；(2) AB 的长。',
+      svg: '<svg viewBox="0 0 250 165" width="250" height="165">' +
+        '<circle cx="135" cy="80" r="46" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+        '<line x1="22" y1="112" x2="205" y2="112" stroke="#334155" stroke-width="1.5"/>' +
+        '<line x1="22" y1="112" x2="145" y2="36" stroke="#3b6fe0" stroke-width="1.6"/>' +
+        '<line x1="90" y1="112" x2="165" y2="42" stroke="#94a3b8" stroke-width="1.2"/>' +
+        '<line x1="145" y1="36" x2="180" y2="112" stroke="#94a3b8" stroke-width="1.2"/>' +
+        '<text x="16" y="117" font-size="12">A</text><text x="84" y="126" font-size="12">B</text>' +
+        '<text x="204" y="117" font-size="12">C</text><text x="72" y="66" font-size="12">E</text>' +
+        '<text x="147" y="30" font-size="12">D</text>' +
+        '<text x="176" y="78" font-size="11" fill="#3b6fe0">△DBC 等边</text></svg>',
+      hint: 'BD=BC 且夹角 60° ⟹ △DBC 是等边三角形，设边长为 s。A、B、C 共线，所以 ∠ABD = 180° − 60° = 120°；A、E、D 共线，AD = 7。用「割线定理 A 点幂」+「△ABD 余弦定理」两个方程解 s 与 AB。',
+      steps: [
+        'BD = BC 且 ∠DBC = 60° ⟹ <b>△DBC 是等边三角形</b>，设 DB = BC = DC = s。',
+        'A、B、C 共线（B 在 A、C 之间），A、E、D 共线（E 在 A、D 之间）：AD = AE + ED = 3 + 4 = 7，AC = AB + BC = AB + s；∠ABD = 180° − 60° = 120°。',
+        '<b>割线定理（或 △ABE∽△ADC）：</b>AB·AC = AE·AD = 3×7 = 21，即 AB(AB + s) = 21。',
+        '<b>△ABD 中用余弦定理：</b>AD² = AB² + BD² − 2·AB·BD·cos120° = AB² + s² + AB·s = 49。',
+        '两式相减：[AB² + AB·s + s²] − [AB² + AB·s] = 49 − 21 = 28 ⟹ s² = 28 ⟹ <b>DB = 2√7</b>。',
+        '代回 AB² + 2√7·AB − 21 = 0，取正根得 <b>AB = √7</b>（检验：√7 × 3√7 = 21 ✓）。'
+      ],
+      ans: 'DB = 2√7；AB = √7',
+      trap: '∠ABD 是 ∠DBC 的补角 120°，不是 60°；余弦定理里 cos120° = −1/2，所以 −2·AB·BD·cos120° 变成 +AB·s。',
+      flash: 'simcircle'
+    },
+    { id: 'd1q3', day: '第 1 天', tag: '类型三 · 构转型相似', src: '2026 武汉市武昌区中考模拟改编 · 图形研究5 P42 第 3 题',
+      title: '△ABC 内接于 ⊙O，AB = AC，BO 的延长线交 ⊙O 于点 D，过 D 作 DH ⊥ AC 于 H。若 2AH = CH，BC = 10，求 BD 的长。',
+      svg: '<svg viewBox="0 0 250 165" width="250" height="165">' +
+        '<circle cx="105" cy="75" r="54.5" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+        '<polygon points="105,20.5 65,112 145,112" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+        '<line x1="65" y1="112" x2="145" y2="38" stroke="#3b6fe0" stroke-width="2"/>' +
+        '<line x1="145" y1="38" x2="128" y2="75" stroke="#b45309" stroke-width="1.8"/>' +
+        '<circle cx="105" cy="75" r="2.2" fill="#334155"/>' +
+        '<text x="100" y="16" font-size="12">A</text><text x="56" y="124" font-size="12">B</text>' +
+        '<text x="148" y="124" font-size="12">C</text><text x="149" y="34" font-size="12">D</text>' +
+        '<text x="122" y="82" font-size="12" fill="#b45309">H</text>' +
+        '<text x="97" y="71" font-size="11">O</text>' +
+        '<text x="165" y="65" font-size="11" fill="#3b6fe0">BD 是直径</text></svg>',
+      hint: '2AH = CH 且 AH + CH = AC = AB，所以 AH:AB = 1:3。BD 是直径 ⟹ ∠BCD = ∠BAD = 90°。在 Rt△DHC 与 Rt△DAB 中找第二组等角（用 ∠ADB = ∠ACB 同弧），构造「转型相似」。',
+      steps: [
+        '由 2AH = CH 得 AH:CH = 1:2，AC = 3AH；又 AB = AC，所以 <b>HC/AB = 2/3</b>。',
+        'BO 延长交圆于 D ⟹ <b>BD 是直径</b> ⟹ ∠BCD = 90°、∠BAD = 90°；又 DH ⊥ AC ⟹ ∠DHC = 90° = ∠DAB。',
+        '<b>找第二组等角：</b>∠HDC = 90° − ∠DCH = 90° − ∠ACB；而 Rt△ABD 中 ∠ABD = 90° − ∠ADB，又 ∠ADB = ∠ACB（同弧 AB）⟹ ∠HDC = ∠ABD。',
+        '所以 <b>△DHC ∽ △DAB</b>（转型相似，H↔A、D↔B、C↔D），相似比 = HC/AB = 2/3，故 <b>DC/DB = 2/3</b>。',
+        'Rt△BCD 中：BC² + CD² = BD² ⟹ 10² + (2/3·BD)² = BD² ⟹ 100 = 5/9·BD² ⟹ BD² = 180 ⟹ <b>BD = 6√5</b>。'
+      ],
+      ans: 'BD = 6√5',
+      trap: '先由「2AH=CH」得到 HC:AB = 2:3 是相似比的钥匙；BD 是直径才能用 ∠BCD=90° 收尾。',
+      flash: 'simcircle'
+    },
+    { id: 'd2q10', day: '第 2 天', tag: '教材 Q10 · 找相似三角形', src: '教材 31 章 P36 第 10 题',
+      title: '△ABC 的边 AC、BC 分别交 ⊙O 于点 E、D（BE 与 AD 交于 F）。你能在图中找出几对相似三角形？请选择一对说明相似的理由。',
+      svg: '<svg viewBox="0 0 250 165" width="250" height="165">' +
+        '<circle cx="100" cy="72" r="44" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+        '<polygon points="100,28 66,100 198,89" fill="none" stroke="#334155" stroke-width="1.4"/>' +
+        '<line x1="100" y1="28" x2="198" y2="89" stroke="#334155" stroke-width="1.4"/>' +
+        '<line x1="66" y1="100" x2="198" y2="89" stroke="#334155" stroke-width="1.4"/>' +
+        '<line x1="66" y1="100" x2="140" y2="53" stroke="#3b6fe0" stroke-width="1.4"/>' +
+        '<line x1="100" y1="28" x2="138" y2="94" stroke="#b45309" stroke-width="1.4"/>' +
+        '<text x="94" y="22" font-size="12">A</text><text x="54" y="107" font-size="12">B</text>' +
+        '<text x="202" y="94" font-size="12">C</text><text x="143" y="49" font-size="12">E</text>' +
+        '<text x="140" y="100" font-size="12">D</text><text x="112" y="64" font-size="12" fill="#b91c1c">F</text></svg>',
+      hint: '从三个角度找：① 顶点 C 出发的割线（圆内接四边形外角 = 内对角）；② 交点 F 处的对顶角 + 同弧圆周角。',
+      steps: [
+        '<b>第 1 对：△CDE ∽ △CBA。</b>∠C 是公共角；ABDE 四点共圆，圆内接四边形的外角等于内对角 ⟹ ∠CED = ∠CBA（AA）。',
+        '<b>第 2 对：△AFB ∽ △EFD。</b>∠AFB = ∠EFD（对顶角）；∠BAF = ∠BAD = ∠BED = ∠FED（同弧 BD 所对圆周角相等）。',
+        '<b>第 3 对：△AFD ∽ △BFE。</b>∠AFD = ∠BFE（对顶角）；∠FAD = ∠EAD = ∠EBD = ∠FBE（同弧 ED）；也可由 ∠ADF = ∠AEB = ∠FEB（同弧 AB）。',
+        '答题时任选一对，写清「哪两个角相等、为什么相等（同弧 / 外角 = 内对角 / 对顶角）」，再按对应顶点顺序写相似式。'
+      ],
+      ans: '至少 3 对：△CDE∽△CBA、△AFB∽△EFD、△AFD∽△BFE',
+      trap: '只写「看起来像」不给等角理由不得分；对应顶点要按角对应来排，不能按字母位置硬配。',
+      flash: 'simcircle'
+    },
+    { id: 'd2q11', day: '第 2 天', tag: '教材 Q11 · 射影定理证明', src: '教材 31 章 P36 第 11 题',
+      title: 'CD 是 ⊙O 的弦，AB 是直径，且 CD ⊥ AB，垂足为 P。求证：PC² = PA·PB。',
+      svg: '<svg viewBox="0 0 250 165" width="250" height="165">' +
+        '<circle cx="115" cy="78" r="48" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+        '<line x1="67" y1="78" x2="163" y2="78" stroke="#3b6fe0" stroke-width="2"/>' +
+        '<line x1="130" y1="32" x2="130" y2="124" stroke="#b45309" stroke-width="2"/>' +
+        '<circle cx="115" cy="78" r="2.2" fill="#334155"/><circle cx="130" cy="78" r="2.4" fill="#b91c1c"/>' +
+        '<text x="58" y="83" font-size="12">A</text><text x="167" y="83" font-size="12">B</text>' +
+        '<text x="133" y="27" font-size="12">C</text><text x="133" y="134" font-size="12">D</text>' +
+        '<text x="108" y="72" font-size="11">O</text><text x="133" y="74" font-size="12" fill="#b91c1c">P</text>' +
+        '<text x="178" y="52" font-size="11" fill="#3b6fe0">直径 ⟹ ∠ACB=90°</text>' +
+        '<text x="178" y="70" font-size="11" fill="#b45309">垂径 ⟹ PC=PD</text></svg>',
+      hint: '两条路都通：① AB 是直径 ⟹ ∠ACB=90°，CP 是斜边 AB 上的高，射影型相似直接得 PC²=PA·PB；② 垂径定理 PC=PD，再用相交弦定理 PA·PB=PC·PD。',
+      steps: [
+        '<b>证法一（射影型相似）：</b>AB 是直径 ⟹ ∠ACB = 90°；CD ⊥ AB ⟹ ∠APC = ∠CPB = 90°。',
+        '在 Rt△ABC 中，∠A + ∠B = 90°；又 ∠A + ∠ACP = 90° ⟹ ∠ACP = ∠B（同角的余角相等）。',
+        '所以 <b>△APC ∽ △CPB</b>（AA），对应边成比例：PA/PC = PC/PB ⟹ <b>PC² = PA·PB</b>。',
+        '<b>证法二（垂径 + 相交弦）：</b>直径 AB ⊥ 弦 CD ⟹ PC = PD（垂径定理）；两弦 AB、CD 交于 P ⟹ PA·PB = PC·PD = PC²。'
+      ],
+      ans: 'PC² = PA·PB',
+      trap: '「垂直于弦的直径平分弦」的前提是这条直线过圆心；AH、BP 的分段要与对应顶点一致，别写成 PA·PC = PB²。',
+      flash: 'simproj'
+    },
+    { id: 'd2q12', day: '第 2 天', tag: '教材 Q12 · 位似作图', src: '教材 31 章 P36 第 12 题',
+      title: '在方格纸中，以点 O 为位似中心，画出四边形 ABCD 的位似图形 A′B′C′D′，使 A′B′C′D′ 与 ABCD 的相似比为 1/2。你有几种画法？',
+      svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
+        '<defs><pattern id="g" width="14" height="14" patternUnits="userSpaceOnUse">' +
+        '<path d="M14 0 L0 0 0 14" fill="none" stroke="#dbeafe" stroke-width="1"/></pattern></defs>' +
+        '<rect x="8" y="8" width="244" height="129" fill="url(#g)" stroke="#bfdbfe"/>' +
+        '<polygon points="64,38 80,72 64,106 48,72" fill="none" stroke="#334155" stroke-width="1.8"/>' +
+        '<polygon points="132,55 140,72 132,89 124,72" fill="#eef3ff" stroke="#3b6fe0" stroke-width="2"/>' +
+        '<polygon points="216,89 224,72 216,55 208,72" fill="#fff5e6" stroke="#b45309" stroke-width="2"/>' +
+        '<circle cx="172" cy="72" r="3.2" fill="#b91c1c"/>' +
+        '<text x="56" y="34" font-size="11">A</text><text x="40" y="76" font-size="11">B</text>' +
+        '<text x="56" y="120" font-size="11">C</text><text x="84" y="76" font-size="11">D</text>' +
+        '<text x="166" y="62" font-size="12" fill="#b91c1c">O</text>' +
+        '<text x="112" y="48" font-size="10.5" fill="#3b6fe0">画法① 同侧</text>' +
+        '<text x="196" y="104" font-size="10.5" fill="#b45309">画法② 异侧</text></svg>',
+      hint: '相似比 1:2 只限定「新图是原图的一半」，并没有限定方向。对应点在射线 OA 上（同侧）或反向延长线上（异侧）各能画一个。',
+      steps: [
+        '<b>画法①（同侧，位似比 k = +1/2）：</b>在射线 OA、OB、OC、OD 上分别取 A′、B′、C′、D′，使 OA′ = ½OA 等，顺次连接。',
+        '<b>画法②（异侧，位似比 k = −1/2）：</b>在 AO、BO、CO、DO 的反向延长线上取点，使 OA′ = ½OA 等，顺次连接（图形绕 O 旋转了 180° 并缩小一半）。',
+        '所以<b>共有 2 种画法</b>；以原点为位似中心时，坐标对应为 (x, y) → (½x, ½y) 或 (−½x, −½y)。'
+      ],
+      ans: '2 种（同侧 k=+1/2、异侧 k=−1/2）',
+      trap: '只画同侧一种会漏解；两种画法的 OA′ 长度相同，都是原来的一半，区别只在方向。',
+      flash: 'simhomothety'
+    },
+    { id: 'd2q13', day: '第 2 天', tag: '教材 Q13 · 矩形最大面积', src: '教材 31 章 P36 第 13 题',
+      title: '直角三角形木板两直角边 AC = 90 cm，BC = 120 cm。裁矩形 EFGH，使 EF 在斜边 AB 上，G、H 分别在 BC、AC 上。怎样裁面积最大？最大面积是多少？',
+      svg: '<svg viewBox="0 0 250 165" width="250" height="165">' +
+        '<path d="M32 32 L32 132 L212 132 Z" fill="none" stroke="#334155" stroke-width="1.7"/>' +
+        '<polygon points="98,94 164,94 184,132 78,132" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<text x="20" y="28" font-size="12">C</text><text x="20" y="140" font-size="12">A</text>' +
+        '<text x="216" y="140" font-size="12">B</text>' +
+        '<text x="106" y="88" font-size="11" fill="#3b6fe0">H</text>' +
+        '<text x="168" y="88" font-size="11" fill="#3b6fe0">G</text>' +
+        '<text x="70" y="145" font-size="11">E</text><text x="186" y="145" font-size="11">F</text>' +
+        '<text x="36" y="82" font-size="11">90</text><text x="108" y="147" font-size="11">AB=150</text>' +
+        '<text x="168" y="121" font-size="11">120</text></svg>',
+      hint: '先求斜边 AB 与斜边上的高 h。设矩形高为 x，HG∥AB ⟹ △CHG∽△CAB，把 HG 用 x 表示，面积 S(x) 就是开口向下的二次函数。',
+      steps: [
+        'AB = √(90² + 120²) = 150 cm；斜边上的高 h = AC·BC/AB = 90×120/150 = <b>72 cm</b>。',
+        '设矩形的高（EF 与 HG 的距离）为 x，则 C 到 HG 的距离为 h − x。由 HG∥AB 得 <b>△CHG ∽ △CAB</b>，相似比 = (h−x)/h，所以 HG = AB·(h−x)/h = 150(72−x)/72。',
+        'S(x) = x·HG = (150/72)·x(72−x) = −(25/12)(x − 36)² + 2700。',
+        '所以 <b>x = 36 cm（斜边高的一半）时面积最大</b>，此时 HG = EF = AB/2 = 75 cm，<b>S_max = 150×72/4 = 2700 cm²</b>（也就是 ab/4 = 90×120/4 = 2700）。'
+      ],
+      ans: '矩形高 36 cm、EF = 75 cm 时最大，最大面积 2700 cm²',
+      trap: '矩形一边在斜边上，不是贴着直角 C 裁；取最值时「高是斜边高的一半」，不是「斜边的一半」。',
+      flash: 'simrectmax'
+    },
+    { id: 'd2q14', day: '第 2 天', tag: '教材 Q14 · 正五边形对角线', src: '教材 31 章 P36 第 14 题',
+      title: '已知正五边形的边长为 1。(1) 求证：正五边形的对角线相等；(2) 求正五边形对角线的长。',
+      svg: '<svg viewBox="0 0 250 165" width="250" height="165">' +
+        '<polygon points="110,20 160,56 141,116 79,116 60,56" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>' +
+        '<polygon points="110,20 141,116 60,56 160,56 79,116" fill="none" stroke="#3b6fe0" stroke-width="1.4"/>' +
+        '<text x="105" y="14" font-size="12">A</text><text x="164" y="56" font-size="12">B</text>' +
+        '<text x="144" y="130" font-size="12">C</text><text x="72" y="130" font-size="12">D</text>' +
+        '<text x="46" y="56" font-size="12">E</text>' +
+        '<text x="176" y="82" font-size="11" fill="#3b6fe0">5 条对角线</text>' +
+        '<text x="176" y="100" font-size="11" fill="#334155">每条所对圆心角 144°</text></svg>',
+      hint: '(1) 每条对角线都是「隔一个顶点」的弦，所对圆心角都是 2×72°=144°。 (2) 内角 108° 给 ∠BAC=36°；连 AC、BD 交于 P，或用托勒密定理列出 d² = 1 + d。',
+      steps: [
+        '<b>(1) 对角线相等：</b>正五边形内接于圆，相邻顶点所对圆心角为 360°/5 = 72°；任意一条对角线连结隔一个顶点的两点，所对圆心角都是 144°，同圆中相等的圆心角所对的弦相等 ⟹ 5 条对角线相等。',
+        '<b>(2) 求长：</b>设对角线长 d。把 A、B、C、D 看成圆内接四边形：AB = BC = CD = 1，AC = BD = d。',
+        '<b>托勒密定理</b>（圆内接四边形两对角线乘积 = 两组对边乘积之和）：AC·BD = AB·CD + BC·AD ⟹ d·d = 1×1 + 1×d ⟹ <b>d² = d + 1</b>。',
+        '（只用相似的证法：内角 108° ⟹ ∠BAC = 36°；连 AC、BD 交于 P，可证 △ABP ∽ △CAB，同样导出 d² = d + 1。）',
+        '解 d² − d − 1 = 0，取正根得 <b>d = (1+√5)/2 ≈ 1.618</b>（黄金比）。'
+      ],
+      ans: '5 条对角线相等；长 (1+√5)/2',
+      trap: '黄金比 (1+√5)/2 ≈ 1.618 与它的倒数 (√5−1)/2 ≈ 0.618 别混：对角线比边长长，必大于 1。',
+      flash: 'pentadiag'
+    },
+    { id: 'd3q11', day: '第 3 天', tag: '综合题探究 Q11 · 翻折与面积比', src: '2026 河北中考 · P15 第 11 题',
+      title: '四边形 ABCD 中 AD∥BC，BC = 3AD，过 A 作 AE∥DC 交 BC 于 E；将 △ABE 沿 AE 翻折得 △AB′E，B′A、B′E 分别与直线 DC 交于 M、N。求 S△MB′N : S△ABE。',
+      svg: '<svg viewBox="0 0 250 165" width="250" height="165">' +
+        '<polygon points="62,42 108,42 168,116 32,116" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+        '<line x1="62" y1="42" x2="132" y2="116" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<polygon points="62,42 198,70 132,116" fill="none" stroke="#b45309" stroke-width="1.8"/>' +
+        '<line x1="108" y1="42" x2="168" y2="116" stroke="#334155" stroke-width="1.6"/>' +
+        '<text x="54" y="36" font-size="12">A</text><text x="110" y="36" font-size="12">D</text>' +
+        '<text x="20" y="128" font-size="12">B</text><text x="126" y="130" font-size="12">E</text>' +
+        '<text x="172" y="130" font-size="12">C</text><text x="202" y="70" font-size="12">B′</text>' +
+        '<text x="132" y="58" font-size="11" fill="#b91c1c">M</text>' +
+        '<text x="144" y="104" font-size="11" fill="#b91c1c">N</text></svg>',
+      hint: '先证 ADCE 是平行四边形得 EC = AD，于是 BE = 2AD。再由 AE∥DC 得 △MB′N ∽ △AB′E（≅△ABE），关键求 B′ 到 DC 与 B′ 到 AE 的距离之比。',
+      steps: [
+        'AD∥BC 且 AE∥DC ⟹ <b>ADCE 是平行四边形</b>，EC = AD。又 BC = 3AD ⟹ BE = BC − EC = 2AD。设 AD = a，则 BE = 2a。',
+        '翻折 ⟹ △AB′E ≅ △ABE，且 B′ 与 B 关于 AE 对称，所以 d(B′, AE) = d(B, AE)。',
+        'AE∥DC，两平行线 AE、DC 之间的距离等于平行四边形 ADCE 以 AE 为底的高，也等于 B 到 AE 距离的 1/2（因为 BE = 2EC、B、E、C 共线，用坐标或同高面积比可证：d(B, AE) : d(AE, DC) = BE : EC = 2 : 1）。',
+        '于是 d(B′, DC) = d(B′, AE) − d(AE, DC) = 2k − k = k，而 d(B′, AE) = 2k，比值 = 1/2。',
+        'MN 在直线 DC 上且 MN∥AE ⟹ <b>△MB′N ∽ △AB′E</b>，相似比 = d(B′,DC)/d(B′,AE) = 1/2。',
+        '所以 S△MB′N : S△AB′E = (1/2)² = 1/4；又 S△AB′E = S△ABE ⟹ <b>S△MB′N : S△ABE = 1/4</b>。'
+      ],
+      ans: '1 : 4（即 1/4）',
+      trap: '翻折只保证 △AB′E ≅ △ABE，不能直接认为 MN 是中位线；要先由 BE = 2AD 与平行线间距推出相似比 1/2，再平方得面积比 1/4。',
+      flash: 'simareacomb'
+    },
+    { id: 'd3q12', day: '第 3 天', tag: '综合题探究 Q12 · 面积比与最值', src: '2026 广州中考模拟改编 · P15 第 12 题',
+      title: '▱ABCD 的顶点 A、D 分别在 △EFG 的边 EF、EG 上，点 B、C 在边 FG 上。(1) 若 EA = 2AF，求 S▱ABCD / S△EFG；(2) 求 S▱ABCD / S△EFG 的最大值。',
+      svg: '<svg viewBox="0 0 250 165" width="250" height="165">' +
+        '<polygon points="125,20 28,128 222,128" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+        '<polygon points="74,74 176,74 152,128 50,128" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<text x="120" y="14" font-size="12">E</text><text x="18" y="136" font-size="12">F</text>' +
+        '<text x="226" y="136" font-size="12">G</text>' +
+        '<text x="64" y="68" font-size="12">A</text><text x="180" y="68" font-size="12">D</text>' +
+        '<text x="42" y="142" font-size="12">B</text><text x="152" y="142" font-size="12">C</text>' +
+        '<text x="96" y="102" font-size="11" fill="#3b6fe0">AD∥FG</text></svg>',
+      hint: '设 t = EA/EF。由 AD∥FG 得 △EAD ∽ △EFG，所以 AD = t·FG；▱ 的高是 △ 高的 (1−t)。注意 ▱ 面积带底×高、△ 面积带 ½。',
+      steps: [
+        '设 t = EA/EF（0 < t < 1）。AD∥FG ⟹ <b>△EAD ∽ △EFG</b> ⟹ AD = t·FG。',
+        '设 △EFG 在 FG 边上的高为 H，则 ▱ABCD 的高为 (1−t)H。',
+        '所以 S▱/S△ = [AD·(1−t)H] / [½·FG·H] = <b>2t(1−t)</b>。',
+        '<b>(1)</b> EA = 2AF ⟹ EA:AF = 2:1 ⟹ t = 2/3，S▱/S△ = 2×(2/3)×(1/3) = <b>4/9</b>。',
+        '<b>(2)</b> S▱/S△ = 2t(1−t) = −2(t − 1/2)² + 1/2，当 t = 1/2（A、D 分别为 EF、EG 中点）时取<b>最大值 1/2</b>。'
+      ],
+      ans: '(1) 4/9；(2) 最大值 1/2',
+      trap: '别漏系数 2：▱ 面积 = 底×高，△ 面积 = ½×底×高；这题已在「数学闪练卡 → 平行四边形内嵌相似面积比与最值」中可反复练。',
+      flash: 'simmaxarea'
+    }
+  ];
+
+  /* ---------- 过关自测：10 题（答案均为精确数或分数） ---------- */
+  var QUIZ = [
+    { id: 'q1', tag: '射影定理', prompt: 'AB 是 ⊙O 的直径，弦 CD ⊥ AB 于 P。若 PA = 4，PB = 9，求 PC。',
+      fields: [{ type: 'num', label: 'PC =', ans: 6 }],
+      hint: 'PC² = PA·PB（射影型相似）。',
+      explain: 'PC² = 4×9 = 36 ⟹ PC = 6。', flash: 'simproj' },
+    { id: 'q2', tag: '切割线定理', prompt: '从 ⊙O 外一点 D 引切线 DB，割线 DCO 过圆心交 ⊙O 于 C、E（C 在 D、E 之间）。若 CD = 4，BD = 6，求半径 R。',
+      fields: [{ type: 'num', label: 'R =', ans: 2.5 }],
+      hint: 'BD² = CD·DE，且 DE = CD + 2R。',
+      explain: 'DE = 36 ÷ 4 = 9，2R = 9 − 4 = 5 ⟹ R = 2.5。', flash: 'simproj' },
+    { id: 'q3', tag: '位似画法', prompt: '以点 O 为位似中心，画相似比（新:原）= 1:3 的位似图形，共有几种画法？',
+      fields: [{ type: 'choice', label: '画法种数 =', options: ['1 种', '2 种', '3 种', '4 种'], ans: 1 }],
+      hint: '对应点可在位似中心同侧或异侧。',
+      explain: '同侧 k = +1/3、异侧 k = −1/3，共 2 种。', flash: 'simhomothety' },
+    { id: 'q4', tag: '坐标位似', prompt: '以原点 O 为位似中心，位似比 k = −0.5，点 P 坐标为 (4, −6)。求 P′ 的横、纵坐标。',
+      fields: [{ type: 'num', label: '横坐标 =', ans: -2 }, { type: 'num', label: '纵坐标 =', ans: 3 }],
+      hint: '两个坐标都乘 k，注意负号。',
+      explain: 'x′ = (−0.5)×4 = −2，y′ = (−0.5)×(−6) = 3，所以 P′(−2, 3)。', flash: 'simhomothety' },
+    { id: 'q5', tag: '位似对应边', prompt: '两图形以 O 为位似中心，相似比（新:原）= 2:5，原图线段 AB = 30，求对应线段 A′B′。',
+      fields: [{ type: 'num', label: 'A′B′ =', ans: 12 }],
+      hint: '新:原 = 2:5，用 AB 乘 2/5。',
+      explain: 'A′B′ = 30 × 2/5 = 12。', flash: 'simhomothety' },
+    { id: 'q6', tag: '斜边高', prompt: 'Rt△ABC 两直角边 AC = 90 cm，BC = 120 cm，求斜边 AB 上的高 h（cm）。',
+      fields: [{ type: 'num', label: 'h =', ans: 72 }],
+      hint: 'AB = 150，由面积 ½·AC·BC = ½·AB·h 得 h = AC·BC/AB。',
+      explain: 'h = 90×120/150 = 72 cm。', flash: 'simrectmax' },
+    { id: 'q7', tag: '内接矩形最值', prompt: 'Rt△ABC 两直角边 AC = 90 cm，BC = 120 cm。矩形 EFGH 一边 EF 在斜边 AB 上，求能裁出的最大面积（cm²）。',
+      fields: [{ type: 'num', label: '最大面积 =', ans: 2700 }],
+      hint: 'S_max = ab/4 = 斜边×斜边高/4。',
+      explain: 'S_max = 90×120/4 = 2700 cm²（此时高 36 cm、EF = 75 cm）。', flash: 'simrectmax' },
+    { id: 'q8', tag: '内接矩形尺寸', prompt: '同上题（AC = 90 cm，BC = 120 cm），矩形面积最大时的高是多少 cm？',
+      fields: [{ type: 'num', label: '高 =', ans: 36 }],
+      hint: '矩形高 = 斜边高的一半。',
+      explain: '斜边高 72 cm，一半是 36 cm。', flash: 'simrectmax' },
+    { id: 'q9', tag: '正五边形对角线', prompt: '正五边形边长为 1，对角线长 d 满足 d² − d = ?',
+      fields: [{ type: 'num', label: 'd² − d =', ans: 1 }],
+      hint: '由托勒密定理 d² = 1 + d。',
+      explain: 'd² = d + 1 ⟹ d² − d = 1，正根 d = (1+√5)/2。', flash: 'pentadiag' },
+    { id: 'q10', tag: '平行四边形内嵌最值', prompt: '▱ABCD 内接于 △EFG（A、D 在 EF、EG 上，B、C 在 FG 上），若 EA = 2AF，求 S▱ABCD / S△EFG（写分数如 4/9）。',
+      fields: [{ type: 'num', label: '面积比 =', ans: 4 / 9 }],
+      hint: '设 t = EA/EF，S▱/S△ = 2t(1−t)。',
+      explain: 't = 2/3，比值 = 2×(2/3)×(1/3) = 4/9；最大值为 1/2。', flash: 'simmaxarea' }
+  ];
+
+  /* ---------- 判分（支持分数、比号、全角、负号） ---------- */
+  var VULGAR = { '½': .5, '⅓': 1 / 3, '⅔': 2 / 3, '¼': .25, '¾': .75, '⅕': .2, '⅖': .4, '⅗': .6, '⅘': .8 };
+  function parseNum(s) {
+    s = String(s == null ? '' : s).trim().replace(/[−－—–]/g, '-').replace(/[／]/g, '/')
+      .replace(/[，,]/g, '').replace(/\s+/g, '');
+    if (!s) return NaN;
+    if (VULGAR[s] != null) return VULGAR[s];
+    if (/^[-+]?(\d+(\.\d*)?|\.\d+)$/.test(s)) return parseFloat(s);
+    var m = s.match(/^([-+]?\d+)\/([-+]?\d+)$/);
+    if (m && parseFloat(m[2])) return parseFloat(m[1]) / parseFloat(m[2]);
+    var mr = s.match(/^([-+]?\d+(?:\.\d+)?)[:：∶]([-+]?\d+(?:\.\d+)?)$/);
+    if (mr && parseFloat(mr[2])) return parseFloat(mr[1]) / parseFloat(mr[2]);
+    return NaN;
+  }
+  function judge(q, raws) {
+    var good = true;
+    q.fields.forEach(function (f, i) {
+      var v = f.type === 'choice' ? Number(raws[i]) : parseNum(raws[i]);
+      if (!isFinite(v) || Math.abs(v - f.ans) > 1e-6) good = false;
+    });
+    return good;
+  }
+
+  var tab = 'plan';
+  var openHint = {}, openSol = {};
+  var el = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function upProg() {
+    var solvedNeed = QUIZ.length, solved = 0;
+    QUIZ.forEach(function (q) {
+      var r = db.quiz[q.id];
+      if (r && r.ok && !r.hint) solved++;
+    });
+    var read = 0;
+    PROBLEMS.forEach(function (p) { if (db.prob[p.id] && db.prob[p.id].sol) read++; });
+    var pct = Math.round((solved * 0.6 + read * 0.4) / (solvedNeed * 0.6 + PROBLEMS.length * 0.4) * 100);
+    el('pBar').style.width = pct + '%';
+    el('hTag').textContent = '独立过关 ' + solved + ' / ' + QUIZ.length;
+    el('pTxt').textContent = '逐题精讲已看 ' + read + '/' + PROBLEMS.length +
+      ' · 无提示独立做对 ' + solved + '/' + QUIZ.length + '（看过提示做对不计入「独立」）';
+  }
+
+  function viewPlan() {
+    var h = '<h2>三天内容清单与建议路径</h2>' +
+      '<p class="muted small">按「先补方法 → 再啃 3 道图形研究 → 过教材基础 → 收尾两道面积比」的顺序，约 60–90 分钟可跟上进度。每道题先自己动笔 3 分钟，再看提示。</p>' +
+      '<div class="daygrid">';
+    DAYS.forEach(function (d, i) {
+      h += '<div class="day"><div class="dh">' + esc(d.d) + '</div><div><b>' + esc(d.t) + '</b></div><ul>';
+      d.items.forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
+      h += '</ul></div>';
+    });
+    h += '</div><div class="card" style="margin-top:14px"><h3>建议四步走</h3><ol class="steps">' +
+      '<li>看 <b>方法讲解</b> 4 张卡（一级结论 / 三类构造 / 位似 / 面积最值），把「为什么想到」读一遍。</li>' +
+      '<li>做 <b>逐题精讲</b> 10 题：先自己写，卡住再点「看提示」，最后对完整解答并自评是否真独立看懂。</li>' +
+      '<li>过 <b>过关自测</b> 10 题：不看提示独立做对才算过关；错题点下方按钮直达闪练卡对应题型换数字再练。</li>' +
+      '<li>用 <b>清单与打印</b> 打一张 A4 重做清单，隔一天再盲做一遍。</li></ol></div>';
+    h += '<div class="card"><h3>与「数学闪练卡」的分工</h3><p class="kv">' +
+      '三天内容里有 <b>4 类新基础题型</b>已补录进闪练卡「基础快练 → 相似三角形」板块，参数化换数字反复练：' +
+      '<a class="btn" target="_blank" href="' + FLAMP + 'simproj">圆中射影型相似</a> ' +
+      '<a class="btn" target="_blank" href="' + FLAMP + 'simhomothety">位似</a> ' +
+      '<a class="btn" target="_blank" href="' + FLAMP + 'simrectmax">内接矩形最值</a> ' +
+      '<a class="btn" target="_blank" href="' + FLAMP + 'pentadiag">正五边形对角线</a>' +
+      '</p><p class="muted small">图形研究5 的三道综合解答题与综合题探究 Q11/Q12 步骤较长，留在本页逐题精讲，不塞进快练。</p></div>';
+    return h;
+  }
+
+  function viewMethod() {
+    var h = '<h2>四个核心方法（知其所以然）</h2>';
+    METHODS.forEach(function (m, i) {
+      h += '<div class="card"><div class="row" style="justify-content:space-between"><h3>' + (i + 1) + '. ' + esc(m.title) + '</h3>' +
+        '<span class="badge">' + esc(m.src) + '</span></div><div class="two"><div>' +
+        '<p class="kv"><b>核心：</b>' + esc(m.kp) + '</p>' +
+        '<p class="kv"><b>为什么想到：</b>' + esc(m.why) + '</p>' +
+        '<p class="kv"><b>适用条件：</b>' + esc(m.cond) + '</p>' +
+        '<p class="kv"><b>易错边界：</b>' + esc(m.trap) + '</p></div>' +
+        '<figure class="figure">' + m.svg + '<figcaption>示意图（不按比例）</figcaption></figure></div></div>';
+    });
+    return h;
+  }
+
+  function viewProblems() {
+    var h = '<h2>逐题精讲（10 题）</h2><p class="muted small">先动笔，再点提示，最后展开解答；自评「独立看懂」只由孩子自己点，页面不代判。</p>';
+    PROBLEMS.forEach(function (p, idx) {
+      var st = db.prob[p.id] || {};
+      h += '<div class="card"><div class="row" style="justify-content:space-between">' +
+        '<h3>' + (idx + 1) + '. <span class="badge">' + esc(p.day) + '</span>' + esc(p.tag) + '</h3>' +
+        '<span class="small muted">' + esc(p.src) + '</span></div>' +
+        '<div class="two"><div><p>' + esc(p.title) + '</p>' +
+        '<div class="row no-print" style="margin:10px 0">' +
+        '<button class="btn" data-act="hint" data-id="' + p.id + '">' + (openHint[p.id] ? '收起提示' : '看提示') + '</button>' +
+        '<button class="btn primary" data-act="sol" data-id="' + p.id + '">' + (openSol[p.id] ? '收起解答' : '看完整解答') + '</button>' +
+        '<button class="btn ' + (st.indep ? 'ok' : '') + '" data-act="indep" data-id="' + p.id + '">' + (st.indep ? '✓ 独立看懂' : '自评：独立看懂') + '</button>' +
+        '</div><div class="hintbox ' + (openHint[p.id] ? 'on' : '') + '" id="hint-' + p.id + '"><b>提示：</b>' + esc(p.hint) + '</div>' +
+        '<div class="solbox ' + (openSol[p.id] ? 'on' : '') + '" id="sol-' + p.id + '"><b>完整解答</b><ol class="steps">' +
+        p.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') +
+        '</ol><p style="margin:10px 0 4px"><b>答案：</b>' + esc(p.ans) + '</p>' +
+        '<p class="small" style="color:var(--bad)"><b>易错提醒：</b>' + esc(p.trap) + '</p>' +
+        '<p class="small"><a class="btn" target="_blank" href="' + FLAMP + p.flash + '">去闪练卡练同类 →</a></p></div></div>' +
+        '<figure class="figure">' + p.svg + '<figcaption>题图（示意，不按比例）</figcaption></figure></div></div>';
+    });
+    return h;
+  }
+
+  function viewQuiz() {
+    var h = '<h2>过关自测（10 题）</h2><p class="muted small">建议先不点提示，一次做完再看解析。分数可写 4/9，负数写 −2；看过提示做对不计入「独立过关」。</p>';
+    QUIZ.forEach(function (q, i) {
+      var r = db.quiz[q.id] || {};
+      h += '<div class="card"><div class="qitem"><div class="row" style="justify-content:space-between">' +
+        '<h3>' + (i + 1) + '. <span class="badge">' + esc(q.tag) + '</span></h3>' +
+        (r.ok ? '<span class="badge ' + (r.hint ? 'warn' : 'ok') + '">' + (r.hint ? '看提示后做对' : '✓ 独立做对') + '</span>' : '') +
+        '</div><p>' + esc(q.prompt) + '</p><div class="qfields">';
+      q.fields.forEach(function (f, j) {
+        if (f.type === 'choice') {
+          h += '<label>' + esc(f.label) + ' <select data-q="' + q.id + '" data-j="' + j + '">' +
+            '<option value="">请选择</option>' + f.options.map(function (o, k) {
+              return '<option value="' + k + '">' + esc(o) + '</option>';
+            }).join('') + '</select></label>';
+        } else {
+          h += '<label>' + esc(f.label) + ' <input type="text" inputmode="decimal" data-q="' + q.id + '" data-j="' + j + '" autocomplete="off"></label>';
+        }
+      });
+      h += '<button class="btn primary" data-act="submit" data-id="' + q.id + '">提交</button>' +
+        '<button class="btn" data-act="qhint" data-id="' + q.id + '">提示</button>' +
+        '<a class="btn" target="_blank" href="' + FLAMP + q.flash + '">练同类</a>' +
+        '</div><div class="fb" id="fb-' + q.id + '"></div></div></div>';
+    });
+    return h;
+  }
+
+  function viewPrint() {
+    var h = '<div class="card"><h2>打印清单（A4 纵向）</h2>' +
+      '<p class="no-print muted small">打印时自动隐藏按钮与答案，只留三天目录、关键结论和 10 道题，适合隔天盲做一遍。</p>' +
+      '<div class="row no-print" style="margin-bottom:12px"><button class="btn primary" onclick="window.print()">打印 A4 清单</button></div>' +
+      '<h3>关键结论速记</h3><ul class="kv">' +
+      '<li>圆中导角三件套：直径 → 90°；同弧 → 圆周角相等；圆内接四边形 → 对角互补 / 外角=内对角。</li>' +
+      '<li>射影型相似：PC² = PA·PB；切割线：BD² = CD·DE（DE = CD + 2R）。</li>' +
+      '<li>位似：同侧、异侧共 2 种画法；以原点为中心 (x,y)→(kx,ky)。</li>' +
+      '<li>直角三角形内接矩形（一边在斜边上）：S_max = ab/4，高 = 斜边高的一半。</li>' +
+      '<li>正五边形对角线（边长 a）：d = a(1+√5)/2，d² − ad = a²。</li>' +
+      '<li>平行四边形内嵌 △：S▱/S△ = 2t(1−t)，最大 1/2（t = EA/EF）。</li></ul>' +
+      '<h3 style="margin-top:16px">10 题重做清单（不附答案）</h3><ol class="steps">';
+    PROBLEMS.forEach(function (p) { h += '<li>[' + esc(p.day) + ' · ' + esc(p.tag) + '] ' + esc(p.title) + '</li>'; });
+    h += '</ol><p class="small muted">第 15 题（双标杆测高）题干图片不完整，等补全后再练。</p></div>';
+    return h;
+  }
+
+  function render() {
+    var h = viewPlan();
+    if (tab === 'method') h = viewMethod();
+    if (tab === 'problems') h = viewProblems();
+    if (tab === 'quiz') h = viewQuiz();
+    if (tab === 'print') h = viewPrint();
+    el('view').innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) {
+      b.className = b.getAttribute('data-tab') === tab ? 'on' : '';
+    });
+    upProg();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button');
+    if (!t) return;
+    if (t.getAttribute('data-tab')) { tab = t.getAttribute('data-tab'); render(); return; }
+    var act = t.getAttribute('data-act'), id = t.getAttribute('data-id');
+    if (!act || !id) return;
+    if (act === 'hint') {
+      openHint[id] = !openHint[id]; render();
+    } else if (act === 'sol') {
+      openSol[id] = !openSol[id];
+      if (openSol[id]) {
+        if (!db.prob[id]) db.prob[id] = {};
+        db.prob[id].sol = true; save();
+      }
+      render();
+    } else if (act === 'indep') {
+      if (!db.prob[id]) db.prob[id] = {};
+      db.prob[id].indep = !db.prob[id].indep; save(); render();
+    } else if (act === 'qhint') {
+      var q = QUIZ.filter(function (x) { return x.id === id; })[0];
+      var box = el('fb-' + id);
+      box.className = 'fb on bad';
+      box.innerHTML = '<b>提示：</b>' + esc(q.hint) + '<br><span class="small">本题看过提示，做对只记「看提示后做对」。</span>';
+      db.quiz[id] = Object.assign({}, db.quiz[id], { hint: true }); save(); upProg();
+    } else if (act === 'submit') {
+      var qu = QUIZ.filter(function (x) { return x.id === id; })[0];
+      var raws = [];
+      qu.fields.forEach(function (f, j) {
+        var inp = document.querySelector('[data-q="' + id + '"][data-j="' + j + '"]');
+        raws.push(inp ? inp.value : '');
+      });
+      var ok = judge(qu, raws), fb = el('fb-' + id), prev = db.quiz[id] || {};
+      fb.className = 'fb on ' + (ok ? 'ok' : 'bad');
+      fb.innerHTML = (ok ? '<b>✓ 做对了</b>' : '<b>还不对，再核对一次条件</b>') +
+        '<br>' + esc(qu.explain) + '<br><span class="small">想换数字再练：<a target="_blank" href="' +
+        FLAMP + qu.flash + '">去闪练卡 →</a></span>';
+      db.quiz[id] = { ok: ok, hint: !!prev.hint, ts: Date.now() }; save(); upProg();
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -32,6 +32,7 @@ pub 数学/周末急救包.html         数学/周末急救包.html
 pub 数学/坐标图象训练.html       数学/坐标图象训练.html
 pub 数学/数学闪练卡.html         数学/数学闪练卡.html
 pub 数学/数学三周冲刺-快捷导航.html 数学/数学三周冲刺-快捷导航.html
+pub 数学/请假三天补学-圆与相似.html 数学/请假三天补学-圆与相似.html
 pub 数学/题库图片.js             数学/题库图片.js
 pub 数学/中考数学公式列表.html   数学/中考数学公式列表.html
 pub 数学/错题本.html             数学/错题本.html

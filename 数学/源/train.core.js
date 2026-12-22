@@ -3147,6 +3147,192 @@ var MT = (function () {
     };
   }
 
+  /* =====================================================================
+     2026-12-22 请假三天（12.20–12.22）学习内容补录 4 类基础题型：
+       ① 圆中射影型相似（垂径+射影 / 切线-割线）—— 图形研究5 类型一、教材 31 章 Q11；
+       ② 位似（两种画法 / 坐标位似 / 对应边）—— 教材 Q12；
+       ③ 直角三角形内接矩形最大面积 —— 教材 Q13；
+       ④ 正五边形对角线（黄金分割）—— 教材 Q14。
+     教材 Q15 题干图片不完整，暂不录入；图形研究5 类型二/三与综合题探究 Q11/Q12
+     属综合解答题，收进「请假三天补学-圆与相似.html」精讲。
+     ===================================================================== */
+  /* ① 射影型相似：PA·PB = PC²（a·b 为完全平方）；切线-割线：BD² = CD·(CD+2R) */
+  var SIMPROJ_LEG = [[1, 4], [1, 9], [1, 16], [1, 25], [4, 9], [4, 16],
+                     [4, 25], [9, 16], [9, 25], [2, 8], [2, 18], [3, 12],
+                     [3, 27], [5, 20], [8, 18], [16, 25]];
+  /* [CD, 直径 2R, 切线 BD]，满足 BD² = CD·(CD+2R) */
+  var SIMPROJ_TAN = [[4, 5, 6], [2, 6, 4], [1, 8, 3], [4, 12, 8], [9, 16, 15],
+                     [8, 10, 12], [16, 9, 20], [1, 3, 2], [1, 15, 4], [9, 7, 12],
+                     [4, 21, 10], [16, 20, 24], [25, 11, 30]];
+  function genSimProj(r) {
+    var mode = ri(r, 0, 3);
+    if (mode <= 1) {
+      var t = pick(r, SIMPROJ_LEG), pa = t[0], pb = t[1], pc = Math.sqrt(pa * pb);
+      if (mode === 0) {
+        return {
+          id: 'drill.simproj', kind: 'simproj', title: '圆中射影型相似·垂径与射影定理',
+          prompt: 'AB 是 ⊙O 的直径，弦 CD ⊥ AB 于点 P。若 PA = ' + pa + '，PB = ' + pb + '，求 PC 的长。',
+          fields: [{ type: 'num', label: 'PC =', ans: pc }],
+          tip: 'AB 是直径 ⟹ ∠ACB = 90°；CD ⊥ AB ⟹ △APC ∽ △CPB（射影型相似），所以 PC² = PA·PB。也可由垂径定理 PC = PD 与相交弦定理 PA·PB = PC·PD 得到。',
+          explain: ['直径所对圆周角为直角：∠ACB = 90°，CP 是斜边 AB 上的高。',
+            '射影型相似：△APC ∽ △CPB ⟹ PC² = PA·PB = ' + pa + '×' + pb + ' = ' + (pa * pb) + '。',
+            '所以 PC = √' + (pa * pb) + ' = ' + pc + '。',
+            '坑：别写成 PC² = PA + PB，也别把 PC 与弦长 CD 混（CD = 2PC）。'],
+          kp: ['相似三角形', '射影定理', '垂径定理']
+        };
+      }
+      return {
+        id: 'drill.simproj', kind: 'simproj', title: '圆中射影型相似·反求分段',
+        prompt: 'AB 是 ⊙O 的直径，弦 CD ⊥ AB 于点 P。若 PC = ' + pc + '，PA = ' + pa + '，求 PB 的长。',
+        fields: [{ type: 'num', label: 'PB =', ans: pb }],
+        tip: '由射影型相似得 PC² = PA·PB；已知 PC 与 PA 时，PB = PC² ÷ PA。',
+        explain: ['△APC ∽ △CPB ⟹ PC² = PA·PB。',
+          'PB = PC² / PA = ' + (pc * pc) + ' ÷ ' + pa + ' = ' + pb + '。',
+          '坑：别用勾股定理直接算——AC、BC 都不知道，先用相似列比例式。'],
+        kp: ['相似三角形', '射影定理', '垂径定理']
+      };
+    }
+    var c = pick(r, SIMPROJ_TAN), cd = c[0], dia = c[1], bd = c[2], rad = dia / 2;
+    if (mode === 2) {
+      return {
+        id: 'drill.simproj', kind: 'simproj', title: '圆中射影型相似·切线与割线',
+        prompt: '从 ⊙O 外一点 D 引切线 DB（B 为切点），割线 DCO 经过圆心 O，交 ⊙O 于 C、E 两点（C 在 D、E 之间，E 是 C 的对径点）。若 CD = ' + cd + '，⊙O 的半径为 ' + d(rad) + '，求切线 BD 的长。',
+        fields: [{ type: 'num', label: 'BD =', ans: bd }],
+        tip: '连 OB：切线 ⟹ OB ⊥ BD，Rt△OBD 中 OD = R + CD，由勾股得 BD² = (R+CD)² − R² = CD·(CD+2R)（切割线定理）。',
+        explain: ['连半径 OB，BD 是切线 ⟹ ∠OBD = 90°；OD = OC + CD = ' + d(rad) + ' + ' + cd + ' = ' + d(rad + cd) + '。',
+          '勾股：BD² = OD² − OB² = ' + d(rad + cd) + '² − ' + d(rad) + '² = CD·(CD + 2R) = ' + cd + '×' + (cd + dia) + ' = ' + (bd * bd) + '。',
+          '所以 BD = ' + bd + '。（即切割线定理 BD² = DC·DE）',
+          '坑：割线经过圆心时 DE = CD + 2R，别只乘 CD 或用 OD 当 DE。'],
+        kp: ['相似三角形', '切割线定理', '切线性质']
+      };
+    }
+    return {
+      id: 'drill.simproj', kind: 'simproj', title: '圆中射影型相似·切线反求半径',
+      prompt: '从 ⊙O 外一点 D 引切线 DB（B 为切点），割线 DCO 经过圆心 O，交 ⊙O 于 C、E 两点（E 是 C 的对径点）。若 CD = ' + cd + '，BD = ' + bd + '，求 ⊙O 的半径 R。',
+      fields: [{ type: 'num', label: 'R =', ans: rad }],
+      tip: '切割线定理 BD² = CD·DE，而 DE = CD + 2R，所以 R = (BD² ÷ CD − CD) ÷ 2。',
+      explain: ['BD² = CD·DE ⟹ DE = ' + (bd * bd) + ' ÷ ' + cd + ' = ' + (cd + dia) + '。',
+        'DE = CD + 2R ⟹ 2R = ' + (cd + dia) + ' − ' + cd + ' = ' + dia + '，所以 R = ' + d(rad) + '。',
+        '坑：把 DE 当成半径或弦长；DE 是从圆外点 D 到远端交点 E 的整条割线。'],
+      kp: ['相似三角形', '切割线定理', '切线性质']
+    };
+  }
+
+  /* ② 位似：位似中心同侧/异侧两种画法；以原点为中心 (x,y)→(kx,ky)
+     案例空间压到 <200，保证 3000 个 seed 的两套扫法都能饱和一致（POOLS == enumerateKind）。 */
+  var SIMHOMO_K = [2, 3, 4, 5];
+  var SIMHOMO_COORD = [[2, 3], [-2, 3], [3, -4], [-3, -2], [4, 6], [-4, 5], [5, -2], [-5, -6], [6, -3], [-6, 6]];
+  var SIMHOMO_SCALE = [[1, 2], [1, 3], [1, 4], [2, 3], [3, 4], [2, 5]];
+  var SIMHOMO_SIDE = [6, 12, 18, 24, 30, 36];
+  function genSimHomothety(r) {
+    var mode = ri(r, 0, 2);
+    if (mode === 0) {
+      var n = pick(r, SIMHOMO_K), oa = ri(r, 2, 12) * n;
+      var ways = shuffle(r, ['1 种', '2 种', '3 种', '4 种']);
+      return {
+        id: 'drill.simhomothety', kind: 'simhomothety', title: '位似·两种画法与位似比',
+        prompt: '以点 O 为位似中心，在方格纸中画四边形 A′B′C′D′，使它与四边形 ABCD 的相似比为 1:' + n + '（新图:原图 = 1:' + n + '）。若 OA = ' + oa + '，求画法种数与 OA′ 的长。',
+        fields: [
+          { type: 'choice', label: '画法种数 =', options: ways, ans: ways.indexOf('2 种') },
+          { type: 'num', label: 'OA′ =', ans: oa / n }
+        ],
+        tip: '位似图形可在位似中心同侧（位似比 k = +1/' + n + '）或异侧（k = −1/' + n + '），所以有 2 种画法；对应点满足 OA′ = |k|·OA。',
+        explain: ['同侧：A′ 在线段 OA 上，OA′ = OA/' + n + ' = ' + (oa / n) + '。',
+          '异侧：A′ 在 AO 的反向延长线上，OA′ 仍为 ' + (oa / n) + '。',
+          '所以共 2 种画法，OA′ = ' + (oa / n) + '。',
+          '坑：相似比 1:' + n + ' 是新图:原图，别乘反；也别漏掉异侧那一种画法。'],
+        kp: ['位似', '位似中心', '相似比']
+      };
+    }
+    if (mode === 1) {
+      var k = pick(r, [2, -2, 1, -1, 0.5, -0.5, 0.75, -0.75]);
+      var pt = pick(r, SIMHOMO_COORD), x = pt[0], y = pt[1];
+      return {
+        id: 'drill.simhomothety', kind: 'simhomothety', title: '位似·以原点为中心的坐标变换',
+        prompt: '以原点 O 为位似中心，位似比 k = ' + d(k) + '（k > 0 同侧，k < 0 异侧），点 P 的坐标为 (' + x + ', ' + y + ')。求它的对应点 P′ 的坐标。',
+        fields: [
+          { type: 'num', label: 'P′ 的横坐标 =', ans: k * x },
+          { type: 'num', label: 'P′ 的纵坐标 =', ans: k * y }
+        ],
+        tip: '以原点为位似中心、位似比为 k 时，对应点坐标直接乘 k：(x, y) → (kx, ky)。k < 0 表示位于位似中心另一侧。',
+        explain: ['x′ = k·x = ' + d(k) + '×(' + x + ') = ' + d(k * x) + '。',
+          'y′ = k·y = ' + d(k) + '×(' + y + ') = ' + d(k * y) + '。',
+          '所以 P′(' + d(k * x) + ', ' + d(k * y) + ')。',
+          '坑：k 为负时两个坐标都要变号，不是只变横坐标；也别把 |k| 当成 k 漏掉负号。'],
+        kp: ['位似', '坐标变换', '相似比']
+      };
+    }
+    var sc = pick(r, SIMHOMO_SCALE), m = sc[0], n2 = sc[1], side = pick(r, SIMHOMO_SIDE) * n2;
+    return {
+      id: 'drill.simhomothety', kind: 'simhomothety', title: '位似·对应边长与相似比',
+      prompt: '两个图形以点 O 为位似中心，相似比（新图:原图）= ' + m + ':' + n2 + '。原图中线段 AB = ' + side + '，求新图中对应线段 A′B′ 的长。',
+      fields: [{ type: 'num', label: 'A′B′ =', ans: side * m / n2 }],
+      tip: '位似是特殊的相似：对应线段之比等于相似比（新:原）；位似图形对应边互相平行（或共线）。',
+      explain: ['相似比 = 新:原 = ' + m + ':' + n2 + '。',
+        'A′B′ = AB × ' + m + '/' + n2 + ' = ' + side + '×' + m + '/' + n2 + ' = ' + frac(side * m / n2) + '。',
+        '坑：位似比的方向别写反（新:原 还是 原:新）。'],
+      kp: ['位似', '相似比', '对应线段']
+    };
+  }
+
+  /* ③ 直角三角形内接矩形最大面积（一边在斜边上）：S_max = c·h/4 = ab/4 */
+  var SIMRECT_LEGS = [[30, 40], [60, 80], [90, 120], [15, 20], [9, 12], [12, 16], [18, 24], [7, 24], [5, 12]];
+  function genSimRectMax(r) {
+    var t = pick(r, SIMRECT_LEGS), a = t[0], b = t[1];
+    var c = Math.sqrt(a * a + b * b), h = a * b / c;
+    if (r() < 0.5) {
+      return {
+        id: 'drill.simrectmax', kind: 'simrectmax', title: '直角三角形内接矩形·最大面积',
+        prompt: '△ABC 是直角三角形木板，两条直角边 AC = ' + a + ' cm，BC = ' + b + ' cm。在木板上裁矩形 EFGH，使边 EF 在斜边 AB 上，G、H 分别在 BC、AC 上。求能裁出的矩形的最大面积（cm²）。',
+        fields: [{ type: 'num', label: '最大面积 =', ans: a * b / 4 }],
+        tip: '斜边上的高 h = ab/c；设矩形高 x，由 △CHG ∽ △CAB 得 HG = c(h−x)/h，S = x·HG = (c/h)·x(h−x)，x = h/2 时最大，S_max = ch/4 = ab/4。',
+        explain: ['斜边 AB = √(' + a + '² + ' + b + '²) = ' + c + '，斜边上的高 h = ab/c = ' + d(h) + '。',
+          '设矩形的高为 x，HG∥AB ⟹ △CHG ∽ △CAB，HG = c·(h−x)/h。',
+          'S = x·HG = (c/h)·x(h−x) = −(c/h)(x − h/2)² + ch/4，当 x = h/2 = ' + d(h / 2) + ' 时最大。',
+          'S_max = c·h/4 = ab/4 = ' + a + '×' + b + '/4 = ' + frac(a * b / 4) + ' cm²。',
+          '坑：矩形一边在斜边上，最值不是把矩形贴直角顶点；先由相似把上边 HG 用 x 表示。'],
+        kp: ['相似三角形', '二次函数最值', '面积最值']
+      };
+    }
+    return {
+      id: 'drill.simrectmax', kind: 'simrectmax', title: '直角三角形内接矩形·取最值时的尺寸',
+      prompt: 'Rt△ABC 中 AC = ' + a + ' cm，BC = ' + b + ' cm。矩形 EFGH 的边 EF 在斜边 AB 上，G、H 分别在 BC、AC 上。当矩形面积最大时，求它的高（即 EF 与 HG 之间的距离，cm）。',
+      fields: [{ type: 'num', label: '矩形的高 =', ans: h / 2 }],
+      tip: 'S = (c/h)·x(h−x) 在 x = h/2 时最大，即矩形的高等于斜边高的一半，上边 HG 恰好等于斜边的一半 c/2。',
+      explain: ['斜边 AB = ' + c + '，斜边高 h = ab/c = ' + a + '×' + b + '/' + c + ' = ' + d(h) + '。',
+        'S = (c/h)·x(h−x)，对称轴 x = h/2，所以最大面积时矩形高 x = ' + d(h) + '/2 = ' + d(h / 2) + ' cm。',
+        '此时 HG = c/2 = ' + d(c / 2) + ' cm，面积 = ' + d(c / 2) + '×' + d(h / 2) + ' = ' + frac(a * b / 4) + ' cm²。',
+        '坑：别把「高的一半」算成「斜边的一半」。'],
+      kp: ['相似三角形', '二次函数最值', '面积最值']
+    };
+  }
+
+  /* ④ 正五边形对角线（黄金分割）：d² − a·d = a²，d = a(1+√5)/2 */
+  function genPentaDiag(r) {
+    var a = ri(r, 1, 8);
+    var exact = a === 1 ? '(1+√5)/2' : a + '(1+√5)/2';
+    var opts = shuffle(r, [exact,
+      a === 1 ? '(√5−1)/2' : a + '(√5−1)/2',
+      a === 1 ? '(3+√5)/2' : a + '(3+√5)/2',
+      frac(1.5 * a),
+      a === 1 ? '√5' : a + '√5',
+      a === 1 ? '(1+√5)/3' : a + '(1+√5)/3']);
+    return {
+      id: 'drill.pentadiag', kind: 'pentadiag', title: '正五边形对角线·黄金分割',
+      prompt: '正五边形 ABCDE 的边长为 ' + a + '（内角 108°），求它的一条对角线的长，并写出对角线长 d 满足的式子 d² − ' + a + 'd 的值。',
+      fields: [
+        { type: 'choice', label: '对角线长 =', options: opts, ans: opts.indexOf(exact) },
+        { type: 'num', label: 'd² − ' + a + 'd =', ans: a * a }
+      ],
+      tip: '正五边形内接于圆，各条对角线所对圆心角都是 144°，故对角线相等。连 AC、BD 交于 P，由角度得 △ABP ∽ △CAB（或托勒密定理）得黄金方程 d² = a·d + a²，所以 d = a(1+√5)/2。',
+      explain: ['正五边形每个内角 108°，等腰△ABC 中 ∠BAC = ∠BCA = 36°；同理 ∠ABD = 36°。',
+        '设对角线 d，由相似（或托勒密定理 AC·BD = AB·CD + BC·AD）得 d² = a² + a·d。',
+        '解方程 d² − a·d − a² = 0，取正根 d = a(1+√5)/2 ≈ ' + d(1.61803398875 * a) + '，所以 d² − ' + a + 'd = ' + (a * a) + '。',
+        '坑：把黄金比 (1+√5)/2 与它的倒数 (√5−1)/2 搞混；对角线比边长长，必大于 ' + a + '。'],
+      kp: ['正多边形', '相似三角形', '黄金分割']
+    };
+  }
+
   var ENTRY = [
     {
       id: 'entry.21.1', group: '函数与图象', no: '21', title: '21(1) 求交点',
@@ -4558,12 +4744,14 @@ var MT = (function () {
         '（2026-12-19 按周末作业 14–17 页补 6 类：相似对应线段比、X 型周长比、A/X 型面积比、组合图形相似面积比、平行四边形内嵌面积最值。）' +
         '（2026-12-20 按 12.19 数学思维课堂反馈补 5 类：相似对应边配对、圆中隐藏相似·一级结论、隐藏等角·认基础模型、从结论倒推比例式/相似与勾股辨析、相似判定 vs 全等判定对比。）' +
         '（2026-12-22 按 12 月月考失分与训练记录重合面补 8 类：中点轨迹、直角三角形内心轨迹、定角定长外心最值、开闭区间值域、铅垂高最大值、直角三角形存在性分类、文字约束与整数方案、弧中点与垂径求线段。）' +
-        '【今日重点】12.19 老师反馈的 5 项全在「相似三角形」板块 11 张卡里；配套写第一组比例式的两个启动点另见「大题前两步 → 相似与比例线段」16/17。' +
+        '（2026-12-22 按请假三天〔12.20–12.22〕学习内容补 4 类：圆中射影型相似、位似、直角三角形内接矩形最大面积、正五边形对角线。）' +
+        '【今日重点】12.19 老师反馈的 5 项与请假三天补录的 4 项全在「相似三角形」板块 15 张卡里；配套写第一组比例式的两个启动点另见「大题前两步 → 相似与比例线段」16/17。' +
         '大题得分点（关联圆、拱桥、等腰存在性、开区间、等边外接圆弧长、平行弦、尺规找圆心、最短路径、11.25 的 16/17/18、12.02 的 13/15/16/17/18、期末 22/23、第 15 周 15、周末作业 16/17 前两步）归「大题前两步」。',
       newKp: ['最长弦与半径', '配方根号解', '首项系数≠1 因式分解', '弦切角', '圆心角求弦', '旋转路径长', '线上一点定位置', '隐圆最短距离',
         '正六边形边心距', '切线长求周长', '圆锥侧面最短路', '绕点旋转坐标', '反比例图象解不等式',
         '相似对应线段比', 'X 型周长比', 'A/X 型面积比', '组合图形相似面积', '平行四边形内嵌最值',
-        '相似对应边配对', '圆中隐藏相似·一级结论', '隐藏等角·基础模型', '倒推比例式·相似与勾股辨析', '相似与全等判定对比'],
+        '相似对应边配对', '圆中隐藏相似·一级结论', '隐藏等角·基础模型', '倒推比例式·相似与勾股辨析', '相似与全等判定对比',
+        '圆中射影型相似', '位似·画法与坐标', '内接矩形最大面积', '正五边形对角线'],
       kinds: [
         /* group 只决定模块页怎么分组显示；数组顺序 = 「开始一轮」的混抽顺序 = 今日轮换顺序 */
         /* —— 方程与代数 —— */
@@ -4854,6 +5042,43 @@ var MT = (function () {
             traps: ['两角相等只能证相似，证全等还要一组对应边相等。', 'SSA 不是全等也不是相似的判定。'],
             model: '相似判定 vs 全等判定。（12.19 课堂重点：相似与全等判定的对比。）',
             tryIt: '本板块「相似判定 vs 全等判定对比」；全等构造见「大题前两步 → 旋转全等」'
+          } },
+        /* —— 2026-12-22 请假三天学习内容补 4 类基础题型 —— */
+        { id: 'simproj', name: '圆中射影型相似·垂径与切割线', group: '相似三角形', gen: genSimProj,
+          learn: {
+            kp: '直径所对圆周角 90° + 垂径 ⟹ △APC∽△CPB，PC²=PA·PB；切线-割线 BD²=CD·DE',
+            why: '想直接用勾股定理求 PC 或 BD，但两条直角边都不知道；或把 DE 当成 CD、R。',
+            steps: ['见直径标 90°；见弦⊥直径标 PC = PD（垂径定理）。', '射影型相似：PC² = PA·PB；切线型：连半径 OB 得 Rt△OBD，BD² = CD·(CD+2R) = CD·DE。', '按所求量代入列式。'],
+            traps: ['PC 是半弦，弦长 CD = 2PC。', '割线经过圆心时 DE = CD + 2R（E 是 C 的对径点），不是 CD 也不是 OD。'],
+            model: '射影型相似 / 切割线定理。（图形研究5 类型一「构射影型相似」、教材 31 章 Q11。）',
+            tryIt: '本板块「圆中射影型相似」；找相似三角形另见「圆中隐藏相似·先标一级结论」'
+          } },
+        { id: 'simhomothety', name: '位似·两种画法与坐标变换', group: '相似三角形', gen: genSimHomothety,
+          learn: {
+            kp: '位似中心同侧/异侧两种画法；以原点为中心 (x,y)→(kx,ky)；对应边比 = 相似比',
+            why: '只画同侧一种；把相似比方向乘反；k<0 时只给一个坐标变号。',
+            steps: ['看清相似比是新图:原图还是原图:新图。', '同侧取 +k，异侧取 −k，各画一个，共 2 种。', '坐标位似：两个坐标都乘 k。'],
+            traps: ['相似比 1:2 是新图缩小为原来的一半，别乘 2。', 'k < 0 时横、纵坐标都变号。'],
+            model: '位似 = 特殊相似 + 对应点连线过同一点。（教材 31 章 Q12。）',
+            tryIt: '本板块「位似·两种画法与坐标变换」'
+          } },
+        { id: 'simrectmax', name: '直角三角形内接矩形最大面积', group: '相似三角形', gen: genSimRectMax,
+          learn: {
+            kp: '设矩形高 x，由 △CHG∽△CAB 得 S=(c/h)·x(h−x)，x=h/2 时 S_max=ab/4',
+            why: '把矩形贴到直角顶点去算；或只设底不设高，没用相似把上边 HG 表示出来。',
+            steps: ['先求斜边 c 与斜边高 h=ab/c。', '设矩形高 x，由 HG∥AB 得相似，HG = c(h−x)/h。', 'S(x) = (c/h)·x(h−x)，顶点在 x=h/2，最大面积 = ch/4 = ab/4。'],
+            traps: ['矩形一边在斜边上，不是贴两条直角边；取最值时高是斜边高的一半，不是斜边的一半。'],
+            model: '相似 + 二次函数最值。（教材 31 章 Q13。）',
+            tryIt: '本板块「直角三角形内接矩形最大面积」；平行四边形内嵌最值见「平行四边形内嵌相似面积比与最值」'
+          } },
+        { id: 'pentadiag', name: '正五边形对角线·黄金分割', group: '相似三角形', gen: genPentaDiag,
+          learn: {
+            kp: '正五边形各条对角线相等；边长 a 时对角线 d = a(1+√5)/2，满足 d² − a·d = a²',
+            why: '把黄金比 (1+√5)/2 与倒数 (√5−1)/2 搞混；把「对角线相等」当成显然而不给理由。',
+            steps: ['正五边形内角 108°，等腰△ABC 得 ∠BAC = 36°。', '连 AC、BD 交于 P，由角度得 △ABP∽△CAB（或用托勒密定理）。', '列 d² = a² + a·d，取正根 d = a(1+√5)/2。'],
+            traps: ['对角线比边长长，答案必大于 a；各条对角线所对圆心角都是 144°，所以相等。'],
+            model: '正多边形 + 相似 / 黄金分割。（教材 31 章 Q14。）',
+            tryIt: '本板块「正五边形对角线·黄金分割」'
           } }
       ]
     },
@@ -4990,6 +5215,8 @@ var MT = (function () {
     /* 2026-12-20 12.19 数学思维课堂反馈新补；同日审题去掉 45°（直径/三垂直双答案）与旋转型 30°/60° 后退化/假干扰，pools 实测回填 */
     'drill.simcorr': 90, 'drill.simcircle': 24, 'drill.simmodel': 47, 'drill.simsolve': 63,
     'drill.simvscong': 238,
+    /* 2026-12-22 请假三天补 4 类（check-training.mjs pools 实测回填） */
+    'drill.simproj': 58, 'drill.simhomothety': 160, 'drill.simrectmax': 18, 'drill.pentadiag': 8,
     'write.vertex': -1, 'write.intercept': -1, 'write.inverse': -1, 'write.profit': -1,
     'write.segment': -1, 'write.piece': -1, 'write.arch': 33, 'write.axis': -1,
     /* 大题前两步：固定得分点，一个得分点一道题 */
@@ -5040,6 +5267,8 @@ var MT = (function () {
     /* 2026-12-20 12.19 数学思维课堂反馈新补（情境数实测回填） */
     'drill.simcorr': 2, 'drill.simcircle': 3, 'drill.simmodel': 6, 'drill.simsolve': 3,
     'drill.simvscong': 9,
+    /* 2026-12-22 请假三天补 4 类（情境数实测回填） */
+    'drill.simproj': 4, 'drill.simhomothety': 10, 'drill.simrectmax': 2, 'drill.pentadiag': 1,
     /* 2026-12-22 月考失分补 8 类（情境数实测回填） */
     'drill.rangevalue': 12, 'drill.verticalheight': 61, 'drill.righttriexist': 1,
     'drill.wordbudget': 1, 'drill.midlocus': 1, 'drill.incenterlocus': 1,
