@@ -57,9 +57,12 @@
   小测错题见 `docs/plans/数学小测错题-2026-11-27.md`（前身是第 12 周错题项目 `docs/plans/数学第12周错题训练-2026-11-20.md`）；
   原卷裁切图在 `数学/源/week12-img.js`（11.18 卷）与 `数学/源/week13-img.js`（11.25 圆2 卷）
   （构建按 `dataFiles` 依次内联成 `<script id="data">`，重切用 `python 数学/题库工具/week-crops.py` / `week13-crops.py`，需 PyMuPDF）；
-  2026-12-22 `数学/源/train.ui.js` boot 加 `#view=模块&kind=题型[&act=example][&n=]` 深链（复用 `kindIdsOf` 校验），
-  供 `数学/数学三周冲刺-快捷导航.html`（21 天按日直达 + 回原题弹窗，记录仍写 `mathtrain_v1`，本页不写记录）使用；
-  该题型的月考试卷裁剪图在 `数学/images/试卷/2026-12-月考/`（5 整页 + 12 题裁剪，WebP），验收加 `node 数学/题库工具/smoke-ui.mjs` 的深链断言，
+  2026-12-22 `数学/源/train.ui.js` boot 加 `#view=模块&kind=题型[&act=example][&n=]` 与 `#view=wrong` 深链（复用 `kindIdsOf` 校验），
+  供 `数学/数学三周冲刺-快捷导航.html`（21 天按日直达 + 回原题弹窗 + 只读到期状态条，记录仍写 `mathtrain_v1`，本页不写记录）使用；
+  同日补错题回炉闭环：今日任务「④ 错题回炉」以「到期清零」才打勾（不再做 1 道就完成，无禁止点击其它卡的硬门槛），
+  `dueWrongOrder` 按题型得分率从低到高排队（低分/从未回炉先上），存量 >10 时每轮最多 15 道配「再来」追平积压，
+  报告页加「按题型汇总 · 低分红灯优先 / 回炉本型」与只读单题重做明细；`工具/trainer/review.js` 的 1/3/7/14 与连对 2 次护栏不动。
+  该题型的月考试卷裁剪图在 `数学/images/试卷/2026-12-月考/`（5 整页 + 12 题裁剪，WebP），验收加 `node 数学/题库工具/smoke-ui.mjs` 的深链与回炉闭环断言，
   分析见 `docs/数学月考失分分析-2026-12-22.md`；
   同日按训练记录重合面补 8 类月考失分题型（`midlocus` 中点轨迹 / `incenterlocus` 内心轨迹 / `outercenterarea` 外心最值 /
   `rangevalue` 开闭区间值域 / `verticalheight` 铅垂高 / `righttriexist` 直角三角形存在性分类 / `wordbudget` 文字约束整数方案 / `arcchordmid` 弧中点垂径，

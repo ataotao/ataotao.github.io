@@ -25,6 +25,10 @@
     background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 12px;
     display: flex; flex-wrap: wrap; gap: 8px; align-items: center; backdrop-filter: blur(6px); }
   .toolbar b { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  .reviewbar { margin: 14px 0 0; padding: 8px 12px; border-radius: 10px; font-size: 13px;
+    background: var(--warn-soft); border: 1px solid #fed7aa; color: var(--warn); }
+  .reviewbar.ok { background: var(--ok-soft); border-color: #bbf7d0; color: var(--ok); }
+  .reviewbar a { color: inherit; font-weight: 700; }
   a.btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 8px;
     border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none;
     font-size: 13px; white-space: nowrap; }
@@ -103,6 +107,7 @@
     <span class="tag">橙色 = 回原题</span><span class="tag">12/22 已补 8 类月考失分题型</span>
   </div>
 </header>
+<div id="reviewBar" class="reviewbar" hidden></div>
 
 <div class="toolbar">
   <b>每天三步</b>
@@ -648,6 +653,37 @@
     if (e.key === 'ArrowLeft') { at = (at - 1 + list.length) % list.length; show(); }
     if (e.key === 'ArrowRight') { at = (at + 1) % list.length; show(); }
   });
+
+  /* 只读闪练卡错题库到期状态：不写 localStorage，本页始终不产生记录 */
+  (function () {
+    var bar = document.getElementById('reviewBar');
+    if (!bar) return;
+    var due = -1;
+    try {
+      var raw = localStorage.getItem('mathtrain_v1');
+      if (raw) {
+        var db = JSON.parse(raw);
+        var wrong = db && db.wrong && typeof db.wrong === 'object' ? db.wrong : {};
+        due = 0;
+        var now = Date.now();
+        Object.keys(wrong).forEach(function (k) {
+          var w = wrong[k];
+          if (w && typeof w.due === 'number' && w.due <= now) due++;
+        });
+      }
+    } catch (err) { due = -1; }
+    if (due > 0) {
+      bar.innerHTML = '⟳ 闪练卡错题库有 <b>' + due + '</b> 道已到期未清零 · ' +
+        '<a href="数学闪练卡.html#view=wrong">去「错题回炉」</a>（低分题型自动排最前，到期清零才算过关；本页只读）';
+    } else if (due === 0) {
+      bar.className = 'reviewbar ok';
+      bar.innerHTML = '✓ 闪练卡到期错题已清零（本页只读，不写记录）';
+    } else {
+      bar.className = 'reviewbar ok';
+      bar.textContent = '本页只读，不写记录；练习与回炉请到「数学闪练卡」完成。';
+    }
+    bar.hidden = false;
+  })();
 })();
 </script>
 </body>

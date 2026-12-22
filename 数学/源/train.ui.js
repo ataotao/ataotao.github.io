@@ -221,7 +221,8 @@
       return { mod: m.id, n: n, label: m.name, sub: sub, go: m.id };
     });
     var dueN = window.__ltReview.dueList(DB.wrong).length;
-    tasks_plan.push({ mod: 'wrong', n: 1, label: '错题回炉', sub: (dueN ? '到期 ' + dueN + ' 题' : '暂无到期') + ' · 2 分钟', go: 'wrong' });
+    tasks_plan.push({ mod: 'wrong', n: Math.max(1, dueN), label: '错题回炉',
+      sub: (dueN ? '到期 ' + dueN + ' 题 · 清零才打勾' : '已清零 · 暂无到期') + ' · 1/3/7/14 天', go: 'wrong' });
     var done = {};
     tasks_plan.forEach(function (p) { done[p.mod] = p.mod === 'wrong' ? 0 : dailyDone(p.mod); });
     tr.forEach(function (r) { if (r.mode === 'wrong') done.wrong++; });
@@ -235,7 +236,8 @@
       /* 进度按「当前这一轮」算：全天累计 done 可能已经跨了几轮（8/8 之后又做了 2/8），
          直接拿累计值和 n 比，会把第 1 轮的 2/8 误判成「做完」。 */
       var cur = done[p.mod] % p.n;
-      var isDone = done[p.mod] > 0 && cur === 0;
+      /* 错题回炉以「到期清零」为准：做 1 道不等于完成，也不按 n=1 取模打勾 */
+      var isDone = p.mod === 'wrong' ? (dueN === 0) : (done[p.mod] > 0 && cur === 0);
       /* 练一半退出：按钮写「继续」，进去只出没做过的那几题（startDaily 按本轮已答 sig 过滤） */
       var started = cur > 0;
       var row = h('div', { class: 'task' + (isDone ? ' done' : '') },
@@ -263,7 +265,7 @@
         h('li', null, '选题按覆盖度排队：练过的情境少的题型先上（没练过的排最前），练得一样少就选最久没练的；不再按日期轮换 —— 隔一周才练一次，轮换等于每次都在同一批题型里打转。'),
         h('li', null, '弱项优先：最近一轮写解析式有错题，那一类多给 1 题，顶掉「除它以外练得最多」的那一类；除它以外都还没练过时保持 8 类各 1，不为加题砍掉新题型。'),
         h('li', null, '难度顺序：因式分解 → 解方程 → 其余按章节序；写解析式按顶点式 → 交点式 → 反比例 → 线段 → 分段 → 利润 → 拱桥 → 对称轴。'),
-        h('li', null, '同一套内题干不重复；错题按 1/3/7/14 天档位回炉，到期后连续 2 次答对才算掌握（看提示/秒答不算）；跳过几天不累计欠账。'),
+        h('li', null, '同一套内题干不重复；错题按 1/3/7/14 天档位回炉，到期后连续 2 次答对才算掌握（看提示/秒答不算）；低分题型优先排到队首，回炉任务以「到期清零」为准，做 1 道不算完成；跳过几天不累计欠账。'),
         h('li', null, '「小测错题」是两条小测卷的错题合集（11.18 限时练习 + 11.25 圆2 周三练习卷），按基础题/进阶题分组；每题都能点「不会」看原题截图 + 分步解法 + 考点，不计入上面 4 个任务。')
       )
     ));
@@ -687,13 +689,57 @@
     S.view = 'practice';
     nextQuestion();
   }
+  /* 按题型统计得分率（非回炉记录；got/total 优先，缺字段时退回 ok/n）。
+     供「低分错题优先回炉」与报告页红灯清单共用；只反映本机记录。 */
+  function kindMastery() {
+    var byKind = {};
+    DB.recs.forEach(function (r) {
+      if (!r || r.mode === 'wrong' || !r.kind) return;
+      var k = (r.mod && r.mod !== 'wrong' ? r.mod : 'drill') + '.' + r.kind;
+      var a = byKind[k] || (byKind[k] = { n: 0, ok: 0, got: 0, total: 0 });
+      a.n++; if (r.ok) a.ok++;
+      a.got += r.got || 0; a.total += r.total || 0;
+    });
+    var out = {};
+    Object.keys(byKind).forEach(function (k) {
+      var a = byKind[k];
+      out[k] = { n: a.n, ok: a.ok, got: a.got, total: a.total,
+        rate: a.total ? a.got / a.total : (a.n ? a.ok / a.n : 1) };
+    });
+    return out;
+  }
+  /* 到期错题按「题型低分优先」排：<60% 先上、60–85% 次之、其余按 due 升序。
+     review.js 的 dueList 保持通用（按 due 升序），六科共享内核不动。 */
+  function dueWrongOrder(now) {
+    var due = window.__ltReview.dueList(DB.wrong, now);
+    var mast = kindMastery();
+    function rateOf(w) {
+      var k = (w.mod && w.mod !== 'wrong' ? w.mod : 'drill') + '.' + (w.kind || '');
+      var m = mast[k];
+      return m ? m.rate : 1;
+    }
+    function tier(w) {
+      var r = rateOf(w);
+      return !mast[(w.mod && w.mod !== 'wrong' ? w.mod : 'drill') + '.' + (w.kind || '')]
+        ? 2 : (r < 0.6 ? 0 : (r < 0.85 ? 1 : 2));
+    }
+    due.sort(function (a, b) {
+      var ta = tier(a), tb = tier(b);
+      if (ta !== tb) return ta - tb;
+      /* 同为低分档时，得分率越低越先上（0% 排到 50% 前），同分再按最早到期 */
+      if (ta <= 1 && Math.abs(rateOf(a) - rateOf(b)) > 0.001) return rateOf(a) - rateOf(b);
+      return (a.due - b.due) || ((b.n || 0) - (a.n || 0));
+    });
+    return due;
+  }
   /* 弱项：最近 8 条写解析式记录里，最后一次错的题型 */
   function weakKind() {
     var ws = DB.recs.filter(function (r) { return r.mod === 'write'; }).slice(-8);
     for (var i = ws.length - 1; i >= 0; i--) if (!ws[i].ok) return ws[i].kind;
     return null;
   }
-  function startWrong() {
+  function startWrong(kind) {
+    if (typeof kind !== 'string') kind = null;   /* DOM onclick 会传 Event，不能当题型 */
     S.example = false;   /* 例题页残留标记必须清掉，否则回炉会显示例题 */
     S.back = null;
     /* 坏条目（缺 fields 的快照，多半是旧版本或云同步写坏）不能拿去渲染，先清掉，
@@ -705,16 +751,39 @@
     });
     if (bad) save();
     var now = Date.now();
-    var due = window.__ltReview.dueList(DB.wrong, now);
+    var due = dueWrongOrder(now);
+    if (kind) {
+      var modOf = kind.indexOf('.') >= 0 ? kind.split('.')[0] : null;
+      var shortOf = kind.indexOf('.') >= 0 ? kind.split('.').slice(1).join('.') : kind;
+      due = due.filter(function (w) {
+        return w.kind === shortOf && (!modOf || w.mod === modOf || w.mod === 'wrong');
+      });
+    }
     if (!due.length) {
+      if (kind) {
+        /* 低分题型库里只有 1 条、连对清零后就没有到期题：开同型新题专练，不伪造回炉连对 */
+        var key = kind.indexOf('.') >= 0 ? kind : 'drill.' + kind;
+        var m = kindMastery()[key];
+        if (m && m.rate < 0.6) {
+          startSession(kind.indexOf('.') >= 0 ? kind.split('.')[0] : 'drill',
+            kind.indexOf('.') >= 0 ? kind.split('.').slice(1).join('.') : kind, 6);
+          return;
+        }
+        alert('「' + kind + '」暂无到期错题，且得分率不低于 60%。');
+        return;
+      }
       var all = Object.keys(DB.wrong).length;
       alert(all ? '错题本里有 ' + all + ' 道，但还没到期（按 1/3/7/14 天档位回炉，到期后连对 2 次才算掌握）。今天先练新的。'
         : (bad ? '有 ' + bad + ' 条错题记录已损坏，已自动清理，现在错题本是空的。' : '错题本是空的，先做几题吧。'));
       return;
     }
+    /* 存量 >10 条时每轮最多 15 道（约 1/3 存量），配总结页「再来」把积压追平；日常仍是 5 道 */
+    var cap = due.length > 10 ? Math.min(15, Math.ceil(due.length / 3)) : 5;
     S.mode = 'wrong';
     /* 队列只放本轮真的要做的几道：跳过时顺补的那道才排得进同一个下标序列 */
-    S.sess = { mod: 'wrong', kind: null, total: Math.min(due.length, 5), done: 0, right: 0, skipped: 0, supplemented: 0, t0: Date.now(), queue: due.slice(0, Math.min(due.length, 5)) };
+    S.sess = { mod: 'wrong', kind: null, wrongKind: kind,
+      total: Math.min(due.length, cap), done: 0, right: 0, skipped: 0, supplemented: 0,
+      t0: Date.now(), queue: due.slice(0, Math.min(due.length, cap)) };
     S.view = 'practice';
     nextQuestion();
   }
@@ -744,7 +813,17 @@
     if (w) R.skip(w, now);
     var used = {};
     Object.keys(DB.wrong).forEach(function (k) { if (s.queue.indexOf(DB.wrong[k]) >= 0) used[k] = 1; });
-    var extra = R.pickExtra(DB.wrong, used, now);
+    var pool = DB.wrong;
+    if (s.wrongKind) {
+      /* 题型级回炉时顺补也只补同题型，不把别的题型混进来 */
+      var shortKind = s.wrongKind.indexOf('.') >= 0 ? s.wrongKind.split('.').slice(1).join('.') : s.wrongKind;
+      pool = {};
+      Object.keys(DB.wrong).forEach(function (k) {
+        var w = DB.wrong[k];
+        if (w && w.kind === shortKind) pool[k] = w;
+      });
+    }
+    var extra = R.pickExtra(pool, used, now);
     if (extra) { s.queue.push(extra.w); s.total++; s.supplemented = (s.supplemented || 0) + 1; }
     s.skipped = (s.skipped || 0) + 1;
     s.done++;
@@ -1687,9 +1766,70 @@
     });
     app.appendChild(h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, '近 7 天题数'), spark));
 
-    /* 错题本 */
-    var ws = Object.keys(DB.wrong).map(function (k) { return DB.wrong[k]; }).sort(function (a, b) { return b.ts - a.ts; }).slice(0, 10);
-    var wc = h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, '错题本（最近 10 条）'));
+    /* 错题本 · 按题型汇总：低分 / 从未回炉的题型排最前，一键只回炉本型 */
+    var mast = kindMastery();
+    var nowR = Date.now();
+    var dueKeys = {}, dueTotal = 0;
+    Object.keys(DB.wrong).forEach(function (k) {
+      if (window.__ltReview.isDue(DB.wrong[k], nowR)) { dueKeys[k] = 1; dueTotal++; }
+    });
+    var wrongRecKinds = {};
+    DB.recs.forEach(function (r) {
+      if (r && r.mode === 'wrong' && r.kind) wrongRecKinds[r.kind] = (wrongRecKinds[r.kind] || 0) + 1;
+    });
+    var byKind = {};
+    Object.keys(DB.wrong).forEach(function (k) {
+      var w = DB.wrong[k];
+      if (!w || !w.kind) return;
+      var id = (w.mod && w.mod !== 'wrong' ? w.mod : 'drill') + '.' + w.kind;
+      var a = byKind[id] || (byKind[id] = { id: id, kind: w.kind, n: 0, due: 0, title: w.title || '' });
+      a.n++; if (dueKeys[k]) a.due++;
+    });
+    var krows = Object.keys(byKind).map(function (id) {
+      var a = byKind[id], m = mast[id], rate = m ? m.rate : 1;
+      var reviewed = wrongRecKinds[a.kind] || 0;
+      var red = rate < 0.6 && !reviewed;
+      return { a: a, m: m, rate: rate, red: red,
+        tier: red ? 0 : (rate < 0.6 ? 1 : (rate < 0.85 ? 2 : 3)) };
+    }).sort(function (x, y) {
+      return (x.tier - y.tier) || (y.a.due - x.a.due) ||
+        Math.round((x.rate - y.rate) * 100) || (y.a.n - x.a.n);
+    });
+    var redN = krows.filter(function (x) { return x.red; }).length;
+    var kw = h('div', { class: 'card' },
+      h('h3', { style: 'margin-top:0' }, '错题本 · 按题型汇总（共 ' + Object.keys(DB.wrong).length + ' 条 / 到期 ' + dueTotal + ' 条）'),
+      h('p', { class: 'small muted', style: 'margin:0 0 8px' },
+        '低分题型排最前，按「1/3/7/14 天 + 到期连对 2 次」清零；' +
+        (redN ? '其中 ' + redN + ' 个题型得分率 <60% 且从未回炉，标为红灯。' : '暂无「低分且从未回炉」的红灯题型。')));
+    if (!krows.length) kw.appendChild(h('div', { class: 'empty' }, '还没有错题'));
+    krows.forEach(function (x) {
+      var a = x.a, m = x.m, tags = [];
+      if (x.red) tags.push('🔴 低分且从未回炉');
+      else if (x.rate < 0.6) tags.push('需重建');
+      if (a.due) tags.push('到期 ' + a.due);
+      kw.appendChild(h('div', { class: 'wrongitem' },
+        h('div', { class: 'wt' },
+          h('b', null, a.title || a.kind),
+          h('span', { class: 'small muted' }, ' · ' + a.id + (m ? ' · ' + m.n + ' 次 ' + Math.round(x.rate * 100) + '%' : '')),
+          tags.length ? h('div', { class: 'small' }, tags.join(' · ')) : null),
+        (a.due || x.rate < 0.6) ? h('button', {
+          class: 'btn btn-sm' + (a.due ? ' btn-primary' : ''),
+          title: '只回炉这个题型的到期错题；已清零但得分率仍 <60% 时开同型新题专练',
+          onclick: function () { startWrong(a.id); }
+        }, a.due ? '回炉本型' : '练同型 6') : null
+      ));
+    });
+    kw.appendChild(h('div', { class: 'row', style: 'margin-top:10px' },
+      h('button', { class: 'btn btn-primary btn-sm', onclick: function () { startWrong(); } },
+        '回炉到期的' + (dueTotal ? '（' + dueTotal + '）' : ''))
+    ));
+    app.appendChild(kw);
+
+    /* 错题明细（最近 5 条）：保留单题定向重做 */
+    var ws = Object.keys(DB.wrong).map(function (k) { return DB.wrong[k]; })
+      .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }).slice(0, 5);
+    var wc = h('div', { class: 'card', style: 'margin-top:16px' },
+      h('h3', { style: 'margin-top:0' }, '错题明细（最近 5 条 · 可单题重做）'));
     if (!ws.length) wc.appendChild(h('div', { class: 'empty' }, '还没有错题'));
     ws.forEach(function (w) {
       var dueTxt = window.__ltReview.statusText(w);
@@ -1702,9 +1842,6 @@
         h('button', { class: 'btn btn-sm', title: '不按到期日，单独重做这一题（答对仍按回炉规则计）', onclick: function () { startOneWrong(w); } }, '重做本题')
       ));
     });
-    wc.appendChild(h('div', { class: 'row', style: 'margin-top:10px' },
-      h('button', { class: 'btn btn-primary btn-sm', onclick: startWrong }, '回炉到期的')
-    ));
     app.appendChild(wc);
 
     /* 历史错题清单：从 recs 聚合整学期曾错过的题（掌握后移出错题本仍留档） */
@@ -1874,6 +2011,7 @@
     var v = m && m[1];
     if (MT.moduleById(v)) { go(v); }   /* 模块页：drill / write / entry / quiz…按注册表走，加模块不用改这里 */
     else if (v === 'report') { go('report'); }
+    else if (v === 'wrong') { startWrong(); }   /* 回炉直达：#view=wrong（三周导航状态条入口） */
     else { go('today'); v = null; }
     /* 三周冲刺导航深链：#view=drill&kind=eq[&act=example][&n=6]
        act=example 先看例题；n 限定题量（1–20，默认 6）。

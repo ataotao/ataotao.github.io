@@ -1644,6 +1644,42 @@ function bootWithHash(hash) {
   const ex = bootWithHash('#view=entry&kind=entry.15.1');
   ok(ex.__mt.S.view === 'practice' && ex.__mt.S.sess.kind === 'entry.15.1',
     'entry 模块固定得分点深链未开练');
+  const wq = ctx.MT.gen('drill', 'diam90', 4242);
+  const wk = wq.id + '|' + String(wq.prompt).slice(0, 60), wnow = Date.now();
+  store.mathtrain_v1 = JSON.stringify({ v: ctx.MT.VERSION, deviceId: 'smoke', recs: [], days: {}, meta: {},
+    wrong: { [wk]: { id: wq.id, qid: wk, mod: wq.mod, kind: wq.kind, title: wq.title,
+      prompt: wq.prompt, fields: wq.fields, explain: wq.explain, tip: wq.tip,
+      ts: wnow - 9e8, due: wnow - 1000, n: 1, lvl: 1, okStreak: 0, lastOkAt: 0, lastAt: wnow - 9e8 } } });
+  const wr = bootWithHash('#view=wrong');
+  ok(wr.__mt.S.mode === 'wrong' && wr.__mt.S.sess && wr.__mt.S.sess.mod === 'wrong',
+    '#view=wrong 未直达错题回炉');
+}
+
+/* 回炉闭环：到期清零才打勾 / 低分题型排队首 / 题型级只回炉本型 / 报告按题型汇总 */
+{
+  delete store.mathtrain_v1;
+  const c3 = bootWithHash('');
+  const M3 = c3.__mt, db3 = M3.db(), now = Date.now();
+  ['invprop', 'perpchord'].forEach((kind, i) => {
+    const q = c3.MT.gen('drill', kind, 9876 + i);
+    const k = q.id + '|' + String(q.prompt).slice(0, 60);
+    db3.wrong[k] = { id: q.id, qid: k, mod: q.mod, kind: q.kind, title: q.title, prompt: q.prompt,
+      fields: q.fields, explain: q.explain, tip: q.tip, ts: now - 9e8, due: now - 1000,
+      n: 1, lvl: 1, okStreak: 0, lastOkAt: 0, lastAt: now - 9e8 };
+  });
+  db3.recs.push(
+    { ts: now - 8e8, mod: 'drill', kind: 'invprop', ok: false, got: 0, total: 2 },
+    { ts: now - 8e8, mod: 'drill', kind: 'perpchord', ok: true, got: 2, total: 2 }
+  );
+  M3.go('today');
+  ok(textOf(app).includes('到期 2 题 · 清零才打勾'), '到期未清零时今日任务没写「清零才打勾」');
+  M3.startWrong();
+  ok(M3.S.sess.queue[0].kind === 'invprop', '低分题型没排到到期回炉队首');
+  M3.startWrong('drill.perpchord');
+  ok(M3.S.sess.queue.length === 1 && M3.S.sess.queue[0].kind === 'perpchord',
+    '题型级回炉混入了其它题型');
+  M3.go('report');
+  ok(textOf(app).includes('按题型汇总'), '报告页没有错题本按题型汇总');
 }
 
 if (fails.length) {
