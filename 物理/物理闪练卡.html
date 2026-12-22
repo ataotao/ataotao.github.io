@@ -5273,7 +5273,12 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
  * 由各族 UI 注入宿主接口后调用：
  *   window.__ltSyncUI.init({ getDB, setDB, key, notify })
  *   window.__ltSyncUI.run()  // 点按钮触发
- * PAT 存本机浏览器；科目由 build 注入的 LT_SUBJECT 常量确定，
+ * PAT 优先用内置令牌 LT_BUILTIN_PAT（按用户要求写进源码，开箱即用、各设备免填）；
+ * 没有内置令牌时才读本机浏览器存的 PAT。
+ * ⚠ 站点仓是公开的：内置令牌会出现在页面源码与 git 历史里，任何人可见。
+ *   因此它必须是 fine-grained、只授权学习记录私有仓 Contents 读写、且设短有效期；
+ *   要吊销时改这一处再重建全部产物即可。
+ * 科目由 build 注入的 LT_SUBJECT 常量确定，
  * deviceId 带科目前缀、快照按科分目录 —— 三科互不污染（本次修复）。
  * sha 409 冲突时重拉→重并→重写（最多 3 次）。
  *
@@ -5288,6 +5293,9 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
   var API = 'https://api.github.com/repos/' + REPO + '/contents';
   var HOST = null, BRANCH = null, CONFLICT_RETRY = 3;
   var PAT_KEY = '__lt_pat_v1';
+  /* 内置令牌（2026-12-22 按用户要求内置，免得每台设备手填 PAT）。
+     改令牌：只改这一行 → 重建全部产物（见 ADR-0007 修订）。 */
+  var LT_BUILTIN_PAT = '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';
 
   var PAT_HELP = '先到 GitHub → 头像 → Settings → Developer settings → Personal access tokens ' +
     '→ Fine-grained tokens 生成：只选 ' + REPO + ' 这一个仓，权限只开 Contents（读写），' +
@@ -5295,6 +5303,16 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} return true; }
+
+  /* 哨兵拆成两段拼，避免与真实令牌字面量撞车；退回老行为（手填 PAT）时用。 */
+  var BUILTIN_PH = '__LT_' + 'BUILTIN_PAT__';
+  /** 内置令牌已写进源码；只有它还是占位符时才视为「没有内置令牌」。 */
+  function builtinPAT() {
+    return (typeof LT_BUILTIN_PAT === 'string' && LT_BUILTIN_PAT &&
+      LT_BUILTIN_PAT !== BUILTIN_PH) ? LT_BUILTIN_PAT : '';
+  }
+  /** 内置令牌优先；没注入时退回本机浏览器存的 PAT。 */
+  function currentPAT() { return builtinPAT() || lsGet(PAT_KEY) || ''; }
 
   /** 当前科目：build 注入常量优先，宿主 subject 兜底（未注入时退化为不分科的老行为）。 */
   function subject() {
@@ -5318,7 +5336,7 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
      accept 缺省 JSON 元数据；读快照正文用 raw，直接拿到文件内容。 */
   function headers(accept) {
     return {
-      'Authorization': 'Bearer ' + (lsGet(PAT_KEY) || ''),
+      'Authorization': 'Bearer ' + currentPAT(),
       'Accept': accept || 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28'
     };
@@ -5410,13 +5428,16 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
   window.__ltSyncUI = {
     init: function (host) { HOST = host; },
     setPAT: function (pat) { return lsSet(PAT_KEY, String(pat || '').trim()); },
-    hasPAT: function () { return !!lsGet(PAT_KEY); },
-    patHelp: PAT_HELP,
+    hasPAT: function () { return !!currentPAT(); },
+    builtin: function () { return !!builtinPAT(); },
+    patHelp: builtinPAT()
+      ? '本站已内置云同步令牌，点「云同步（跨设备）」即可，无需填写 PAT。'
+      : PAT_HELP,
     deviceId: deviceId,
     subject: subject,
     run: async function () {
       if (!HOST) throw new Error('同步未初始化');
-      if (!lsGet(PAT_KEY)) { HOST.notify('请先填入 PAT（个人访问令牌）'); return; }
+      if (!currentPAT()) { HOST.notify('请先填入 PAT（个人访问令牌）'); return; }
       var s = subject();
       var branch = await detectBranch();
       for (var attempt = 1; attempt <= CONFLICT_RETRY; attempt++) {

@@ -85,3 +85,5 @@ apps/english/dist/
 学习记录/*.json
 学习记录/**/*.json
 !学习记录/README.md
+# 用户提供的 PAT 原文：令牌已内置进 工具/trainer/sync-adapter.mjs，这个临时文件绝不入库
+PAT.txt

@@ -98,13 +98,20 @@ function makeFetch(opts) {
 /* 在 vm 里跑产物自带的 merge + sync 段（含 LT_SUBJECT 注入），返回宿主桩。
    merge 段必须先跑：sync 的 carrierSnapshot/syncPlan 以全局函数名调 mergeRecords
    （产物里 merge、sync 是两个 <script>，靠经典脚本的全局函数互相看见）。 */
-function loadAdapter(subject, fetchStub, db, notes, preStore) {
+function loadAdapter(subject, fetchStub, db, notes, preStore, opts) {
   const html = fs.readFileSync(path.join(ROOT, PRODUCT[subject]), 'utf8');
   const mergeM = html.match(/<script id="merge">([\s\S]*?)<\/script>/);
   const m = html.match(/<script id="sync">([\s\S]*?)<\/script>/);
   assert.ok(mergeM, subject + ' 产物缺少 merge 段');
   assert.ok(m, subject + ' 产物缺少 sync 段');
   assert.ok(m[1].includes('var LT_SUBJECT = ' + JSON.stringify(subject)), subject + ' 的 LT_SUBJECT 未注入');
+  /* 产物里内置的是真令牌；测试一律替换成假值，避免把真令牌带进测试输出。
+     没有 builtinToken 时替换成占位符 → 内置令牌失效 → 走老的手填 PAT 路径。 */
+  let syncSrc = m[1];
+  const tokenLine = /var LT_BUILTIN_PAT = '[^']*';/;
+  assert.ok(tokenLine.test(syncSrc), subject + ' 产物缺少 LT_BUILTIN_PAT 声明');
+  syncSrc = syncSrc.replace(tokenLine,
+    "var LT_BUILTIN_PAT = '" + ((opts && opts.builtinToken) || '__LT_BUILTIN_PAT__') + "';");
 
   const store = Object.assign(Object.create(null), preStore || {});
   const sandbox = {
@@ -120,7 +127,7 @@ function loadAdapter(subject, fetchStub, db, notes, preStore) {
   vm.createContext(sandbox);
   vm.runInContext(mergeM[1], sandbox, { filename: subject + '.merge.js' });
   assert.ok(sandbox.__ltMerge && typeof sandbox.__ltMerge.mergeRecords === 'function', 'merge 段未挂出 __ltMerge');
-  vm.runInContext(m[1], sandbox, { filename: subject + '.sync.js' });
+  vm.runInContext(syncSrc, sandbox, { filename: subject + '.sync.js' });
   assert.ok(sandbox.__ltSyncUI && typeof sandbox.__ltSyncUI.run === 'function', 'sync 段未挂出 __ltSyncUI');
   assert.ok(sandbox.__ltSync && typeof sandbox.__ltSync.syncPlan === 'function', 'sync 段未挂出 __ltSync');
 
@@ -129,7 +136,7 @@ function loadAdapter(subject, fetchStub, db, notes, preStore) {
     setDB: (d) => { Object.assign(db, d); },
     notify: (msg) => notes.push(msg)
   });
-  sandbox.__ltSyncUI.setPAT('test-pat');
+  if (!opts || !opts.noManualPAT) sandbox.__ltSyncUI.setPAT('test-pat');
   return sandbox.__ltSyncUI;
 }
 
@@ -231,9 +238,27 @@ async function caseBadPAT() {
   check(fake.writes.length === 0, '数学：拉取失败不写回');
 }
 
+/* ---------- D. 部署期内置 PAT：不用手填也能同步（2026-12-22） ---------- */
+async function caseBuiltinPAT() {
+  console.log('\n[化学] 部署期内置 PAT：无需手填即可同步');
+  const fake = makeFetch({ subject: '化学', files: [] });
+  const db = { v: 1, recs: [{ ts: 4001, mod: 'calc', kind: 'k', kn: '内置令牌题', ok: true }], wrong: {}, meta: {} };
+  const notes = [];
+  const api = loadAdapter('化学', fake.fetch, db, notes, null,
+    { builtinToken: 'builtin-pat', noManualPAT: true });
+  check(api.builtin() === true, '内置令牌：builtin() 为真');
+  check(api.hasPAT() === true, '内置令牌：hasPAT() 为真（语文页不会再拦「请先填入 PAT」）');
+  await api.run();
+  check(/^同步完成/.test(notes[notes.length - 1] || ''), '内置令牌：没手填 PAT 也同步成功');
+  check(fake.hits.every((h) => h.auth === 'Bearer builtin-pat'), '内置令牌：所有请求都带内置令牌授权头');
+  check(fake.writes.length === 1, '内置令牌：照常写回自己那份快照');
+  check(!notes.some((n) => /请先填入 PAT/.test(n)), '内置令牌：不再提示填 PAT');
+}
+
 for (const subject of Object.keys(PRODUCT)) { await caseMerge(subject); await caseReuseSha(subject); }
 await caseFirstSync();
 await caseBadPAT();
+await caseBuiltinPAT();
 
-console.log('\n' + (failures ? '✗ 云同步适配层测试失败 ' + failures + ' 项' : '✓ 云同步适配层测试全过（3 科 × 12 项 + 二次同步 5 项/科 + 首次同步 4 项 + 401 4 项）'));
+console.log('\n' + (failures ? '✗ 云同步适配层测试失败 ' + failures + ' 项' : '✓ 云同步适配层测试全过（3 科 × 12 项 + 二次同步 5 项/科 + 首次同步 4 项 + 401 4 项 + 内置 PAT 6 项）'));
 process.exit(failures ? 1 : 0);
