@@ -407,15 +407,18 @@
         '<defs><pattern id="g" width="14" height="14" patternUnits="userSpaceOnUse">' +
         '<path d="M14 0 L0 0 0 14" fill="none" stroke="#dbeafe" stroke-width="1"/></pattern></defs>' +
         '<rect x="8" y="8" width="244" height="129" fill="url(#g)" stroke="#bfdbfe"/>' +
+        '<line x1="64" y1="38" x2="226" y2="89" stroke="#93c5fd" stroke-dasharray="4 3"/>' +
+        '<line x1="48" y1="72" x2="234" y2="72" stroke="#93c5fd" stroke-dasharray="4 3"/>' +
+        '<line x1="64" y1="106" x2="226" y2="55" stroke="#93c5fd" stroke-dasharray="4 3"/>' +
         '<polygon points="64,38 80,72 64,106 48,72" fill="none" stroke="#334155" stroke-width="1.8"/>' +
-        '<polygon points="132,55 140,72 132,89 124,72" fill="#eef3ff" stroke="#3b6fe0" stroke-width="2"/>' +
-        '<polygon points="216,89 224,72 216,55 208,72" fill="#fff5e6" stroke="#b45309" stroke-width="2"/>' +
+        '<polygon points="118,55 126,72 118,89 110,72" fill="#eef3ff" stroke="#3b6fe0" stroke-width="2"/>' +
+        '<polygon points="226,89 218,72 226,55 234,72" fill="#fff5e6" stroke="#b45309" stroke-width="2"/>' +
         '<circle cx="172" cy="72" r="3.2" fill="#b91c1c"/>' +
         '<text x="56" y="34" font-size="11">A</text><text x="40" y="76" font-size="11">B</text>' +
         '<text x="56" y="120" font-size="11">C</text><text x="84" y="76" font-size="11">D</text>' +
         '<text x="166" y="62" font-size="12" fill="#b91c1c">O</text>' +
-        '<text x="112" y="48" font-size="10.5" fill="#3b6fe0">画法① 同侧</text>' +
-        '<text x="196" y="104" font-size="10.5" fill="#b45309">画法② 异侧</text></svg>',
+        '<text x="94" y="34" font-size="10.5" fill="#3b6fe0">画法① 同侧</text>' +
+        '<text x="196" y="108" font-size="10.5" fill="#b45309">画法② 异侧</text></svg>',
       hint: '相似比 1:2 只限定「新图是原图的一半」，并没有限定方向。对应点在射线 OA 上（同侧）或反向延长线上（异侧）各能画一个。',
       steps: [
         '<b>画法①（同侧，位似比 k = +1/2）：</b>在射线 OA、OB、OC、OD 上分别取 A′、B′、C′、D′，使 OA′ = ½OA 等，顺次连接。',
@@ -428,16 +431,19 @@
     },
     { id: 'd2q13', day: '第 2 天', tag: '教材 Q13 · 矩形最大面积', src: '教材 31 章 P36 第 13 题',
       title: '直角三角形木板两直角边 AC = 90 cm，BC = 120 cm。裁矩形 EFGH，使 EF 在斜边 AB 上，G、H 分别在 BC、AC 上。怎样裁面积最大？最大面积是多少？',
-      svg: '<svg viewBox="0 0 250 165" width="250" height="165">' +
-        '<path d="M32 32 L32 132 L212 132 Z" fill="none" stroke="#334155" stroke-width="1.7"/>' +
-        '<polygon points="98,94 164,94 184,132 78,132" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.8"/>' +
-        '<text x="20" y="28" font-size="12">C</text><text x="20" y="140" font-size="12">A</text>' +
-        '<text x="216" y="140" font-size="12">B</text>' +
-        '<text x="106" y="88" font-size="11" fill="#3b6fe0">H</text>' +
-        '<text x="168" y="88" font-size="11" fill="#3b6fe0">G</text>' +
-        '<text x="70" y="145" font-size="11">E</text><text x="186" y="145" font-size="11">F</text>' +
-        '<text x="36" y="82" font-size="11">90</text><text x="108" y="147" font-size="11">AB=150</text>' +
-        '<text x="168" y="121" font-size="11">120</text></svg>',
+      svg: '<svg viewBox="0 0 280 168" width="280" height="168">' +
+        '<path d="M35 120 L89 48 L245 120 Z" fill="none" stroke="#334155" stroke-width="1.7"/>' +
+        '<path d="M83.6 55.2 L90.8 60.6 L96.2 53.4" fill="none" stroke="#334155" stroke-width="1.1"/>' +
+        '<rect x="62" y="84" width="105" height="36" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<text x="83" y="42" font-size="12">C</text><text x="24" y="128" font-size="12">A</text>' +
+        '<text x="249" y="128" font-size="12">B</text>' +
+        '<text x="52" y="80" font-size="11" fill="#3b6fe0">H</text>' +
+        '<text x="170" y="80" font-size="11" fill="#3b6fe0">G</text>' +
+        '<text x="54" y="140" font-size="11" fill="#3b6fe0">E</text>' +
+        '<text x="164" y="140" font-size="11" fill="#3b6fe0">F</text>' +
+        '<text x="34" y="78" font-size="11">90</text>' +
+        '<text x="146" y="66" font-size="11">120</text>' +
+        '<text x="112" y="160" font-size="11">AB=150</text></svg>',
       hint: '先求斜边 AB 与斜边上的高 h。设矩形高为 x，HG∥AB ⟹ △CHG∽△CAB，把 HG 用 x 表示，面积 S(x) 就是开口向下的二次函数。',
       steps: [
         'AB = √(90² + 120²) = 150 cm；斜边上的高 h = AC·BC/AB = 90×120/150 = <b>72 cm</b>。',
@@ -641,7 +647,7 @@
         '<div class="mblk"><b>具体怎么做：</b><ol class="mlist">' +
         m.how.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div>' +
         '<div class="mblk"><b>为什么这么想：</b>' + esc(m.why) + '</div>' +
-        '<div class="pit"><b>别踩坑：</b>' + esc(m.trap) + '</div></div>' +
+        '<div class="pit"><b>别踩坑：</b>' + m.trap + '</div></div>' +
         '<figure class="figure">' + m.svg + '<figcaption>示意图（不按比例）</figcaption></figure></div>' +
         '<div class="mfoot"><b>直接用起来：</b>' +
         m.links.map(function (pid) {
