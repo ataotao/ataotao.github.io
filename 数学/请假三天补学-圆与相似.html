@@ -585,7 +585,7 @@
       ],
       ans: '12 m',
       trap: '别把「旗杆影 7.2」和「标杆影 0.9」配反；物高必须对应物高、影长对应影长。影长要用<b>同一时刻</b>测的。',
-      flash: ''
+      flash: 'simapp'
     },
     { id: 'd4q2', day: '教案补强', tag: '第 9 课时变式 1 · 影子落在墙上', src: '《课程全策》第 9 课时 相似三角形应用举例(2)',
       title: '某一时刻，旗杆 AB 的影子一部分在地面上、另一部分落在建筑物墙面上。量得地面影长 BC = 9.6 m，墙上影长 CD = 2 m；同一时刻竖立 1 m 标杆的影长为 1.2 m。求旗杆 AB 的高度。',
@@ -612,7 +612,7 @@
       ],
       ans: '10 m',
       trap: '常见错法：把墙上影长 2 m 也拿去除以 1.2 再算一遍，或干脆丢掉墙上那段。墙上那段影长是<b>竖直高度</b>，直接加回物高即可。',
-      flash: ''
+      flash: 'simapp'
     },
     { id: 'd4q3', day: '教案补强', tag: '第 8 课时变式 2 · 测河宽', src: '《课程全策》第 8 课时 相似三角形应用举例(1)',
       title: '为估算河宽 PQ，在河对岸选定目标点 P，在近岸取 Q、S 使 P、Q、S 共线且 PS ⊥ 河岸；过 S 作 ST ⊥ PS，取 T 使 P、R、T 共线，且 QR ⊥ PS。量得 QS = 45 m，ST = 90 m，QR = 60 m，求河宽 PQ。',
@@ -641,7 +641,7 @@
       ],
       ans: '90 m',
       trap: '分母是整条 PS = PQ + 45，别只写 QS = 45；这一类的「测河宽」本质就是 A 型相似（小三角套大三角）。',
-      flash: ''
+      flash: 'simapp'
     },
     { id: 'd4q4', day: '教案补强', tag: '第 11 课时例 1 · 坐标位似两解', src: '《课程全策》第 11 课时 位似图形与坐标',
       title: '如图，点 E(−4, 2)，点 F(−1, −1)，以点 O 为位似中心，按位似比 1:2 把 △EFO 缩小，求点 E 的对应点 E₁ 的坐标。',
@@ -742,11 +742,11 @@
     { id: 'q11', tag: '影长测高', prompt: '同一时刻，1.2 m 高的标杆影长 0.8 m，一根旗杆的影长 6 m。求旗杆高度（m）。',
       fields: [{ type: 'num', label: '旗杆高 =', ans: 9 }],
       hint: '同一时刻物高 : 影长相等，1.2 / 0.8 = 旗杆高 / 6。',
-      explain: '旗杆高 = 1.2 × 6 ÷ 0.8 = 9 m。', flash: '' },
+      explain: '旗杆高 = 1.2 × 6 ÷ 0.8 = 9 m。', flash: 'simapp' },
     { id: 'q12', tag: '影落墙上', prompt: '同一时刻，2 m 木杆影长 1.6 m；另一根木杆 PQ 的影子一部分在地面（PM = 1.8 m），一部分落在墙上（MN = 1.1 m）。求 PQ 的长（m）。',
       fields: [{ type: 'num', label: 'PQ =', ans: 3.35 }],
       hint: '过墙上影子的顶端作水平线，地面影 1.8 m 对应一段高，再加上墙上那段 1.1 m。',
-      explain: '地面影对应的高 = 2 × 1.8 ÷ 1.6 = 2.25 m，PQ = 2.25 + 1.1 = 3.35 m。', flash: '' },
+      explain: '地面影对应的高 = 2 × 1.8 ÷ 1.6 = 2.25 m，PQ = 2.25 + 1.1 = 3.35 m。', flash: 'simapp' },
     { id: 'q13', tag: '位似面积比', prompt: '四边形 ABCD 与 A′B′C′D′ 以 O 为位似中心，若 OA : OA′ = 2 : 3，求两个四边形的面积比 S(ABCD) : S(A′B′C′D′)（写分数如 4/9）。',
       fields: [{ type: 'num', label: '面积比 =', ans: 4 / 9 }],
       hint: '相似比是 OA : OA′ = 2 : 3，面积比等于相似比的平方。',
@@ -754,7 +754,7 @@
     { id: 'q14', tag: '测河宽', prompt: '测河宽：P、Q、S 共线且 PS ⊥ 河岸，QR ⊥ PS、ST ⊥ PS，P、R、T 共线。若 QS = 20 m，ST = 60 m，QR = 45 m，求河宽 PQ（m）。',
       fields: [{ type: 'num', label: 'PQ =', ans: 60 }],
       hint: '△PQR ∽ △PST，注意 PS = PQ + QS。',
-      explain: '设 PQ = x，则 x/(x+20) = 45/60 = 3/4 ⟹ x = 60 m。', flash: '' },
+      explain: '设 PQ = x，则 x/(x+20) = 45/60 = 3/4 ⟹ x = 60 m。', flash: 'simapp' },
     { id: 'q15', tag: '位似概念辨析', prompt: '判断：「只要两个图形相似，它们就一定是位似图形。」这句话对吗？',
       fields: [{ type: 'choice', label: '判断 =', options: ['对', '不对'], ans: 1 }],
       hint: '位似除了相似，还要求每组对应点的连线都过同一个点，且到该点的距离比相同。',
@@ -818,12 +818,13 @@
       '<li>过 <b>过关自测</b> ' + QUIZ.length + ' 题：不看提示独立做对才算过关；有对应闪练卡题型的，点下方按钮直达换数字再练。</li>' +
       '<li>用 <b>清单与打印</b> 打一张 A4 重做清单，隔一天再盲做一遍。</li></ol></div>';
     h += '<div class="card"><h3>与「数学闪练卡」的分工</h3><p class="kv">' +
-      '三天内容里有 <b>4 类新基础题型</b>已补录进闪练卡「基础快练 → 相似三角形」板块，参数化换数字反复练：' +
+      '三天内容与老师教案里有 <b>5 类新基础题型</b>已补录进闪练卡「基础快练 → 相似三角形」板块，参数化换数字反复练：' +
       '<a class="btn" target="_blank" href="' + FLAMP + 'simproj">圆中射影型相似</a> ' +
-      '<a class="btn" target="_blank" href="' + FLAMP + 'simhomothety">位似</a> ' +
-      '<a class="btn" target="_blank" href="' + FLAMP + 'simrectmax">内接矩形最值</a> ' +
-      '<a class="btn" target="_blank" href="' + FLAMP + 'pentadiag">正五边形对角线</a>' +
-      '</p><p class="muted small">图形研究5 的三道综合解答题、综合题探究 Q11/Q12，以及教案里的影长 / 影落墙 / 测河宽应用题步骤较长，留在本页逐题精讲，不塞进快练。</p></div>';
+      '<a class="btn" target="_blank" href="' + FLAMP + 'simhomothety">位似（含面积比 / 坐标两解 / 概念辨析）</a> ' +
+      '<a class="btn" target="_blank" href="' + FLAMP + 'simrectmax">内接矩形最值（两种摆法）</a> ' +
+      '<a class="btn" target="_blank" href="' + FLAMP + 'pentadiag">正五边形对角线</a> ' +
+      '<a class="btn" target="_blank" href="' + FLAMP + 'simapp">相似应用题（影长 / 影落墙 / 测河宽 / 镜子 / 标杆）</a>' +
+      '</p><p class="muted small">图形研究5 的三道综合解答题、综合题探究 Q11/Q12 步骤较长，留在本页逐题精讲；应用题、位似辨析与矩形两种摆法已全部参数化进闪练卡，精讲与自测题下也都有「练同类」直达按钮。</p></div>';
     return h;
   }
 

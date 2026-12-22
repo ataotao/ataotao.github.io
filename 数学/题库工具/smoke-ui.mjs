@@ -268,8 +268,8 @@ ok(textOf(app).includes('按题型混抽'), '模块页没有混抽说明');
 M.go('drill');
 ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基础快练不是每个分组都有随机按钮');
 /* 讲题档位覆盖量（2026-12-07）：模块页头部报 C 档数，题型卡标「图解讲题」 */
-ok(/讲题档位：图解讲题（C 档）7 \/ 88 个题型/.test(textOf(app)),
-  '基础快练页没报「C 档 7 / 88」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
+ok(/讲题档位：图解讲题（C 档）7 \/ 89 个题型/.test(textOf(app)),
+  '基础快练页没报「C 档 7 / 89」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
 const cBadges = badges(app, 'figbadge c');
 ok(cBadges.length === 7, '题型卡上的 C 档「图」标识不是 7 个，实际 ' + cBadges.length);
 ok(cBadges.every((e) => textOf(e) === '图'), 'C 档标识不是一个字「图」（四字会在题型卡里换行）');
@@ -388,12 +388,32 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
     ok(dm.kinds.some((k) => k.id === id && k.learn && k.group === '相似三角形'),
       '12-20 课堂反馈新补的相似三角形考点没进基础快练或缺 learn/分组：' + id);
   });
-  /* 12-22 请假三天（12.20–12.22）补的 4 类基础题型也必须在，且带 learn/分组 */
-  ['simproj', 'simhomothety', 'simrectmax', 'pentadiag'].forEach((id) => {
+  /* 12-22 请假三天（12.20–12.22）+ 教案第 8–11 课时补的 5 类基础题型也必须在，且带 learn/分组 */
+  ['simproj', 'simhomothety', 'simrectmax', 'pentadiag', 'simapp'].forEach((id) => {
     ok(dm.kinds.some((k) => k.id === id && k.learn && k.group === '相似三角形'),
       '12-22 请假三天新补的相似基础考点没进基础快练或缺 learn/分组：' + id);
   });
-  ok(dm.kinds.filter((k) => k.group === '相似三角形').length === 15, '基础快练「相似三角形」板块不是 15 类');
+  ok(dm.kinds.filter((k) => k.group === '相似三角形').length === 16, '基础快练「相似三角形」板块不是 16 类');
+  /* 教案第 8–11 课时补强的各子模型要在 300 个 seed 内都能抽到（防止只改了注册没接进生成器） */
+  {
+    const titles = {};
+    for (let s = 1; s <= 300; s++) {
+      ['simapp', 'simhomothety', 'simrectmax'].forEach((id) => {
+        const q = ctx.MT.gen('drill', id, s * 7919 + 13);
+        if (q) (titles[id] = titles[id] || new Set()).add(q.title);
+      });
+    }
+    const wantTitles = {
+      simapp: ['影长测高', '影子落在墙上', '测河宽', '镜子测高', '标杆测高'],
+      simhomothety: ['面积比等于相似比的平方', '概念辨析', '坐标两解'],
+      simrectmax: ['角卡直角顶点']
+    };
+    Object.keys(wantTitles).forEach((id) => {
+      wantTitles[id].forEach((t) => {
+        ok(Array.from(titles[id] || []).some((x) => x.includes(t)), `新题型 ${id} 缺少子模型「${t}」`);
+      });
+    });
+  }
   /* 12.02 周三练习补的 8 类必须都在，且都带「不会」详解 */
   ['longchord', 'tanchord', 'chordfac', 'rotpath', 'linepoint', 'hiddenarc', 'radroot', 'leadfactor'].forEach((id) => {
     const k = dm.kinds.find((x) => x.id === id);

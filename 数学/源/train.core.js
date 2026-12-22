@@ -3219,13 +3219,27 @@ var MT = (function () {
   }
 
   /* ② 位似：位似中心同侧/异侧两种画法；以原点为中心 (x,y)→(kx,ky)
-     案例空间压到 <200，保证 3000 个 seed 的两套扫法都能饱和一致（POOLS == enumerateKind）。 */
+     案例空间压到 <300，保证 3000 个 seed 的两套扫法都能饱和一致（POOLS == enumerateKind）。 */
   var SIMHOMO_K = [2, 3, 4, 5];
   var SIMHOMO_COORD = [[2, 3], [-2, 3], [3, -4], [-3, -2], [4, 6], [-4, 5], [5, -2], [-5, -6], [6, -3], [-6, 6]];
   var SIMHOMO_SCALE = [[1, 2], [1, 3], [1, 4], [2, 3], [3, 4], [2, 5]];
   var SIMHOMO_SIDE = [6, 12, 18, 24, 30, 36];
+  /* 2026-12-22 教案第 10–11 课时补：面积比、概念辨析、坐标位似两解 */
+  var SIMHOMO_RATIO = [[2, 3], [3, 4], [2, 5], [1, 2], [3, 5], [4, 5]];
+  var SIMHOMO_CONCEPT = [
+    { q: '两个图形相似，它们就一定是位似图形。', ans: '不对',
+      why: '位似还要求「每组对应点的连线都过同一个点，且到该点的距离比相同」；相似图形不一定位似。' },
+    { q: '两个图形位似，它们就一定相似。', ans: '对',
+      why: '位似是特殊的相似：按同一比例放大或缩小（k<0 时再绕中心转 180°），形状不变。' },
+    { q: '位似图形的每组对应点连线都经过同一个点。', ans: '对',
+      why: '这个公共点就是位似中心，是位似与一般相似最本质的区别。' },
+    { q: '位似图形的面积比等于相似比。', ans: '不对',
+      why: '面积比等于相似比的平方，不是相似比本身。' }
+  ];
+  var SIMHOMO_TWO_N = [2, 3, 4];
+  var SIMHOMO_TWO_PT = [[-12, 6], [-6, 12], [12, -6], [-24, -12], [6, -18]];
   function genSimHomothety(r) {
-    var mode = ri(r, 0, 2);
+    var mode = ri(r, 0, 5);
     if (mode === 0) {
       var n = pick(r, SIMHOMO_K), oa = ri(r, 2, 12) * n;
       var ways = shuffle(r, ['1 种', '2 种', '3 种', '4 种']);
@@ -3245,7 +3259,7 @@ var MT = (function () {
       };
     }
     if (mode === 1) {
-      var k = pick(r, [2, -2, 1, -1, 0.5, -0.5, 0.75, -0.75]);
+      var k = pick(r, [2, -2, 1, -1, 0.5, -0.5]);
       var pt = pick(r, SIMHOMO_COORD), x = pt[0], y = pt[1];
       return {
         id: 'drill.simhomothety', kind: 'simhomothety', title: '位似·以原点为中心的坐标变换',
@@ -3260,6 +3274,54 @@ var MT = (function () {
           '所以 P′(' + d(k * x) + ', ' + d(k * y) + ')。',
           '坑：k 为负时两个坐标都要变号，不是只变横坐标；也别把 |k| 当成 k 漏掉负号。'],
         kp: ['位似', '坐标变换', '相似比']
+      };
+    }
+    if (mode === 3) {
+      var rr = pick(r, SIMHOMO_RATIO), m3 = rr[0], n3 = rr[1];
+      var area = (m3 * m3) / (n3 * n3);
+      return {
+        id: 'drill.simhomothety', kind: 'simhomothety', title: '位似·面积比等于相似比的平方',
+        prompt: '四边形 ABCD 与 A′B′C′D′ 以点 O 为位似中心，若 OA : OA′ = ' + m3 + ' : ' + n3 +
+          '，求面积比 S(ABCD) : S(A′B′C′D′)（写分数如 4/9）。',
+        fields: [{ type: 'num', label: '面积比 =', ans: area }],
+        tip: '位似图形必相似，相似比 = OA : OA′ = ' + m3 + ' : ' + n3 + '，所以面积比 = 相似比的平方 = (' + m3 + '/' + n3 + ')²。',
+        explain: ['位似中心到对应点的距离比就是相似比：OA : OA′ = ' + m3 + ' : ' + n3 + '。',
+          '面积比 = (相似比)² = (' + m3 + '/' + n3 + ')² = ' + (m3 * m3) + '/' + (n3 * n3) + ' = ' + frac(area) + '。',
+          '坑：位似图形的「面积比」要平方，别直接写 ' + m3 + '/' + n3 + '；也要看清问的是原图:新图还是新图:原图。'],
+        kp: ['位似', '面积比', '相似比的平方']
+      };
+    }
+    if (mode === 4) {
+      var cp = pick(r, SIMHOMO_CONCEPT), opts = shuffle(r, ['对', '不对']);
+      return {
+        id: 'drill.simhomothety', kind: 'simhomothety', title: '位似·概念辨析（相似 ≠ 位似）',
+        prompt: '判断这句话对不对：「' + cp.q + '」',
+        fields: [{ type: 'choice', label: '判断 =', options: opts, ans: opts.indexOf(cp.ans) }],
+        tip: '位似 = 相似 + 对应点连线共点（位似中心）+ 到中心的距离比相等。相似图形不一定位似，位似图形一定相似。',
+        explain: ['答案：' + cp.ans + '。', cp.why,
+          '坑：别把「相似」和「位似」画等号；也别把面积比当成相似比。'],
+        kp: ['位似', '概念辨析', '位似中心']
+      };
+    }
+    if (mode === 5) {
+      var tn = pick(r, SIMHOMO_TWO_N), tp = pick(r, SIMHOMO_TWO_PT), tx = tp[0], ty = tp[1];
+      var p1 = '(' + frac(tx / tn) + ', ' + frac(ty / tn) + ')';
+      var p2 = '(' + frac(-tx / tn) + ', ' + frac(-ty / tn) + ')';
+      var good = p1 + ' 或 ' + p2;
+      var badA = '(' + frac(-tx / tn) + ', ' + frac(ty / tn) + ') 或 (' + frac(tx / tn) + ', ' + frac(-ty / tn) + ')';
+      var twoOpts = shuffle(r, [good, badA, '只有 ' + p1, '只有 ' + p2]);
+      return {
+        id: 'drill.simhomothety', kind: 'simhomothety', title: '位似·坐标两解（未限同侧异侧）',
+        prompt: '点 P 的坐标为 (' + d(tx) + ', ' + d(ty) + ')，以原点 O 为位似中心，按位似比 1:' + tn +
+          ' 把图形缩小（题目未限定同侧还是异侧）。求点 P 的对应点 P′ 的所有可能坐标。',
+        fields: [{ type: 'choice', label: 'P′ =', options: twoOpts, ans: twoOpts.indexOf(good) }],
+        tip: '以原点为中心、位似比 1:' + tn + ' 时，同侧取 k = +1/' + tn + '、异侧取 k = −1/' + tn +
+          '，两个坐标要同时乘 k；题目没限定时两个答案都要写。',
+        explain: ['同侧（k = +1/' + tn + '）：P₁ = (' + frac(tx / tn) + ', ' + frac(ty / tn) + ')。',
+          '异侧（k = −1/' + tn + '）：P₂ = (' + frac(-tx / tn) + ', ' + frac(-ty / tn) + ')。',
+          '所以 P′ = ' + good + '；若题目额外限定「在第几象限」才只取其中一个。',
+          '坑：k 为负时横、纵坐标都变号，不能只改一个；漏掉异侧会少一组解。'],
+        kp: ['位似', '坐标变换', '分类讨论']
       };
     }
     var sc = pick(r, SIMHOMO_SCALE), m = sc[0], n2 = sc[1], side = pick(r, SIMHOMO_SIDE) * n2;
@@ -3277,7 +3339,39 @@ var MT = (function () {
 
   /* ③ 直角三角形内接矩形最大面积（一边在斜边上）：S_max = c·h/4 = ab/4 */
   var SIMRECT_LEGS = [[30, 40], [60, 80], [90, 120], [15, 20], [9, 12], [12, 16], [18, 24], [7, 24], [5, 12]];
+  /* 角卡直角顶点的摆法：a/b 分母都 ≤12，frac 能写精确分数 */
+  var SIMRECT_CORNER = [[30, 40], [15, 20], [9, 12], [18, 24], [12, 18], [9, 15], [8, 10], [5, 12], [16, 20], [10, 15]];
   function genSimRectMax(r) {
+    /* 2026-12-22 教案第 9 课时例 2：矩形一个角卡在直角顶点 C，与「一边贴斜边」对照 */
+    if (r() < 0.34) {
+      var tc = pick(r, SIMRECT_CORNER), a = tc[0], b = tc[1];
+      var pn = '−' + frac(a / b) + 'x + ' + a, xMax = b / 2, sMax = a * b / 4;
+      if (r() < 0.5) {
+        return {
+          id: 'drill.simrectmax', kind: 'simrectmax', title: '直角三角形内接矩形·角卡直角顶点（最大面积）',
+          prompt: 'Rt△ABC 中 ∠C = 90°，AC = ' + a + ' cm，BC = ' + b + ' cm。矩形 PMCN 的一个角卡在直角顶点 C（M 在 AC 上、N 在 BC 上、P 在 AB 上），设 CN = x cm。当矩形面积最大时，求它的最大面积（cm²）。',
+          fields: [{ type: 'num', label: '最大面积 =', ans: sMax }],
+          tip: 'MP∥BC 且 MP = CN = x ⟹ △AMP∽△ACB，AM = AC·x/BC = ' + frac(a / b) + 'x，PN = MC = AC − AM = ' + pn + '；S = x·PN 在 x = BC/2 = ' + frac(xMax) + ' 时最大，S_max = ab/4。',
+          explain: ['矩形 PMCN 中 MP∥BC、MP = CN = x，所以 △AMP∽△ACB。',
+            'AM / ' + a + ' = MP / ' + b + ' = x / ' + b + ' ⟹ AM = ' + frac(a / b) + 'x，PN = MC = ' + a + ' − ' + frac(a / b) + 'x = ' + pn + '。',
+            'S = x·PN = −' + frac(a / b) + 'x² + ' + a + 'x = −' + frac(a / b) + '(x − ' + frac(xMax) + ')² + ' + frac(sMax) + '。',
+            '所以当 CN = ' + frac(xMax) + ' cm 时，最大面积 = ' + frac(sMax) + ' cm²（此时 PN = ' + frac(a / 2) + ' cm）。',
+            '坑：这题是「角卡在直角顶点 C」，和「一边贴在斜边上」摆法不同，先看清 P、M、N 分别在哪条边上；两种摆法最大面积恰好都是 ab/4，但推导过程不同。'],
+          kp: ['相似三角形', '二次函数最值', '面积最值']
+        };
+      }
+      return {
+        id: 'drill.simrectmax', kind: 'simrectmax', title: '直角三角形内接矩形·角卡直角顶点（取最值尺寸）',
+        prompt: 'Rt△ABC 中 ∠C = 90°，AC = ' + a + ' cm，BC = ' + b + ' cm。矩形 PMCN 的一个角卡在直角顶点 C（M 在 AC 上、N 在 BC 上、P 在 AB 上），设 CN = x cm。当矩形面积最大时，求 x 的值（cm）。',
+        fields: [{ type: 'num', label: 'CN =', ans: xMax }],
+        tip: '由 △AMP∽△ACB 得 PN = ' + a + ' − ' + frac(a / b) + 'x，S = x·PN 的对称轴是 x = BC/2 = ' + frac(xMax) + '。',
+        explain: ['MP∥BC、MP = CN = x ⟹ △AMP∽△ACB ⟹ AM = ' + frac(a / b) + 'x，PN = MC = ' + pn + '。',
+          'S(x) = x(' + pn + ') = −' + frac(a / b) + 'x² + ' + a + 'x，对称轴 x = ' + a + ' ÷ (2×' + frac(a / b) + ') = ' + frac(xMax) + '。',
+          '所以 CN = ' + frac(xMax) + ' cm 时矩形面积最大（最大面积 = ' + frac(sMax) + ' cm²）。',
+          '坑：x = ' + frac(xMax) + ' 是 BC 的一半，不是 AC 的一半；别与「一边贴斜边」时「高 = 斜边高的一半」混了。'],
+        kp: ['相似三角形', '二次函数最值', '面积最值']
+      };
+    }
     var t = pick(r, SIMRECT_LEGS), a = t[0], b = t[1];
     var c = Math.sqrt(a * a + b * b), h = a * b / c;
     if (r() < 0.5) {
@@ -3330,6 +3424,92 @@ var MT = (function () {
         '解方程 d² − a·d − a² = 0，取正根 d = a(1+√5)/2 ≈ ' + d(Math.round(1.61803398875 * a * 100) / 100) + '，所以 d² − ' + a + 'd = ' + (a * a) + '。',
         '坑：把黄金比 (1+√5)/2 与它的倒数 (√5−1)/2 搞混；对角线比边长长，必大于 ' + a + '。'],
       kp: ['正多边形', '相似三角形', '黄金分割']
+    };
+  }
+
+  /* ⑤ 相似三角形应用·测量（教案第 8–9 课时）：影长测高 / 影落墙 / 测河宽 / 镜子测高 / 标杆测高
+     案例空间压到 <100，保证 3000 个 seed 的两套扫法都能饱和一致（POOLS == enumerateKind）。 */
+  var SIMAPP_ROD = [[1.2, 0.8], [1.5, 0.9], [1, 1.2], [2, 1.6]];    /* [标杆高, 标杆影长] */
+  var SIMAPP_SHADOW = [3, 4.5, 6, 7.2];                             /* 物影长 */
+  var SIMAPP_WALL = [[1.8, 0.8], [2.4, 1.1], [3.6, 1.5], [9.6, 2]];/* [地面影, 墙上影] */
+  var SIMAPP_RIVER = [[20, 45, 60], [30, 40, 100], [45, 60, 90], [60, 45, 90], [15, 30, 60]]; /* [QS, QR, ST] */
+  var SIMAPP_MIRROR = [[1.5, 1, 12], [1.6, 1.2, 15], [1.6, 2, 18]];/* [眼高, 人到镜, 楼到镜] */
+  var SIMAPP_POLE = [[1.5, 1, 2, 12], [1.6, 1.2, 3, 15], [1.6, 0.8, 2, 10]]; /* [眼高, 杆高出眼高, 人到杆, 杆到树] */
+  function genSimApp(r) {
+    var mode = ri(r, 0, 4);
+    if (mode === 0) {
+      var rod = pick(r, SIMAPP_ROD), h = rod[0], s = rod[1], S = pick(r, SIMAPP_SHADOW);
+      var H = Math.round(h * S / s * 1000) / 1000;
+      return {
+        id: 'drill.simapp', kind: 'simapp', title: '相似应用·影长测高',
+        prompt: '同一时刻，竖直立一根长 ' + d(h) + ' m 的标杆，量得它的影长为 ' + d(s) + ' m；同时量得一根旗杆的影长为 ' + d(S) + ' m。求旗杆的高度（m）。',
+        fields: [{ type: 'num', label: '旗杆高 =', ans: H }],
+        tip: '同一时刻太阳光平行，标杆与旗杆都垂直地面 → 两个直角三角形相似：物高 : 影长 = 物高 : 影长。',
+        explain: ['设旗杆高为 H。太阳光平行且两杆都垂直地面，所以 △DEF∽△ABC。',
+          '列比例：H / ' + d(S) + ' = ' + d(h) + ' / ' + d(s) + '（物高配物高，影长配影长）。',
+          'H = ' + d(h) + ' × ' + d(S) + ' ÷ ' + d(s) + ' = ' + d(H) + ' m。',
+          '坑：影长必须是同一时刻测的；别把标杆影长和旗杆高配成一组。'],
+        kp: ['相似三角形应用', '影长测高']
+      };
+    }
+    if (mode === 1) {
+      var rod2 = pick(r, SIMAPP_ROD), h2 = rod2[0], s2 = rod2[1], wl = pick(r, SIMAPP_WALL);
+      var S2 = wl[0], w2 = wl[1], AE = Math.round(h2 * S2 / s2 * 1000) / 1000;
+      var H2 = Math.round((AE + w2) * 1000) / 1000;
+      return {
+        id: 'drill.simapp', kind: 'simapp', title: '相似应用·影子落在墙上',
+        prompt: '同一时刻，' + d(h2) + ' m 高的标杆影长为 ' + d(s2) + ' m。另一根旗杆的影子一部分在地面上、另一部分落在墙上：地面影长 ' + d(S2) + ' m，墙上影长 ' + d(w2) + ' m。求旗杆的高度（m）。',
+        fields: [{ type: 'num', label: '旗杆高 =', ans: H2 }],
+        tip: '过墙上影子顶端作水平线（平行于地面），把旗杆拆成「地面影 AE」+「墙上影 w」：AE 与标杆按物高:影长成正比例，墙上那段是竖直高度，直接加回。',
+        explain: ['过墙上影顶作水平线，旗杆下段与墙组成矩形，所以墙上影长 ' + d(w2) + ' m 就是旗杆高度的一部分。',
+          '地面影 ' + d(S2) + ' m 对应的上段高 AE 满足 AE / ' + d(S2) + ' = ' + d(h2) + ' / ' + d(s2) + '，AE = ' + d(AE) + ' m。',
+          '所以旗杆高 = AE + 墙上影长 = ' + d(AE) + ' + ' + d(w2) + ' = ' + d(H2) + ' m。',
+          '坑：别把墙上影长再除以标杆影长，也别丢掉墙上那段。'],
+        kp: ['相似三角形应用', '影落墙']
+      };
+    }
+    if (mode === 2) {
+      var rv = pick(r, SIMAPP_RIVER), qs = rv[0], qr = rv[1], st = rv[2];
+      var pq = qs * qr / (st - qr);
+      return {
+        id: 'drill.simapp', kind: 'simapp', title: '相似应用·测河宽',
+        prompt: '为测河宽 PQ，在河对岸取点 P，在近岸取 Q、S 使 P、Q、S 共线且 PS ⊥ 河岸；过 S 作 ST ⊥ PS，过 Q 作 QR ⊥ PS，且 P、R、T 共线。量得 QS = ' + qs + ' m，QR = ' + qr + ' m，ST = ' + st + ' m。求河宽 PQ（m）。',
+        fields: [{ type: 'num', label: 'PQ =', ans: pq }],
+        tip: '∠PQR = ∠PST = 90°，∠P 是公共角 → △PQR∽△PST；注意大三角的底边是 PS = PQ + QS，不是 QS。',
+        explain: ['由两个直角与公共角 ∠P 得 △PQR ∽ △PST。',
+          '对应边成比例：PQ / PS = QR / ST。设 PQ = x，则 PS = x + ' + qs + '。',
+          'x / (x + ' + qs + ') = ' + qr + ' / ' + st + ' ⟹ ' + st + 'x = ' + qr + 'x + ' + (qr * qs) + ' ⟹ x = ' + d(pq) + ' m。',
+          '坑：分母是整条 PS = PQ + QS，别只写 QS；本质就是 A 型相似（小三角套大三角）。'],
+        kp: ['相似三角形应用', '测河宽', 'A型相似']
+      };
+    }
+    if (mode === 3) {
+      var mi = pick(r, SIMAPP_MIRROR), eye = mi[0], d1 = mi[1], d2 = mi[2];
+      var bh = Math.round(eye * d2 / d1 * 1000) / 1000;
+      return {
+        id: 'drill.simapp', kind: 'simapp', title: '相似应用·镜子测高',
+        prompt: '把一面小镜子平放在水平地面上，人后退到离镜子 ' + d(d1) + ' m 处，眼睛离地 ' + d(eye) + ' m，恰好在镜中看到楼顶；量得楼到镜子的距离是 ' + d(d2) + ' m。求楼高（m）。',
+        fields: [{ type: 'num', label: '楼高 =', ans: bh }],
+        tip: '光的反射角等于入射角，加上人和楼都垂直地面 → 两个直角三角形相似：眼高 : 人到镜 = 楼高 : 楼到镜。',
+        explain: ['反射角 = 入射角，且人与楼都垂直地面，所以「人眼—镜—脚」与「楼顶—镜—楼底」两个直角三角形相似。',
+          '列比例：楼高 / ' + d(d2) + ' = ' + d(eye) + ' / ' + d(d1) + '。',
+          '楼高 = ' + d(eye) + ' × ' + d(d2) + ' ÷ ' + d(d1) + ' = ' + d(bh) + ' m。',
+          '坑：人到镜、楼到镜都是水平距离；别把「人后退的距离」当成「人到楼的距离」。'],
+        kp: ['相似三角形应用', '镜子测高']
+      };
+    }
+    var po = pick(r, SIMAPP_POLE), eye2 = po[0], above = po[1], p1 = po[2], p2 = po[3];
+    var th = Math.round((eye2 + above * (p1 + p2) / p1) * 1000) / 1000;
+    return {
+      id: 'drill.simapp', kind: 'simapp', title: '相似应用·标杆测高（眼睛水平线）',
+      prompt: '人眼离地 ' + d(eye2) + ' m，竖直立一根标杆，标杆高出眼睛水平线的部分为 ' + d(above) + ' m；人眼到标杆的水平距离为 ' + d(p1) + ' m，标杆到前方树的距离为 ' + d(p2) + ' m，且眼睛、标杆顶、树顶在同一直线上。求树高（m）。',
+      fields: [{ type: 'num', label: '树高 =', ans: th }],
+      tip: '只取「眼睛水平线以上」的两段列相似：树高出眼高的部分 / 标杆高出眼高的部分 = (人到杆 + 杆到树) / 人到杆；最后加回眼高。',
+      explain: ['过眼睛作水平线，得到两个相似直角三角形，水平距离分别是 ' + d(p1) + ' m 与 ' + d(p1 + p2) + ' m。',
+        '树高出眼高的部分 = ' + d(above) + ' × (' + d(p1) + ' + ' + d(p2) + ') ÷ ' + d(p1) + ' = ' + d(above * (p1 + p2) / p1) + ' m。',
+        '所以树高 = 眼高 ' + d(eye2) + ' + ' + d(above * (p1 + p2) / p1) + ' = ' + d(th) + ' m。',
+        '坑：相似比只能用「眼睛水平线以上」的高，别把眼高也算进比例，最后别忘加回眼高。'],
+      kp: ['相似三角形应用', '标杆测高']
     };
   }
 
@@ -5055,20 +5235,20 @@ var MT = (function () {
           } },
         { id: 'simhomothety', name: '位似·两种画法与坐标变换', group: '相似三角形', gen: genSimHomothety,
           learn: {
-            kp: '位似中心同侧/异侧两种画法；以原点为中心 (x,y)→(kx,ky)；对应边比 = 相似比',
-            why: '只画同侧一种；把相似比方向乘反；k<0 时只给一个坐标变号。',
-            steps: ['看清相似比是新图:原图还是原图:新图。', '同侧取 +k，异侧取 −k，各画一个，共 2 种。', '坐标位似：两个坐标都乘 k。'],
-            traps: ['相似比按「新图:原图」读，别把分子分母乘反。', 'k < 0 时横、纵坐标都变号。'],
-            model: '位似 = 特殊相似 + 对应点连线过同一点。（教材 31 章 Q12。）',
+            kp: '位似中心同侧/异侧两种画法；以原点为中心 (x,y)→(kx,ky)（未限定同侧/异侧时两组解）；对应边比 = 相似比，面积比 = 相似比²；位似必相似，相似不一定位似。',
+            why: '只画同侧一种；把相似比方向乘反；k<0 时只给一个坐标变号；把面积比当成相似比；把「相似」和「位似」画等号。',
+            steps: ['看清相似比是新图:原图还是原图:新图，以及是否限定同侧/异侧或象限。', '同侧取 +k，异侧取 −k，各画一个，共 2 种。', '坐标位似：两个坐标都乘 k；题目没限定方向时 (kx,ky) 与 (−kx,−ky) 两组都要写。', '面积比 = (OA:OA′)²；判断位似要看「对应点连线是否共点」。'],
+            traps: ['相似比按「新图:原图」读，别把分子分母乘反。', 'k < 0 时横、纵坐标都变号；面积比要平方，不是相似比本身。'],
+            model: '位似 = 特殊相似 + 对应点连线过同一点。（教材 31 章 Q12、教案第 10–11 课时。）',
             tryIt: '本板块「位似·两种画法与坐标变换」'
           } },
         { id: 'simrectmax', name: '直角三角形内接矩形最大面积', group: '相似三角形', gen: genSimRectMax,
           learn: {
-            kp: '设矩形高 x，由 △CHG∽△CAB 得 S=(c/h)·x(h−x)，x=h/2 时 S_max=ab/4',
-            why: '把矩形贴到直角顶点去算；或只设底不设高，没用相似把上边 HG 表示出来。',
-            steps: ['先求斜边 c 与斜边高 h=ab/c。', '设矩形高 x，由 HG∥AB 得相似，HG = c(h−x)/h。', 'S(x) = (c/h)·x(h−x)，顶点在 x=h/2，最大面积 = ch/4 = ab/4。'],
-            traps: ['矩形一边在斜边上，不是贴两条直角边；取最值时高是斜边高的一半，不是斜边的一半。'],
-            model: '相似 + 二次函数最值。（教材 31 章 Q13。）',
+            kp: '两种摆法：① 一边贴斜边——设高 x，由 △CHG∽△CAB 得 S=(c/h)·x(h−x)，x=h/2 时 S_max=ab/4；② 一角卡在直角顶点 C——设 CN=x，由 △AMP∽△ACB 得 PN=a−(a/b)x，x=b/2 时 S_max=ab/4。',
+            why: '没看清矩形贴在哪条边上就硬套公式；或只设底不设高，没用相似把另一条边表示出来。',
+            steps: ['先看清矩形是「一边贴斜边」还是「一角卡在直角顶点 C」，P、M、N 各在哪条边上。', '贴斜边：求斜边 c 与斜边高 h=ab/c，设高 x，HG = c(h−x)/h，S=(c/h)·x(h−x)，x=h/2 时最大。', '角卡 C：设 CN=x，MP∥BC ⟹ △AMP∽△ACB，PN = AC − (AC/BC)x，S=x·PN，x=BC/2 时最大。', '两种摆法最大面积都等于 ab/4，但推导过程不同，不能只记结论。'],
+            traps: ['贴斜边时高是「斜边高的一半」，不是「斜边的一半」；角卡 C 时 x 是「BC 的一半」，不是「AC 的一半」。'],
+            model: '相似 + 二次函数最值。（教材 31 章 Q13、教案第 9 课时例 2。）',
             tryIt: '本板块「直角三角形内接矩形最大面积」；平行四边形内嵌最值见「平行四边形内嵌相似面积比与最值」'
           } },
         { id: 'pentadiag', name: '正五边形对角线·黄金分割', group: '相似三角形', gen: genPentaDiag,
@@ -5079,6 +5259,16 @@ var MT = (function () {
             traps: ['对角线比边长长，答案必大于 a；各条对角线所对圆心角都是 144°，所以相等。'],
             model: '正多边形 + 相似 / 黄金分割。（教材 31 章 Q14。）',
             tryIt: '本板块「正五边形对角线·黄金分割」'
+          } },
+        /* —— 2026-12-22 教案第 8–11 课时补强：相似应用题 + 位似辨析/面积比/坐标两解 + 矩形另一摆法 —— */
+        { id: 'simapp', name: '相似三角形应用·影长/影落墙/测河宽/镜子/标杆', group: '相似三角形', gen: genSimApp,
+          learn: {
+            kp: '生活里的测量题都翻译成两个相似直角三角形：影长测高用「物高:影长相等」；影落墙先作水平线，地面影算高再加墙上影；测河宽用 A 型（小三角套大三角，PS=PQ+QS）；镜子测高用反射角=入射角；标杆测高只取眼睛水平线以上的段。',
+            why: '场景看着花，其实都是「找两个直角 + 一个公共角/平行光线」列一条比例式；最容易错在对应关系配反、墙上影长重复计算、分母只写 QS。',
+            steps: ['先把场景画成两个直角三角形，标出已知与所求。', '同一时刻太阳光平行 → 物高:影长相等；影子落墙 → 过墙上影顶作水平线，先算地面影对应的高，再加墙上那段。', '测河宽：△PQR∽△PST，PQ/(PQ+QS)=QR/ST，解出 PQ。', '镜子测高：眼高:人到镜 = 楼高:楼到镜；标杆测高：只取眼睛水平线以上列相似，最后加回眼高。'],
+            traps: ['影长必须是同一时刻测的；物高配物高、影长配影长。', '墙上影长是竖直高度，直接加回物高，不能除以影长再算一遍。', '测河宽分母是整条 PS = PQ + QS，不是 QS。'],
+            model: '相似三角形应用举例（影长 / 影落墙 / 测河宽 / 镜子 / 标杆）。（教案《课程全策》第 8–9 课时。）',
+            tryIt: '本板块「相似三角形应用」；A 型相似另见「隐藏等角·认基础模型」'
           } }
       ]
     },
@@ -5216,7 +5406,8 @@ var MT = (function () {
     'drill.simcorr': 90, 'drill.simcircle': 24, 'drill.simmodel': 47, 'drill.simsolve': 63,
     'drill.simvscong': 238,
     /* 2026-12-22 请假三天补 4 类（check-training.mjs pools 实测回填） */
-    'drill.simproj': 58, 'drill.simhomothety': 160, 'drill.simrectmax': 18, 'drill.pentadiag': 8,
+    'drill.simproj': 58, 'drill.simhomothety': 165, 'drill.simrectmax': 38, 'drill.pentadiag': 8,
+    'drill.simapp': 43,
     'write.vertex': -1, 'write.intercept': -1, 'write.inverse': -1, 'write.profit': -1,
     'write.segment': -1, 'write.piece': -1, 'write.arch': 33, 'write.axis': -1,
     /* 大题前两步：固定得分点，一个得分点一道题 */
@@ -5268,7 +5459,8 @@ var MT = (function () {
     'drill.simcorr': 2, 'drill.simcircle': 3, 'drill.simmodel': 6, 'drill.simsolve': 3,
     'drill.simvscong': 9,
     /* 2026-12-22 请假三天补 4 类（情境数实测回填） */
-    'drill.simproj': 4, 'drill.simhomothety': 10, 'drill.simrectmax': 2, 'drill.pentadiag': 1,
+    'drill.simproj': 4, 'drill.simhomothety': 18, 'drill.simrectmax': 4, 'drill.pentadiag': 1,
+    'drill.simapp': 5,
     /* 2026-12-22 月考失分补 8 类（情境数实测回填） */
     'drill.rangevalue': 12, 'drill.verticalheight': 61, 'drill.righttriexist': 1,
     'drill.wordbudget': 1, 'drill.midlocus': 1, 'drill.incenterlocus': 1,

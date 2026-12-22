@@ -82,8 +82,10 @@
   教材 31 章 P36 Q10–14、综合题探究 P15 Q11–12；另按老师教案《课程全策》第 8–11 课时补强相似应用举例（影长/影落墙/测河宽/镜子）、
   位似概念辨析与坐标位似、矩形最值另一种摆法；现为 5 方法卡 + 15 题逐题精讲 + 15 题自测 + A4 打印清单，
   记录键 `mathleave_v1`，只看提示不计「独立过关」；Q15 题干图片不完整，**明确不录入**；
-  同日闪练卡补 4 类基础题型 `simproj` / `simhomothety` / `simrectmax` / `pentadiag`（drill 84→88、相似板块 11→15），
-  POOLS/SKELS 实测回填；见 `docs/plans/数学请假三天补学与闪练卡补题型-2026-12-22.md`））
+  同日闪练卡补 5 类基础题型 `simproj` / `simhomothety` / `simrectmax` / `pentadiag` / `simapp`（drill 84→89、相似板块 11→16）：
+  其中 `simapp` 覆盖影长测高 / 影落墙 / 测河宽 / 镜子测高 / 标杆测高，`simhomothety` 另含面积比 / 概念辨析 / 坐标两解，
+  `simrectmax` 另含「角卡直角顶点」摆法；POOLS/SKELS 实测回填，补学页 6 道应用题均挂 `simapp` 直达；
+  见 `docs/plans/数学请假三天补学与闪练卡补题型-2026-12-22.md`））
 - `英语/` —— 四份：`九上英语过关练习.html`（构建产物，源在 `练习工具/`：`build.mjs` 内联题库 + 回炉内核
   （`data/review.js` 每次构建从 `工具/trainer/review.js` 拷出，源页面只写 `<script src="data/review.js">`，
   **不要手抄内核**）+ 弱项表 `data/weak-tags.json`（「弱项优先」只认这张表，别改回「有没有 tags」；
