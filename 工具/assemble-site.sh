@@ -31,6 +31,7 @@ pub 数学/函数思维脚手架.html     数学/函数思维脚手架.html
 pub 数学/周末急救包.html         数学/周末急救包.html
 pub 数学/坐标图象训练.html       数学/坐标图象训练.html
 pub 数学/数学闪练卡.html         数学/数学闪练卡.html
+pub 数学/数学三周冲刺-快捷导航.html 数学/数学三周冲刺-快捷导航.html
 pub 数学/题库图片.js             数学/题库图片.js
 pub 数学/中考数学公式列表.html   数学/中考数学公式列表.html
 pub 数学/错题本.html             数学/错题本.html
@@ -66,6 +67,7 @@ copydir 道德与法治/images        道德与法治/images        .webp
 copydir 历史/images/试卷          历史/images/试卷          .webp
 copydir 化学/images/试卷          化学/images/试卷          .webp
 copydir 物理/images/试卷          物理/images/试卷          .webp
+copydir 数学/images/试卷          数学/images/试卷          .webp
 copydir 数学/题库/packs           数学/题库/packs           .js
 copydir 物理/图片                 物理/图片                .png
 

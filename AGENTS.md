@@ -56,7 +56,11 @@
   见 `docs/plans/数学训练脚手架-2026-11-12.md`；改出题/判分后跑 `node 数学/题库工具/check-training.mjs`；
   小测错题见 `docs/plans/数学小测错题-2026-11-27.md`（前身是第 12 周错题项目 `docs/plans/数学第12周错题训练-2026-11-20.md`）；
   原卷裁切图在 `数学/源/week12-img.js`（11.18 卷）与 `数学/源/week13-img.js`（11.25 圆2 卷）
-  （构建按 `dataFiles` 依次内联成 `<script id="data">`，重切用 `python 数学/题库工具/week-crops.py` / `week13-crops.py`，需 PyMuPDF））
+  （构建按 `dataFiles` 依次内联成 `<script id="data">`，重切用 `python 数学/题库工具/week-crops.py` / `week13-crops.py`，需 PyMuPDF）；
+  2026-12-22 `数学/源/train.ui.js` boot 加 `#view=模块&kind=题型[&act=example][&n=]` 深链（复用 `kindIdsOf` 校验），
+  供 `数学/数学三周冲刺-快捷导航.html`（21 天按日直达 + 回原题弹窗，记录仍写 `mathtrain_v1`，本页不写记录）使用；
+  该题型的月考试卷裁剪图在 `数学/images/试卷/2026-12-月考/`（5 整页 + 12 题裁剪，WebP），验收加 `node 数学/题库工具/smoke-ui.mjs` 的深链断言，
+  分析见 `docs/数学月考失分分析-2026-12-22.md`）
   ＋ `错题本.html`（照片错题：原图内联 + 详细解析 + 1/3/7/14/30 天到期复习 + 打印重做卷，
   见 `docs/plans/数学错题本-2026-11-13.md`；记录键 `mathwrong_v1`）
   ＋ `周末急救包.html`（C 类手写单文件，考前应急：60 题〔必做 48／选做 12，六池 方程／二次／反比例／变换／圆／保底〕

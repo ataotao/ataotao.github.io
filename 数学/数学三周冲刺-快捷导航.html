@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学期末三周冲刺 · 快捷导航</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1b1f24; --muted: #6b7280;
+    --line: #e3e6eb; --brand: #3b6fe0; --brand-soft: #eef3ff;
+    --ok: #15803d; --ok-soft: #eaf7ee; --warn: #b45309; --warn-soft: #fff5e6;
+    --bad: #b91c1c; --exam: #9a3412; --exam-soft: #fff7ed;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+  header { padding: 22px 24px; border-radius: 14px; color: #fff;
+    background: linear-gradient(135deg, #1e40af, #3b6fe0); }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; opacity: .9; font-size: 14px; }
+  .tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 12px; }
+  .toolbar { position: sticky; top: 0; z-index: 5; margin: 14px 0 20px; padding: 10px 12px;
+    background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 12px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; backdrop-filter: blur(6px); }
+  .toolbar b { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  a.btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none;
+    font-size: 13px; white-space: nowrap; }
+  a.btn:hover { border-color: var(--brand); color: var(--brand); }
+  a.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  a.btn.primary:hover { background: #2858c4; color: #fff; }
+  a.btn.ok { background: var(--ok-soft); border-color: #bbf7d0; color: var(--ok); }
+  a.btn.warn { background: var(--warn-soft); border-color: #fed7aa; color: var(--warn); }
+  a.btn.exam { background: var(--exam-soft); border-color: #fed7aa; color: var(--exam); }
+  a.mini { font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px dashed #b8bfc9; }
+  a.mini:hover { color: var(--brand); border-color: var(--brand); }
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 26px; }
+  .flow div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .flow b { display: block; font-size: 13px; margin-bottom: 2px; }
+  .flow span { font-size: 12px; color: var(--muted); }
+  h2.week { margin: 30px 0 12px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+  h2.week small { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .days { display: grid; gap: 10px; }
+  .day { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    display: grid; grid-template-columns: 84px 1fr; gap: 14px; }
+  .day.today { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+  .date { font-weight: 700; font-size: 17px; color: var(--brand); }
+  .date small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .theme { font-weight: 700; margin-bottom: 4px; }
+  .goal { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; }
+  .kind { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; background: var(--brand-soft);
+    border-radius: 8px; padding: 4px 8px 4px 10px; }
+  .kind .nm { font-size: 12px; color: #334155; }
+  .kind a.btn { padding: 3px 9px; font-size: 12px; }
+  /* 回原题：每个练习点下方一条橙色标注，点开即看月考卷该题原图 */
+  .back { display: block; width: 100%; margin-top: 3px; font-size: 11.5px; line-height: 1.45;
+    color: var(--exam); background: var(--exam-soft); border-radius: 5px; padding: 2px 6px; }
+  .back b { font-weight: 700; color: #7c2d12; }
+  .back a { color: var(--exam); text-decoration: none; border-bottom: 1px dashed #fb923c; }
+  .back a:hover { color: #c2410c; border-bottom-style: solid; }
+  .back .gap { color: var(--muted); }
+  .examrow { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
+    font-size: 12px; color: var(--exam); }
+  .examrow b { color: #7c2d12; }
+  .gap-note { font-size: 11.5px; color: var(--warn); background: var(--warn-soft); border-radius: 5px;
+    padding: 2px 6px; display: block; width: 100%; margin-top: 3px; }
+  details { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details ul { margin: 10px 0 0; padding-left: 20px; }
+  details li { margin: 5px 0; font-size: 14px; }
+  .note { margin-top: 20px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  code { background: #eef1f5; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  @media (max-width: 620px) { .day { grid-template-columns: 1fr; gap: 6px; } .date { font-size: 15px; } }
+  /* 原卷弹窗 */
+  .veil { position: fixed; inset: 0; z-index: 50; display: none; background: rgba(15,23,42,.72);
+    align-items: center; justify-content: center; padding: 18px; }
+  .veil.on { display: flex; }
+  .viewer { background: #fff; border-radius: 14px; max-width: 980px; width: 100%; max-height: 92vh;
+    display: flex; flex-direction: column; overflow: hidden; }
+  .viewer .vhead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .viewer .vhead .cap { flex: 1 1 260px; font-weight: 700; }
+  .viewer .vbody { overflow: auto; padding: 14px; text-align: center; background: #f3f4f6; }
+  .viewer img { max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+  .viewer .vfoot { padding: 8px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .pager { display: flex; gap: 6px; align-items: center; }
+  .pager button { font: inherit; font-size: 12px; padding: 3px 9px; border: 1px solid var(--line);
+    background: #fff; border-radius: 6px; cursor: pointer; }
+  .pager button:hover { border-color: var(--brand); color: var(--brand); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>数学期末三周冲刺 · 快捷导航</h1>
+  <p>12/22 – 1/11 · 每天 30 分钟 · 每个练习点都标了月考原题，练完立刻回卷重做</p>
+  <div class="tags">
+    <span class="tag">月考 78 / 150</span><span class="tag">解答题 30 / 86</span>
+    <span class="tag">今日任务 15′</span><span class="tag">专项 10′</span><span class="tag">错题 5′</span>
+    <span class="tag">橙色 = 回原题</span>
+  </div>
+</header>
+
+<div class="toolbar">
+  <b>每天三步</b>
+  <a class="btn primary" href="数学闪练卡.html#view=today">① 今日任务</a>
+  <a class="btn" href="#daylist">② 当日专项（往下找日期）</a>
+  <a class="btn ok" href="数学闪练卡.html#view=wrong">③ 错题回炉</a>
+  <a class="btn" href="数学闪练卡.html#view=report">报告 / 导出</a>
+  <a class="btn exam js-paper" href="#" id="openPaper">📄 月考原卷 5 页</a>
+  <a class="btn warn" href="../开始.html">首页</a>
+</div>
+
+<div class="flow">
+  <div><b>① 今日任务 · 15 分钟</b><span>点上方按钮，只做当天冻结题单；跳过会递补但不算完成。</span></div>
+  <div><b>② 专项补漏 · 10 分钟</b><span>按下面日期点「练 6」，第一次接触先点「例题」。<b>练完点橙色标注回看月考原题</b>，当场再做一遍。</span></div>
+  <div><b>③ 错题回炉 · 5 分钟</b><span>1/3/7/14 天到期的必须做完，答错当天订正。</span></div>
+  <div><b>④ 周末小测</b><span>12/28 重做选择填空错题；1/4 限时重做 21–23；1/10 选择填空限时 20′。</span></div>
+</div>
+
+<div id="daylist">
+
+<h2 class="week">第 1 周 · 补概念与方程底线 <small>12/22 – 12/28：把「记反 / 丢根」变成「不丢分」</small></h2>
+<div class="days">
+
+  <div class="day" data-date="12-22">
+    <div class="date">12/22<small>周二</small></div>
+    <div><div class="theme">反比例函数性质</div>
+      <div class="goal">k&lt;0 图象在二、四象限，每一支上 y 随 x 增大而增大；图象解不等式看「谁在上方」。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">反比例·象限比大小</span>
+          <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=invprop&amp;n=6">练 6</a>
+          <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=invprop&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q03.webp" data-page="p01.webp" data-cap="选择 3 反比例 y=−6/x 描述 · 0/4">选择 3「y=−6/x 正确的是」涂 A，正确 D（0/4）</a></span>
+        </span>
+        <span class="kind"><span class="nm">反比例·图象不等式</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=inverseineq&amp;n=6">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q21.webp" data-page="p03.webp" data-cap="21(3) 图象解不等式 · 空白">21(3) −x−2−m/x&lt;0 解集（空白）</a></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-23">
+    <div class="date">12/23<small>周三</small></div>
+    <div><div class="theme">解方程不丢根</div>
+      <div class="goal">移项 → 提公因式 → 两根都写；两边同除一个含 x 的因式前，先讨论它能不能为 0。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">解一元二次方程</span>
+          <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=eq&amp;n=6">练 6</a>
+          <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=eq&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q17.webp" data-page="p03.webp" data-cap="17(2) 3x(x−1)=2(x−1) · 丢根">17(2) 写成 x=2/3、x=0，漏 x=1（4/6）</a></span>
+        </span>
+        <span class="kind"><span class="nm">因式分解</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=factor&amp;n=6">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q17.webp" data-page="p03.webp" data-cap="17(1)(2) 因式分解 · 丢根">17(1) x²+2x−3 分解对；(2) 提公因式漏根</a></span>
+        </span>
+        <span class="kind"><span class="nm">缺常数项：提公因式</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=missingconst&amp;n=6">练 6</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-24">
+    <div class="date">12/24<small>周四</small></div>
+    <div><div class="theme">判别式与韦达定理</div>
+      <div class="goal">两不等实根 ⇔ Δ&gt;0；两根和 = −b/a、积 = c/a；解出 k 后回头验 Δ 条件与取舍。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">判别式</span>
+          <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=disc&amp;n=6">练 6</a>
+          <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=disc&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q19.webp" data-page="p03.webp" data-cap="19(1) 求 k 范围 · 4/4">19(1) k&gt;3/4（已拿 4/4，保持）</a></span>
+        </span>
+        <span class="kind"><span class="nm">韦达定理</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=vieta&amp;n=6">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q19.webp" data-page="p03.webp" data-cap="19(2) 绝对值+韦达 · 3/4">19(2) |x₁+x₂|=x₁x₂ 得 k=2，取舍说明不全（3/4）</a></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-25">
+    <div class="date">12/25<small>周五</small></div>
+    <div><div class="theme">二次函数对称性</div>
+      <div class="goal">f(x₁)=f(x₂) 且 x₁≠x₂ ⇒ 对称轴 x=(x₁+x₂)/2；代顶点求函数值，别去解 x₁、x₂。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">对称点坐标</span>
+          <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=sym&amp;n=6">练 6</a>
+          <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=sym&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q14.webp" data-page="p02.webp" data-cap="填空 14 等函数值求 f(中点) · 0/4">填空 14 写 2√3，正确 5（0/4）</a></span>
+        </span>
+        <span class="kind"><span class="nm">二次函数顶点</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=vertexprop&amp;n=6">练 6</a>
+        </span>
+        <span class="kind"><span class="nm">二次函数系数</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=coef&amp;n=6">练 6</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-26">
+    <div class="date">12/26<small>周六</small></div>
+    <div><div class="theme">顶点式与区间值域</div>
+      <div class="goal">给 x 区间求 y 范围：画草图，标顶点与两端点；开区间端点取不到（写 &lt; 不写 ≤）。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">顶点式求 a</span>
+          <a class="btn primary" href="数学闪练卡.html#view=write&amp;kind=vertex&amp;n=6">练 6</a>
+          <a class="mini" href="数学闪练卡.html#view=write&amp;kind=vertex&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q20.webp" data-page="p03.webp" data-cap="20(1) 顶点式 · 4/4">20(1) y=−⅓(x−2)²（已拿 4/4）</a></span>
+        </span>
+        <span class="kind"><span class="nm">闭区间最值</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=rangemax&amp;n=6">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q20.webp" data-page="p03.webp" data-cap="20(2) 区间值域 · 空白">20(2) −1&lt;x&lt;3 求 y 范围：−3&lt;y≤0（空白 0/4）</a></span>
+        </span>
+        <span class="kind"><span class="nm">对称轴求一般式</span>
+          <a class="btn" href="数学闪练卡.html#view=write&amp;kind=axis&amp;n=6">练 6</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-27">
+    <div class="date">12/27<small>周日</small></div>
+    <div><div class="theme">切线证明（保持）</div>
+      <div class="goal">证切线 = 连半径 + 证垂直；把「∠B=∠OAB、∠OAC=90°」的因果链写全。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">切线判定</span>
+          <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=tanjudge&amp;n=6">练 6</a>
+          <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=tanjudge&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q22.webp" data-page="p03.webp" data-cap="22(2) 切线证明 · 已得分">22(2) AC 是 ⊙O 切线（证明完整，保持）</a></span>
+        </span>
+        <span class="kind"><span class="nm">切线性质</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=tanprop&amp;n=6">练 6</a>
+        </span>
+        <span class="kind"><span class="nm">切线证明第一步</span>
+          <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.m1202q16a">练 1</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-28">
+    <div class="date">12/28<small>周一</small></div>
+    <div><div class="theme">周测 · 选择填空错题重做</div>
+      <div class="goal">限时 30 分钟重做选择 3、填空 14/15/16、17(2)、19、20，按卷面再看错因。</div>
+      <div class="acts">
+        <span class="kind"><a class="btn primary js-paper" href="#">📄 打开月考原卷</a></span>
+        <span class="kind"><a class="btn" href="数学闪练卡.html#view=wrong">错题回炉</a></span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<h2 class="week">第 2 周 · 攻模型建立 <small>12/29 – 01/04：本次最大的空白在「不会把情境转成图形关系」</small></h2>
+<div class="days">
+
+  <div class="day" data-date="12-29">
+    <div class="date">12/29<small>周二</small></div>
+    <div><div class="theme">中点轨迹（本包暂无专项）</div>
+      <div class="goal">D 在定圆上、B 为定点、E 是 BD 中点 ⇒ E 在「半径减半的新圆」上；OE 最大 = 圆心距 + 半径。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">点与圆的位置关系（打底）</span>
+          <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=ptcirc&amp;n=6">练 6</a>
+          <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=ptcirc&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q15.webp" data-page="p02.webp" data-cap="填空 15 中点轨迹 · 0/4">填空 15 写 3/2，正确 7/2（0/4）</a></span>
+        </span>
+        <span class="kind"><span class="nm">三角形外接圆（打底）</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=circum&amp;n=6">练 6</a>
+        </span>
+        <span class="gap-note">⚠ 中点轨迹题型本包未收录：按上面打底题型练后，务必点橙色回原题手推一遍；补题型前先看 docs/数学月考失分分析-2026-12-22.md 第 4 节。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-30">
+    <div class="date">12/30<small>周三</small></div>
+    <div><div class="theme">内心轨迹与弧中点</div>
+      <div class="goal">直角三角形斜边固定 ⇒ 内心到斜边两端视角恒定，轨迹是一段圆弧；弧中点先连半径得垂径。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">三角形的内切圆</span>
+          <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=incircle&amp;n=6">练 6</a>
+          <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=incircle&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q16.webp" data-page="p02.webp" data-cap="填空 16 内心轨迹 · 0/4">填空 16 写 2√7π，正确 √14/4·π（0/4）</a></span>
+        </span>
+        <span class="kind"><span class="nm">隐圆轨迹（第一步）</span>
+          <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.m1202q13">练 1</a>
+        </span>
+        <span class="kind"><span class="nm">弧中点 / 弧弦关系</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=eqarc&amp;n=6">练 6</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q22.webp" data-page="p03.webp" data-cap="22(3) 弧中点求 PC · 无推导">22(3) 只写「BP=AP」，无 PC 长度（1/5 得分段）</a></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="12-31">
+    <div class="date">12/31<small>周四</small></div>
+    <div><div class="theme">反比例函数综合（21 题整题）</div>
+      <div class="goal">k = x·y 用交点坐标算；面积用 S△AOC+S△BOC；图象不等式看直线与双曲线上下位置。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">反比例·面积</span>
+          <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=invarea&amp;n=6">练 6</a>
+          <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=invarea&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q21.webp" data-page="p03.webp" data-cap="21(2) 三角形面积 · 空白">21(2) S△AOB=6（空白）</a></span>
+        </span>
+        <span class="kind"><span class="nm">21(1) 求交点第一步</span>
+          <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.21.1">练 1</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q21.webp" data-page="p03.webp" data-cap="21(1) 求 k 与 B · 部分对">21(1) A/B 坐标写出但 m 算错（仅 1/8）</a></span>
+        </span>
+        <span class="kind"><span class="nm">21(3) 图象比较</span>
+          <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.21.3">练 1</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-01">
+    <div class="date">01/01<small>周五</small></div>
+    <div><div class="theme">拱桥建模起步（23(1)）</div>
+      <div class="goal">以水面中点为原点建系，顶点 (0,5)、端点 (±10,0)，设 y=ax²+5 求 a=−1/20。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">拱桥建模</span>
+          <a class="btn primary" href="数学闪练卡.html#view=write&amp;kind=arch&amp;n=6">练 6</a>
+          <a class="mini" href="数学闪练卡.html#view=write&amp;kind=arch&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q23.webp" data-page="p04.webp" data-cap="23(1) 建系求式 · 2/4">23(1) 建系设式起步对但 a 算错（2/4）</a></span>
+        </span>
+        <span class="kind"><span class="nm">15(1) 建系设式求 a</span>
+          <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.15.1">练 1</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-02">
+    <div class="date">01/02<small>周六</small></div>
+    <div><div class="theme">把文字约束翻译成不等式（23(2)(3)）</div>
+      <div class="goal">灯底距最高水位 ≥1m、灯长 0.4m ⇒ 悬挂点 y ≥ 水位 + 1 + 0.4；相邻水平间距 1.6m、对称 ⇒ 取整数解。</div>
+      <div class="acts">
+        <span class="kind"><a class="btn primary js-paper" href="#">📄 回原题 23(2)(3)</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q23.webp" data-page="p04.webp" data-cap="23(2)(3) 悬挂范围与方案 · 空白">23(2)(3) 完全空白（0/8）</a></span>
+        </span>
+        <span class="gap-note">⚠ 文字约束→y 下界→整数方案题型本包未收录：练完按分析报告手推一遍。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-03">
+    <div class="date">01/03<small>周日</small></div>
+    <div><div class="theme">应用题只写第一步</div>
+      <div class="goal">看到长题干先写「设 P(m, …)」「写出对称轴/顶点」，把 0 分变 2 分。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">13(1) 对称轴与顶点</span>
+          <a class="btn primary" href="数学闪练卡.html#view=entry&amp;kind=entry.13.1">练 1</a>
+          <a class="mini" href="数学闪练卡.html#view=entry&amp;kind=entry.13.1&amp;act=example">例题</a>
+        </span>
+        <span class="kind"><span class="nm">13(3) 平移解析式</span>
+          <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.13.3">练 1</a>
+        </span>
+        <span class="kind"><span class="nm">25(1) 代值起步</span>
+          <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.25.1">练 1</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q25.webp" data-page="p05.webp" data-cap="25(1) 等积一笔 · 1/14">25(1) △BAD（1/14，仅此一笔）</a></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-04">
+    <div class="date">01/04<small>周一</small></div>
+    <div><div class="theme">周测 · 限时重做 21 / 22 / 23</div>
+      <div class="goal">40 分钟三题，按月考评分标准自批，重点看 21(2)(3)、22(3)、23(2)(3) 是否还空白。</div>
+      <div class="acts">
+        <span class="kind"><a class="btn primary js-paper" href="#">📄 打开月考原卷</a></span>
+        <span class="kind"><a class="btn" href="数学闪练卡.html#view=wrong">错题回炉</a></span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<h2 class="week">第 3 周 · 冲二次函数综合与压轴得分点 <small>01/05 – 01/11：把整题空白变成分步拿分</small></h2>
+<div class="days">
+
+  <div class="day" data-date="01-05">
+    <div class="date">01/05<small>周二</small></div>
+    <div><div class="theme">待定系数与铅垂高</div>
+      <div class="goal">24(1) 由 A(−1,0)、B(3,0)、C(0,3) 求 y=−x²+2x+3；PE⊥BC 用竖直高度表达线段长。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">抛物线待定系数</span>
+          <a class="btn primary" href="数学闪练卡.html#view=entry&amp;kind=entry.q123a">练 1</a>
+          <a class="mini" href="数学闪练卡.html#view=entry&amp;kind=entry.q123a&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q24.webp" data-page="p05.webp" data-cap="24(1) 待定系数 · 空白">24(1) 求抛物线解析式（整题空白 0/14）</a></span>
+        </span>
+        <span class="kind"><span class="nm">13(5) 面积怎么设</span>
+          <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.13.5">练 1</a>
+        </span>
+        <span class="kind"><span class="nm">平行四边形面积最值（打底）</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=simmaxarea&amp;n=6">练 6</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-06">
+    <div class="date">01/06<small>周三</small></div>
+    <div><div class="theme">直角三角形存在性分类</div>
+      <div class="goal">24(2)② 分别以 P、A、B 为直角顶点列三种方程，解出 m 后验范围。</div>
+      <div class="acts">
+        <span class="kind"><a class="btn primary js-paper" href="#">📄 回原题 24(2)②</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q24.webp" data-page="p05.webp" data-cap="24(2)② 直角三角形存在性 · 空白">24(2)② △ABP 是直角三角形求 m（空白）</a></span>
+        </span>
+        <span class="kind"><span class="nm">斜边中线启动旋转探究</span>
+          <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.q122a">练 1</a>
+        </span>
+        <span class="gap-note">⚠ 直角三角形存在性分类题型本包未收录：按分析报告手推三种情形。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-07">
+    <div class="date">01/07<small>周四</small></div>
+    <div><div class="theme">面积范围与定角定长</div>
+      <div class="goal">25(2)：AB=10、∠ACB=30° ⇒ 外接圆半径 10，C 到 AB 最大距离 = 10+5√3，S=50+25√3；别把 AC 当高。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">相似面积 A 型</span>
+          <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=simareaA&amp;n=6">练 6</a>
+          <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=simareaA&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q25.webp" data-page="p05.webp" data-cap="25(2) 面积最大 · 50√3 错">25(2) 写 50√3，正确 50+25√3（0/8）</a></span>
+        </span>
+        <span class="kind"><span class="nm">相似面积 X 型</span>
+          <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=simareaX&amp;n=6">练 6</a>
+        </span>
+        <span class="kind"><a class="btn" href="数学闪练卡.html#view=drill&amp;kind=simareacomb&amp;n=6">组合面积 练 6</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-08">
+    <div class="date">01/08<small>周五</small></div>
+    <div><div class="theme">等积与旋转构造</div>
+      <div class="goal">25(1) 平行四边形等积；25(3) 旋转 60° 构造等边三角形转化线段，再定面积平分点。</div>
+      <div class="acts">
+        <span class="kind"><span class="nm">旋转 90° 构造全等</span>
+          <a class="btn primary" href="数学闪练卡.html#view=entry&amp;kind=entry.m1202q18a">练 1</a>
+          <a class="mini" href="数学闪练卡.html#view=entry&amp;kind=entry.m1202q18a&amp;act=example">例题</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q25.webp" data-page="p05.webp" data-cap="25(3) 面积平分 · 空白">25(3) 观景台面积平分（空白）</a></span>
+        </span>
+        <span class="kind"><span class="nm">旋转题等腰直角第一步</span>
+          <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.t11">练 1</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-09">
+    <div class="date">01/09<small>周六</small></div>
+    <div><div class="theme">只写得分点训练</div>
+      <div class="goal">24、25 两题限时 20 分钟，只写第一步（建系 / 设点 / 待定系数 / 面积表达式），目标把 0 分变 4 分。</div>
+      <div class="acts">
+        <span class="kind"><a class="btn primary js-paper" href="#">📄 打开原题 24 / 25</a></span>
+        <span class="kind"><a class="btn" href="数学闪练卡.html#view=entry">大题前两步 · 专项</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-10">
+    <div class="date">01/10<small>周日</small></div>
+    <div><div class="theme">套卷演练</div>
+      <div class="goal">选择填空限时 20 分钟（目标 ≥ 44/64）；再做 17–20（目标 ≥ 20/28）。</div>
+      <div class="acts">
+        <span class="kind"><a class="btn primary js-paper" href="#">📄 打开月考原卷</a></span>
+        <span class="kind"><a class="btn" href="数学闪练卡.html#view=today">今日任务</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="day" data-date="01-11">
+    <div class="date">01/11<small>周一</small></div>
+    <div><div class="theme">收官 · 错题清零 + 重做月考</div>
+      <div class="goal">到期错题全清；重做 12 月月考整套，对比 78/150 看真实进步（不预测考试分数）。</div>
+      <div class="acts">
+        <span class="kind"><a class="btn primary" href="数学闪练卡.html#view=wrong">错题清零</a></span>
+        <span class="kind"><a class="btn js-paper" href="#">📄 重做月考原卷</a></span>
+        <span class="kind"><a class="btn" href="数学闪练卡.html#view=report">报告 / 导出</a></span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<details open>
+  <summary>练习点 ↔ 月考原题 速查表（同一题会对应多个练习点）</summary>
+  <ul>
+    <li><b>选择 3</b>（y=−6/x 性质，涂 A 正确 D，0/4）→ <code>drill.invprop</code>　<span>第 1 页</span></li>
+    <li><b>填空 14</b>（f(x₁)=f(x₂) 求 f(中点)，写 2√3 正确 5，0/4）→ <code>drill.sym</code>、<code>drill.vertexprop</code>　<span>第 2 页</span></li>
+    <li><b>填空 15</b>（中点轨迹 OE 最大，3/2 ✗ [7/2]，0/4）→ 本包未收录，<code>drill.ptcirc</code> 打底　<span>第 2 页</span></li>
+    <li><b>填空 16</b>（内心轨迹长度，2√7π ✗ [√14/4π]，0/4）→ <code>drill.incircle</code>、<code>entry.m1202q13</code>　<span>第 2 页</span></li>
+    <li><b>17(2)</b>（3x(x−1)=2(x−1) 丢根，4/6）→ <code>drill.eq</code>、<code>drill.factor</code>、<code>drill.missingconst</code>　<span>第 3 页</span></li>
+    <li><b>19</b>（判别式 + 韦达 + 取舍，7/8）→ <code>drill.disc</code>、<code>drill.vieta</code>　<span>第 3 页</span></li>
+    <li><b>20(2)</b>（区间值域 −3&lt;y≤0，空白 0/4）→ <code>write.vertex</code>、<code>drill.rangemax</code>　<span>第 3 页</span></li>
+    <li><b>21(1)(2)(3)</b>（反比例综合，1/8）→ <code>drill.invarea</code>、<code>drill.inverseineq</code>、<code>entry.21.1</code>、<code>entry.21.3</code>　<span>第 3 页</span></li>
+    <li><b>22(2)(3)</b>（切线证明 + 弧中点求 PC，5/10）→ <code>drill.tanjudge</code>、<code>drill.tanprop</code>、<code>drill.eqarc</code>、<code>entry.m1202q16a</code>　<span>第 3 页</span></li>
+    <li><b>23(1)(2)(3)</b>（拱桥建模 + 安全距离 + 整数方案，2/12）→ <code>write.arch</code>、<code>entry.15.1</code>；(2)(3) 本包未收录　<span>第 4 页</span></li>
+    <li><b>24(1)(2)①②③</b>（二次函数综合，0/14）→ <code>entry.q123a</code>、<code>entry.13.5</code>、<code>drill.simmaxarea</code>；存在性/面积范围未收录　<span>第 5 页</span></li>
+    <li><b>25(1)(2)(3)</b>（等积 / 定角定长 / 旋转构造，1/14）→ <code>drill.simareaA</code>、<code>drill.simareaX</code>、<code>entry.m1202q18a</code>、<code>entry.t11</code>　<span>第 5 页</span></li>
+  </ul>
+</details>
+
+<details open>
+  <summary>考场直接照抄的得分模板</summary>
+  <ul>
+    <li><b>选择：</b>反比例先定 k 正负再判象限与增减；正多边形边心距 r = a/(2tan(π/n))；「正确的是」逐项验。</li>
+    <li><b>填空：</b>f(x₁)=f(x₂) ⇒ 中点即对称轴；中点轨迹半径 = 原半径/2；内心轨迹先找直角外接圆；结果保留 π 别丢 π。</li>
+    <li><b>方程：</b>移项 → 提公因式 → 两根都写；两边同除含 x 因式前先讨论它能否为 0；解出 k 回头验 Δ 条件。</li>
+    <li><b>函数综合：</b>顶点式 y=a(x−h)²+k；给 x 区间求 y 范围画草图标顶点与两端点，开区间端点取不到。</li>
+    <li><b>几何：</b>证切线 = 连半径 + 证垂直，因果链写全；弧中点先连半径得垂径；定角定长先想外接圆。</li>
+    <li><b>压轴：</b>不会也写第一步——建系、设点、待定系数、设 P(m,…)、写出面积表达式，先拿 2–4 分。</li>
+  </ul>
+</details>
+
+<details>
+  <summary>每周检查点</summary>
+  <ul>
+    <li>每天今日任务完成率 ≥ 90%，错题到期清零率 100%；每个专项练完都用橙色链接回卷重做对应原题。</li>
+    <li>第 1 周末：选择 3、填空 14、17(2)、19、20 能独立重做且写全步骤；反比例象限不再记反。</li>
+    <li>第 2 周末：21 题三问能写到 (3)；22(3) 能连 OP 推出 PC；23(2)(3) 能列出不等式并取整数解。</li>
+    <li>第 3 周末：24 题不再空白（至少 (1)(2)① 有分）；25(2) 能写出 50+25√3 的来源；整套限时练习 &gt; 95 分（练习目标，非考试预测）。</li>
+  </ul>
+</details>
+
+<div class="note">
+  橙色「回原题」点开的是 <code>数学/images/试卷/2026-12-月考/</code> 里该题的裁剪图，弹窗里可一键切到整页；顶栏「月考原卷 5 页」可连续翻页。
+  原卷是当时拍的扫描件，<b>带手写作答</b>——让孩子重做时遮住手写部分，只看印刷的题目和图。
+  练习按钮打开本机 <code>数学闪练卡.html</code>，深链格式 <code>#view=模块&amp;kind=题型</code>，加 <code>&amp;act=example</code> 先看例题；记录仍写在闪练卡里（键 <code>mathtrain_v1</code>），本页不存记录。
+  标注「本包未收录」的题型（中点轨迹、文字约束转不等式、直角三角形存在性）按分析报告手推原题，补进题库前不要跳过。
+  依据见 <code>docs/数学月考失分分析-2026-12-22.md</code> 与 <code>docs/数学期末三周冲刺计划-2026-12-22.md</code>。
+</div>
+</div>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-label="月考原题">
+  <div class="viewer">
+    <div class="vhead">
+      <span class="cap" id="vcap"></span>
+      <span class="pager"><button id="vprev" type="button">← 上一页</button><span id="vno"></span><button id="vnext" type="button">下一页 →</button></span>
+      <a class="btn exam" id="vfull" href="#" target="_blank" rel="noopener">看整页原卷</a>
+      <a class="btn" id="vnew" href="#" target="_blank" rel="noopener">新标签放大</a>
+      <button class="btn" id="vclose" type="button">关闭</button>
+    </div>
+    <div class="vbody"><img id="vimg" alt="月考原题"></div>
+    <div class="vfoot">扫描件含当次手写作答，重做时遮住手写部分。按 ← / → 翻页，Esc 关闭。</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* 只在计划日期范围内标“今天”；范围外不误导，仍可按日期自行点。 */
+  var days = document.querySelectorAll('.day[data-date]');
+  var now = new Date(), key = ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  for (var i = 0; i < days.length; i++) {
+    if (days[i].getAttribute('data-date') === key) {
+      days[i].classList.add('today');
+      var tag = document.createElement('small');
+      tag.textContent = ' ← 今天';
+      tag.style.color = 'var(--brand)';
+      days[i].querySelector('.date').appendChild(tag);
+      break;
+    }
+  }
+
+  /* 原卷弹窗：橙色链接打开题目裁剪图；顶栏打开整卷 5 页并可翻页 */
+  var base = 'images/试卷/2026-12-月考/';   /* 相对本页（数学/ 目录），不是仓库根 */
+  var allPages = [];
+  for (var p = 1; p <= 5; p++) allPages.push('p' + ('0' + p).slice(-2) + '.webp');
+  var veil = document.getElementById('veil');
+  var vimg = document.getElementById('vimg'), vcap = document.getElementById('vcap');
+  var vno = document.getElementById('vno'), vfull = document.getElementById('vfull');
+  var vnew = document.getElementById('vnew');
+  var list = [], at = 0, titles = [];
+
+  vimg.onerror = function () {
+    vimg.alt = '图片加载失败：' + vimg.src + '（可点「新标签放大」查看）';
+  };
+  function show() {
+    vimg.src = encodeURI(base + list[at]);
+    vcap.textContent = titles[at] || '月考原题';
+    vno.textContent = (at + 1) + ' / ' + list.length;
+    document.getElementById('vprev').style.visibility = list.length > 1 ? 'visible' : 'hidden';
+    document.getElementById('vnext').style.visibility = list.length > 1 ? 'visible' : 'hidden';
+    vfull.href = encodeURI(base + (list[at].indexOf('p0') === 0 ? list[at] : (window.__page || 'p01.webp')));
+    vnew.href = encodeURI(base + list[at]);
+    veil.classList.add('on');
+  }
+  function openOne(a) {
+    var img = a.getAttribute('data-img');
+    var page = a.getAttribute('data-page') || 'p01.webp';
+    var cap = a.getAttribute('data-cap') || '月考原题';
+    list = [img]; titles = [cap]; at = 0; window.__page = page; show();
+  }
+  function openPaper() {
+    list = allPages.slice(); titles = allPages.map(function (f, i) { return '月考原卷 · 第 ' + (i + 1) + ' 页 / 共 5 页'; });
+    at = 0; window.__page = allPages[0]; show();
+  }
+  function close() { veil.classList.remove('on'); vimg.removeAttribute('src'); }
+
+  document.addEventListener('click', function (e) {
+    var paper = e.target.closest ? e.target.closest('#openPaper, .js-paper') : null;
+    if (paper) { e.preventDefault(); openPaper(); return; }
+    var a = e.target.closest ? e.target.closest('a[data-img]') : null;
+    if (a) { e.preventDefault(); openOne(a); return; }
+  });
+  document.getElementById('vclose').onclick = close;
+  document.getElementById('vprev').onclick = function () { at = (at - 1 + list.length) % list.length; show(); };
+  document.getElementById('vnext').onclick = function () { at = (at + 1) % list.length; show(); };
+  veil.addEventListener('click', function (e) { if (e.target === veil) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!veil.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') { at = (at - 1 + list.length) % list.length; show(); }
+    if (e.key === 'ArrowRight') { at = (at + 1) % list.length; show(); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1610,11 +1610,45 @@ function fillWrong(q) {
   ok(!findBtn('加练一轮'), '数学普通轮错误出现「加练一轮」');
 }
 
+/* 三周冲刺导航深链：#view=drill&kind=eq[&act=example][&n=6]
+   用独立上下文重跑 ui，断言开练 / 例题 / 非法 kind 静默落回模块页。 */
+function bootWithHash(hash) {
+  const s = { hash };
+  const c2 = {
+    console, document: doc, localStorage, location: s,
+    setTimeout: () => 0, alert: () => {}, scrollTo: () => {},
+    fetch: () => Promise.reject(new Error('offline smoke')),
+    btoa: (v) => Buffer.from(String(v), 'binary').toString('base64'),
+    unescape, encodeURIComponent,
+  };
+  vm.createContext(c2);
+  c2.window = c2;
+  if (dataSeg) vm.runInContext(dataSeg, c2);
+  vm.runInContext(core, c2);
+  if (geo) vm.runInContext(geo, c2);
+  vm.runInContext(review, c2); vm.runInContext(merge, c2); vm.runInContext(sync, c2);
+  vm.runInContext(ui, c2);
+  return c2;
+}
+{
+  const d = bootWithHash('#view=drill&kind=eq&n=6');
+  ok(d.__mt.S.view === 'practice' && d.__mt.S.sess.kind === 'eq' && d.__mt.S.sess.total === 6,
+    '深链 #view=drill&kind=eq&n=6 未直接开练 6 题');
+  const e = bootWithHash('#view=drill&kind=eq&act=example');
+  ok(e.__mt.S.view === 'practice' && e.__mt.S.example === true && e.__mt.S.sess.kind === 'eq',
+    '深链 act=example 未进入例题');
+  const bad = bootWithHash('#view=drill&kind=notexist');
+  ok(bad.__mt.S.view === 'drill', '非法 kind 应静默落回模块页，实际 ' + bad.__mt.S.view);
+  const ex = bootWithHash('#view=entry&kind=entry.15.1');
+  ok(ex.__mt.S.view === 'practice' && ex.__mt.S.sess.kind === 'entry.15.1',
+    'entry 模块固定得分点深链未开练');
+}
+
 if (fails.length) {
   console.error('✗ UI 冒烟失败 ' + fails.length + ' 处：');
   fails.forEach((f) => console.error('  - ' + f));
   process.exit(1);
 }
-console.log('✓ UI 冒烟通过（今日渲染 / 题单一致 / expr 判分 / 系数位「−」= −1 / 回炉跳过顺补 / 报告错题单题重做 / 专项 3 题 / 大题前两步分组、配图与专项 / 板块随机覆盖与重来 / 小测错题（两周合并、基础/进阶分组、17 题型、learn 详解、11.25 与 11.18 两套裁切图、「不会」按钮展开考点与解法、错题本只存 cropKey）/ 回归：expr 顺序、例题提交、空提交、依据漏选拦截、选择草稿不丢、当天题单、配比文案、题干转义、坏记录自愈、选项打散、手绘题图几何自洽）');
+console.log('✓ UI 冒烟通过（今日渲染 / 题单一致 / expr 判分 / 系数位「−」= −1 / 回炉跳过顺补 / 报告错题单题重做 / 专项 3 题 / 大题前两步分组、配图与专项 / 板块随机覆盖与重来 / 小测错题（两周合并、基础/进阶分组、17 题型、learn 详解、11.25 与 11.18 两套裁切图、「不会」按钮展开考点与解法、错题本只存 cropKey）/ 三周冲刺导航深链：开练 / 例题 / 非法 kind 落回 / entry 得分点）/ 回归：expr 顺序、例题提交、空提交、依据漏选拦截、选择草稿不丢、当天题单、配比文案、题干转义、坏记录自愈、选项打散、手绘题图几何自洽）');
 
 

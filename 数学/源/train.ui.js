@@ -1869,11 +1869,26 @@
     notify: function (msg) { var el = document.getElementById('syncMsg'); if (el) el.textContent = msg; }
   });
   (function boot() {
-    var m = (location.hash || '').match(/view=([a-z]+)/);
+    var hash = location.hash || '';
+    var m = hash.match(/view=([a-z]+)/);
     var v = m && m[1];
-    if (MT.moduleById(v)) { go(v); return; }   /* 模块页：drill / write / entry / quiz…按注册表走，加模块不用改这里 */
-    if (v === 'report') { go('report'); return; }
-    go('today');
+    if (MT.moduleById(v)) { go(v); }   /* 模块页：drill / write / entry / quiz…按注册表走，加模块不用改这里 */
+    else if (v === 'report') { go('report'); }
+    else { go('today'); v = null; }
+    /* 三周冲刺导航深链：#view=drill&kind=eq[&act=example][&n=6]
+       act=example 先看例题；n 限定题量（1–20，默认 6）。
+       entry 模块是固定得分点，kind 传 entry.xx；只认模块里真实存在的题型/得分点，
+       非法参数静默落回模块页，不让外部链接把做题状态搞坏。 */
+    if (!v) return;
+    var mod = MT.moduleById(v);
+    if (!mod) return;
+    var km = hash.match(/kind=([A-Za-z0-9_.]+)/);
+    if (!km) return;
+    if (kindIdsOf(mod).indexOf(km[1]) < 0) return;
+    var am = hash.match(/act=([a-z]+)/);
+    if (am && am[1] === 'example') { startExample(v, km[1]); return; }
+    var nm = hash.match(/n=(\d+)/);
+    startSession(v, km[1], nm ? Math.min(20, Math.max(1, parseInt(nm[1], 10))) : 6);
   })();
 
   /* 调试/自测钩子：不参与界面，供 node 里的 DOM 桩测试使用 */
