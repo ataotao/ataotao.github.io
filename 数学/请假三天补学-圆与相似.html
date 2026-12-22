@@ -180,7 +180,7 @@
       why: '圆里的等角不是靠猜的，是直径、同弧、内接四边形直接白送的。上来就找相似像在黑屋里摸东西，先标角等于先把灯打开。',
       trap: '必须是「同一段弧」才相等，站在一条弦左右两边看是互补、不是相等；内接四边形互补的是「对着的角」，不是挨着的角。',
       links: ['d2q11', 'd2q10'],
-      svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
+      svg: '<svg viewBox="0 0 300 145" width="300" height="145">' +
         '<circle cx="105" cy="72" r="44" fill="none" stroke="#334155" stroke-width="1.6"/>' +
         '<line x1="61" y1="72" x2="149" y2="72" stroke="#3b6fe0" stroke-width="2"/>' +
         '<line x1="112" y1="30" x2="112" y2="114" stroke="#b45309" stroke-width="2"/>' +
@@ -189,9 +189,9 @@
         '<text x="52" y="77" font-size="12">A</text><text x="152" y="77" font-size="12">B</text>' +
         '<text x="113" y="25" font-size="12">C</text><text x="113" y="126" font-size="12">D</text>' +
         '<text x="98" y="66" font-size="11" fill="#334155">O</text><text x="116" y="68" font-size="11" fill="#b45309">P</text>' +
-        '<text x="168" y="46" font-size="11" fill="#3b6fe0">直径 → 90°</text>' +
-        '<text x="168" y="64" font-size="11" fill="#b45309">垂径 → PC=PD</text>' +
-        '<text x="168" y="82" font-size="11" fill="#334155">射影 → PC²=PA·PB</text></svg>'
+        '<text x="162" y="46" font-size="11" fill="#3b6fe0">直径 → 90°</text>' +
+        '<text x="162" y="64" font-size="11" fill="#b45309">垂径 → PC=PD</text>' +
+        '<text x="162" y="82" font-size="11" fill="#334155">相交弦 → PC²=PA·PB</text></svg>'
     },
     { id: 'm2', title: '相似的三种「长相」，认出来就不用瞎试', src: '图形研究5 类型一、二、三',
       say: '这三天的相似题翻来覆去就三种长相，区别只有一个：第二组相等的角，是从哪儿冒出来的。',
@@ -203,16 +203,21 @@
       why: '不用每题都从头一个个试角。先认长相：射影型直接套「高² = 两段乘积」，A 型直接找平行，只有转型才需要慢慢导角，能省一半时间。',
       trap: '倒过来的「反 A 型」没有平行线，不能把两个角硬凑成对应角；转型题一定要先把对应顶点排对，再列比例。',
       links: ['d1q1', 'd1q2', 'd1q3'],
-      svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
-        '<text x="12" y="22" font-size="12" font-weight="700" fill="#1e40af">射影型</text>' +
-        '<path d="M20 115 L20 40 L110 115 Z" fill="none" stroke="#334155" stroke-width="1.5"/>' +
-        '<path d="M20 40 L58.5 115" fill="none" stroke="#3b6fe0" stroke-width="1.6"/>' +
-        '<text x="102" y="132" font-size="11">CD²=AD·BD</text>' +
-        '<text x="138" y="22" font-size="12" font-weight="700" fill="#1e40af">A 型</text>' +
-        '<path d="M140 115 L140 35 L235 115 Z" fill="none" stroke="#334155" stroke-width="1.5"/>' +
-        '<path d="M140 63 L189 63" fill="none" stroke="#3b6fe0" stroke-width="1.8"/>' +
-        '<text x="152" y="56" font-size="11" fill="#3b6fe0">DE∥BC</text>' +
-        '<text x="150" y="132" font-size="11">小:大 = DE:BC</text></svg>'
+      svg: '<svg viewBox="0 0 280 155" width="280" height="155">' +
+        '<text x="14" y="18" font-size="12" font-weight="700" fill="#1e40af">射影型</text>' +
+        '<path d="M25 35 L25 115 L105 35 Z" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+        '<path d="M25 35 L65 75" fill="none" stroke="#3b6fe0" stroke-width="2"/>' +
+        '<path d="M25 45 L35 45 L35 35" fill="none" stroke="#334155" stroke-width="1.1"/>' +
+        '<text x="16" y="30" font-size="12">C</text><text x="16" y="126" font-size="12">A</text>' +
+        '<text x="108" y="30" font-size="12">B</text><text x="68" y="78" font-size="12" fill="#3b6fe0">D</text>' +
+        '<text x="18" y="144" font-size="11.5" fill="#3b6fe0">CD² = AD·BD</text>' +
+        '<text x="146" y="18" font-size="12" font-weight="700" fill="#1e40af">A 型</text>' +
+        '<path d="M185 30 L155 115 L255 115 Z" fill="none" stroke="#334155" stroke-width="1.6"/>' +
+        '<path d="M172 68 L216 68" fill="none" stroke="#3b6fe0" stroke-width="2"/>' +
+        '<text x="181" y="24" font-size="12">A</text><text x="145" y="126" font-size="12">B</text>' +
+        '<text x="258" y="126" font-size="12">C</text><text x="158" y="65" font-size="12" fill="#3b6fe0">D</text>' +
+        '<text x="220" y="65" font-size="12" fill="#3b6fe0">E</text>' +
+        '<text x="150" y="144" font-size="11.5" fill="#3b6fe0">小:大 = DE:BC</text></svg>'
     },
     { id: 'm3', title: '位似：从 O 点「放大缩小」，为什么有 2 种画法', src: '教材 31 章 Q12',
       say: '位似就是规矩多一点的相似：原图和新图的对应点，跟中心 O 全在同一条直线上，像从 O 打手电筒照出去一样。',
@@ -226,16 +231,26 @@
       why: '「缩小一半」只管大小、不管方向。往原图这侧缩，和穿过 O 到对面缩，边长都是原来的一半，所以必须画 2 种。',
       trap: 'k 是负数时，<b>横坐标和纵坐标两个都要变号</b>，别只改一个；只画同侧一种会漏掉第二种答案。',
       links: ['d2q12'],
-      svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
-        '<line x1="16" y1="72" x2="245" y2="72" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
-        '<polygon points="52,42 74,72 52,102 30,72" fill="none" stroke="#334155" stroke-width="1.6"/>' +
-        '<polygon points="103,57 114,72 103,87 92,72" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.8"/>' +
-        '<polygon points="197,87 208,72 197,57 186,72" fill="#fff5e6" stroke="#b45309" stroke-width="1.8"/>' +
-        '<circle cx="150" cy="72" r="3" fill="#b91c1c"/>' +
-        '<text x="144" y="62" font-size="12" fill="#b91c1c">O</text>' +
-        '<text x="42" y="36" font-size="11">原图</text>' +
-        '<text x="90" y="50" font-size="11" fill="#3b6fe0">同侧 k=+½</text>' +
-        '<text x="180" y="104" font-size="11" fill="#b45309">异侧 k=−½</text></svg>'
+      svg: '<svg viewBox="0 0 280 145" width="280" height="145">' +
+        '<line x1="45" y1="40" x2="188" y2="93" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
+        '<line x1="25" y1="105" x2="198" y2="60" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
+        '<line x1="75" y1="105" x2="173" y2="60" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
+        '<polygon points="45,40 25,105 75,105" fill="none" stroke="#334155" stroke-width="1.7"/>' +
+        '<polygon points="92.5,57.5 82.5,90 107.5,90" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<polygon points="187.5,92.5 197.5,60 172.5,60" fill="#fff5e6" stroke="#b45309" stroke-width="1.8"/>' +
+        '<circle cx="140" cy="75" r="3" fill="#b91c1c"/>' +
+        '<text x="134" y="68" font-size="12" fill="#b91c1c">O</text>' +
+        '<text x="12" y="22" font-size="11">原图 ABC</text>' +
+        '<text x="42" y="36" font-size="10">A</text><text x="15" y="114" font-size="10">B</text>' +
+        '<text x="77" y="114" font-size="10">C</text>' +
+        '<text x="84" y="52" font-size="10" fill="#3b6fe0">A′</text>' +
+        '<text x="72" y="99" font-size="10" fill="#3b6fe0">B′</text>' +
+        '<text x="109" y="99" font-size="10" fill="#3b6fe0">C′</text>' +
+        '<text x="190" y="103" font-size="10" fill="#b45309">A″</text>' +
+        '<text x="199" y="55" font-size="10" fill="#b45309">B″</text>' +
+        '<text x="159" y="54" font-size="10" fill="#b45309">C″</text>' +
+        '<text x="72" y="38" font-size="11" fill="#3b6fe0">同侧 k = 1/2</text>' +
+        '<text x="168" y="128" font-size="11" fill="#b45309">异侧 k = −1/2</text></svg>'
     },
     { id: 'm4', title: '面积最大：就三步「设 x → 写面积 → 找最高点」', src: '教材 31 章 Q13、综合题探究 Q12',
       say: '别死背最值公式。套路永远一样：设一个会动的量 x，用相似把边长写成 x，面积就成了 x 的二次函数，顶点处最大。',
@@ -248,14 +263,17 @@
       why: '面积 = 长 × 宽，其中一条边会跟着 x 一起变，所以面积一定是 x 的二次函数；二次函数求最大，看顶点就行，不用背结论。',
       trap: 'Q13 的矩形是<b>一条边贴在斜边上</b>，不是贴着直角顶点裁；「高取斜边高的一半」不是「斜边的一半」；Q12 前面那个系数 2 别漏（平行四边形是底×高，三角形前面带个 ½）。',
       links: ['d2q13', 'd3q12'],
-      svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
-        '<path d="M35 120 L35 25 L215 120 Z" fill="none" stroke="#334155" stroke-width="1.6"/>' +
-        '<polygon points="92,86 162,86 182,105 72,105" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.6"/>' +
-        '<line x1="35" y1="25" x2="215" y2="120" stroke="#334155" stroke-width="1.6"/>' +
-        '<text x="22" y="26" font-size="11">C</text><text x="22" y="126" font-size="11">A</text>' +
-        '<text x="218" y="126" font-size="11">B</text>' +
-        '<text x="108" y="80" font-size="11" fill="#3b6fe0">HG∥AB</text>' +
-        '<text x="108" y="118" font-size="11" fill="#3b6fe0">EF 在斜边上</text></svg>'
+      svg: '<svg viewBox="0 0 280 165" width="280" height="165">' +
+        '<path d="M35 120 L77 36 L245 120 Z" fill="none" stroke="#334155" stroke-width="1.7"/>' +
+        '<path d="M73 44 L81 48 L85 40" fill="none" stroke="#334155" stroke-width="1.1"/>' +
+        '<rect x="56" y="78" width="105" height="42" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<text x="70" y="30" font-size="12">C</text><text x="24" y="128" font-size="12">A</text>' +
+        '<text x="249" y="128" font-size="12">B</text>' +
+        '<text x="46" y="74" font-size="12" fill="#3b6fe0">G</text>' +
+        '<text x="164" y="74" font-size="12" fill="#3b6fe0">H</text>' +
+        '<text x="48" y="140" font-size="12" fill="#3b6fe0">E</text>' +
+        '<text x="159" y="140" font-size="12" fill="#3b6fe0">F</text>' +
+        '<text x="70" y="158" font-size="11.5" fill="#3b6fe0">HG ∥ AB，EF 贴在斜边上（矩形 EFGH）</text></svg>'
     }
   ];
 
