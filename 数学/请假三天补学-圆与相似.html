@@ -62,6 +62,18 @@
   .figure figcaption { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
   .steps { margin: 8px 0 0; padding-left: 22px; }
   .steps li { margin: 6px 0; }
+  /* 方法讲解：大白话版式 */
+  .mcard { padding: 18px 20px; margin-bottom: 18px; font-size: 15.5px; line-height: 1.8; }
+  .mcard h3 { font-size: 18px; margin-bottom: 10px; }
+  .say { background: var(--brand-soft); border-left: 4px solid var(--brand); border-radius: 0 10px 10px 0;
+    padding: 10px 14px; font-size: 16px; font-weight: 700; color: #1e3a8a; margin: 0 0 12px; }
+  .mblk { margin: 10px 0; }
+  .mblk b { color: #0f172a; }
+  .mlist { margin: 6px 0 0; padding-left: 22px; }
+  .mlist li { margin: 7px 0; }
+  .pit { background: var(--warn-soft); border: 1px solid #fed7aa; border-radius: 10px;
+    padding: 9px 13px; font-size: 14px; color: #92400e; margin-top: 12px; }
+  .mfoot { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13.5px; }
   .hintbox, .solbox { display: none; margin-top: 10px; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
   .hintbox { background: var(--warn-soft); border: 1px solid #fed7aa; }
   .solbox { background: var(--ok-soft); border: 1px solid #bbf7d0; }
@@ -154,13 +166,20 @@
         'Q12 2026 广州中考模拟改编：平行四边形内嵌相似的面积比与最大值'] }
   ];
 
-  /* ---------- 方法卡 ---------- */
+  /* ---------- 方法卡（大白话版：一句话记住 + 怎么做 + 为什么 + 别踩坑） ---------- */
   var METHODS = [
-    { id: 'm1', title: '一级结论 → 导角 → 角角相似', src: '图形研究5 方法技巧 / Q10 / Q11',
-      kp: '圆里找相等的角，靠三件事：见直径标 90°、见同弧标圆周角相等、见圆内接四边形标外角=内对角（对角互补）。',
-      why: '相似三角形常被弧、半径、延长线盖住，直接盯「哪两个三角形像」很难；先把圆给的一级结论标到图上，等角就会自己冒出来。',
-      cond: '两角对应相等 ⟹ 两三角形相似（AA）。写相似时按对应顶点顺序写，顺序错则比例式全错。',
-      trap: '「同弧」才圆周角相等，同弦两侧是互补；圆内接四边形互补的是对角，不是邻角。',
+    { id: 'm1', title: '圆里找相似：先把「白送的角」标满', src: '图形研究5 方法技巧 / Q10 / Q11',
+      say: '别一上来就盯着「哪两个三角形像」。先把圆白送的等角全标在图上，标完你会发现相似自己就冒出来了。',
+      how: [
+        '看到<b>直径</b> → 它对着的那个圆周角一定是 90°，先画个小直角。',
+        '看到<b>同一段弧</b> → 站在弧两边看它的两个圆周角一样大，给它们画上一样的角标。',
+        '看到<b>四个点都在圆上</b>（圆内接四边形）→ 对着的两个角加起来 180°；外面那个角，等于里面斜对面的角。',
+        '标完角再找两个三角形：只要有<b>两组角分别相等</b>就相似了，第三组根本不用管。',
+        '写相似式按「角对着角」排字母（哪个角相等就把哪个字母放同一位置），排错了后面的比例式会全错。'
+      ],
+      why: '圆里的等角不是靠猜的，是直径、同弧、内接四边形直接白送的。上来就找相似像在黑屋里摸东西，先标角等于先把灯打开。',
+      trap: '必须是「同一段弧」才相等，站在一条弦左右两边看是互补、不是相等；内接四边形互补的是「对着的角」，不是挨着的角。',
+      links: ['d2q11', 'd2q10'],
       svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
         '<circle cx="105" cy="72" r="44" fill="none" stroke="#334155" stroke-width="1.6"/>' +
         '<line x1="61" y1="72" x2="149" y2="72" stroke="#3b6fe0" stroke-width="2"/>' +
@@ -174,11 +193,16 @@
         '<text x="168" y="64" font-size="11" fill="#b45309">垂径 → PC=PD</text>' +
         '<text x="168" y="82" font-size="11" fill="#334155">射影 → PC²=PA·PB</text></svg>'
     },
-    { id: 'm2', title: '三类构造：射影型 / A 型 / 转型', src: '图形研究5 类型一、二、三',
-      kp: '射影型：直角 + 斜边高 → 三个直角三角形两两相似；A 型：平行/等角套在小三角顶上；转型：用「同角的余角」或旋转角造出第二组等角。',
-      why: '三类的差别只在「第二组等角从哪来」：射影型靠高造直角，A 型靠公共角 + 平行，转型靠圆/等腰导出的余角相等。',
-      cond: '射影型必须有直角与斜边上的高；A 型要有平行线或 ∠ADE=∠ACB；转型要先用圆定理或等腰把角转到可比较的位置。',
-      trap: '反 A 型不平行，别把 ∠ADE 与 ∠ABC 当对应角；转型相似写对对应顶点再列比例。',
+    { id: 'm2', title: '相似的三种「长相」，认出来就不用瞎试', src: '图形研究5 类型一、二、三',
+      say: '这三天的相似题翻来覆去就三种长相，区别只有一个：第二组相等的角，是从哪儿冒出来的。',
+      how: [
+        '<b>① 射影型（斜边被一条高劈开）：</b>直角三角形里，从直角往斜边画一条高，就劈出三个小直角三角形，两两相似。最好记的一句是<b>「高的² = 斜边被劈成的两段相乘」</b>（CD² = AD·BD）。深圳中考和教材 Q11 都是它。',
+        '<b>② A 型（小三角戴在大三角头顶上）：</b>底下一条横线平行于底边（DE∥BC），顶上那个角是共用的 → 小三角 : 大三角 = DE : BC。',
+        '<b>③ 转型（角要「绕一下」才相等）：</b>第一眼看不出等角，得先用圆或者等腰把角倒一倒，再用「同一个角的余角相等」凑出第二组等角。南充、武昌那两道就是这种。'
+      ],
+      why: '不用每题都从头一个个试角。先认长相：射影型直接套「高² = 两段乘积」，A 型直接找平行，只有转型才需要慢慢导角，能省一半时间。',
+      trap: '倒过来的「反 A 型」没有平行线，不能把两个角硬凑成对应角；转型题一定要先把对应顶点排对，再列比例。',
+      links: ['d1q1', 'd1q2', 'd1q3'],
       svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
         '<text x="12" y="22" font-size="12" font-weight="700" fill="#1e40af">射影型</text>' +
         '<path d="M20 115 L20 40 L110 115 Z" fill="none" stroke="#334155" stroke-width="1.5"/>' +
@@ -190,11 +214,18 @@
         '<text x="152" y="56" font-size="11" fill="#3b6fe0">DE∥BC</text>' +
         '<text x="150" y="132" font-size="11">小:大 = DE:BC</text></svg>'
     },
-    { id: 'm3', title: '位似：中心、相似比、两种画法', src: '教材 31 章 Q12',
-      kp: '位似是特殊相似：对应点连线都过位似中心 O；OA′ = |k|·OA；以原点为中心时 (x,y)→(kx,ky)。',
-      why: '相似比 1/2 只规定了大小，没规定方向：A′ 可放在射线 OA 上（同侧），也可放在反向延长线上（异侧），因此有 2 种画法。',
-      cond: 'k > 0 同侧，k < 0 异侧；相似比按「新图:原图」读。坐标位似时两个坐标都要乘 k。',
-      trap: '只画同侧漏掉异侧；把 1:2 乘反；k<0 时只给横坐标变号。',
+    { id: 'm3', title: '位似：从 O 点「放大缩小」，为什么有 2 种画法', src: '教材 31 章 Q12',
+      say: '位似就是规矩多一点的相似：原图和新图的对应点，跟中心 O 全在同一条直线上，像从 O 打手电筒照出去一样。',
+      how: [
+        '题目说「相似比 1/2」，只说了<b>新图是原图的一半大</b>，没说往哪边画，所以两种都算对：',
+        '① <b>同侧</b>：在原图这一侧，沿 OA、OB… 各量一半，画出一个小图；',
+        '② <b>异侧</b>：穿过 O 到对面去量一半，相当于把这小图绕 O 转了半圈。',
+        '画图动作：把每个顶点和 O 连起来 → 在这条线上量「原来的一半」点出新点 → 顺次连起来。',
+        '如果 O 正好是坐标原点 (0,0)，更快：<b>横、纵坐标都乘 k</b>；k = +1/2 是同侧，k = −1/2 是异侧。'
+      ],
+      why: '「缩小一半」只管大小、不管方向。往原图这侧缩，和穿过 O 到对面缩，边长都是原来的一半，所以必须画 2 种。',
+      trap: 'k 是负数时，<b>横坐标和纵坐标两个都要变号</b>，别只改一个；只画同侧一种会漏掉第二种答案。',
+      links: ['d2q12'],
       svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
         '<line x1="16" y1="72" x2="245" y2="72" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
         '<polygon points="52,42 74,72 52,102 30,72" fill="none" stroke="#334155" stroke-width="1.6"/>' +
@@ -206,11 +237,17 @@
         '<text x="90" y="50" font-size="11" fill="#3b6fe0">同侧 k=+½</text>' +
         '<text x="180" y="104" font-size="11" fill="#b45309">异侧 k=−½</text></svg>'
     },
-    { id: 'm4', title: '相似 + 二次函数：面积最值', src: '教材 31 章 Q13、综合题探究 Q12',
-      kp: '设一个位置参数为 t，先由相似把底（或高）写成 t 的一次式，面积就是 t 的二次函数，顶点处取最值。',
-      why: '最值题的难点不是配方，而是「面积写成谁的函数」：先用一个变量 t 表示所有相关线段，再列 S(t)。',
-      cond: 'Q13：设矩形高 x，HG∥AB ⟹ △CHG∽△CAB，S = (c/h)·x(h−x)，x=h/2 时 S_max = ab/4；Q12：设 t=EA/EF，S▱/S△ = 2t(1−t)，t=1/2 时最大 1/2。',
-      trap: 'Q13 的最大面积不是把矩形贴直角顶点；Q12 比值带系数 2（▱ 底×高，△ 有 ½），别漏。',
+    { id: 'm4', title: '面积最大：就三步「设 x → 写面积 → 找最高点」', src: '教材 31 章 Q13、综合题探究 Q12',
+      say: '别死背最值公式。套路永远一样：设一个会动的量 x，用相似把边长写成 x，面积就成了 x 的二次函数，顶点处最大。',
+      how: [
+        '<b>第 1 步，先把不动的数算好：</b>Q13 里斜边 AB = √(90²+120²) = 150，斜边上的高 h = 90×120÷150 = 72（「两直角边相乘 ÷ 斜边」最快）。',
+        '<b>第 2 步，设矩形的高是 x：</b>上面剩下的小三角和整个大三角相似（顶上那条边平行），所以矩形的长 = 150×(72−x)/72，面积 S = x × 150(72−x)/72。',
+        '<b>第 3 步，找最大：</b>这是个开口向下的抛物线，x 取「72 的一半 = 36」时最大，最大面积 2700 cm²（正好就是 90×120÷4）。',
+        'Q12 也是同一套：设 t = EA/EF，用相似得 AD = t·FG，算出面积比 = 2t(1−t)，t = 1/2 时最大，等于 1/2。'
+      ],
+      why: '面积 = 长 × 宽，其中一条边会跟着 x 一起变，所以面积一定是 x 的二次函数；二次函数求最大，看顶点就行，不用背结论。',
+      trap: 'Q13 的矩形是<b>一条边贴在斜边上</b>，不是贴着直角顶点裁；「高取斜边高的一半」不是「斜边的一半」；Q12 前面那个系数 2 别漏（平行四边形是底×高，三角形前面带个 ½）。',
+      links: ['d2q13', 'd3q12'],
       svg: '<svg viewBox="0 0 260 145" width="260" height="145">' +
         '<path d="M35 120 L35 25 L215 120 Z" fill="none" stroke="#334155" stroke-width="1.6"/>' +
         '<polygon points="92,86 162,86 182,105 72,105" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.6"/>' +
@@ -561,7 +598,7 @@
       h += '</ul></div>';
     });
     h += '</div><div class="card" style="margin-top:14px"><h3>建议四步走</h3><ol class="steps">' +
-      '<li>看 <b>方法讲解</b> 4 张卡（一级结论 / 三类构造 / 位似 / 面积最值），把「为什么想到」读一遍。</li>' +
+      '<li>看 <b>方法讲解</b> 4 张大白话卡（标角 / 三种长相 / 位似 / 面积最大），每张先读「一句话记住」，再照着步骤做。</li>' +
       '<li>做 <b>逐题精讲</b> 10 题：先自己写，卡住再点「看提示」，最后对完整解答并自评是否真独立看懂。</li>' +
       '<li>过 <b>过关自测</b> 10 题：不看提示独立做对才算过关；错题点下方按钮直达闪练卡对应题型换数字再练。</li>' +
       '<li>用 <b>清单与打印</b> 打一张 A4 重做清单，隔一天再盲做一遍。</li></ol></div>';
@@ -576,15 +613,24 @@
   }
 
   function viewMethod() {
-    var h = '<h2>四个核心方法（知其所以然）</h2>';
+    var h = '<h2>四个核心方法（大白话版）</h2>' +
+      '<p class="muted small">每张卡按「一句话记住 → 具体怎么做 → 为什么这么想 → 别踩坑」来读，读完直接点下面的按钮去做对应题。</p>';
     METHODS.forEach(function (m, i) {
-      h += '<div class="card"><div class="row" style="justify-content:space-between"><h3>' + (i + 1) + '. ' + esc(m.title) + '</h3>' +
-        '<span class="badge">' + esc(m.src) + '</span></div><div class="two"><div>' +
-        '<p class="kv"><b>核心：</b>' + esc(m.kp) + '</p>' +
-        '<p class="kv"><b>为什么想到：</b>' + esc(m.why) + '</p>' +
-        '<p class="kv"><b>适用条件：</b>' + esc(m.cond) + '</p>' +
-        '<p class="kv"><b>易错边界：</b>' + esc(m.trap) + '</p></div>' +
-        '<figure class="figure">' + m.svg + '<figcaption>示意图（不按比例）</figcaption></figure></div></div>';
+      h += '<div class="card mcard"><div class="row" style="justify-content:space-between"><h3>' + (i + 1) + '. ' + esc(m.title) + '</h3>' +
+        '<span class="badge">' + esc(m.src) + '</span></div>' +
+        '<p class="say">一句话记住：' + esc(m.say) + '</p>' +
+        '<div class="two"><div>' +
+        '<div class="mblk"><b>具体怎么做：</b><ol class="mlist">' +
+        m.how.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div>' +
+        '<div class="mblk"><b>为什么这么想：</b>' + esc(m.why) + '</div>' +
+        '<div class="pit"><b>别踩坑：</b>' + esc(m.trap) + '</div></div>' +
+        '<figure class="figure">' + m.svg + '<figcaption>示意图（不按比例）</figcaption></figure></div>' +
+        '<div class="mfoot"><b>直接用起来：</b>' +
+        m.links.map(function (pid) {
+          var p = PROBLEMS.filter(function (x) { return x.id === pid; })[0];
+          return p ? '<button class="btn" style="margin:3px 6px 3px 0" data-act="goto" data-id="' + pid + '">去做第 ' +
+            (PROBLEMS.indexOf(p) + 1) + ' 题 · ' + esc(p.tag) + '</button>' : '';
+        }).join('') + '</div></div>';
     });
     return h;
   }
@@ -593,7 +639,7 @@
     var h = '<h2>逐题精讲（10 题）</h2><p class="muted small">先动笔，再点提示，最后展开解答；自评「独立看懂」只由孩子自己点，页面不代判。</p>';
     PROBLEMS.forEach(function (p, idx) {
       var st = db.prob[p.id] || {};
-      h += '<div class="card"><div class="row" style="justify-content:space-between">' +
+      h += '<div class="card" id="p-' + p.id + '"><div class="row" style="justify-content:space-between">' +
         '<h3>' + (idx + 1) + '. <span class="badge">' + esc(p.day) + '</span>' + esc(p.tag) + '</h3>' +
         '<span class="small muted">' + esc(p.src) + '</span></div>' +
         '<div class="two"><div><p>' + esc(p.title) + '</p>' +
@@ -674,7 +720,12 @@
     if (t.getAttribute('data-tab')) { tab = t.getAttribute('data-tab'); render(); return; }
     var act = t.getAttribute('data-act'), id = t.getAttribute('data-id');
     if (!act || !id) return;
-    if (act === 'hint') {
+    if (act === 'goto') {
+      tab = 'problems';
+      render();
+      var target = el('p-' + id);
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (act === 'hint') {
       openHint[id] = !openHint[id]; render();
     } else if (act === 'sol') {
       openSol[id] = !openSol[id];
