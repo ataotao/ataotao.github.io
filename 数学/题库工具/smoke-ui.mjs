@@ -268,8 +268,8 @@ ok(textOf(app).includes('按题型混抽'), '模块页没有混抽说明');
 M.go('drill');
 ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基础快练不是每个分组都有随机按钮');
 /* 讲题档位覆盖量（2026-12-07）：模块页头部报 C 档数，题型卡标「图解讲题」 */
-ok(/讲题档位：图解讲题（C 档）7 \/ 76 个题型/.test(textOf(app)),
-  '基础快练页没报「C 档 7 / 76」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
+ok(/讲题档位：图解讲题（C 档）7 \/ 84 个题型/.test(textOf(app)),
+  '基础快练页没报「C 档 7 / 84」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
 const cBadges = badges(app, 'figbadge c');
 ok(cBadges.length === 7, '题型卡上的 C 档「图」标识不是 7 个，实际 ' + cBadges.length);
 ok(cBadges.every((e) => textOf(e) === '图'), 'C 档标识不是一个字「图」（四字会在题型卡里换行）');
@@ -352,14 +352,16 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
      2026-11-27 按 11.25 小测补了 5 类（两解、直径+角平分线、网格定圆、射门角、等弦等弧），
      圆周角相关的 5 类从「概念与角」拆出成「圆周角与张角」。
      2026-12-04 按 12.02 周三练习又补了 4 类（最长弦、圆心角求弦、旋转路径长、隐圆轨迹），
-     四组总数 24 → 28，弦与垂径 8 → 10；板块随机仍逐类覆盖，所以上限放宽到 10。 */
+     四组总数 24 → 28，弦与垂径 8 → 10；板块随机仍逐类覆盖，所以上限放宽到 10。
+     2026-12-22 按 12 月月考补 4 类圆题（中点轨迹、内心轨迹、外心最值、弧中点垂径），
+     四组总数 29 → 33，弦与垂径 10 → 11；板块随机仍逐类覆盖，上限放宽到 12。 */
   const circleGroups = [...new Set(dm.kinds.map((k) => k.group))].filter((g) => g.indexOf('圆·') === 0);
   ok(circleGroups.length === 4, '圆板块数不是 4，是 ' + circleGroups.length);
   let circleTotal = 0;
   circleGroups.forEach((g) => {
     const grp = dm.kinds.filter((k) => k.group === g);
     circleTotal += grp.length;
-    ok(grp.length <= 10, '圆板块「' + g + '」题型 ' + grp.length + ' 个，超过 10 会覆盖不到');
+    ok(grp.length <= 12, '圆板块「' + g + '」题型 ' + grp.length + ' 个，超过 12 会覆盖不到');
     M.startGroupRandom('drill', grp);
     const qs2 = M.S.sess.queue;
     const gc = {};
@@ -367,7 +369,7 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
     ok(qs2.length >= grp.length && qs2.length <= 2 * grp.length, g + ' 板块随机题数超范围：' + qs2.length);
     ok(Object.keys(gc).length === grp.length && Object.values(gc).every((c) => c === 1 || c === 2), g + ' 板块随机覆盖不全或次数超限');
   });
-  ok(circleTotal === 29, '圆四个板块题型总数不是 29，是 ' + circleTotal);
+  ok(circleTotal === 33, '圆四个板块题型总数不是 33，是 ' + circleTotal);
   /* 11.25 小测补的 5 类必须在基础快练里（换数字也练得会），不能只留在「小测错题」 */
   ['twoans', 'diam45', 'gridcircle', 'shoot', 'eqarc'].forEach((id) => {
     ok(dm.kinds.some((k) => k.id === id), '11.25 的考点没补进基础快练：' + id);

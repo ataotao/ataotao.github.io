@@ -2020,6 +2020,222 @@ var MT = (function () {
     };
   }
 
+  /* ---------- 2026-12-22 按 12 月月考失分补 8 类（训练记录对照见 docs/数学训练记录重合面分析与冲刺导航评估-2026-12-22.md） ---------- */
+
+  /* Q15：定圆 + 定点 + 中点轨迹 ⇒ 新圆半径 = 原半径/2，圆心 = 两圆心连线中点 */
+  function genMidLocus(r) {
+    var L = pick(r, [4, 6, 8, 10, 12]);
+    var R = pick(r, [2, 4, 6]);
+    if (R >= L) R = L - 2;
+    var mx = L / 2, rad = R / 2;
+    return {
+      id: 'drill.midlocus', kind: 'midlocus', title: '中点轨迹求最值',
+      prompt: '平面内 B(0,0) 为定点，⊙C 的圆心为 C(' + d(L) + ',0)、半径为 ' + d(R) + '。' +
+        '点 D 在 ⊙C 上运动，E 是线段 BD 的中点。求 BE 的最大值和最小值。',
+      fields: [
+        { type: 'num', label: 'BE 最大值 =', ans: mx + rad },
+        { type: 'num', label: 'BE 最小值 =', ans: mx - rad }
+      ],
+      tip: '中点轨迹：D 在定圆 ⊙C 上，E = BD 中点 ⟹ E 在以 BC 中点 M 为圆心、半径 = 原半径一半的新圆上；最值 = 圆心距 ± 新半径。',
+      explain: ['设 M 为 BC 的中点，则 BM = ' + d(mx) + '；因 E 是 BD 中点，ME = ½CD = ' + d(rad) + '（中位线）。',
+        '所以 E 在以 M 为圆心、' + d(rad) + ' 为半径的圆上运动。',
+        'BE 最大 = BM + 新半径 = ' + d(mx) + ' + ' + d(rad) + ' = ' + d(mx + rad) + '。',
+        'BE 最小 = BM − 新半径 = ' + d(mx) + ' − ' + d(rad) + ' = ' + d(mx - rad) + '。',
+        '坑：把 E 的轨迹半径当成原半径 ' + d(R) + '，或忘记中点轨迹的圆心是两定点连线的中点。'],
+      kp: ['圆', '中点轨迹', '最值']
+    };
+  }
+
+  /* Q16：斜边固定、直角顶点运动 ⇒ 内心轨迹是一段 90° 圆弧，弧长可算 */
+  function genIncenterLocus(r) {
+    var a = ri(r, 2, 8);
+    var ab = '2' + d(a) + '√2';
+    return {
+      id: 'drill.incenterlocus', kind: 'incenterlocus', title: '直角三角形内心轨迹',
+      prompt: '线段 AB = ' + ab + '，点 C 在 AB 同侧运动且 ∠ACB = 90°，I 是 △ABC 的内心。' +
+        '求 ∠AIB、I 的轨迹所在圆的半径，以及 I 的轨迹弧长（填 kπ 中的 k）。',
+      fields: [
+        { type: 'num', label: '∠AIB =', ans: 135 },
+        { type: 'num', label: '轨迹圆半径 =', ans: 2 * a },
+        { type: 'num', label: '弧长 = kπ，k =', ans: a }
+      ],
+      tip: '内心视角：∠AIB = 90° + ½∠C = 135°；定弦对定角 ⇒ 内心在定圆弧上，弧长 = (圆心角/360°)×2πR。',
+      explain: ['内心性质：∠AIB = 90° + ½∠ACB = 90° + 45° = 135°。',
+        'AB 为定弦、∠AIB 恒为 135°，故 I 在以 AB 为弦的一段圆弧上。该弧所对圆心角 = 2×(180° − 135°) = 90°。',
+        '轨迹圆半径 R = AB ÷ (2 sin135°) = ' + ab + ' ÷ √2 = ' + d(2 * a) + '。',
+        '弧长 = (90°/360°) × 2π × ' + d(2 * a) + ' = ' + d(a) + 'π，所以 k = ' + d(a) + '。',
+        '坑：把 135° 直接当圆心角（圆心角应是 90°），或把内心轨迹误当成整个圆。'],
+      kp: ['圆', '内心', '轨迹与弧长']
+    };
+  }
+
+  /* Q20(2)：由开闭区间求 y 的取值范围，核心是「顶点在不在区间 + 端点取不取得到」 */
+  function genRangeValue(r) {
+    var h = ri(r, -1, 0), k = ri(r, 0, 2);
+    var a = pick(r, [-1, -2]);
+    var m = ri(r, 1, 2), n = ri(r, 1, 2);
+    var p = h - m, q = h + n;
+    var leftClosed = r() < 0.5, rightClosed = r() < 0.5;
+    if (leftClosed && rightClosed) rightClosed = false;
+    var yp = a * m * m + k, yq = a * n * n + k;
+    var lo = Math.min(yp, yq), hi = k;
+    var loClosed;
+    if (m < n) loClosed = rightClosed;
+    else if (n < m) loClosed = leftClosed;
+    else loClosed = leftClosed || rightClosed;
+    var lhs = (leftClosed ? '[' : '(') + d(p), rhs = d(q) + (rightClosed ? ']' : ')');
+    return {
+      id: 'drill.rangevalue', kind: 'rangevalue', title: '开闭区间值域',
+      prompt: '二次函数 y = ' + (a === -1 ? '−' : '−2') + '(x ' + (h >= 0 ? '− ' + d(h) : '+ ' + d(-h)) + ')² ' +
+        (k >= 0 ? '+ ' + d(k) : '− ' + d(-k)) + '，当 x ∈ ' + lhs + ', ' + rhs + ' 时，求 y 的取值范围：' +
+        '下界与上界分别是多少？下界能否取到？',
+      fields: [
+        { type: 'num', label: 'y 的下界 =', ans: lo },
+        { type: 'choice', label: '下界能取到吗？', options: ['能取到', '取不到'], ans: loClosed ? 0 : 1 },
+        { type: 'num', label: 'y 的上界 =', ans: hi },
+        { type: 'choice', label: '上界能取到吗？', options: ['能取到', '取不到'], ans: 0 }
+      ],
+      tip: '值域写法：先判断顶点横坐标在不在 x 区间内（在内则顶点值是一个界），再算两个端点值比较另一个界；端点开就取不到、闭就能取到。',
+      explain: ['对称轴 x = ' + d(h) + '，落在 ' + lhs + ', ' + rhs + ' 内部，且开口向下，所以上界是顶点纵坐标 ' + d(k) + '（能取到）。',
+        '左端点 y(' + d(p) + ') = ' + d(yp) + '，右端点 y(' + d(q) + ') = ' + d(yq) + '，较小的是下界 ' + d(lo) + '。',
+        '下界对应的端点' + (m < n ? '是右端点 x = ' + d(q) + '（' + (rightClosed ? '闭，能取到' : '开，取不到') + '）'
+          : (n < m ? '是左端点 x = ' + d(p) + '（' + (leftClosed ? '闭，能取到' : '开，取不到') + '）'
+            : '两端都达到，' + (loClosed ? '至少一端闭，能取到' : '两端都开，取不到'))) + '。',
+        '所以取值范围应写成' + (loClosed ? ' [' : ' (') + d(lo) + ', ' + d(hi) + ']（上界由顶点取到，总是闭的）。',
+        '坑：把开区间端点值直接写成「最小值」，漏掉「取不到」；或忘记顶点在区间内部。'],
+      kp: ['二次函数', '值域', '开闭区间']
+    };
+  }
+
+  /* Q22(3)：弧中点连圆心得垂径（勾股数保证整数），再求弓形高与半弦长 */
+  function genArcChordMid(r) {
+    var t = pick(r, [[5, 4, 3], [13, 12, 5], [13, 5, 12], [10, 8, 6], [17, 15, 8], [17, 8, 15], [25, 24, 7], [25, 7, 24]]);
+    var R = t[0], half = t[1], of = t[2];
+    return {
+      id: 'drill.arcchordmid', kind: 'arcchordmid', title: '弧中点与垂径求线段',
+      prompt: '⊙O 的半径为 ' + d(R) + '，弦 AB = ' + d(2 * half) + '。P 是劣弧 AB 的中点，连接 OP 交 AB 于 F。' +
+        '求 OF、弓形高 PF 和半弦 AF 的长。',
+      fields: [
+        { type: 'num', label: 'OF =', ans: of },
+        { type: 'num', label: 'PF =', ans: R - of },
+        { type: 'num', label: 'AF =', ans: half }
+      ],
+      tip: '弧中点 ⇒ 连圆心：P 是劣弧 AB 中点 ⟹ OP 过圆心且垂直平分 AB，于是 OF = √(R² − AF²)，PF = R − OF。',
+      explain: ['P 平分劣弧 AB ⟹ OP ⊥ AB 且 AF = FB = ' + d(2 * half) + ' ÷ 2 = ' + d(half) + '（垂径定理）。',
+        '在 Rt△OFA 中：OF = √(OA² − AF²) = √(' + d(R) + '² − ' + d(half) + '²) = ' + d(of) + '。',
+        '劣弧中点 P 在 O、F 同向延长线上，所以 PF = OP − OF = ' + d(R) + ' − ' + d(of) + ' = ' + d(R - of) + '。',
+        '坑：只写「弧中点 ⇒ BP = AP」就停笔，不连 OP、不用垂径定理，后续线段长无从算起。'],
+      kp: ['圆', '垂径定理', '弧中点']
+    };
+  }
+
+  /* Q23(2)(3)：文字约束 → y 下界 → 解不等式 → 对称等距整数方案 */
+  function genWordBudget(r) {
+    var L = pick(r, [8, 10, 12, 14]);
+    var H = L * L / 4;
+    var kmax = L / 2 - 1;
+    var kk = ri(r, 1, kmax);
+    var xmax = 2 * kk;
+    var y0 = H - kk * kk;
+    var s = ri(r, 1, Math.min(4, y0 - 1));
+    var gap = y0 - s;
+    return {
+      id: 'drill.wordbudget', kind: 'wordbudget', title: '文字约束与整数方案',
+      prompt: '一座拱桥的桥拱近似为抛物线 y = ' + d(H) + ' − x²/4（x 为距桥拱正下方中点的水平距离，y 为桥拱离水面的高度，单位：米）。' +
+        '要在桥下对称挂彩灯，每盏灯高 ' + d(s) + ' 米，要求灯顶与桥拱之间至少留 ' + d(gap) + ' 米安全距离。' +
+        '求：(1) 悬挂点纵坐标 y 的下界；(2) 满足要求的 |x| 最大值；(3) 以 x=0 为中心、每隔 1 米对称挂一盏（含中心），最多能挂几盏？',
+      fields: [
+        { type: 'num', label: 'y 的下界 =', ans: y0 },
+        { type: 'num', label: '|x| 最大值 =', ans: xmax },
+        { type: 'num', label: '最多挂灯数 =', ans: 2 * xmax + 1 }
+      ],
+      tip: '文字约束先翻译成 y 的下界：灯高 + 安全距离；再代入抛物线解不等式；最后按「对称 + 间距」数整数解（别忘了 x=0 那一盏）。',
+      explain: ['(1) 灯顶高度 = 悬挂点高度 ' + '+' + ' 灯高 ' + d(s) + '，安全距离 ≥ ' + d(gap) + ' ⟹ 桥拱高度 y ≥ ' + d(s) + ' + ' + d(gap) + ' = ' + d(y0) + '。',
+        '(2) 代入抛物线：' + d(H) + ' − x²/4 ≥ ' + d(y0) + ' ⟹ x² ≤ 4 × ' + d(kk * kk) + ' = ' + d(4 * kk * kk) + ' ⟹ |x| ≤ ' + d(xmax) + '。',
+        '(3) 整数横坐标可取 −' + d(xmax) + ', …, 0, …, ' + d(xmax) + '，共 2 × ' + d(xmax) + ' + 1 = ' + d(2 * xmax + 1) + ' 盏。',
+        '坑：只算单侧灯数忘了对称；或把「安全距离」当成灯高直接代入，漏加灯高。'],
+      kp: ['二次函数', '应用建模', '不等式与整数方案']
+    };
+  }
+
+  /* Q24(2)①：铅垂高 —— 抛物线减直线 = −(x−x₁)(x−x₂)，顶点在两交点横坐标中点 */
+  function genVerticalHeight(r) {
+    var x1 = ri(r, -3, 0);
+    var gap = pick(r, [2, 4, 6, 8]);
+    var x2 = x1 + gap;
+    var m = ri(r, -1, 1), n = ri(r, -2, 2);
+    var y1 = m * x1 + n, y2 = m * x2 + n;
+    var b = x1 + x2 + m, c = n - x1 * x2;
+    var xm = (x1 + x2) / 2, hmax = gap * gap / 4;
+    return {
+      id: 'drill.verticalheight', kind: 'verticalheight', title: '二次函数铅垂高最大值',
+      prompt: '抛物线 y = −x² ' + (b === 0 ? '' : (b > 0 ? '+ ' : '− ') + (Math.abs(b) === 1 ? '' : d(Math.abs(b))) + 'x') +
+        (c === 0 ? '' : (c > 0 ? ' + ' + d(c) : ' − ' + d(-c))) +
+        ' 与直线 y = ' + (m === 0 ? '0' : (m === 1 ? 'x' : (m === -1 ? '−x' : d(m) + 'x'))) +
+        (n >= 0 ? ' + ' + d(n) : ' − ' + d(-n)) + ' 交于 A(' + d(x1) + ', ' + d(y1) + ')、B(' + d(x2) + ', ' + d(y2) + ')（' + d(x1) + ' < ' + d(x2) + '）。' +
+        'P 是抛物线上 A、B 之间一动点，过 P 作竖直线交线段 AB 于 Q。求 PQ 最大时 P 的横坐标和 PQ 的最大值。',
+      fields: [
+        { type: 'num', label: 'PQ 最大时 x =', ans: xm },
+        { type: 'num', label: 'PQ 最大值 =', ans: hmax }
+      ],
+      tip: '铅垂高：设 P 横坐标为 x，则 PQ = y抛 − y直，它是一个开口向下、以两交点横坐标为根的二次函数，最大值在两根中点取到。',
+      explain: ['令 h(x) = y抛 − y直，由两交点的横坐标为 ' + d(x1) + '、' + d(x2) + ' 且二次项系数为 −1，得 h(x) = (x − ' + d(x1) + ')(' + d(x2) + ' − x)。',
+        'h(x) 的对称轴（顶点横坐标）在两根中点：x = (' + d(x1) + ' + ' + d(x2) + ') ÷ 2 = ' + d(xm) + '。',
+        '最大铅垂高 = (两根间距)² ÷ 4 = (' + d(gap) + ')² ÷ 4 = ' + d(hmax) + '。',
+        '坑：把 PQ 当成斜线段用勾股硬算，或把「线段最长」与「竖直高度最大」混为一谈；同一底 AB 下，铅垂高最大 ⇔ 面积最大。'],
+      kp: ['二次函数', '铅垂高', '面积最值']
+    };
+  }
+
+  /* Q24(2)②：直角三角形存在性 —— 分「以 A / B / P 为直角顶点」三种情形 */
+  function genRightTriExist(r) {
+    var t = pick(r, [[5, 4, 3], [13, 12, 5], [13, 5, 12], [10, 8, 6], [17, 15, 8], [17, 8, 15]]);
+    var a = t[0], h = t[1], b = t[2];
+    return {
+      id: 'drill.righttriexist', kind: 'righttriexist', title: '直角三角形存在性分类',
+      prompt: 'A(−' + d(a) + ', 0)、B(' + d(a) + ', 0)，动点 P 在直线 y = ' + d(h) + ' 上。' +
+        '若 △ABP 是直角三角形，求：(1) 以 A 为直角顶点时 P 的横坐标；(2) 以 B 为直角顶点时 P 的横坐标；' +
+        '(3) 以 P 为直角顶点时 P 的横坐标中较大的一个；(4) 满足条件的 P 一共有几个？',
+      fields: [
+        { type: 'num', label: '以 A 为直角，x =', ans: -a },
+        { type: 'num', label: '以 B 为直角，x =', ans: a },
+        { type: 'num', label: '以 P 为直角，较大 x =', ans: b },
+        { type: 'num', label: 'P 的总个数 =', ans: 4 }
+      ],
+      tip: '存在性分类：直角顶点可能是 A、B、P 三处，必须分三种情形讨论；以 P 为直角时用「斜边为直径的圆」或两斜率乘积 = −1。',
+      explain: ['① 以 A 为直角顶点：AB 水平 ⟹ AP 竖直 ⟹ P 的横坐标 = −' + d(a) + '，得 P₁(−' + d(a) + ', ' + d(h) + ')。',
+        '② 以 B 为直角顶点：同理 BP 竖直 ⟹ P 的横坐标 = ' + d(a) + '，得 P₂(' + d(a) + ', ' + d(h) + ')。',
+        '③ 以 P 为直角顶点：AB 为斜边，P 在以 AB 为直径的圆 x² + y² = ' + d(a * a) + ' 上；代入 y = ' + d(h) +
+          ' 得 x² = ' + d(a * a) + ' − ' + d(h * h) + ' = ' + d(b * b) + ' ⟹ x = ±' + d(b) + '，较大者为 ' + d(b) + '。',
+        '三种情形互不重合，合计 2 + 2 = 4 个点。',
+        '坑：只讨论「以 P 为直角」漏掉 A、B；或只取一个根，忘掉 ± 两解。'],
+      kp: ['函数与几何综合', '直角三角形存在性', '分类讨论']
+    };
+  }
+
+  /* Q25(2)：定角定长 + 外心 → 外接圆固定，最大高 = R + 圆心到弦的距离 */
+  function genOuterCenterArea(r) {
+    var c = pick(r, [4, 6, 8, 10, 12]);
+    var p = c * c / 2, q = c * c / 4;
+    return {
+      id: 'drill.outercenterarea', kind: 'outercenterarea', title: '定角定长与外心最值',
+      prompt: '△ABC 中，AB = ' + d(c) + '，∠ACB = 30°，点 C 在 AB 同侧运动。' +
+        '当 C 到 AB 的距离最大时，△ABC 的面积可写成 p + q√3 的形式。求外接圆半径 R、p 和 q。',
+      fields: [
+        { type: 'num', label: '外接圆半径 R =', ans: c },
+        { type: 'num', label: 'p =', ans: p },
+        { type: 'num', label: 'q =', ans: q }
+      ],
+      tip: '定角定长 ⇒ 外接圆固定：R = AB ÷ (2 sin∠C)；C 在优弧上，到 AB 的最大距离 = 外心到 AB 的距离 + R，再用 S = ½·底·高。',
+      explain: ['由正弦定理：R = AB ÷ (2 sin30°) = ' + d(c) + ' ÷ 1 = ' + d(c) + '（外接圆固定）。',
+        '外心 O 到 AB 的距离 = R cos30° = ' + d(c) + ' × (√3/2) = (' + d(c / 2) + '√3)。',
+        'C 在优弧 AB 上运动，到 AB 的最大高 = R + O 到 AB 的距离 = ' + d(c) + ' + (' + d(c / 2) + '√3)。',
+        'S最大 = ½ × ' + d(c) + ' × [' + d(c) + ' + (' + d(c / 2) + '√3)] = ' + d(p) + ' + ' + d(q) + '√3，故 p = ' + d(p) + '、q = ' + d(q) + '。',
+        '坑：把 AC 直接当高算，或把「外心到 AB 的距离」漏掉、只取半径做高。'],
+      kp: ['圆', '外心与最值', '几何综合']
+    };
+  }
+
   /* ---------- 大题前两步：固定题（来自 2026-11 期中卷 20–25 的得分点） ---------- */
   /* ---------- 第 12 周限时练习（11.18）补的四个考点缺口 ---------- */
 
@@ -4574,6 +4790,7 @@ var MT = (function () {
         '（2026-12-12 按九上期末卷 + 第 15 周练习补 5 类：正六边形边心距、内切圆切线长求周长、圆锥侧面最短路径、绕任意点旋转 90°、反比例 + 一次图象解不等式。）' +
         '（2026-12-19 按周末作业 14–17 页补 6 类：相似对应线段比、X 型周长比、A/X 型面积比、组合图形相似面积比、平行四边形内嵌面积最值。）' +
         '（2026-12-20 按 12.19 数学思维课堂反馈补 5 类：相似对应边配对、圆中隐藏相似·一级结论、隐藏等角·认基础模型、从结论倒推比例式/相似与勾股辨析、相似判定 vs 全等判定对比。）' +
+        '（2026-12-22 按 12 月月考失分与训练记录重合面补 8 类：中点轨迹、直角三角形内心轨迹、定角定长外心最值、开闭区间值域、铅垂高最大值、直角三角形存在性分类、文字约束与整数方案、弧中点与垂径求线段。）' +
         '【今日重点】12.19 老师反馈的 5 项全在「相似三角形」板块 11 张卡里；配套写第一组比例式的两个启动点另见「大题前两步 → 相似与比例线段」16/17。' +
         '大题得分点（关联圆、拱桥、等腰存在性、开区间、等边外接圆弧长、平行弦、尺规找圆心、最短路径、11.25 的 16/17/18、12.02 的 13/15/16/17/18、期末 22/23、第 15 周 15、周末作业 16/17 前两步）归「大题前两步」。',
       newKp: ['最长弦与半径', '配方根号解', '首项系数≠1 因式分解', '弦切角', '圆心角求弦', '旋转路径长', '线上一点定位置', '隐圆最短距离',
@@ -4617,6 +4834,10 @@ var MT = (function () {
         { id: 'plug', name: '二次函数代值', group: '二次函数', gen: genPlug },
         { id: 'shift', name: '抛物线平移', group: '二次函数', gen: genShift },
         { id: 'rangemax', name: '闭区间最值', group: '二次函数', gen: genRangeMax },
+        { id: 'rangevalue', name: '开闭区间值域', group: '二次函数', gen: genRangeValue },
+        { id: 'verticalheight', name: '二次函数铅垂高最大值', group: '二次函数', gen: genVerticalHeight },
+        { id: 'righttriexist', name: '直角三角形存在性分类', group: '二次函数', gen: genRightTriExist },
+        { id: 'wordbudget', name: '文字约束与整数方案', group: '二次函数', gen: genWordBudget },
         { id: 'fxeq', name: '二次函数与一元二次方程', group: '二次函数', gen: genFxEq },
         /* —— 反比例函数 —— */
         { id: 'invprop', name: '反比例·性质', group: '反比例函数', gen: genInvProp },
@@ -4634,8 +4855,12 @@ var MT = (function () {
           } },
         { id: 'ptcirc', name: '点与圆的位置关系', group: '圆·概念与角', gen: genPtCirc },
         { id: 'circum', name: '直角三角形外接圆', group: '圆·概念与角', gen: genCircum },
+        { id: 'midlocus', name: '中点轨迹求最值', group: '圆·概念与角', gen: genMidLocus },
+        { id: 'incenterlocus', name: '直角三角形内心轨迹', group: '圆·概念与角', gen: genIncenterLocus },
+        { id: 'outercenterarea', name: '定角定长与外心最值', group: '圆·概念与角', gen: genOuterCenterArea },
         { id: 'radiusiso', name: '连半径得等腰', group: '圆·弦与垂径', gen: genRadiusIso },
         { id: 'perpchord', name: '垂径定理', group: '圆·弦与垂径', gen: genPerpChord, teach: 'C' },
+        { id: 'arcchordmid', name: '弧中点与垂径求线段', group: '圆·弦与垂径', gen: genArcChordMid },
         { id: 'gridcircle', name: '网格里三点定圆', group: '圆·弦与垂径', gen: genGridCircle },
         { id: 'diam90', name: '直径所对圆周角', group: '圆·圆周角与张角', gen: genDiam90 },
         { id: 'diam45', name: '直径 + 角平分线求弦', group: '圆·圆周角与张角', gen: genDiam45, teach: 'C' },
@@ -5018,6 +5243,10 @@ var MT = (function () {
     'entry.entry.m1202q18b': 1,
     'entry.entry.q122a': 1, 'entry.entry.q123a': 1, 'entry.entry.w15q15a': 1,
     'entry.entry.simthreepoint': 1, 'entry.entry.simequiv': 1,
+    /* 2026-12-22 按 12 月月考失分补 8 类（check-training.mjs pools 实测回填） */
+    'drill.rangevalue': 144, 'drill.verticalheight': 240, 'drill.righttriexist': 6,
+    'drill.wordbudget': 72, 'drill.midlocus': 12, 'drill.incenterlocus': 7,
+    'drill.outercenterarea': 5, 'drill.arcchordmid': 8,
     /* 小测错题（两周合并，2026-11-27）：静态题 1 道，参数化题型按实测 */
     'quiz.b3': 15, 'quiz.b5': 2, 'quiz.b11': 18, 'quiz.b12': 6, 'quiz.b10': 6,
     'quiz.a8': 2, 'quiz.a15': 1, 'quiz.a16': 1, 'quiz.a17': 1, 'quiz.a18': 1,
@@ -5044,6 +5273,10 @@ var MT = (function () {
     /* 2026-12-20 12.19 数学思维课堂反馈新补（情境数实测回填） */
     'drill.simcorr': 2, 'drill.simcircle': 3, 'drill.simmodel': 6, 'drill.simsolve': 3,
     'drill.simvscong': 9,
+    /* 2026-12-22 月考失分补 8 类（情境数实测回填） */
+    'drill.rangevalue': 12, 'drill.verticalheight': 61, 'drill.righttriexist': 1,
+    'drill.wordbudget': 1, 'drill.midlocus': 1, 'drill.incenterlocus': 1,
+    'drill.outercenterarea': 1, 'drill.arcchordmid': 1,
     /* 写解析式 */
     'write.vertex': -1, 'write.intercept': -1, 'write.inverse': -1, 'write.profit': -1, 'write.segment': -1, 'write.piece': -1, 'write.arch': 1, 'write.axis': -1,
     /* 大题前两步 */
