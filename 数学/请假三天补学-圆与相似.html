@@ -107,11 +107,11 @@
 <div class="wrap">
 <header>
   <h1>请假三天补学 · 圆与相似</h1>
-  <p>对应 12.20–12.22 老师发来的三份内容：图形研究5「圆与相似（一）角角相似」、教材 31 章相似 P36、综合题探究 P15</p>
+  <p>对应 12.20–12.22 老师发来的三份内容：图形研究5「圆与相似（一）角角相似」、教材 31 章相似 P36、综合题探究 P15；另按老师教案《课程全策》第 8–11 课时补强应用题与位似坐标</p>
   <div class="tags">
     <span class="tag">先自己想 → 再看提示 → 再看解答</span>
     <span class="tag">看过提示不算独立掌握</span>
-    <span class="tag" id="hTag">独立过关 0 / 10</span>
+    <span class="tag" id="hTag">独立过关 0 / 15</span>
   </div>
   <div class="prog"><i id="pBar"></i></div>
   <div class="prog-txt" id="pTxt">进度会保存在本机浏览器，换设备不同步</div>
@@ -120,8 +120,8 @@
 <div class="tabs" id="tabs">
   <button data-tab="plan" class="on">学习路径</button>
   <button data-tab="method">方法讲解</button>
-  <button data-tab="problems">逐题精讲（10 题）</button>
-  <button data-tab="quiz">过关自测（10 题）</button>
+  <button data-tab="problems">逐题精讲（15 题）</button>
+  <button data-tab="quiz">过关自测（15 题）</button>
   <button data-tab="print">清单与打印</button>
 </div>
 
@@ -136,6 +136,8 @@
 /* =====================================================================
    请假三天补学 · 圆与相似（2026-12-22）
    数据全部来自老师发来的三张学习材料；第 15 题题干不完整，明确不录入。
+   2026-12-22 17:30 按老师教案《课程全策》第 8–11 课时补强：方法卡 5（应用题）、
+   精讲 5 题（影长/影落墙/测河宽/坐标位似/矩形另一摆法）、自测 5 题。
    记录键 mathleave_v1：只记真实作答与是否看过提示，不替孩子判定「已掌握」。
    ===================================================================== */
 (function () {
@@ -163,7 +165,12 @@
         'Q15 题干图片不完整 → 暂不录入'] },
     { d: '第 3 天 · 综合题探究（P15）', t: '相似 · 面积比与最值',
       items: ['Q11 2026 河北中考：梯形 + 翻折 + 相似面积比',
-        'Q12 2026 广州中考模拟改编：平行四边形内嵌相似的面积比与最大值'] }
+        'Q12 2026 广州中考模拟改编：平行四边形内嵌相似的面积比与最大值'] },
+    { d: '教案补强 · 第 8–11 课时', t: '《课程全策》：应用举例 + 位似与坐标',
+      items: ['第 8 课时：影长测高、两树遮挡、测河宽、影落墙上',
+        '第 9 课时：标杆测高、镜子测高、矩形最值的另一种摆法',
+        '第 10 课时：位似是什么、不是什么；面积比与找位似中心',
+        '第 11 课时：以原点为中心 (x,y)→(kx,ky) 或 (−kx,−ky)'] }
   ];
 
   /* ---------- 方法卡（大白话版：一句话记住 + 怎么做 + 为什么 + 别踩坑） ---------- */
@@ -219,18 +226,20 @@
         '<text x="220" y="65" font-size="12" fill="#3b6fe0">E</text>' +
         '<text x="150" y="144" font-size="11.5" fill="#3b6fe0">小:大 = DE:BC</text></svg>'
     },
-    { id: 'm3', title: '位似：从 O 点「放大缩小」，为什么有 2 种画法', src: '教材 31 章 Q12',
+    { id: 'm3', title: '位似：从 O 点「放大缩小」，为什么有 2 种画法', src: '教材 31 章 Q12 / 教案第 10–11 课时',
       say: '位似就是规矩多一点的相似：原图和新图的对应点，跟中心 O 全在同一条直线上，像从 O 打手电筒照出去一样。',
       how: [
         '题目说「相似比 1/2」，只说了<b>新图是原图的一半大</b>，没说往哪边画，所以两种都算对：',
         '① <b>同侧</b>：在原图这一侧，沿 OA、OB… 各量一半，画出一个小图；',
         '② <b>异侧</b>：穿过 O 到对面去量一半，相当于把这小图绕 O 转了半圈。',
         '画图动作：把每个顶点和 O 连起来 → 在这条线上量「原来的一半」点出新点 → 顺次连起来。',
-        '如果 O 正好是坐标原点 (0,0)，更快：<b>横、纵坐标都乘 k</b>；k = +1/2 是同侧，k = −1/2 是异侧。'
+        '如果 O 正好是坐标原点 (0,0)，更快：<b>横、纵坐标都乘 k</b>；k = +1/2 是同侧，k = −1/2 是异侧。',
+        '反过来看图找位似中心 O：<b>连两组对应点，两条直线的交点就是 O</b>；还要 OA′/OA、OB′/OB… 都相等才算位似。',
+        '面积比：边长比（相似比）是 k，<b>面积比就是 k²</b>（例如 OA:OA′ = 2:3，面积比 4:9）。题目说「在第几象限 / 哪一侧」，就是在告诉你 k 取正还是负。'
       ],
-      why: '「缩小一半」只管大小、不管方向。往原图这侧缩，和穿过 O 到对面缩，边长都是原来的一半，所以必须画 2 种。',
-      trap: 'k 是负数时，<b>横坐标和纵坐标两个都要变号</b>，别只改一个；只画同侧一种会漏掉第二种答案。',
-      links: ['d2q12'],
+      why: '「缩小一半」只管大小、不管方向。往原图这侧缩，和穿过 O 到对面缩，边长都是原来的一半，所以必须画 2 种；平移、旋转、轴对称只挪位置不改大小（全等），只有位似能放大缩小（相似）。',
+      trap: 'k 是负数时，<b>横坐标和纵坐标两个都要变号</b>，别只改一个；只画同侧一种会漏掉第二种答案。<b>相似图形不一定是位似图形</b>；位似比看的是「对应点」到 O 的距离比，不是图上任意两点。',
+      links: ['d2q12', 'd4q4'],
       svg: '<svg viewBox="0 0 280 145" width="280" height="145">' +
         '<line x1="45" y1="40" x2="188" y2="93" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
         '<line x1="25" y1="105" x2="198" y2="60" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
@@ -252,7 +261,7 @@
         '<text x="72" y="38" font-size="11" fill="#3b6fe0">同侧 k = 1/2</text>' +
         '<text x="168" y="128" font-size="11" fill="#b45309">异侧 k = −1/2</text></svg>'
     },
-    { id: 'm4', title: '面积最大：就三步「设 x → 写面积 → 找最高点」', src: '教材 31 章 Q13、综合题探究 Q12',
+    { id: 'm4', title: '面积最大：就三步「设 x → 写面积 → 找最高点」', src: '教材 31 章 Q13、综合题探究 Q12 / 教案第 9 课时',
       say: '别死背最值公式。套路永远一样：设一个会动的量 x，用相似把边长写成 x，面积就成了 x 的二次函数，顶点处最大。',
       how: [
         '<b>第 1 步，先把不动的数算好：</b>Q13 里斜边 AB = √(90²+120²) = 150，斜边上的高 h = 90×120÷150 = 72（「两直角边相乘 ÷ 斜边」最快）。',
@@ -261,8 +270,8 @@
         'Q12 也是同一套：设 t = EA/EF，用相似得 AD = t·FG，算出面积比 = 2t(1−t)，t = 1/2 时最大，等于 1/2。'
       ],
       why: '面积 = 长 × 宽，其中一条边会跟着 x 一起变，所以面积一定是 x 的二次函数；二次函数求最大，看顶点就行，不用背结论。',
-      trap: 'Q13 的矩形是<b>一条边贴在斜边上</b>，不是贴着直角顶点裁；「高取斜边高的一半」不是「斜边的一半」；Q12 前面那个系数 2 别漏（平行四边形是底×高，三角形前面带个 ½）。',
-      links: ['d2q13', 'd3q12'],
+      trap: 'Q13 的矩形是<b>一条边贴在斜边上</b>，不是贴着直角顶点裁；「高取斜边高的一半」不是「斜边的一半」；Q12 前面那个系数 2 别漏（平行四边形是底×高，三角形前面带个 ½）。教案第 9 课时例 2 是<b>矩形一个角卡在直角顶点 C</b>（设 CN=x，得 PN=−4/3x+40，x=15 时最大 300），和 Q13 不是同一种摆法，先看清 EF 贴在哪条边。',
+      links: ['d2q13', 'd3q12', 'd4q5'],
       svg: '<svg viewBox="0 0 280 165" width="280" height="165">' +
         '<path d="M35 120 L77 36 L245 120 Z" fill="none" stroke="#334155" stroke-width="1.7"/>' +
         '<path d="M73 44 L81 48 L85 40" fill="none" stroke="#334155" stroke-width="1.1"/>' +
@@ -274,6 +283,34 @@
         '<text x="48" y="140" font-size="12" fill="#3b6fe0">E</text>' +
         '<text x="159" y="140" font-size="12" fill="#3b6fe0">F</text>' +
         '<text x="70" y="158" font-size="11.5" fill="#3b6fe0">HG ∥ AB，EF 贴在斜边上（矩形 EFGH）</text></svg>'
+    },
+    { id: 'm5', title: '应用题：把影子、镜子、河宽翻译成两个相似三角形', src: '教案《课程全策》第 8–9 课时',
+      say: '应用题不用背新公式。太阳光是平行的，同一时刻「物高 : 影长」对谁都一样；影子落到墙上，就把墙那段先「抬平」再直接加回去。',
+      how: [
+        '<b>影长测高（旗杆 / 金字塔）：</b>同一时刻太阳光平行，物高与影长组成两个直角三角形 → <b>物高 : 影长 = 物高 : 影长</b>，一条比例式就出来。',
+        '<b>影子落在墙上：</b>过墙上影子的顶端作一条水平线（如图的 DE），把物高拆成「地面影对应的高 AE」＋「墙上那段影长 CD」；先算 AE，再加 CD。',
+        '<b>镜子测高：</b>光的反射角等于入射角，加上人和楼都垂直于地面 → 两个直角三角形相似，<b>人眼高 : 人到镜 = 楼高 : 楼到镜</b>。',
+        '<b>测河宽 / 两树遮挡：</b>找两个直角和公共角（或同一条水平视线），套前面说的 A 型；两树遮挡要先扣掉眼睛离地的高度。',
+        '<b>标杆测高：</b>眼睛、标杆顶、被测物顶连成一条直线，取「眼睛水平线以上」的那一段来列相似，别把眼睛高度也算进去。'
+      ],
+      why: '生活场景看着花，画出来其实都是两个直角三角形。一边是能量出来的数（影长、标杆、眼高），一边是要求的数，相似把它们连起来，不用记一堆应用题套路。',
+      trap: '影长必须是<b>同一时刻</b>测的；墙上那段影长要<b>直接加回物高</b>，不能拿去和标杆影长做比例；两树遮挡题记得减去眼高（如 1.6 m）；标杆测高要看人有没有站到合适位置，条件不全不能硬算。',
+      links: ['d4q1', 'd4q2', 'd4q3'],
+      svg: '<svg viewBox="0 0 300 165" width="300" height="165">' +
+        '<line x1="15" y1="135" x2="290" y2="135" stroke="#334155" stroke-width="1.6"/>' +
+        '<line x1="35" y1="35" x2="35" y2="135" stroke="#334155" stroke-width="2"/>' +
+        '<line x1="131" y1="115" x2="131" y2="135" stroke="#b45309" stroke-width="2"/>' +
+        '<line x1="35" y1="35" x2="131" y2="115" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<line x1="35" y1="115" x2="131" y2="115" stroke="#94a3b8" stroke-dasharray="4 3"/>' +
+        '<line x1="225" y1="125" x2="225" y2="135" stroke="#334155" stroke-width="1.8"/>' +
+        '<line x1="225" y1="125" x2="237" y2="135" stroke="#3b6fe0" stroke-width="1.5"/>' +
+        '<text x="24" y="30" font-size="12">A</text><text x="24" y="148" font-size="12">B</text>' +
+        '<text x="134" y="148" font-size="12">C</text><text x="134" y="112" font-size="12" fill="#b45309">D</text>' +
+        '<text x="24" y="118" font-size="12">E</text>' +
+        '<text x="214" y="122" font-size="10">1m</text><text x="240" y="148" font-size="10">1.2m</text>' +
+        '<text x="58" y="110" font-size="10.5" fill="#94a3b8">DE ∥ BC</text>' +
+        '<text x="139" y="126" font-size="10.5" fill="#b45309">墙上影 2m</text>' +
+        '<text x="52" y="150" font-size="10.5" fill="#3b6fe0">地面影 9.6m</text></svg>'
     }
   ];
 
@@ -523,6 +560,140 @@
       ans: '(1) 4/9；(2) 最大值 1/2',
       trap: '别漏系数 2：▱ 面积 = 底×高，△ 面积 = ½×底×高；这题已在「数学闪练卡 → 平行四边形内嵌相似面积比与最值」中可反复练。',
       flash: 'simmaxarea'
+    },
+    { id: 'd4q1', day: '教案补强', tag: '第 8 课时例 1 · 影长测旗杆', src: '《课程全策》第 8 课时 相似三角形应用举例(1)',
+      title: '为了测量学校旗杆 AC 的高度，小明用一根长 1.5 m 的标杆 DF。某一时刻，量得旗杆影子 CB 长 7.2 m，标杆影子 EF 长 0.9 m，求旗杆高度。',
+      svg: '<svg viewBox="0 0 220 165" width="220" height="165">' +
+        '<line x1="15" y1="135" x2="210" y2="135" stroke="#334155" stroke-width="1.6"/>' +
+        '<line x1="30" y1="15" x2="30" y2="135" stroke="#334155" stroke-width="2"/>' +
+        '<line x1="165" y1="120" x2="165" y2="135" stroke="#334155" stroke-width="2"/>' +
+        '<line x1="30" y1="15" x2="102" y2="135" stroke="#3b6fe0" stroke-width="1.6"/>' +
+        '<line x1="165" y1="120" x2="174" y2="135" stroke="#3b6fe0" stroke-width="1.6"/>' +
+        '<text x="20" y="12" font-size="12">A</text><text x="20" y="150" font-size="12">C</text>' +
+        '<text x="104" y="150" font-size="12">B</text>' +
+        '<text x="156" y="116" font-size="12">D</text><text x="156" y="150" font-size="12">E</text>' +
+        '<text x="176" y="150" font-size="12">F</text>' +
+        '<text x="4" y="80" font-size="11" fill="#3b6fe0">旗杆 ?</text>' +
+        '<text x="56" y="152" font-size="11">7.2m</text>' +
+        '<text x="132" y="128" font-size="10">1.5m</text>' +
+        '<text x="180" y="128" font-size="10">0.9m</text></svg>',
+      hint: '同一时刻太阳光平行，∠ABC = ∠DEF，且都垂直于地面 → △DEF ∽ △ABC。对应边是「物高比物高 = 影长比影长」。',
+      steps: [
+        '太阳光是平行光线，旗杆、标杆都垂直地面 → <b>△DEF ∽ △ABC</b>。',
+        '列比例：<b>DF / AC = EF / CB</b>（标杆高 : 旗杆高 = 标杆影 : 旗杆影）。',
+        '代入：1.5 / AC = 0.9 / 7.2，解得 AC = 1.5 × 7.2 ÷ 0.9 = <b>12 m</b>。'
+      ],
+      ans: '12 m',
+      trap: '别把「旗杆影 7.2」和「标杆影 0.9」配反；物高必须对应物高、影长对应影长。影长要用<b>同一时刻</b>测的。',
+      flash: ''
+    },
+    { id: 'd4q2', day: '教案补强', tag: '第 9 课时变式 1 · 影子落在墙上', src: '《课程全策》第 9 课时 相似三角形应用举例(2)',
+      title: '某一时刻，旗杆 AB 的影子一部分在地面上、另一部分落在建筑物墙面上。量得地面影长 BC = 9.6 m，墙上影长 CD = 2 m；同一时刻竖立 1 m 标杆的影长为 1.2 m。求旗杆 AB 的高度。',
+      svg: '<svg viewBox="0 0 300 165" width="300" height="165">' +
+        '<line x1="15" y1="135" x2="290" y2="135" stroke="#334155" stroke-width="1.6"/>' +
+        '<line x1="35" y1="35" x2="35" y2="135" stroke="#334155" stroke-width="2"/>' +
+        '<line x1="131" y1="115" x2="131" y2="135" stroke="#b45309" stroke-width="2"/>' +
+        '<line x1="35" y1="35" x2="131" y2="115" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<line x1="35" y1="115" x2="131" y2="115" stroke="#94a3b8" stroke-dasharray="4 3"/>' +
+        '<line x1="225" y1="125" x2="225" y2="135" stroke="#334155" stroke-width="1.8"/>' +
+        '<line x1="225" y1="125" x2="237" y2="135" stroke="#3b6fe0" stroke-width="1.5"/>' +
+        '<text x="24" y="30" font-size="12">A</text><text x="24" y="148" font-size="12">B</text>' +
+        '<text x="134" y="148" font-size="12">C</text><text x="134" y="112" font-size="12" fill="#b45309">D</text>' +
+        '<text x="24" y="118" font-size="12">E</text>' +
+        '<text x="214" y="122" font-size="10">1m</text><text x="240" y="148" font-size="10">1.2m</text>' +
+        '<text x="58" y="110" font-size="10.5" fill="#94a3b8">DE ∥ BC</text>' +
+        '<text x="139" y="126" font-size="10.5" fill="#b45309">墙上影 2m</text>' +
+        '<text x="52" y="150" font-size="10.5" fill="#3b6fe0">地面影 9.6m</text></svg>',
+      hint: '过墙上影子顶端 D 作 DE∥BC 交 AB 于 E，得到矩形 BCDE：EB = CD = 2 m，DE = BC = 9.6 m。只需先用「物高:影长 = 1:1.2」求 AE，最后别忘加回 EB。',
+      steps: [
+        '过 D 作 <b>DE ∥ BC</b> 交 AB 于 E，则 BCDE 是矩形：DE = BC = 9.6 m，EB = CD = 2 m。',
+        'AE 段的影子正好全落在地面上（长 DE = 9.6 m），由同一时刻物高与影长成正比例：<b>AE / 9.6 = 1 / 1.2</b>。',
+        '解得 AE = 8 m，所以旗杆 AB = AE + EB = 8 + 2 = <b>10 m</b>。'
+      ],
+      ans: '10 m',
+      trap: '常见错法：把墙上影长 2 m 也拿去除以 1.2 再算一遍，或干脆丢掉墙上那段。墙上那段影长是<b>竖直高度</b>，直接加回物高即可。',
+      flash: ''
+    },
+    { id: 'd4q3', day: '教案补强', tag: '第 8 课时变式 2 · 测河宽', src: '《课程全策》第 8 课时 相似三角形应用举例(1)',
+      title: '为估算河宽 PQ，在河对岸选定目标点 P，在近岸取 Q、S 使 P、Q、S 共线且 PS ⊥ 河岸；过 S 作 ST ⊥ PS，取 T 使 P、R、T 共线，且 QR ⊥ PS。量得 QS = 45 m，ST = 90 m，QR = 60 m，求河宽 PQ。',
+      svg: '<svg viewBox="0 0 210 170" width="210" height="170">' +
+        '<rect x="30" y="30" width="170" height="75" fill="#e0f2fe"/>' +
+        '<line x1="15" y1="105" x2="200" y2="105" stroke="#334155" stroke-width="1.5"/>' +
+        '<line x1="30" y1="15" x2="30" y2="150" stroke="#94a3b8" stroke-dasharray="4 3"/>' +
+        '<line x1="30" y1="105" x2="90" y2="105" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<line x1="30" y1="150" x2="120" y2="150" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<line x1="30" y1="15" x2="120" y2="150" stroke="#b45309" stroke-width="1.6"/>' +
+        '<circle cx="30" cy="15" r="2.5" fill="#b91c1c"/><circle cx="30" cy="105" r="2.5" fill="#334155"/>' +
+        '<circle cx="30" cy="150" r="2.5" fill="#334155"/><circle cx="90" cy="105" r="2.5" fill="#3b6fe0"/>' +
+        '<circle cx="120" cy="150" r="2.5" fill="#3b6fe0"/>' +
+        '<text x="20" y="12" font-size="12">P</text><text x="18" y="112" font-size="12">Q</text>' +
+        '<text x="18" y="162" font-size="12">S</text><text x="92" y="100" font-size="12">R</text>' +
+        '<text x="123" y="162" font-size="12">T</text>' +
+        '<text x="36" y="62" font-size="11" fill="#b91c1c">PQ = ?</text>' +
+        '<text x="34" y="132" font-size="10.5">QS=45</text>' +
+        '<text x="50" y="99" font-size="10.5" fill="#3b6fe0">QR=60</text>' +
+        '<text x="62" y="164" font-size="10.5" fill="#3b6fe0">ST=90</text></svg>',
+      hint: '两个直角 ∠PQR = ∠PST = 90°，再加上公共角 ∠P → △PQR ∽ △PST。注意大三角的底边是 PS = PQ + QS，不是 QS。',
+      steps: [
+        'PQ ⊥ QR、PS ⊥ ST ⟹ <b>∠PQR = ∠PST = 90°</b>，又 ∠P 为公共角，所以 <b>△PQR ∽ △PST</b>。',
+        '列比例：<b>PQ / PS = QR / ST</b>，设 PQ = x，则 PS = x + 45。',
+        'x / (x + 45) = 60 / 90 = 2/3 ⟹ 3x = 2x + 90 ⟹ x = <b>90 m</b>。'
+      ],
+      ans: '90 m',
+      trap: '分母是整条 PS = PQ + 45，别只写 QS = 45；这一类的「测河宽」本质就是 A 型相似（小三角套大三角）。',
+      flash: ''
+    },
+    { id: 'd4q4', day: '教案补强', tag: '第 11 课时例 1 · 坐标位似两解', src: '《课程全策》第 11 课时 位似图形与坐标',
+      title: '如图，点 E(−4, 2)，点 F(−1, −1)，以点 O 为位似中心，按位似比 1:2 把 △EFO 缩小，求点 E 的对应点 E₁ 的坐标。',
+      svg: '<svg viewBox="0 0 230 155" width="230" height="155">' +
+        '<line x1="20" y1="80" x2="215" y2="80" stroke="#94a3b8" stroke-width="1.1"/>' +
+        '<line x1="140" y1="12" x2="140" y2="145" stroke="#94a3b8" stroke-width="1.1"/>' +
+        '<text x="210" y="75" font-size="11">x</text><text x="144" y="18" font-size="11">y</text>' +
+        '<line x1="60" y1="40" x2="180" y2="100" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
+        '<polygon points="60,40 120,100 140,80" fill="none" stroke="#334155" stroke-width="1.7"/>' +
+        '<polygon points="100,60 130,90 140,80" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<polygon points="180,100 150,70 140,80" fill="#fff5e6" stroke="#b45309" stroke-width="1.8"/>' +
+        '<circle cx="140" cy="80" r="2.5" fill="#b91c1c"/>' +
+        '<text x="50" y="34" font-size="11">E</text><text x="112" y="112" font-size="11">F</text>' +
+        '<text x="143" y="76" font-size="11" fill="#b91c1c">O</text>' +
+        '<text x="86" y="56" font-size="11" fill="#3b6fe0">E₁</text>' +
+        '<text x="184" y="112" font-size="11" fill="#b45309">E₂</text>' +
+        '<text x="52" y="24" font-size="10.5" fill="#3b6fe0">同侧 k=1/2</text>' +
+        '<text x="150" y="130" font-size="10.5" fill="#b45309">异侧 k=−1/2</text></svg>',
+      hint: '题目只说「位似比 1:2」缩小，没限定同侧还是异侧 → 坐标都乘 +1/2 或都乘 −1/2，两个答案。',
+      steps: [
+        '以原点为中心时，点 P(x, y) 的对应点是 <b>(kx, ky) 或 (−kx, −ky)</b>。',
+        '同侧（k = +1/2）：E₁ = (−4 × 1/2, 2 × 1/2) = <b>(−2, 1)</b>。',
+        '异侧（k = −1/2）：E₁ = (−4 × (−1/2), 2 × (−1/2)) = <b>(2, −1)</b>。',
+        '所以 E₁ 的坐标是 <b>(−2, 1) 或 (2, −1)</b>；若题目额外限定「在第二象限」才只取 (−2, 1)。'
+      ],
+      ans: '(−2, 1) 或 (2, −1)',
+      trap: '只要没说同侧/异侧/第几象限，坐标位似就有<b>两组解</b>；k 为负时横、纵坐标要同时变号，不能只改一个。',
+      flash: 'simhomothety'
+    },
+    { id: 'd4q5', day: '教案补强', tag: '第 9 课时例 2 · 矩形最值另一种摆法', src: '《课程全策》第 9 课时 相似三角形应用举例(2)',
+      title: '将直角三角形余料截出矩形 PMCN，∠C = 90°，AC = 40 cm，BC = 30 cm，点 P、M、N 分别在 AB、AC、BC 上，设 CN = x cm。用含 x 的式子表示 PN，并求矩形面积 y 的最大值。',
+      svg: '<svg viewBox="0 0 180 165" width="180" height="165">' +
+        '<path d="M35 20 L35 140 L125 140 Z" fill="none" stroke="#334155" stroke-width="1.7"/>' +
+        '<rect x="35" y="80" width="45" height="60" fill="#eef3ff" stroke="#3b6fe0" stroke-width="1.8"/>' +
+        '<text x="24" y="16" font-size="12">A</text><text x="24" y="148" font-size="12">C</text>' +
+        '<text x="128" y="148" font-size="12">B</text>' +
+        '<text x="22" y="76" font-size="12" fill="#3b6fe0">M</text>' +
+        '<text x="83" y="76" font-size="12" fill="#3b6fe0">P</text>' +
+        '<text x="78" y="152" font-size="12" fill="#3b6fe0">N</text>' +
+        '<text x="14" y="92" font-size="10.5">40</text>' +
+        '<text x="72" y="162" font-size="10.5">30</text>' +
+        '<text x="52" y="134" font-size="10.5" fill="#3b6fe0">CN = x</text></svg>',
+      hint: '矩形 PMCN 中 MP ∥ BC、MP = CN = x，所以 △AMP ∽ △ACB。用 AM/AC = MP/BC 把 PN（= MC = AC − AM）表示成 x。',
+      steps: [
+        '矩形中 MP ∥ BC 且 MP = CN = x，<b>△AMP ∽ △ACB</b>。',
+        'AM / 40 = MP / 30 = x / 30，所以 AM = 4x/3，<b>PN = MC = 40 − 4x/3</b>。',
+        'y = x · PN = x(40 − 4x/3) = −(4/3)(x − 15)² + 300。',
+        '当 <b>x = 15 cm</b> 时，矩形面积最大，<b>y 最大值 = 300 cm²</b>（此时 PN = 20 cm）。'
+      ],
+      ans: 'PN = −(4/3)x + 40；x = 15 cm 时 y 最大 = 300 cm²',
+      trap: '这题是<b>矩形一个角卡在直角顶点 C</b>，和教材 Q13「矩形一条边贴在斜边上」不是同一种摆法，别把 S_max = ab/4 = 300 当巧合硬套：本题 40×30/4 = 300 恰好数值相同，但推导过程不同，必须先看清点 P、M、N 在哪条边上。',
+      flash: 'simrectmax'
     }
   ];
 
@@ -567,7 +738,27 @@
     { id: 'q10', tag: '平行四边形内嵌最值', prompt: '▱ABCD 内接于 △EFG（A、D 在 EF、EG 上，B、C 在 FG 上），若 EA = 2AF，求 S▱ABCD / S△EFG（写分数如 4/9）。',
       fields: [{ type: 'num', label: '面积比 =', ans: 4 / 9 }],
       hint: '设 t = EA/EF，S▱/S△ = 2t(1−t)。',
-      explain: 't = 2/3，比值 = 2×(2/3)×(1/3) = 4/9；最大值为 1/2。', flash: 'simmaxarea' }
+      explain: 't = 2/3，比值 = 2×(2/3)×(1/3) = 4/9；最大值为 1/2。', flash: 'simmaxarea' },
+    { id: 'q11', tag: '影长测高', prompt: '同一时刻，1.2 m 高的标杆影长 0.8 m，一根旗杆的影长 6 m。求旗杆高度（m）。',
+      fields: [{ type: 'num', label: '旗杆高 =', ans: 9 }],
+      hint: '同一时刻物高 : 影长相等，1.2 / 0.8 = 旗杆高 / 6。',
+      explain: '旗杆高 = 1.2 × 6 ÷ 0.8 = 9 m。', flash: '' },
+    { id: 'q12', tag: '影落墙上', prompt: '同一时刻，2 m 木杆影长 1.6 m；另一根木杆 PQ 的影子一部分在地面（PM = 1.8 m），一部分落在墙上（MN = 1.1 m）。求 PQ 的长（m）。',
+      fields: [{ type: 'num', label: 'PQ =', ans: 3.35 }],
+      hint: '过墙上影子的顶端作水平线，地面影 1.8 m 对应一段高，再加上墙上那段 1.1 m。',
+      explain: '地面影对应的高 = 2 × 1.8 ÷ 1.6 = 2.25 m，PQ = 2.25 + 1.1 = 3.35 m。', flash: '' },
+    { id: 'q13', tag: '位似面积比', prompt: '四边形 ABCD 与 A′B′C′D′ 以 O 为位似中心，若 OA : OA′ = 2 : 3，求两个四边形的面积比 S(ABCD) : S(A′B′C′D′)（写分数如 4/9）。',
+      fields: [{ type: 'num', label: '面积比 =', ans: 4 / 9 }],
+      hint: '相似比是 OA : OA′ = 2 : 3，面积比等于相似比的平方。',
+      explain: '面积比 = (2/3)² = 4/9。', flash: 'simhomothety' },
+    { id: 'q14', tag: '测河宽', prompt: '测河宽：P、Q、S 共线且 PS ⊥ 河岸，QR ⊥ PS、ST ⊥ PS，P、R、T 共线。若 QS = 20 m，ST = 60 m，QR = 45 m，求河宽 PQ（m）。',
+      fields: [{ type: 'num', label: 'PQ =', ans: 60 }],
+      hint: '△PQR ∽ △PST，注意 PS = PQ + QS。',
+      explain: '设 PQ = x，则 x/(x+20) = 45/60 = 3/4 ⟹ x = 60 m。', flash: '' },
+    { id: 'q15', tag: '位似概念辨析', prompt: '判断：「只要两个图形相似，它们就一定是位似图形。」这句话对吗？',
+      fields: [{ type: 'choice', label: '判断 =', options: ['对', '不对'], ans: 1 }],
+      hint: '位似除了相似，还要求每组对应点的连线都过同一个点，且到该点的距离比相同。',
+      explain: '不对。相似图形不一定位似；位似是多了「对应点连线共点、距离比相等」这两个条件的特殊相似。', flash: 'simhomothety' }
   ];
 
   /* ---------- 判分（支持分数、比号、全角、负号） ---------- */
@@ -622,9 +813,9 @@
       h += '</ul></div>';
     });
     h += '</div><div class="card" style="margin-top:14px"><h3>建议四步走</h3><ol class="steps">' +
-      '<li>看 <b>方法讲解</b> 4 张大白话卡（标角 / 三种长相 / 位似 / 面积最大），每张先读「一句话记住」，再照着步骤做。</li>' +
-      '<li>做 <b>逐题精讲</b> 10 题：先自己写，卡住再点「看提示」，最后对完整解答并自评是否真独立看懂。</li>' +
-      '<li>过 <b>过关自测</b> 10 题：不看提示独立做对才算过关；错题点下方按钮直达闪练卡对应题型换数字再练。</li>' +
+      '<li>看 <b>方法讲解</b> ' + METHODS.length + ' 张大白话卡（标角 / 三种长相 / 位似 / 面积最大 / 生活应用题），每张先读「一句话记住」，再照着步骤做。</li>' +
+      '<li>做 <b>逐题精讲</b> ' + PROBLEMS.length + ' 题：先自己写，卡住再点「看提示」，最后对完整解答并自评是否真独立看懂；「教案补强」5 题来自老师第 8–11 课时教案。</li>' +
+      '<li>过 <b>过关自测</b> ' + QUIZ.length + ' 题：不看提示独立做对才算过关；有对应闪练卡题型的，点下方按钮直达换数字再练。</li>' +
       '<li>用 <b>清单与打印</b> 打一张 A4 重做清单，隔一天再盲做一遍。</li></ol></div>';
     h += '<div class="card"><h3>与「数学闪练卡」的分工</h3><p class="kv">' +
       '三天内容里有 <b>4 类新基础题型</b>已补录进闪练卡「基础快练 → 相似三角形」板块，参数化换数字反复练：' +
@@ -632,12 +823,12 @@
       '<a class="btn" target="_blank" href="' + FLAMP + 'simhomothety">位似</a> ' +
       '<a class="btn" target="_blank" href="' + FLAMP + 'simrectmax">内接矩形最值</a> ' +
       '<a class="btn" target="_blank" href="' + FLAMP + 'pentadiag">正五边形对角线</a>' +
-      '</p><p class="muted small">图形研究5 的三道综合解答题与综合题探究 Q11/Q12 步骤较长，留在本页逐题精讲，不塞进快练。</p></div>';
+      '</p><p class="muted small">图形研究5 的三道综合解答题、综合题探究 Q11/Q12，以及教案里的影长 / 影落墙 / 测河宽应用题步骤较长，留在本页逐题精讲，不塞进快练。</p></div>';
     return h;
   }
 
   function viewMethod() {
-    var h = '<h2>四个核心方法（大白话版）</h2>' +
+    var h = '<h2>五个核心方法（大白话版）</h2>' +
       '<p class="muted small">每张卡按「一句话记住 → 具体怎么做 → 为什么这么想 → 别踩坑」来读，读完直接点下面的按钮去做对应题。</p>';
     METHODS.forEach(function (m, i) {
       h += '<div class="card mcard"><div class="row" style="justify-content:space-between"><h3>' + (i + 1) + '. ' + esc(m.title) + '</h3>' +
@@ -660,7 +851,7 @@
   }
 
   function viewProblems() {
-    var h = '<h2>逐题精讲（10 题）</h2><p class="muted small">先动笔，再点提示，最后展开解答；自评「独立看懂」只由孩子自己点，页面不代判。</p>';
+    var h = '<h2>逐题精讲（' + PROBLEMS.length + ' 题）</h2><p class="muted small">先动笔，再点提示，最后展开解答；自评「独立看懂」只由孩子自己点，页面不代判。标「教案补强」的 5 题来自老师第 8–11 课时教案。</p>';
     PROBLEMS.forEach(function (p, idx) {
       var st = db.prob[p.id] || {};
       h += '<div class="card" id="p-' + p.id + '"><div class="row" style="justify-content:space-between">' +
@@ -683,7 +874,7 @@
   }
 
   function viewQuiz() {
-    var h = '<h2>过关自测（10 题）</h2><p class="muted small">建议先不点提示，一次做完再看解析。分数可写 4/9，负数写 −2；看过提示做对不计入「独立过关」。</p>';
+    var h = '<h2>过关自测（' + QUIZ.length + ' 题）</h2><p class="muted small">建议先不点提示，一次做完再看解析。分数可写 4/9，负数写 −2；看过提示做对不计入「独立过关」。</p>';
     QUIZ.forEach(function (q, i) {
       var r = db.quiz[q.id] || {};
       h += '<div class="card"><div class="qitem"><div class="row" style="justify-content:space-between">' +
@@ -702,7 +893,7 @@
       });
       h += '<button class="btn primary" data-act="submit" data-id="' + q.id + '">提交</button>' +
         '<button class="btn" data-act="qhint" data-id="' + q.id + '">提示</button>' +
-        '<a class="btn" target="_blank" href="' + FLAMP + q.flash + '">练同类</a>' +
+        (q.flash ? '<a class="btn" target="_blank" href="' + FLAMP + q.flash + '">练同类</a>' : '') +
         '</div><div class="fb" id="fb-' + q.id + '"></div></div></div>';
     });
     return h;
@@ -710,16 +901,17 @@
 
   function viewPrint() {
     var h = '<div class="card"><h2>打印清单（A4 纵向）</h2>' +
-      '<p class="no-print muted small">打印时自动隐藏按钮与答案，只留三天目录、关键结论和 10 道题，适合隔天盲做一遍。</p>' +
+      '<p class="no-print muted small">打印时自动隐藏按钮与答案，只留内容目录、关键结论和 ' + PROBLEMS.length + ' 道题，适合隔天盲做一遍。</p>' +
       '<div class="row no-print" style="margin-bottom:12px"><button class="btn primary" onclick="window.print()">打印 A4 清单</button></div>' +
       '<h3>关键结论速记</h3><ul class="kv">' +
       '<li>圆中导角三件套：直径 → 90°；同弧 → 圆周角相等；圆内接四边形 → 对角互补 / 外角=内对角。</li>' +
       '<li>射影型相似：PC² = PA·PB；切割线：BD² = CD·DE（DE = CD + 2R）。</li>' +
-      '<li>位似：同侧、异侧共 2 种画法；以原点为中心 (x,y)→(kx,ky)。</li>' +
-      '<li>直角三角形内接矩形（一边在斜边上）：S_max = ab/4，高 = 斜边高的一半。</li>' +
+      '<li>位似：同侧、异侧共 2 种画法；找中心 = 连两组对应点求交点；面积比 = 相似比²；以原点为中心 (x,y)→(kx,ky) 或 (−kx,−ky)。相似不一定是位似。</li>' +
+      '<li>直角三角形内接矩形（一边在斜边上）：S_max = ab/4，高 = 斜边高的一半；矩形卡在直角顶点时还需由相似列式。</li>' +
       '<li>正五边形对角线（边长 a）：d = a(1+√5)/2，d² − ad = a²。</li>' +
-      '<li>平行四边形内嵌 △：S▱/S△ = 2t(1−t)，最大 1/2（t = EA/EF）。</li></ul>' +
-      '<h3 style="margin-top:16px">10 题重做清单（不附答案）</h3><ol class="steps">';
+      '<li>平行四边形内嵌 △：S▱/S△ = 2t(1−t)，最大 1/2（t = EA/EF）。</li>' +
+      '<li>应用题：同一时刻物高 : 影长相等；影落墙上 = 地面影对应的高 + 墙上影长；镜子里人眼高 : 人到镜 = 楼高 : 楼到镜。</li></ul>' +
+      '<h3 style="margin-top:16px">' + PROBLEMS.length + ' 题重做清单（不附答案）</h3><ol class="steps">';
     PROBLEMS.forEach(function (p) { h += '<li>[' + esc(p.day) + ' · ' + esc(p.tag) + '] ' + esc(p.title) + '</li>'; });
     h += '</ol><p class="small muted">第 15 题（双标杆测高）题干图片不完整，等补全后再练。</p></div>';
     return h;
@@ -777,8 +969,9 @@
       var ok = judge(qu, raws), fb = el('fb-' + id), prev = db.quiz[id] || {};
       fb.className = 'fb on ' + (ok ? 'ok' : 'bad');
       fb.innerHTML = (ok ? '<b>✓ 做对了</b>' : '<b>还不对，再核对一次条件</b>') +
-        '<br>' + esc(qu.explain) + '<br><span class="small">想换数字再练：<a target="_blank" href="' +
-        FLAMP + qu.flash + '">去闪练卡 →</a></span>';
+        '<br>' + esc(qu.explain) +
+        (qu.flash ? '<br><span class="small">想换数字再练：<a target="_blank" href="' +
+          FLAMP + qu.flash + '">去闪练卡 →</a></span>' : '');
       db.quiz[id] = { ok: ok, hint: !!prev.hint, ts: Date.now() }; save(); upProg();
     }
   });
