@@ -632,6 +632,27 @@ if (name === '化学') {
   if (!(T.db().wrong['dk-1'].due > dueBefore)) fail('今日任务跳过到期错题没推 due（没走统一回炉）');
   if (T.db().meta.dayPlan.rounds['1|'].queue.length !== qLen + 1) fail('跳过递补没回写冻结题单');
 
+  /* 低分优先（PLAN_V=4）：今日题单 wrong 槽按题型得分率选，不按 due 升序 */
+  T.action('reset');
+  const nowW = Date.now();
+  const wRecs = [];
+  for (let i = 0; i < 2; i++) {
+    wRecs.push({ ts: nowW, mod: 'air', kind: 'comp', ok: false, got: 0, total: 1, mode: 'normal', kp: [] });
+    wRecs.push({ ts: nowW, mod: 'air', kind: 'o2', ok: true, got: 1, total: 1, mode: 'normal', kp: [] });
+  }
+  const wEnt = (k, kind, dueOff) => ({
+    key: k, due: nowW + dueOff, n: 1, lvl: 1, okStreak: 0, lastAt: nowW, ts: nowW,
+    mod: 'air', kind: kind, kindName: kind, modName: 'air', title: k, prompt: k,
+    fields: [{ type: 'num', ans: 1, label: '答案' }]
+  });
+  T.importText(JSON.stringify({ v: 1, recs: wRecs, meta: {},
+    wrong: { 'wl': wEnt('wl', 'comp', -3600e3), 'wh': wEnt('wh', 'o2', -7200e3) } }));
+  const pW = D.planForDay('2026-12-22', { done: {}, last: {} }, 1);
+  if (pW.v !== 4) fail('今日题单版本号不是 4（wrong 槽改低分优先后应重算）');
+  const wKeys = pW.queue.filter((x) => x.type === 'wrong').map((x) => x.key);
+  if (wKeys[0] !== 'wl') fail('今日题单 wrong 槽没让低分题型先上：' + wKeys.join(','));
+  T.action('reset');
+
   /* 答题页直接加练：今日任务最后一题反馈区有「加练一轮」，点它进下一轮（跳过 summary）；
      非最后一题 / 普通轮不出现此按钮。 */
   T.action('reset');
@@ -654,6 +675,53 @@ if (name === '化学') {
   T.render();
   if (app.innerHTML.indexOf('data-act="daily-next"') >= 0) fail('普通轮错误地出现了「加练一轮」按钮');
 
+  T.action('reset');
+}
+
+/* 回炉闭环（2026-12-22，与数学同口径）：低分题型排队首 / 题型级只回炉本型 /
+   低分无到期开同型新题 / 错题页按题型汇总与红灯清单。 */
+{
+  T.action('reset');
+  const nowR = Date.now();
+  const lowMod = name === '化学' ? 'air' : 'base';
+  const lowKind = name === '化学' ? 'comp' : 'period';
+  const highKind = name === '化学' ? 'o2' : 'eq';
+  const recs = [];
+  for (let i = 0; i < 2; i++) {
+    recs.push({ ts: nowR, mod: lowMod, kind: lowKind, ok: false, got: 0, total: 1, mode: 'normal', kp: [] });
+    recs.push({ ts: nowR, mod: lowMod, kind: highKind, ok: true, got: 1, total: 1, mode: 'normal', kp: [] });
+  }
+  const ent = (k, kind, dueOff) => ({
+    key: k, due: nowR + dueOff, n: 1, lvl: 1, okStreak: 0, lastOkAt: 0, lastAt: nowR, ts: nowR,
+    mod: lowMod, kind: kind, kindName: kind, modName: lowMod, title: k, prompt: k,
+    fields: [{ type: 'num', ans: 1, label: '答案' }]
+  });
+  T.importText(JSON.stringify({ v: 1, recs: recs, meta: {},
+    wrong: { 'r-low': ent('r-low', lowKind, -3600e3 * 5), 'r-high': ent('r-high', highKind, -3600e3 * 10) } }));
+  T.startRound(null, null, 20, 'wrong');
+  if (T.S.sess.queue[0].key !== 'r-low') fail('回炉队首不是低分题型 r-low，实际 ' + T.S.sess.queue[0].key);
+  T.go('wrong');
+  if (app.innerHTML.indexOf('按题型汇总') < 0 || app.innerHTML.indexOf('低分且从未回炉') < 0) {
+    fail('错题页缺少按题型汇总或红灯清单');
+  }
+  if (app.innerHTML.indexOf('data-act="wrongkind:' + lowMod + '.' + lowKind + '"') < 0) {
+    fail('错题页缺少一键回炉本型按钮');
+  }
+  T.action('wrongkind:' + lowMod + '.' + highKind);
+  if (T.S.sess.mode !== 'wrong' || T.S.sess.queue.length !== 1 || T.S.sess.queue[0].key !== 'r-high') {
+    fail('题型级回炉没有只抽 ' + highKind);
+  }
+  T.db().wrong = {};   /* 模拟低分题型连对清零后仍 <60% */
+  T.action('wrongkind:' + lowMod + '.' + lowKind);
+  if (T.S.sess.mode !== 'normal' || T.S.sess.kind !== lowKind || T.S.sess.total !== 6) {
+    fail('低分题型无到期时未开同型新题专练（不伪造回炉连对）');
+  }
+  /* 存量弹性容量：52 条到期每轮最多 26 道（不低于日常 20 道） */
+  const bulk = {};
+  for (let i = 0; i < 52; i++) bulk['bulk-' + i] = ent('bulk-' + i, lowKind, -3600e3 * (i + 1));
+  T.importText(JSON.stringify({ v: 1, recs: recs, meta: {}, wrong: bulk }));
+  T.action('wrongdue');
+  if (T.S.sess.total !== 26) fail('52 条到期每轮应为 26 道，实际 ' + T.S.sess.total);
   T.action('reset');
 }
 

@@ -691,14 +691,21 @@ export function uiScript(cfg) {
   }
 
   /* ---------- 会话 ---------- */
-  function startRound(mod, kind, total, mode) {
+  function startRound(mod, kind, total, mode, kindFilter) {
     total = total || 10;
     var queue = [];
     var setId = (typeof mode === 'string' && mode.indexOf('set:') === 0) ? mode.slice(4) : null;
     if (mode === 'wrong' || mode === 'wrongall') {
-      var ws = Object.keys(DB.wrong).map(function (k) { return DB.wrong[k]; })
-        .sort(function (a, b) { return a.due - b.due; });
-      if (mode === 'wrong') ws = window.__ltReview.dueList(DB.wrong);
+      /* 到期回炉按题型得分率从低到高排（低分先上），全部错题仍按 due 升序 */
+      var ws = mode === 'wrong' ? dueWrongOrder()
+        : Object.keys(DB.wrong).map(function (k) { return DB.wrong[k]; })
+          .sort(function (a, b) { return a.due - b.due; });
+      if (kindFilter) {
+        var fp = kindFilter.indexOf('.') >= 0 ? kindFilter.split('.') : [null, kindFilter];
+        ws = ws.filter(function (w) {
+          return w.kind === fp[1] && (!fp[0] || w.mod === fp[0]);
+        });
+      }
       queue = ws.slice(0, total).map(function (w) { return { key: w.key, mod: w.mod, kind: w.kind }; });
       if (!queue.length) { S.view = 'wrong'; render(); return; }
       total = queue.length;
@@ -868,6 +875,41 @@ export function uiScript(cfg) {
     if (act === 'mastered') delete DB.wrong[k];
   }
   function dueWrong() { return window.__ltReview.dueList(DB.wrong); }
+  /* 按题型统计得分率（非回炉记录；got/total 优先，缺字段退回 ok/n）。
+     供「低分错题优先回炉」与错题页红灯清单共用；只反映本机记录。 */
+  function kindMastery() {
+    var byKind = {};
+    DB.recs.forEach(function (r) {
+      if (!r || r.mode === 'wrong' || !r.kind) return;
+      var k = (r.mod || 'all') + '.' + r.kind;
+      var a = byKind[k] || (byKind[k] = { n: 0, ok: 0, got: 0, total: 0 });
+      a.n++; if (r.ok) a.ok++;
+      a.got += r.got || 0; a.total += r.total || 0;
+    });
+    var out = {};
+    Object.keys(byKind).forEach(function (k) {
+      var a = byKind[k];
+      out[k] = { n: a.n, ok: a.ok, got: a.got, total: a.total,
+        rate: a.total ? a.got / a.total : (a.n ? a.ok / a.n : 1) };
+    });
+    return out;
+  }
+  /* 到期错题按「题型低分优先」排：<60% 先上、60–85% 次之、其余按 due 升序。
+     review.js 的 dueList 保持通用（按 due 升序），六科共享内核不动。 */
+  function dueWrongOrder() {
+    var due = dueWrong(), mast = kindMastery();
+    function keyOf(w) { return (w.mod || 'all') + '.' + (w.kind || ''); }
+    function rateOf(w) { var m = mast[keyOf(w)]; return m ? m.rate : 1; }
+    function tier(w) { var m = mast[keyOf(w)]; return !m ? 2 : (m.rate < 0.6 ? 0 : (m.rate < 0.85 ? 1 : 2)); }
+    due.sort(function (a, b) {
+      var ta = tier(a), tb = tier(b);
+      if (ta !== tb) return ta - tb;
+      /* 同为低分档时，得分率越低越先上（0% 排到 50% 前），同分再按最早到期 */
+      if (ta <= 1 && Math.abs(rateOf(a) - rateOf(b)) > 0.001) return rateOf(a) - rateOf(b);
+      return (a.due - b.due) || ((b.n || 0) - (a.n || 0));
+    });
+    return due;
+  }
 
   /* ---------- 今日任务题单（flash 族共用内核；未配 CFG.daily 的科目完全不走这里） ----------
      ① 一天一套：daySeed(日期#轮) 决定题型与参数，同一天刷新不变、换天换新；
@@ -877,7 +919,7 @@ export function uiScript(cfg) {
      ⑤ 队列条目对象化：{type:'kind'|'wrong'}，nextQuestion 按条目类型分支；
      ⑥ 跳过降权：DB.meta.skipMarks[mod.kind] 记时间戳，3 天内不排前两位；
      ⑦ 续做走会话快照 SKEY（不在 DB 里，merge / 云同步碰不到），dayPlan 只管当天题单稳定。 */
-  var PLAN_V = 3;
+  var PLAN_V = 4;   /* v4（2026-12-22）：今日题单 wrong 槽改低分优先，已冻结的旧题单按新规则重算 */
   var SKIP_DAYS = 3;
   function seeded(seed) {
     var t = seed >>> 0;
@@ -999,7 +1041,7 @@ export function uiScript(cfg) {
     }
     /* wrong：到期题；不足先补「练过但最久没练」的旧题型，旧的不够（空历史首日）再补新题型凑满 8 题。
        base 已经先占了 2 个新题型名额，所以候补动新题型不会挤掉判据 2。 */
-    var due = dueWrong().slice(0, want.wrong || 0);
+    var due = dueWrongOrder().slice(0, want.wrong || 0);   /* v4：低分题型排最前，不再按 due 升序 */
     var fill = [], spare = old.concat(fresh);
     spare.forEach(function (id) {
       if (fill.length >= (want.wrong || 0) - due.length) return;
@@ -1461,6 +1503,53 @@ export function uiScript(cfg) {
       '<div class="row"><button class="btn btn-primary" data-act="again-round">再来一轮（新题）</button>' +
       '<button class="btn" data-go="wrong">去清错题</button><button class="btn btn-ghost" data-go="today">回' + esc(VIEWS[0].n) + '</button></div></div>';
   }
+  /* 错题本 · 按题型汇总：低分 / 从未回炉的题型排最前，一键只回炉本型（2026-12-22） */
+  function wrongKindSummary() {
+    var R = window.__ltReview, mast = kindMastery(), now = Date.now();
+    var dueKeys = {}, dueTotal = 0;
+    Object.keys(DB.wrong).forEach(function (k) {
+      if (R.isDue(DB.wrong[k], now)) { dueKeys[k] = 1; dueTotal++; }
+    });
+    var wrongRecKinds = {};
+    DB.recs.forEach(function (r) {
+      if (r && r.mode === 'wrong' && r.kind) wrongRecKinds[r.kind] = (wrongRecKinds[r.kind] || 0) + 1;
+    });
+    var byKind = {};
+    Object.keys(DB.wrong).forEach(function (k) {
+      var w = DB.wrong[k];
+      if (!w || !w.kind) return;
+      var id = (w.mod || 'all') + '.' + w.kind;
+      var a = byKind[id] || (byKind[id] = { id: id, kind: w.kind, n: 0, due: 0, title: w.kindName || w.title || '' });
+      a.n++; if (dueKeys[k]) a.due++;
+    });
+    var krows = Object.keys(byKind).map(function (id) {
+      var a = byKind[id], m = mast[id], rate = m ? m.rate : 1;
+      var red = rate < 0.6 && !(wrongRecKinds[a.kind] || 0);
+      return { a: a, m: m, rate: rate, red: red,
+        tier: red ? 0 : (rate < 0.6 ? 1 : (rate < 0.85 ? 2 : 3)) };
+    }).sort(function (x, y) {
+      return (x.tier - y.tier) || (y.a.due - x.a.due) ||
+        Math.round((x.rate - y.rate) * 100) || (y.a.n - x.a.n);
+    });
+    var redN = krows.filter(function (x) { return x.red; }).length;
+    if (!krows.length) return '';
+    return '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">错题本 · 按题型汇总（共 ' +
+      Object.keys(DB.wrong).length + ' 条 / 到期 ' + dueTotal + ' 条）</h3>' +
+      '<p class="muted small">低分题型排最前；可一键只回炉本型，已清零但得分率仍 &lt;60% 时开同型新题专练。' +
+      (redN ? '其中 ' + redN + ' 个题型得分率 &lt;60% 且从未回炉，标为红灯。' : '暂无「低分且从未回炉」的红灯题型。') + '</p>' +
+      krows.map(function (x) {
+        var a = x.a, m = x.m, tags = [];
+        if (x.red) tags.push('🔴 低分且从未回炉');
+        else if (x.rate < 0.6) tags.push('需重建');
+        if (a.due) tags.push('到期 ' + a.due);
+        var btn = (a.due || x.rate < 0.6)
+          ? '<button class="btn btn-sm' + (a.due ? ' btn-primary' : '') + '" data-act="wrongkind:' + esc(a.id) + '">' +
+            (a.due ? '回炉本型' : '练同型 6') + '</button>' : '';
+        return '<div class="wrongitem"><div class="row"><span><b>' + esc(a.title) +
+          '</b> <span class="small muted">' + esc(a.id) + (m ? ' · ' + m.n + ' 次 ' + Math.round(x.rate * 100) + '%' : '') +
+          (tags.length ? ' · ' + esc(tags.join(' · ')) : '') + '</span></span><span class="grow"></span>' + btn + '</div></div>';
+      }).join('') + '</div>';
+  }
   function viewWrong() {
     var R = window.__ltReview;
     var all = Object.keys(DB.wrong).map(function (k) { var w = DB.wrong[k]; R.migrate(w, Date.now()); return w; }).sort(function (a, b) { return a.due - b.due; });
@@ -1474,10 +1563,10 @@ export function uiScript(cfg) {
         '<div class="small">' + rich(w.display || w.prompt) + '</div></div>';
     }).join('');
     return '<div class="card"><div class="row"><h2 style="margin:0">错题回炉</h2><span class="pill">共 ' + all.length + ' 道</span></div>' +
-      '<p class="muted small">' + esc(fillTpl(T.wrongIntro, { plan: PLAN.join(' / ') })) + '</p>' +
+      '<p class="muted small">' + esc(fillTpl(T.wrongIntro, { plan: PLAN.join(' / ') })) + ' 低分题型排最前。</p>' +
       '<div class="row">' + (due.length ? '<button class="btn btn-primary" data-act="wrongdue">复习到期题（' + due.length + '）</button>' : '<span class="small muted">今天没有到期错题，明天再来。</span>') +
       (all.length ? '<button class="btn" data-act="wrongall">全部错题练一遍</button>' : '') + '</div>' +
-      (list || '<p class="muted">错题库是空的，先去做几题吧。</p>') + '</div>';
+      (list || '<p class="muted">错题库是空的，先去做几题吧。</p>') + '</div>' + wrongKindSummary();
   }
   function viewReport() {
     var recs = DB.recs, st = stats();
@@ -1679,7 +1768,24 @@ export function uiScript(cfg) {
     else if (a === 'next') { S.sess.done++; clearSess(); nextQuestion(); saveSess(); return; }
     else if (a === 'again') { S.answered = false; S.res = null; S.vals = null; saveSess(); render(); return; }
     else if (a === 'resume') { if (restore()) { render(); return; } }
-    else if (a === 'wrongdue') { startRound(null, null, 20, 'wrong'); }
+    else if (a === 'wrongdue') {
+      /* 存量 >20 条时每轮最多 30 道（约 1/2 存量），配总结页「再来一轮」追平积压；日常仍是 20 道 */
+      var dn = dueWrongOrder().length;
+      startRound(null, null, dn > 20 ? Math.max(20, Math.min(30, Math.ceil(dn / 2))) : 20, 'wrong');
+    }
+    else if (a.indexOf('wrongkind:') === 0) {
+      var wk = a.slice(10), wp = wk.indexOf('.') >= 0 ? wk.split('.') : [null, wk];
+      var wdue = dueWrongOrder().filter(function (w) {
+        return w.kind === wp[1] && (!wp[0] || w.mod === wp[0]);
+      });
+      if (wdue.length) {
+        startRound(null, null, wdue.length > 20 ? Math.max(20, Math.min(30, Math.ceil(wdue.length / 2))) : 20, 'wrong', wk);
+      } else {
+        var m = kindMastery()[wk];
+        if (wp[0] && m && m.rate < 0.6) startRound(wp[0], wp[1], 6, 'normal');
+        else alert('「' + wk + '」暂无到期错题，且得分率不低于 60%。');
+      }
+    }
     else if (a === 'wrongall') { startRound(null, null, Object.keys(DB.wrong).length, 'wrongall'); }
     else if (a === 'again-round') {
       /* 保留本轮入口（单元 / 题型 / 模式）：未覆盖专练再来一轮仍是未覆盖专练；

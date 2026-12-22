@@ -906,6 +906,58 @@ function runUI() {
     pt.go('today');
   });
 
+  /* 回炉闭环（2026-12-22，与数学同口径）：到期清零才打勾 / 低分题型排队首 /
+     题型级只回炉本型 / 报告页按题型汇总与红灯清单。 */
+  step('回炉闭环：清零打勾+低分优先+题型级', () => {
+    const DB = pt.db();
+    DB.wrong = {}; DB.recs = [];
+    const now = Date.now();
+    const mk = (k, kind, dueOff) => ({
+      key: k, id: 'calc.' + kind, qid: 'calc.' + kind + '.x', mod: 'calc', kind: kind, title: k,
+      prompt: '测试错题 ' + k, fields: [{ type: 'num', ans: 1, label: '答案' }],
+      due: now + dueOff, n: 1, lvl: 1, okStreak: 0, lastAt: now, ts: now,
+      explain: '解析', tip: '提示'
+    });
+    /* low 得分率 0%、high 得分率 100%；low 的 due 更晚，仍应排队首 */
+    for (let i = 0; i < 2; i++) {
+      DB.recs.push({ ts: now, mod: 'calc', kind: 'low', ok: false, got: 0, total: 1, mode: 'new' });
+      DB.recs.push({ ts: now, mod: 'calc', kind: 'high', ok: true, got: 1, total: 1, mode: 'new' });
+    }
+    DB.wrong['k-low'] = mk('k-low', 'low', -3600e3 * 5);
+    DB.wrong['k-high'] = mk('k-high', 'high', -3600e3 * 10);
+    pt.go('today');
+    const taskRows = () => (dom.app.children[0] && dom.app.children[0].children || [])
+      .filter((c) => /(^|\s)task(\s|$)/.test(c._cls || ''));
+    let rows = taskRows();
+    const wrongRow = () => rows[rows.length - 1];
+    if (!/到期 2 题 · 清零才打勾/.test(textOf(wrongRow()))) {
+      throw new Error('今日任务没提示「到期 2 题 · 清零才打勾」，实际：' + textOf(wrongRow()) +
+        ' | due=' + Object.keys(DB.wrong).map((k) => k + ':' + DB.wrong[k].due).join(','));
+    }
+    if (/(^|\s)done(\s|$)/.test(wrongRow()._cls || '')) throw new Error('到期未清零时错题回炉却打了勾');
+    pt.startWrong();
+    if (pt.S.sess.queue[0].kind !== 'low') throw new Error('低分题型没排到队首，实际 ' + pt.S.sess.queue[0].kind);
+    pt.skipWrong();
+    pt.go('today');
+    rows = taskRows();
+    if (/(^|\s)done(\s|$)/.test(wrongRow()._cls || '')) throw new Error('做了 1 道回炉就打勾了（应到期清零才打勾）');
+    pt.startWrong('calc.high');
+    if (pt.S.sess.queue.length !== 1 || pt.S.sess.queue[0].kind !== 'high') {
+      throw new Error('题型级回炉没只抽 calc.high，实际 ' + JSON.stringify(pt.S.sess.queue.map((x) => x.kind)));
+    }
+    pt.go('report');
+    const rep = dom.app.children.map(textOf).join(' ');
+    if (!/错题本 · 按题型汇总/.test(rep) || !/低分且从未回炉/.test(rep)) {
+      throw new Error('报告页缺少按题型汇总或红灯清单');
+    }
+    /* 存量弹性容量：52 条到期每轮最多 15 道，配「再来」追平积压 */
+    for (let i = 0; i < 52; i++) DB.wrong['bulk-' + i] = mk('bulk-' + i, 'low', -3600e3 * (i + 1));
+    pt.startWrong();
+    if (pt.S.sess.total !== 15) throw new Error('52 条存量每轮应为 15 道，实际 ' + pt.S.sess.total);
+    DB.wrong = {}; DB.recs = [];
+    pt.go('today');
+  });
+
   /* 今日任务统一数学逻辑（2026-12-08）：
      题单冻结 / 覆盖优先 / 整卷换未覆盖情境 / 读数每天有 / 错题回炉最后 / 部分完成续做。
      旧实现每次点「开始」现场随机，这几条全都测不出来 —— 所以先钉住「同一天一套」。 */
@@ -1208,7 +1260,9 @@ function runUI() {
   });
   step('深链 act=example 先看例题', function () {
     const p = bootWith('#view=model&kind=atom&act=example');
-    if (p.S.view !== 'practice' || !p.S.example || !p.S.q || !/原子|电荷|质子|电子/.test(p.S.q.prompt)) {
+    /* 例题用随机种子出 atom 变体，有的变体题干是「带电小球靠近两根棒」，不含原子/质子字样，
+       因此只校验确实进了例题态且题目有效，不依赖某次随机题干的关键词。 */
+    if (p.S.view !== 'practice' || !p.S.example || !p.S.q || !p.S.q.prompt || !(p.S.q.fields || []).length) {
       throw new Error('深链没有打开原子结构例题');
     }
   });
@@ -1218,7 +1272,7 @@ function runUI() {
   });
 
   const okN = steps.filter(Boolean).length;
-  if (okN !== steps.length || steps.length !== 35) {
+  if (okN !== steps.length || steps.length !== 36) {
     console.error('✗ --ui ' + okN + '/' + steps.length + ' 项通过');
     process.exit(1);
   }
