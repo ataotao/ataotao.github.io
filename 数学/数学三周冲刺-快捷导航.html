@@ -59,6 +59,11 @@
     border-radius: 8px; padding: 4px 8px 4px 10px; }
   .kind .nm { font-size: 12px; color: #334155; }
   .kind a.btn { padding: 3px 9px; font-size: 12px; }
+  /* 丢分题练习项标识：红框 + 红标，区别于打底与已得分保持项 */
+  .kind.lost { background: #fff1f0; border-left: 3px solid var(--bad); padding-left: 7px; }
+  .kind .flag { display: inline-block; font-size: 10.5px; font-weight: 700; line-height: 1.4;
+    padding: 0 5px; border-radius: 999px; background: var(--bad); color: #fff; white-space: nowrap; }
+  .kind .flag.keep { background: var(--ok-soft); color: var(--ok); }
   /* 回原题：每个练习点下方一条橙色标注，点开即看月考卷该题原图 */
   .back { display: block; width: 100%; margin-top: 3px; font-size: 11.5px; line-height: 1.45;
     color: var(--exam); background: var(--exam-soft); border-radius: 5px; padding: 2px 6px; }
@@ -104,7 +109,7 @@
   <div class="tags">
     <span class="tag">月考 78 / 150</span><span class="tag">解答题 30 / 86</span>
     <span class="tag">今日任务 15′</span><span class="tag">专项 10′</span><span class="tag">错题 5′</span>
-    <span class="tag">橙色 = 回原题</span><span class="tag">12/22 已补 8 类月考失分题型</span>
+    <span class="tag">红标 = 本次丢分题练习</span><span class="tag">橙色 = 回原题</span><span class="tag">12/22 已补 8 类月考失分题型</span>
   </div>
 </header>
 <div id="reviewBar" class="reviewbar" hidden></div>
@@ -136,12 +141,12 @@
     <div><div class="theme">反比例函数性质</div>
       <div class="goal">k&lt;0 图象在二、四象限，每一支上 y 随 x 增大而增大；图象解不等式看「谁在上方」。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">反比例·象限比大小</span>
+        <span class="kind lost"><span class="nm">反比例·象限比大小</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=invprop&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=invprop&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q03.webp" data-page="p01.webp" data-cap="选择 3 反比例 y=−6/x 描述 · 0/4">选择 3「y=−6/x 正确的是」涂 A，正确 D（0/4）</a></span>
         </span>
-        <span class="kind"><span class="nm">反比例·图象不等式</span>
+        <span class="kind lost"><span class="nm">反比例·图象不等式</span><span class="flag">丢分题</span>
           <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=inverseineq&amp;n=6">练 6</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q21.webp" data-page="p03.webp" data-cap="21(3) 图象解不等式 · 空白">21(3) −x−2−m/x&lt;0 解集（空白）</a></span>
         </span>
@@ -154,12 +159,12 @@
     <div><div class="theme">解方程不丢根</div>
       <div class="goal">移项 → 提公因式 → 两根都写；两边同除一个含 x 的因式前，先讨论它能不能为 0。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">解一元二次方程</span>
+        <span class="kind lost"><span class="nm">解一元二次方程</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=eq&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=eq&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q17.webp" data-page="p03.webp" data-cap="17(2) 3x(x−1)=2(x−1) · 丢根">17(2) 写成 x=2/3、x=0，漏 x=1（4/6）</a></span>
         </span>
-        <span class="kind"><span class="nm">因式分解</span>
+        <span class="kind lost"><span class="nm">因式分解</span><span class="flag">丢分题</span>
           <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=factor&amp;n=6">练 6</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q17.webp" data-page="p03.webp" data-cap="17(1)(2) 因式分解 · 丢根">17(1) x²+2x−3 分解对；(2) 提公因式漏根</a></span>
         </span>
@@ -175,12 +180,12 @@
     <div><div class="theme">判别式与韦达定理</div>
       <div class="goal">两不等实根 ⇔ Δ&gt;0；两根和 = −b/a、积 = c/a；解出 k 后回头验 Δ 条件与取舍。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">判别式</span>
+        <span class="kind"><span class="nm">判别式</span><span class="flag keep">已得分·保持</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=disc&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=disc&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q19.webp" data-page="p03.webp" data-cap="19(1) 求 k 范围 · 4/4">19(1) k&gt;3/4（已拿 4/4，保持）</a></span>
         </span>
-        <span class="kind"><span class="nm">韦达定理</span>
+        <span class="kind lost"><span class="nm">韦达定理</span><span class="flag">丢分题</span>
           <a class="btn" href="数学闪练卡.html#view=drill&amp;kind=vieta&amp;n=6">练 6</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q19.webp" data-page="p03.webp" data-cap="19(2) 绝对值+韦达 · 3/4">19(2) |x₁+x₂|=x₁x₂ 得 k=2，取舍说明不全（3/4）</a></span>
         </span>
@@ -193,7 +198,7 @@
     <div><div class="theme">二次函数对称性</div>
       <div class="goal">f(x₁)=f(x₂) 且 x₁≠x₂ ⇒ 对称轴 x=(x₁+x₂)/2；代顶点求函数值，别去解 x₁、x₂。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">对称点坐标</span>
+        <span class="kind lost"><span class="nm">对称点坐标</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=sym&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=sym&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q14.webp" data-page="p02.webp" data-cap="填空 14 等函数值求 f(中点) · 0/4">填空 14 写 2√3，正确 5（0/4）</a></span>
@@ -213,12 +218,12 @@
     <div><div class="theme">顶点式与区间值域</div>
       <div class="goal">给 x 区间求 y 范围：画草图，标顶点与两端点；开区间端点取不到（写 &lt; 不写 ≤）。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">顶点式求 a</span>
+        <span class="kind"><span class="nm">顶点式求 a</span><span class="flag keep">已得分·保持</span>
           <a class="btn primary" href="数学闪练卡.html#view=write&amp;kind=vertex&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=write&amp;kind=vertex&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q20.webp" data-page="p03.webp" data-cap="20(1) 顶点式 · 4/4">20(1) y=−⅓(x−2)²（已拿 4/4）</a></span>
         </span>
-        <span class="kind"><span class="nm">开闭区间值域（新补）</span>
+        <span class="kind lost"><span class="nm">开闭区间值域（新补）</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=rangevalue&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=rangevalue&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q20.webp" data-page="p03.webp" data-cap="20(2) 区间值域 · 空白">20(2) −1&lt;x&lt;3 求 y 范围：−3&lt;y≤0（空白 0/4）</a></span>
@@ -238,7 +243,7 @@
     <div><div class="theme">切线证明（保持）</div>
       <div class="goal">证切线 = 连半径 + 证垂直；把「∠B=∠OAB、∠OAC=90°」的因果链写全。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">切线判定</span>
+        <span class="kind"><span class="nm">切线判定</span><span class="flag keep">已得分·保持</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=tanjudge&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=tanjudge&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q22.webp" data-page="p03.webp" data-cap="22(2) 切线证明 · 已得分">22(2) AC 是 ⊙O 切线（证明完整，保持）</a></span>
@@ -274,7 +279,7 @@
     <div><div class="theme">中点轨迹（已补专项）</div>
       <div class="goal">D 在定圆上、B 为定点、E 是 BD 中点 ⇒ E 在「半径减半的新圆」上；OE 最大 = 圆心距 + 半径。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">中点轨迹求最值（新补）</span>
+        <span class="kind lost"><span class="nm">中点轨迹求最值（新补）</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=midlocus&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=midlocus&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q15.webp" data-page="p02.webp" data-cap="填空 15 中点轨迹 · 0/4">填空 15 写 3/2，正确 7/2（0/4）</a></span>
@@ -294,12 +299,12 @@
     <div><div class="theme">内心轨迹与弧中点</div>
       <div class="goal">直角三角形斜边固定 ⇒ 内心到斜边两端视角恒定，轨迹是一段圆弧；弧中点先连半径得垂径。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">直角三角形内心轨迹（新补）</span>
+        <span class="kind lost"><span class="nm">直角三角形内心轨迹（新补）</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=incenterlocus&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=incenterlocus&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q16.webp" data-page="p02.webp" data-cap="填空 16 内心轨迹 · 0/4">填空 16 写 2√7π，正确 √14/4·π（0/4）</a></span>
         </span>
-        <span class="kind"><span class="nm">弧中点与垂径求线段（新补）</span>
+        <span class="kind lost"><span class="nm">弧中点与垂径求线段（新补）</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=arcchordmid&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=arcchordmid&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q22.webp" data-page="p03.webp" data-cap="22(3) 弧中点求 PC · 无推导">22(3) 只写「BP=AP」，无 PC 长度（1/5 得分段）</a></span>
@@ -319,17 +324,18 @@
     <div><div class="theme">反比例函数综合（21 题整题）</div>
       <div class="goal">k = x·y 用交点坐标算；面积用 S△AOC+S△BOC；图象不等式看直线与双曲线上下位置。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">反比例·面积</span>
+        <span class="kind lost"><span class="nm">反比例·面积</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=invarea&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=invarea&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q21.webp" data-page="p03.webp" data-cap="21(2) 三角形面积 · 空白">21(2) S△AOB=6（空白）</a></span>
         </span>
-        <span class="kind"><span class="nm">21(1) 求交点第一步</span>
+        <span class="kind lost"><span class="nm">21(1) 求交点第一步</span><span class="flag">丢分题</span>
           <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.21.1">练 1</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q21.webp" data-page="p03.webp" data-cap="21(1) 求 k 与 B · 部分对">21(1) A/B 坐标写出但 m 算错（仅 1/8）</a></span>
         </span>
-        <span class="kind"><span class="nm">21(3) 图象比较</span>
+        <span class="kind lost"><span class="nm">21(3) 图象比较</span><span class="flag">丢分题</span>
           <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.21.3">练 1</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q21.webp" data-page="p03.webp" data-cap="21(3) 图象解不等式 · 空白">21(3) 由图象写 −x−2−m/x&lt;0 解集（空白 0/3）</a></span>
         </span>
       </div>
     </div>
@@ -340,13 +346,14 @@
     <div><div class="theme">拱桥建模起步（23(1)）</div>
       <div class="goal">以水面中点为原点建系，顶点 (0,5)、端点 (±10,0)，设 y=ax²+5 求 a=−1/20。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">拱桥建模</span>
+        <span class="kind lost"><span class="nm">拱桥建模</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=write&amp;kind=arch&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=write&amp;kind=arch&amp;act=example">例题</a>
-          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q23.webp" data-page="p04.webp" data-cap="23(1) 建系求式 · 2/4">23(1) 建系设式起步对但 a 算错（2/4）</a></span>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q23.webp" data-page="p04.webp" data-cap="23(1) 建系求式 · 2/4">23(1) 建系正确，写出 y=−1/20·x²+5，过程/自变量范围不全（2/4）</a></span>
         </span>
-        <span class="kind"><span class="nm">15(1) 建系设式求 a</span>
+        <span class="kind lost"><span class="nm">15(1) 建系设式求 a</span><span class="flag">丢分题</span>
           <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.15.1">练 1</a>
+          <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q23.webp" data-page="p04.webp" data-cap="23(1) 建系求式 · 2/4">23(1) 建系设式写出解析式但步骤不全（2/4）</a></span>
         </span>
       </div>
     </div>
@@ -357,7 +364,7 @@
     <div><div class="theme">把文字约束翻译成不等式（23(2)(3)）</div>
       <div class="goal">灯底距最高水位 ≥1m、灯长 0.4m ⇒ 悬挂点 y ≥ 水位 + 1 + 0.4；相邻水平间距 1.6m、对称 ⇒ 取整数解。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">文字约束与整数方案（新补）</span>
+        <span class="kind lost"><span class="nm">文字约束与整数方案（新补）</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=wordbudget&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=wordbudget&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q23.webp" data-page="p04.webp" data-cap="23(2)(3) 悬挂范围与方案 · 空白">23(2)(3) 完全空白（0/8）</a></span>
@@ -379,7 +386,7 @@
         <span class="kind"><span class="nm">13(3) 平移解析式</span>
           <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.13.3">练 1</a>
         </span>
-        <span class="kind"><span class="nm">25(1) 代值起步</span>
+        <span class="kind lost"><span class="nm">25(1) 代值起步</span><span class="flag">丢分题</span>
           <a class="btn" href="数学闪练卡.html#view=entry&amp;kind=entry.25.1">练 1</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q25.webp" data-page="p05.webp" data-cap="25(1) 等积一笔 · 1/14">25(1) △BAD（1/14，仅此一笔）</a></span>
         </span>
@@ -408,12 +415,12 @@
     <div><div class="theme">待定系数与铅垂高</div>
       <div class="goal">24(1) 由 A(−1,0)、B(3,0)、C(0,3) 求 y=−x²+2x+3；PE⊥BC 用竖直高度表达线段长。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">抛物线待定系数</span>
+        <span class="kind lost"><span class="nm">抛物线待定系数</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=entry&amp;kind=entry.q123a">练 1</a>
           <a class="mini" href="数学闪练卡.html#view=entry&amp;kind=entry.q123a&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q24.webp" data-page="p05.webp" data-cap="24(1) 待定系数 · 空白">24(1) 求抛物线解析式（整题空白 0/14）</a></span>
         </span>
-        <span class="kind"><span class="nm">二次函数铅垂高最大值（新补）</span>
+        <span class="kind lost"><span class="nm">二次函数铅垂高最大值（新补）</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=verticalheight&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=verticalheight&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q24.webp" data-page="p05.webp" data-cap="24(2)① 铅垂高 · 空白">24(2)① PE⊥BC 铅垂高最大值（空白）</a></span>
@@ -433,7 +440,7 @@
     <div><div class="theme">直角三角形存在性分类</div>
       <div class="goal">24(2)② 分别以 P、A、B 为直角顶点列三种方程，解出 m 后验范围。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">直角三角形存在性分类（新补）</span>
+        <span class="kind lost"><span class="nm">直角三角形存在性分类（新补）</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=righttriexist&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=righttriexist&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q24.webp" data-page="p05.webp" data-cap="24(2)② 直角三角形存在性 · 空白">24(2)② △ABP 是直角三角形求 m（空白）</a></span>
@@ -450,7 +457,7 @@
     <div><div class="theme">面积范围与定角定长</div>
       <div class="goal">25(2)：AB=10、∠ACB=30° ⇒ 外接圆半径 10，C 到 AB 最大距离 = 10+5√3，S=50+25√3；别把 AC 当高。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">定角定长与外心最值（新补）</span>
+        <span class="kind lost"><span class="nm">定角定长与外心最值（新补）</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=drill&amp;kind=outercenterarea&amp;n=6">练 6</a>
           <a class="mini" href="数学闪练卡.html#view=drill&amp;kind=outercenterarea&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q25.webp" data-page="p05.webp" data-cap="25(2) 面积最大 · 50√3 错">25(2) 写 50√3，正确 50+25√3（0/8）</a></span>
@@ -471,7 +478,7 @@
     <div><div class="theme">等积与旋转构造</div>
       <div class="goal">25(1) 平行四边形等积；25(3) 旋转 60° 构造等边三角形转化线段，再定面积平分点。</div>
       <div class="acts">
-        <span class="kind"><span class="nm">旋转 90° 构造全等</span>
+        <span class="kind lost"><span class="nm">旋转 90° 构造全等</span><span class="flag">丢分题</span>
           <a class="btn primary" href="数学闪练卡.html#view=entry&amp;kind=entry.m1202q18a">练 1</a>
           <a class="mini" href="数学闪练卡.html#view=entry&amp;kind=entry.m1202q18a&amp;act=example">例题</a>
           <span class="back"><b>↩ 回原题</b>：<a href="#" data-img="q25.webp" data-page="p05.webp" data-cap="25(3) 面积平分 · 空白">25(3) 观景台面积平分（空白）</a></span>
@@ -566,6 +573,7 @@
   橙色「回原题」点开的是 <code>数学/images/试卷/2026-12-月考/</code> 里该题的裁剪图，弹窗里可一键切到整页；顶栏「月考原卷 5 页」可连续翻页。
   原卷是当时拍的扫描件，<b>带手写作答</b>——让孩子重做时遮住手写部分，只看印刷的题目和图。
   练习按钮打开本机 <code>数学闪练卡.html</code>，深链格式 <code>#view=模块&amp;kind=题型</code>，加 <code>&amp;act=example</code> 先看例题；记录仍写在闪练卡里（键 <code>mathtrain_v1</code>），本页不存记录。
+  每个练习项前的<b>红标「丢分题」</b>（红框）表示直接对应本次月考失分题/小问，优先练；标「已得分·保持」为本卷拿分点，只是保温；无标的是打底或同型配套题。
   标「新补」的 8 类题型（中点轨迹 / 内心轨迹 / 外心最值 / 开闭区间值域 / 铅垂高 / 存在性分类 / 文字约束整数方案 / 弧中点垂径）已于 12/22 补进闪练卡，可直接出题、判分、进错题库；
   仅 25(3)「旋转 60° 构造等边 + 面积平分」仍为第二批纸笔专题，按分析报告回原题手推。
   依据见 <code>docs/数学月考失分分析-2026-12-22.md</code>、<code>docs/数学训练记录重合面分析与冲刺导航评估-2026-12-22.md</code> 与 <code>docs/数学期末三周冲刺计划-2026-12-22.md</code>。
