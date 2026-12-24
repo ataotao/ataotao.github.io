@@ -380,10 +380,10 @@
     ));
     head.appendChild(h('div', { class: 'small muted', style: 'margin-top:8px' },
       isItems
-        ? '「开始一轮」从全部得分点混抽 3 个；每个得分点可单独练 1 题；板块标题右侧按该板块每个得分点各出 1 题。「练没练过的题型」专挑还没练过的得分点。'
+        ? '「开始一轮」从全部得分点混抽 3 个；每个得分点可单独练 1 题；板块标题右侧按该板块每个得分点各出 1 题。「练没练过的题型」专挑还没练过的得分点；随机题练习可点「跳过此题（换一道）」。'
         : ('「开始一轮」按题型混抽（每次不同）；每个题型可以单独连做 3 题（专项）。' +
-           '「练没练过的题型」从还没练过的题型里各抽 1 题；题型卡的「练没见过的情境」只出固定情境题型里没见过的情境。' +
-           (showGroupHead ? '板块标题右侧「当前板块随机题练习」按该板块题型各出 1~2 题。' : '「当前板块随机题练习」按本页题型各出 1~2 题。'))
+           '「练没练过的题型」从还没练过的题型里各抽 1 题（可点「跳过此题（换一道）」换同题型新题）；题型卡的「练没见过的情境」只出固定情境题型里没见过的情境。' +
+           (showGroupHead ? '板块标题右侧「当前板块随机题练习」按该板块题型各出 1~2 题，尽量抽没做过的新题（优先新情境），不想做的可点「跳过此题（换一道）」。' : '「当前板块随机题练习」按本页题型各出 1~2 题，尽量抽没做过的新题（优先新情境），不想做的可点「跳过此题（换一道）」。'))
     ));
     var list = h('div', { style: 'margin-top:4px' });
     groups.forEach(function (g) {
@@ -581,8 +581,42 @@
     S.view = 'practice';
     nextQuestion();
   }
-  /* 当前板块随机题：每种题型先保证 1 题，再掷骰子加 1 题（1~2 次），题数 = 板块题型数 ~ 2 倍。
-     队列现场生成，「再来一轮」走 sess.replay 重放同一板块规则，不退化成全场混抽。 */
+  /* 已做过的具体题目（sig）与情境（skel）：「当前板块随机题练习」出新题用。
+     两把指纹都自带 mod.kind 前缀，直接全局收即可；老记录缺字段就当没做过，不误杀新题。 */
+  function seenOfRecs() {
+    var sig = {}, skel = {};
+    DB.recs.forEach(function (r) {
+      if (!r) return;
+      if (r.sig) sig[r.sig] = 1;
+      if (r.skel) skel[r.skel] = 1;
+    });
+    return { sig: sig, skel: skel };
+  }
+  /* 板块随机抽一道题：优先从该题型的完整题库（与覆盖率同一把尺子）里等概率随机挑
+     「没做过、且是新情境」的题；没有全新情境时退而挑「没做过的新数值题」；
+     全做过才随机 seed 兜底并避开本轮已出。不按顺序发题，所以每次点仍是随机的，只是尽量不给旧题。 */
+  function pickFreshGroupQ(mod, id, used, seen) {
+    var list = [];
+    try { list = MT.enumerateKind(mod, id) || []; } catch (e) { list = []; }
+    var t1 = [], t2 = [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (used.sig[it.key] || seen.sig[it.key]) continue;
+      if (!used.skel[it.skel] && !seen.skel[it.skel]) t1.push(it);
+      else t2.push(it);
+    }
+    var cand = t1.length ? t1 : (t2.length ? t2 : null);
+    if (cand) return cand[Math.floor(Math.random() * cand.length)].q;
+    var q, key, tries = 0;
+    do {
+      q = MT.gen(mod, id, (Math.random() * 1e9) | 0);
+      key = MT.sigOf(q);   /* 同一把指纹尺子：去重、覆盖、未覆盖都认它 */
+      tries++;
+    } while (used.sig[key] && tries < 6);
+    return q;
+  }
+  /* 当前板块随机题：每种题型先保证 1 题，再掷骰子加 1 题（1~2 次），题数 = 板块题型数 ~ 2 倍，
+     尽量抽历史没做过的新题（优先新情境）。队列现场生成，「再来一轮」走 sess.replay 重放同一板块规则。 */
   function startGroupRandom(mod, kinds) {
     if (!kinds || !kinds.length) { startSession(mod, null, 8); return; }
     var isItems = !MT.moduleById(mod).kinds;   /* 大题前两步是固定得分点：每种只出 1 题，避免同题重复 */
@@ -591,26 +625,63 @@
       pool.push(k.id);
       if (!isItems && Math.random() < 0.5) pool.push(k.id);
     });
-    var ids = shuffle(pool), seen = {}, qs = [];
+    var ids = shuffle(pool), seen = seenOfRecs(), used = { sig: {}, skel: {} }, qs = [];
     ids.forEach(function (id) {
-      var q, key, tries = 0;
-      do {
-        q = MT.gen(mod, id, (Math.random() * 1e9) | 0);
-        key = MT.sigOf(q);   /* 同一把指纹尺子：去重、覆盖、未覆盖都认它 */
-        tries++;
-      } while (seen[key] && tries < 6);   /* 同题型出两遍时，尽量不撞同一题干 */
-      seen[key] = true;
+      var q = pickFreshGroupQ(mod, id, used, seen);
+      used.sig[MT.sigOf(q)] = true;
+      used.skel[MT.skelOf(q)] = true;
       qs.push(q);
     });
     S.mode = 'new';
     S.example = false;
     S.back = null;
     var sess = { mod: mod, kind: null, total: qs.length, done: 0, right: 0, t0: Date.now(),
-      queue: qs, groupLabel: '本板块 ' + kinds.length + (isItems ? ' 个得分点 · 各 1 题' : ' 个题型 · 每种 1~2 题') };
+      queue: qs, skippable: true, used: used, seen: seen,
+      groupLabel: '本板块 ' + kinds.length + (isItems ? ' 个得分点 · 各 1 题' : ' 个题型 · 每种 1~2 题') + ' · 新题优先' };
     sess.replay = function () { startGroupRandom(mod, kinds); };
     S.sess = sess;
     S.view = 'practice';
     nextQuestion();
+  }
+  /* 队列练习跳过（板块随机 / 没练过的题型）：不写记录、不算对错，
+     把当前位置换成同题型的另一道新题（题量与题型覆盖都不缩水）。
+     同题型没有可替换的题（如固定得分点只有 1 题）时，直接删掉这一题顺延到下一题。 */
+  function skipGroupQuestion() {
+    var s = S.sess;
+    if (!s || !s.skippable || s.done >= s.total || !S.q) return;
+    var mod = s.mod, kind = S.q.kind || (s.queue[s.done] && s.queue[s.done].kind);
+    var used = s.used = s.used || { sig: {}, skel: {} }, seen = s.seen || seenOfRecs();
+    var oldSig = MT.sigOf(S.q), oldSkel = MT.skelOf(S.q);
+    used.sig[oldSig] = true;   /* 跳过的题本轮不再出现，但没写记录，下次板块随机仍可能再抽到 */
+    used.skel[oldSkel] = true;
+    var next = null;
+    if (kind) {
+      var list = [];
+      try { list = MT.enumerateKind(mod, kind) || []; } catch (e) { list = []; }
+      var t1 = [], t2 = [];
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        if (used.sig[it.key] || seen.sig[it.key]) continue;
+        if (!used.skel[it.skel] && !seen.skel[it.skel]) t1.push(it); else t2.push(it);
+      }
+      var cand = t1.length ? t1 : (t2.length ? t2 : null);
+      if (cand) next = cand[Math.floor(Math.random() * cand.length)].q;
+    }
+    s.skipped = (s.skipped || 0) + 1;
+    if (next) {
+      var ns = MT.sigOf(next);
+      used.sig[ns] = true; used.skel[MT.skelOf(next)] = true;
+      s.queue[s.done] = next;
+      S.q = next;
+      S.res = null; S.answered = false; S.choice = {}; S.hint = false; S.draft = null; S.lastVals = null;
+      S.t0 = Date.now(); S.dontKnow = false; S.scratch = false; S.fix = null; S.walk = null; S.recapOpen = false;
+      S.early = false;
+      render();
+    } else {
+      s.queue.splice(s.done, 1); s.total--;
+      save();
+      nextQuestion();
+    }
   }
   /* 专练未覆盖的题：按题型（得分点）排队，一题一抽；某类抽空就换下一个，全空提前收尾。
      题量按「还没做过的题数」封顶，不为了凑满 8 题重复出旧题。 */
@@ -645,11 +716,14 @@
     var ids = kindIdsOf(m).filter(function (id) { return kindStat(mod, id).n === 0; });
     if (!ids.length) { startSession(mod, null, mod === 'entry' ? 3 : 8); return; }
     var qs = ids.slice(0, 8).map(function (id) { return MT.gen(mod, id, (Math.random() * 1e9) | 0); });
+    var seen = seenOfRecs(), used = { sig: {}, skel: {} };
+    qs.forEach(function (q) { used.sig[MT.sigOf(q)] = true; used.skel[MT.skelOf(q)] = true; });
     S.mode = 'new';
     S.example = false;
     S.back = null;
     var sess = { mod: mod, kind: null, total: qs.length, done: 0, right: 0, t0: Date.now(),
-      queue: qs, groupLabel: '没练过的题型 · ' + qs.length + ' 个' };
+      queue: qs, skippable: true, used: used, seen: seen,
+      groupLabel: '没练过的题型 · ' + qs.length + ' 个' };
     sess.replay = function () { startFreshKinds(mod); };
     S.sess = sess;
     S.view = 'practice';
@@ -1220,7 +1294,8 @@
           startExample(mod, kind);
         } }, '例题'),
         s.single ? h('button', { class: 'btn btn-ghost btn-sm', onclick: function () { go('report'); } }, '回报告页') :
-          (S.mode === 'wrong' ? h('button', { class: 'btn btn-ghost btn-sm', onclick: skipWrong }, '跳过本题（换一道）') : null)
+          (S.mode === 'wrong' ? h('button', { class: 'btn btn-ghost btn-sm', onclick: skipWrong }, '跳过本题（换一道）') :
+            (s.skippable ? h('button', { class: 'btn btn-ghost btn-sm', onclick: skipGroupQuestion }, '跳过此题（换一道）') : null))
       ));
       card.appendChild(h('div', { class: 'small muted' }, '负号写哪儿都算对；系数位只写一个「−」也算 −1；回车提交。'));
       if (S.scratch) card.appendChild(scratchPad());
@@ -1604,13 +1679,15 @@
     var mins = Math.max(1, Math.round((Date.now() - s.t0) / 60000));
     /* 专练未覆盖会提前收尾：分母按实际做了几题算，别显示 5/8 好像欠了 3 题 */
     var total = s.coveredOut ? s.done : s.total;
-    /* 跳过的不算分母：否则跳过一题会把正确率拉低，孩子会以为自己做错了 */
-    var answered = Math.max(0, total - (s.skipped || 0));
+    /* 错题库跳过是「推到明天」，那道没作答，不算分母；
+       板块随机跳过已换题（或删题顺延），队列里每道最终都作答了，分母仍是 total。 */
+    var answered = s.skippable ? total : Math.max(0, total - (s.skipped || 0));
     app.appendChild(h('div', { class: 'card', style: 'text-align:center;padding:28px 18px' },
       h('div', { style: 'font-size:44px;line-height:1.1' }, s.right === total ? '🎉' : (s.right / (total || 1) >= .6 ? '👍' : '💪')),
       h('h2', { style: 'margin:8px 0 4px' }, s.right + ' / ' + (answered || total) + ' 全对'),
       h('p', { class: 'muted' }, '用时约 ' + mins + ' 分钟 · 正确率 ' + pct(s.right, answered || total || 1) + '%' +
-        (s.skipped ? ' · 跳过 ' + s.skipped + ' 题（明天再来' + (s.supplemented ? '，已顺补 ' + s.supplemented + ' 题' : '') + '）' : '') +
+        (s.skipped ? (s.skippable ? ' · 跳过 ' + s.skipped + ' 题（已换题，不计入正确率）' :
+          ' · 跳过 ' + s.skipped + ' 题（明天再来' + (s.supplemented ? '，已顺补 ' + s.supplemented + ' 题' : '') + '）') : '') +
         (s.coveredOut ? ' · 这个范围里没做过的题已经做完了' : '')),
       h('div', { class: 'row', style: 'justify-content:center;margin-top:16px' },
         h('button', { class: 'btn btn-primary', onclick: function () {
@@ -2039,6 +2116,6 @@
     plan: function () { return dayPlan(0, 'drill'); }, planRound: dayPlan, planPeek: planPreview,
     roundOf: roundOf, hist: histOf,
     submit: submit, submitFix: submitFix, next: next, go: go, render: render,
-    skipWrong: skipWrong
+    skipWrong: skipWrong, skipGroupQuestion: skipGroupQuestion
   };
 })();

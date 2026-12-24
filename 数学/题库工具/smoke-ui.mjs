@@ -268,8 +268,8 @@ ok(textOf(app).includes('按题型混抽'), '模块页没有混抽说明');
 M.go('drill');
 ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基础快练不是每个分组都有随机按钮');
 /* 讲题档位覆盖量（2026-12-07）：模块页头部报 C 档数，题型卡标「图解讲题」 */
-ok(/讲题档位：图解讲题（C 档）7 \/ 89 个题型/.test(textOf(app)),
-  '基础快练页没报「C 档 7 / 89」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
+ok(/讲题档位：图解讲题（C 档）7 \/ 101 个题型/.test(textOf(app)),
+  '基础快练页没报「C 档 7 / 101」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
 const cBadges = badges(app, 'figbadge c');
 ok(cBadges.length === 7, '题型卡上的 C 档「图」标识不是 7 个，实际 ' + cBadges.length);
 ok(cBadges.every((e) => textOf(e) === '图'), 'C 档标识不是一个字「图」（四字会在题型卡里换行）');
@@ -346,6 +346,69 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
   qs = M.S.sess.queue;
   ok(M.S.sess.groupLabel === label && qs.length >= n && qs.length <= 2 * n, '「再来一轮」没重放板块随机规则');
 
+  /* 6c. 板块随机「新题优先」：把某题型题库里绝大多数题标记为已做过，
+     随后该板块随机应只出剩下的没做过题；全做过时也能正常兜底出题。 */
+  {
+    const d0 = ctx.MT.moduleById('drill');
+    const kind = d0.kinds.find((k) => k.id === 'rootvalue');
+    const list = ctx.MT.enumerateKind('drill', kind.id);
+    const done = list.slice(0, list.length - 2);
+    const fresh = new Set(list.slice(-2).map((x) => x.key));
+    const rec = (it) => ({ ts: Date.now(), mod: 'drill', kind: kind.id, sig: it.key, skel: it.skel, ok: true });
+    const added = done.map(rec);
+    db.recs.push(...added);
+    for (let t = 0; t < 5; t++) {
+      M.startGroupRandom('drill', [kind]);
+      M.S.sess.queue.forEach((q) => ok(fresh.has(ctx.MT.sigOf(q)), '板块随机出了做过的旧题：' + ctx.MT.sigOf(q)));
+    }
+    ok(M.S.sess.groupLabel.includes('新题优先'), '板块随机标签没说明新题优先');
+    db.recs.push(...list.slice(-2).map(rec));
+    M.startGroupRandom('drill', [kind]);
+    ok(M.S.sess.queue.length >= 1 && M.S.sess.queue.length <= 2, '板块随机全部做过后兜底题量异常');
+    db.recs.length -= added.length + 2;
+  }
+
+  /* 6d. 板块随机「跳过此题（换一道）」：换同题型新题、题量不变、不写记录；
+     无可换题（固定得分点只有 1 题）时直接删题顺延。 */
+  {
+    const d0 = ctx.MT.moduleById('drill');
+    const kind = d0.kinds.find((k) => k.id === 'rootvalue');
+    M.startGroupRandom('drill', [kind]);
+    ok(textOf(app).includes('跳过此题（换一道）'), '板块随机练习页没有「跳过此题（换一道）」按钮');
+    const before = ctx.MT.sigOf(M.S.q), total = M.S.sess.total, nRec = db.recs.length;
+    M.skipGroupQuestion();
+    ok(ctx.MT.sigOf(M.S.q) !== before, '板块随机跳过没换题');
+    ok(M.S.q.kind === kind.id, '板块随机跳过换成了别的题型');
+    ok(M.S.sess.total === total && M.S.sess.done === 0 && M.S.sess.skipped === 1, '板块随机跳过改变了题量或进度');
+    ok(db.recs.length === nRec, '板块随机跳过写了答题记录');
+    /* 跳过换题后每道最终都作答，总结分母仍是 total，不因 skipped 缩水 */
+    const nBeforeSubmit = db.recs.length;
+    for (let k = 0; k < 5 && M.S.view !== 'summary'; k++) {
+      if (M.S.q && M.S.q.fields && M.S.q.fields[0] && M.S.q.fields[0].type === 'num') fill('in0_n', M.S.q.fields[0].ans);
+      M.submit(); M.next();
+    }
+    ok(textOf(app).includes(' / ' + total + ' 全对'), '板块随机跳过把总结分母算小了：' + (textOf(app).match(/\d+ \/ \d+ 全对/) || ['无'])[0]);
+    ok(textOf(app).includes('跳过 1 题（已换题，不计入正确率）'), '板块随机总结没说明跳过已换题');
+    db.recs.length = nBeforeSubmit;
+    const e0 = ctx.MT.moduleById('entry');
+    M.startGroupRandom('entry', [e0.items[0]]);
+    const t0 = M.S.sess.total;
+    M.skipGroupQuestion();
+    ok(M.S.sess.total === t0 - 1 || M.S.view === 'summary', '无题可换时跳过没顺延');
+  }
+
+  /* 6e. 「没练过的题型」入口也支持「跳过此题（换一道）」 */
+  {
+    M.startFreshKinds('drill');
+    ok(M.S.sess.skippable === true, '「没练过的题型」没开启跳过');
+    ok(textOf(app).includes('跳过此题（换一道）'), '「没练过的题型」练习页没有跳过按钮');
+    const beforeKind = M.S.q.kind, before = ctx.MT.sigOf(M.S.q), total = M.S.sess.total, nRec = db.recs.length;
+    M.skipGroupQuestion();
+    ok(ctx.MT.sigOf(M.S.q) !== before && M.S.q.kind === beforeKind, '「没练过的题型」跳过没换成同题型新题');
+    ok(M.S.sess.total === total && M.S.sess.done === 0 && M.S.sess.skipped === 1, '「没练过的题型」跳过改变了题量或进度');
+    ok(db.recs.length === nRec, '「没练过的题型」跳过写了答题记录');
+  }
+
   const dm = ctx.MT.moduleById('drill');
   /* 圆拆成四个板块（概念与角 / 圆周角与张角 / 弦与垂径 / 弧长面积与应用），每组 ≤ 10 题：
      板块随机一次能覆盖全组，避免单组题太多导致练不到。
@@ -354,7 +417,9 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
      2026-12-04 按 12.02 周三练习又补了 4 类（最长弦、圆心角求弦、旋转路径长、隐圆轨迹），
      四组总数 24 → 28，弦与垂径 8 → 10；板块随机仍逐类覆盖，所以上限放宽到 10。
      2026-12-22 按 12 月月考补 4 类圆题（中点轨迹、内心轨迹、外心最值、弧中点垂径），
-     四组总数 29 → 33，弦与垂径 10 → 11；板块随机仍逐类覆盖，上限放宽到 12。 */
+     四组总数 29 → 33，弦与垂径 10 → 11；板块随机仍逐类覆盖，上限放宽到 12。
+     2026-12-24 按第 17 周周练卷补 3 类圆题（坐标判点与圆、内切圆扇形阴影、圆上点到直线最值），
+     四组总数 33 → 36，相似三角形 16 → 18。 */
   const circleGroups = [...new Set(dm.kinds.map((k) => k.group))].filter((g) => g.indexOf('圆·') === 0);
   ok(circleGroups.length === 4, '圆板块数不是 4，是 ' + circleGroups.length);
   let circleTotal = 0;
@@ -369,7 +434,7 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
     ok(qs2.length >= grp.length && qs2.length <= 2 * grp.length, g + ' 板块随机题数超范围：' + qs2.length);
     ok(Object.keys(gc).length === grp.length && Object.values(gc).every((c) => c === 1 || c === 2), g + ' 板块随机覆盖不全或次数超限');
   });
-  ok(circleTotal === 33, '圆四个板块题型总数不是 33，是 ' + circleTotal);
+  ok(circleTotal === 36, '圆四个板块题型总数不是 36，是 ' + circleTotal);
   /* 11.25 小测补的 5 类必须在基础快练里（换数字也练得会），不能只留在「小测错题」 */
   ['twoans', 'diam45', 'gridcircle', 'shoot', 'eqarc'].forEach((id) => {
     ok(dm.kinds.some((k) => k.id === id), '11.25 的考点没补进基础快练：' + id);
@@ -393,7 +458,13 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
     ok(dm.kinds.some((k) => k.id === id && k.learn && k.group === '相似三角形'),
       '12-22 请假三天新补的相似基础考点没进基础快练或缺 learn/分组：' + id);
   });
-  ok(dm.kinds.filter((k) => k.group === '相似三角形').length === 16, '基础快练「相似三角形」板块不是 16 类');
+  ok(dm.kinds.filter((k) => k.group === '相似三角形').length === 18, '基础快练「相似三角形」板块不是 18 类');
+  /* 2026-12-24 第 17 周周练卷新补 12 类基础题型必须在册且能出题 */
+  ['rootvalue', 'growthsum', 'doubleloop', 'quadcompare', 'invpoint', 'coordptcirc',
+    'incirclearea', 'tanbisect', 'diamtangent', 'circlelinedist', 'angbisim', 'trirecmax'].forEach((id) => {
+    ok(dm.kinds.some((k) => k.id === id && ctx.MT.kindPool('drill', id) >= 10),
+      '第 17 周周练卷新补题型没注册或容量异常：' + id);
+  });
   /* 教案第 8–11 课时补强的各子模型要在 300 个 seed 内都能抽到（防止只改了注册没接进生成器） */
   {
     const titles = {};
@@ -1712,6 +1783,6 @@ if (fails.length) {
   fails.forEach((f) => console.error('  - ' + f));
   process.exit(1);
 }
-console.log('✓ UI 冒烟通过（今日渲染 / 题单一致 / expr 判分 / 系数位「−」= −1 / 回炉跳过顺补 / 报告错题单题重做 / 专项 3 题 / 大题前两步分组、配图与专项 / 板块随机覆盖与重来 / 小测错题（两周合并、基础/进阶分组、17 题型、learn 详解、11.25 与 11.18 两套裁切图、「不会」按钮展开考点与解法、错题本只存 cropKey）/ 三周冲刺导航深链：开练 / 例题 / 非法 kind 落回 / entry 得分点）/ 回归：expr 顺序、例题提交、空提交、依据漏选拦截、选择草稿不丢、当天题单、配比文案、题干转义、坏记录自愈、选项打散、手绘题图几何自洽）');
+console.log('✓ UI 冒烟通过（今日渲染 / 题单一致 / expr 判分 / 系数位「−」= −1 / 回炉跳过顺补 / 报告错题单题重做 / 专项 3 题 / 大题前两步分组、配图与专项 / 板块随机覆盖与重来 / 板块随机新题优先与跳过换题 / 没练过的题型跳过 / 小测错题（两周合并、基础/进阶分组、17 题型、learn 详解、11.25 与 11.18 两套裁切图、「不会」按钮展开考点与解法、错题本只存 cropKey）/ 三周冲刺导航深链：开练 / 例题 / 非法 kind 落回 / entry 得分点）/ 回归：expr 顺序、例题提交、空提交、依据漏选拦截、选择草稿不丢、当天题单、配比文案、题干转义、坏记录自愈、选项打散、手绘题图几何自洽）');
 
 

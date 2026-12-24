@@ -3746,6 +3746,408 @@ var MT = (function () {
     };
   }
 
+  /* =====================================================================
+     2026-12-24 按第 17 周数学周练卷（2026.12.23）补 12 类基础题型。
+     只按卷面知识点补，不依赖学生作答；全部为固定离散参数空间，POOLS/SKELS 由
+     check-training.mjs pools 实测回填。
+     ===================================================================== */
+
+  /* 根的定义 + 整体代换：m 是 x² − px + q = 0 的根 ⇒ m² = pm − q，
+     所以 A·m² − A·p·m + C = −A·q + C，不必解出无理根。 */
+  function genRootValue(r) {
+    var p = ri(r, 2, 5), q = ri(r, 1, 4), A = ri(r, 1, 3), C = pick(r, [-6, -4, 0, 2, 4, 6]);
+    var expr = (A === 1 ? '' : A) + 'm² − ' + (A * p) + 'm ' + (C >= 0 ? '+ ' + C : '− ' + (-C));
+    return {
+      id: 'drill.rootvalue', kind: 'rootvalue', title: '根的定义·整体代换求值',
+      prompt: '已知 m 是一元二次方程 x² − ' + p + 'x + ' + q + ' = 0 的一个根，则代数式 ' + expr + ' 的值为 。',
+      fields: [{ type: 'num', label: '值 =', ans: C - A * q }],
+      tip: '别硬解无理根：由「m 是根」得 m² − ' + p + 'm + ' + q + ' = 0，即 m² = ' + p + 'm − ' + q + '，再整体代入。',
+      explain: ['m 是 x² − ' + p + 'x + ' + q + ' = 0 的根，所以 m² − ' + p + 'm = −' + q + '。',
+        expr + ' = ' + (A === 1 ? '' : A) + '(m² − ' + p + 'm) ' + (C >= 0 ? '+ ' + C : '− ' + (-C)) +
+        ' = ' + A + '× (−' + q + ') ' + (C >= 0 ? '+ ' + C : '− ' + (-C)) + ' = ' + d(C - A * q) + '。',
+        '坑：把 m 当成一个具体数去解根（本题根往往带根号），或者只代一次方忘了降次。'],
+      kp: ['一元二次方程', '根的定义', '整体代换']
+    };
+  }
+
+  /* 增长率·两期总额：去年 a，今明两年「总额」S ⇒ a(1+x) + a(1+x)² = S，
+     与「第 2 年达到 S ⇒ a(1+x)² = S」区分，且 x 是小数不是 x%。 */
+  function genGrowthSum(r) {
+    var a = pick(r, [1, 2, 3, 4, 5]), g = pick(r, [0.5, 1, 1.5]);
+    var S = a * (1 + g) + a * (1 + g) * (1 + g);
+    var Ss = String(S);
+    return {
+      id: 'drill.growthsum', kind: 'growthsum', title: '增长率·两期总额列式',
+      prompt: '某校去年对实验器材的投资为 ' + a + ' 万元，预计今明两年的投资总额为 ' + Ss + ' 万元。若设今明两年在实验器材投资的年平均增长率是 x，则所列方程正确的是（　）',
+      fields: [{ type: 'choice', label: '', ans: 0, options: [
+        a + '(1+x) + ' + a + '(1+x)² = ' + Ss,
+        a + '(1+x)² = ' + Ss,
+        a + '(1+x%) + ' + a + '(1+x%)² = ' + Ss,
+        a + '(1+2x) = ' + Ss
+      ] }],
+      tip: '「今明两年总额」= 今年 + 明年，两项相加；设增长率 x 时直接写 1 + x，不再写 x%。',
+      explain: ['设年平均增长率为 x（x 是小数，不是百分数数字）：今年投资 ' + a + '(1+x)，明年投资 ' + a + '(1+x)²。',
+        '两年投资「总额」= ' + a + '(1+x) + ' + a + '(1+x)² = ' + Ss + '。',
+        '坑：只写明年那一项 a(1+x)² = S（那是「明年达到」不是「两年合计」）；把 x 写成 x%；把两期当成 a(1+2x)。'],
+      kp: ['一元二次方程', '实际问题（增长率）']
+    };
+  }
+
+  /* 单/双循环比赛：每两队赛 k 次（k = 1 或 2），总场次 = k·n(n−1)/2。 */
+  function genDoubleLoop(r) {
+    var dual = r() < 0.5, n = ri(r, 5, 15);
+    var N = dual ? n * (n - 1) : n * (n - 1) / 2;
+    return {
+      id: 'drill.doubleloop', kind: 'doubleloop', title: '单/双循环比赛场次',
+      prompt: '参加一次足球联赛的每两个球队之间都进行' + (dual ? '两．次．' : '一．次．') + '比赛，共赛了 ' + N + ' 场，共有多少队参加比赛？',
+      fields: [{ type: 'num', label: '参赛队数 =', ans: n }],
+      tip: 'n 个队两两配对共 n(n−1)/2 对；每对赛两次就再乘 2，得 n(n−1) 场。负根舍去。',
+      explain: ['设共有 n 队。每队与其余 ' + 'n − 1 队各赛 ' + (dual ? '2' : '1') + ' 场，',
+        '总场次 = ' + (dual ? 'n(n − 1) = ' : 'n(n − 1)/2 = ') + N + '，即 ' +
+        (dual ? 'n² − n − ' + N + ' = 0' : 'n² − n − ' + (2 * N) + ' = 0') + '。',
+        '解得 n = ' + n + ' 或负数（舍去），所以共有 ' + n + ' 队。',
+        '坑：双循环别再除以 2；单循环别漏除以 2。'],
+      kp: ['一元二次方程', '实际问题（循环比赛）']
+    };
+  }
+
+  /* 二次函数三点函数值比较：开口方向与「离对称轴的距离」决定大小。 */
+  var QUADCMP_OFF = [[-2, 0, 2], [-4, -2, 1], [-3, 1, 3], [-1, 2, 4]];
+  var QUADCMP_REL = [
+    'y₁ < y₂ < y₃', 'y₁ < y₃ < y₂', 'y₂ < y₁ < y₃', 'y₂ < y₃ < y₁', 'y₃ < y₁ < y₂', 'y₃ < y₂ < y₁',
+    'y₁ = y₂ < y₃', 'y₁ = y₃ < y₂', 'y₂ = y₃ < y₁', 'y₃ < y₁ = y₂', 'y₂ < y₁ = y₃', 'y₁ < y₂ = y₃',
+    'y₁ > y₂ > y₃', 'y₁ > y₃ > y₂', 'y₂ > y₁ > y₃', 'y₂ > y₃ > y₁', 'y₃ > y₁ > y₂', 'y₃ > y₂ > y₁',
+    'y₁ = y₂ > y₃', 'y₁ = y₃ > y₂', 'y₂ = y₃ > y₁', 'y₃ > y₁ = y₂', 'y₂ > y₁ = y₃', 'y₁ > y₂ = y₃',
+    'y₁ = y₂ = y₃'
+  ];
+  function genQuadCompare(r) {
+    var a = pick(r, [-1, 1, -2]), h = ri(r, 0, 4), k = ri(r, -1, 2);
+    var off = pick(r, QUADCMP_OFF);
+    var xs = [h + off[0], h + off[1], h + off[2]];
+    var ys = xs.map(function (x) { return a * (x - h) * (x - h) + k; });
+    var right = 'y₁ < y₂ < y₃', IDX = { '₁': 0, '₂': 1, '₃': 2 };
+    for (var i = 0; i < QUADCMP_REL.length; i++) {
+      /* 形式：yA op1 yB op2 yC（含 y₁ = y₃ < y₂ 这类「点不按 1,2,3 顺序」的写法） */
+      var parts = QUADCMP_REL[i].split(' ');
+      var A = IDX[parts[0][1]], B = IDX[parts[2][1]], C = IDX[parts[4][1]];
+      var o1 = parts[1], o2 = parts[3];
+      var ok1 = o1 === '<' ? ys[A] < ys[B] : (o1 === '>' ? ys[A] > ys[B] : ys[A] === ys[B]);
+      var ok2 = o2 === '<' ? ys[B] < ys[C] : (o2 === '>' ? ys[B] > ys[C] : ys[B] === ys[C]);
+      if (ok1 && ok2) { right = QUADCMP_REL[i]; break; }
+    }
+    var opts = [right], pool = QUADCMP_REL.filter(function (x) { return x !== right; });
+    while (opts.length < 4 && pool.length) {
+      var t = pick(r, pool);
+      if (opts.indexOf(t) < 0) opts.push(t);
+      pool = pool.filter(function (x) { return x !== t; });
+    }
+    var b = -2 * a * h, c = k - a * h * h;
+    return {
+      id: 'drill.quadcompare', kind: 'quadcompare', title: '二次函数三点函数值比较',
+      prompt: '如果三点 P₁(' + d(xs[0]) + ', y₁)、P₂(' + d(xs[1]) + ', y₂) 和 P₃(' + d(xs[2]) + ', y₃) 在抛物线 y = ' +
+        poly2(a, b, c) + ' 的图象上，那么 y₁、y₂ 与 y₃ 的大小关系是（　）',
+      fields: [{ type: 'choice', label: '', ans: 0, options: opts }],
+      tip: '先求对称轴 x = ' + d(h) + '：开口向下时离轴越远 y 越小，开口向上时离轴越远 y 越大；离轴等距则 y 相等。',
+      explain: ['抛物线 y = ' + poly2(a, b, c) + ' 的对称轴是 x = ' + d(h) + '，' + (a < 0 ? '开口向下' : '开口向上') + '。',
+        '三点横坐标到对称轴的距离分别是 ' + Math.abs(off[0]) + '、' + Math.abs(off[1]) + '、' + Math.abs(off[2]) + '；',
+        '代入得 y₁ = ' + d(ys[0]) + '、y₂ = ' + d(ys[1]) + '、y₃ = ' + d(ys[2]) + '，所以 ' + right + '。',
+        '坑：三个点不一定在同一支上，不能只看「x 越大 y 越大/越小」，要结合对称轴。'],
+      kp: ['二次函数', '函数值比较', '对称性']
+    };
+  }
+
+  /* 反比例 k = xy 定值：已知一点，判断另一点是否在同一图象上。 */
+  function genInvPoint(r) {
+    var k = pick(r, [-12, -8, -6, -4, -3, -2, 2, 3, 4, 6, 8, 12]);
+    var divs = [-6, -4, -3, -2, -1, 1, 2, 3, 4, 6].filter(function (x) { return k % x === 0; });
+    var x0 = pick(r, divs), y0 = k / x0;
+    var others = divs.filter(function (x) { return x !== x0; });
+    var xm = pick(r, others), ym = k / xm;
+    var sRight = '(' + d(xm) + ', ' + d(ym) + ')';
+    var wrongs = [
+      '(' + d(xm) + ', ' + d(-ym) + ')',
+      '(' + d(-xm) + ', ' + d(ym) + ')',
+      '(' + d(y0) + ', ' + d(x0) + ')',
+      '(' + d(x0) + ', ' + d(-y0) + ')',
+      '(' + d(xm) + ', ' + d(ym + 1) + ')'
+    ].filter(function (s) {
+      var mm = s.match(/\(([^,]+), ([^)]+)\)/);
+      var p = Number(mm[1].replace('−', '-')) * Number(mm[2].replace('−', '-'));
+      return p !== k && s !== sRight;
+    });
+    var opts = [sRight];
+    while (opts.length < 4 && wrongs.length) {
+      var t = pick(r, wrongs);
+      if (opts.indexOf(t) < 0) opts.push(t);
+      wrongs = wrongs.filter(function (x) { return x !== t; });
+    }
+    return {
+      id: 'drill.invpoint', kind: 'invpoint', title: '反比例·k=xy 判断点',
+      prompt: '已知点 A(' + d(x0) + ', ' + d(y0) + ') 在反比例函数 y = k/x 的图象上，下列各点中也在该函数图象上的是（　）',
+      fields: [{ type: 'choice', label: '', ans: 0, options: opts }],
+      tip: '反比例函数 y = k/x 上每个点都满足 xy = k（定值），先算 k 再逐点验乘积。',
+      explain: ['由 A(' + d(x0) + ', ' + d(y0) + ') 得 k = ' + d(x0) + ' × ' + d(y0) + ' = ' + d(k) + '。',
+        '逐点验 xy：' + sRight + ' 的乘积 = ' + d(xm) + ' × ' + d(ym) + ' = ' + d(k) + '，所以它在图象上。',
+        '坑：只比较横坐标或纵坐标，符号看反（k < 0 时 x、y 异号）；k 不是定值就说明点不在同一条双曲线上。'],
+      kp: ['反比例函数', 'k=xy 定值']
+    };
+  }
+
+  /* 坐标判断点与圆的位置关系：比较 OP² = x² + y² 与 r²。 */
+  var COORDPT_PYTH = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [0, 5, 5], [0, 7, 7]];
+  function genCoordPtCirc(r) {
+    var t = pick(r, COORDPT_PYTH), x, y, rad = t[2], kind;
+    if (r() < 0.45) {                       /* 圆上 */
+      x = t[0]; y = t[1]; kind = 1;
+    } else {
+      var inner = [[0, 0], [1, 1], [rad - 1, 0], [0, rad - 1], [1, 2]]
+        .filter(function (p) { return p[0] * p[0] + p[1] * p[1] < rad * rad; });
+      var outer = [[rad, rad], [rad + 1, 0], [0, rad + 1], [rad - 1, rad], [rad + 2, rad + 2]]
+        .filter(function (p) { return p[0] * p[0] + p[1] * p[1] > rad * rad; });
+      var pool = r() < 0.5 ? inner : outer, pt = pick(r, pool);
+      x = pt[0]; y = pt[1]; kind = (pool === inner) ? 0 : 2;
+    }
+    var dist2 = x * x + y * y;
+    return {
+      id: 'drill.coordptcirc', kind: 'coordptcirc', title: '坐标判断点与圆位置',
+      prompt: '平面直角坐标系中，以原点 O 为圆心，' + rad + ' 为半径作圆，则点 (' + d(x) + ', ' + d(y) + ') 在______（圆内、圆上、圆外）。',
+      fields: [{ type: 'choice', label: '', ans: kind, options: ['圆内', '圆上', '圆外'] }],
+      tip: '不用开方：算 OP² = x² + y² 与 r² 比大小；OP² < r² 在内，= 在上，> 在外。',
+      explain: ['OP² = ' + d(x) + '² + ' + d(y) + '² = ' + dist2 + '，r² = ' + rad + '² = ' + (rad * rad) + '。',
+        '所以 OP ' + ['<', '=', '>'][kind] + ' r，点在' + ['圆内', '圆上', '圆外'][kind] + '。',
+        '坑：把半径与直径混（要用 r²，不是 (2r)²）；负坐标平方后仍为正。'],
+      kp: ['圆的基本性质', '点与圆的位置关系', '坐标']
+    };
+  }
+
+  /* 直角三角形内切圆 + 连 OA、OB 求扇形阴影面积：∠AOB = 135°，r = (a+b−c)/2。 */
+  var INC_AREA_TRIPLES = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [12, 16, 20]];
+  function genIncircleArea(r) {
+    var t = pick(r, INC_AREA_TRIPLES), swap = r() < 0.5;
+    var a = swap ? t[1] : t[0], b = swap ? t[0] : t[1], c = t[2];
+    var rad = (a + b - c) / 2, k = 3 * rad * rad / 8; /* S = 135/360 · π r² = 3r²/8 · π */
+    return {
+      id: 'drill.incirclearea', kind: 'incirclearea', title: '内切圆与扇形阴影面积',
+      prompt: '在 Rt△ABC 中，∠ACB = 90°，AC = ' + b + '，BC = ' + a + '，⊙O 是 △ABC 的内切圆，连接 OA、OB，则图中阴影部分（扇形 AOB）的面积是 kπ，求 k。',
+      fields: [{ type: 'num', label: 'k =', ans: k }],
+      tip: '直角三角形内切圆半径 r = (a + b − c)/2；OA、OB 平分 ∠A、∠B，所以 ∠AOB = 180° − (∠A+∠B)/2 = 135°。',
+      explain: ['斜边 AB = ' + c + '，内切圆半径 r = (' + a + ' + ' + b + ' − ' + c + ') ÷ 2 = ' + rad + '（也可用面积法 r = ab/(a+b+c)）。',
+        'OA、OB 分别平分 ∠A、∠B，∠A + ∠B = 90°，所以 ∠AOB = 180° − 45° = 135°。',
+        '扇形 AOB 面积 = 135/360 × π × ' + rad + '² = ' + frac(k) + 'π，所以 k = ' + frac(k) + '。',
+        '坑：把 ∠AOB 当成 90° 或 45°；把阴影当成「扇形 − 三角形」。'],
+      kp: ['三角形的内切圆', '扇形面积', '直角三角形']
+    };
+  }
+
+  /* 角平分线 + 等腰 ⇒ 平行 ⇒ 证切线：AE 平分 ∠BAC，F 在 AB 上且 FA = FE，∠C = 90°。 */
+  function genTanBisect(r) {
+    var th = pick(r, [20, 25, 30, 35, 40]), v = ri(r, 0, 2);
+    if (v === 0) {
+      return {
+        id: 'drill.tanbisect', kind: 'tanbisect', title: '角平分线+等腰证切线',
+        prompt: '在 △ABC 中，∠C = 90°，AE 平分 ∠BAC 交 BC 于 E，点 F 在 AB 上且 FA = FE，以 F 为圆心、FA 为半径作 ⊙F。若 ∠BAC = ' + (2 * th) + '°，则直线 BC 与 ⊙F 的位置关系及依据是（　）',
+        fields: [{ type: 'choice', label: '', ans: 0, options: [
+          '相切：由 FA=FE 与角平分线得 EF ∥ AC，从而 EF ⊥ BC',
+          '相交：圆心 F 到 BC 的距离小于半径 FA',
+          '相切：由勾股逆定理得 ∠FEB = 90°',
+          '相离：F 在 △ABC 内部且不在 BC 上'
+        ] }],
+        tip: '连半径 FE：FA = FE 得等腰；再借角平分线把 ∠FAE 换成 ∠EAC，就得 EF ∥ AC。',
+        explain: ['F 在 AB 上，所以 ∠FAE = ∠BAE = ' + th + '°（AE 平分 ∠BAC）。',
+          'FA = FE ⇒ △FAE 等腰 ⇒ ∠FEA = ∠FAE = ' + th + '° = ∠EAC ⇒ EF ∥ AC。',
+          '∠C = 90° ⇒ AC ⊥ BC ⇒ EF ⊥ BC，半径 FE 垂直于直线 BC，所以 BC 是 ⊙F 的切线。',
+          '坑：只写「BC 是切线」不给「EF ∥ AC」这一步；或误用勾股逆定理（题中没给三边长度）。'],
+        kp: ['切线的判定', '角平分线', '等腰三角形']
+      };
+    }
+    if (v === 1) {
+      return {
+        id: 'drill.tanbisect', kind: 'tanbisect', title: '角平分线+等腰证切线',
+        prompt: '在 △ABC 中，AE 平分 ∠BAC，点 F 在 AB 上且 FA = FE。若 ∠BAC = ' + (2 * th) + '°，求 ∠AEF 的度数。',
+        fields: [{ type: 'num', label: '∠AEF =', ans: th, unit: '°' }],
+        tip: 'F 在 AB 上 ⇒ ∠FAE 就是 ∠BAE = ½∠BAC；再用 FA = FE 得底角相等。',
+        explain: ['AE 平分 ∠BAC = ' + (2 * th) + '°，F 在 AB 上，所以 ∠FAE = ∠BAE = ' + th + '°。',
+          'FA = FE ⇒ ∠FEA = ∠FAE = ' + th + '°，所以 ∠AEF = ' + th + '°。',
+          '这一步是「EF ∥ AC」的关键：∠AEF = ∠EAC = ' + th + '°（内错角相等）。'],
+        kp: ['切线的判定', '角平分线', '等腰三角形']
+      };
+    }
+    return {
+      id: 'drill.tanbisect', kind: 'tanbisect', title: '角平分线+等腰证切线',
+      prompt: '在 △ABC 中，AE 平分 ∠BAC，点 F 在 AB 上且 FA = FE。若 ∠BAC = ' + (2 * th) + '°，求 △AEF 的顶角 ∠EFA 的度数。',
+      fields: [{ type: 'num', label: '∠EFA =', ans: 180 - 2 * th, unit: '°' }],
+      tip: '两个底角都是 ½∠BAC，顶角 = 180° − 2 × ½∠BAC = 180° − ∠BAC。',
+      explain: ['∠FAE = ∠FEA = ' + th + '°，所以 ∠EFA = 180° − ' + th + '° − ' + th + '° = ' + (180 - 2 * th) + '°。',
+        '顺带得到 ∠BFE = 180° − ∠EFA = ' + (2 * th) + '°；配合 ∠ABC = ' + (90 - 2 * th) + '° 可验证 FE ⊥ BC。'],
+      kp: ['切线的判定', '等腰三角形']
+    };
+  }
+
+  /* 圆内角平分线型相似：BE 平分 ∠ABC ⇒ △AED ∽ △BEA ⇒ AE² = BE·DE ⇒ BD = BE − DE。
+     另含尺规作角平分线的第一步辨析。 */
+  function genAngBiSim(r) {
+    var v = ri(r, 0, 2);
+    if (v === 0) {
+      return {
+        id: 'drill.angbisim', kind: 'angbisim', title: '圆内角平分线型相似',
+        prompt: '尺规作 ∠ABC 的平分线 BD（交 AC 于 D，交 ⊙O 于 E）时，下列作法正确的是（　）',
+        fields: [{ type: 'choice', label: '', ans: 0, options: [
+          '以 B 为圆心画弧交 BA、BC 于 M、N，再分别以 M、N 为圆心、大于 ½MN 为半径画弧交于 P，作射线 BP',
+          '以 B 为圆心画弧交 BA 于 M，再以 M 为圆心画弧交 BC 于 N，连接 MN',
+          '用量角器量出 ∠ABC 的度数，再取一半作射线',
+          '分别以 A、C 为圆心画弧交于 P，连接 BP'
+        ] }],
+        tip: '角平分线的尺规作图靠「等半径截两边 + 等半径画交弧」，依据是全等（SSS）；不能用带刻度量角器。',
+        explain: ['以 B 为圆心任意长为半径画弧，在两边截得 BM = BN；',
+          '再以 M、N 为圆心、相同且大于 ½MN 的半径画弧交于 P，则 MP = NP；',
+          '由 SSS 得 △BMP ≌ △BNP，所以 ∠ABP = ∠PBC，射线 BP 即平分线。',
+          '坑：第二次两弧半径必须相等且大于 ½MN，否则两弧不相交；尺规作图不带刻度。'],
+        kp: ['尺规作图', '角平分线']
+      };
+    }
+    var a = ri(r, 2, 7), b = a + ri(r, 1, 5), de = a * a / b;
+    if (v === 1) {
+      return {
+        id: 'drill.angbisim', kind: 'angbisim', title: '圆内角平分线型相似',
+        prompt: '△ABC 内接于 ⊙O，BE 平分 ∠ABC 交 AC 于点 D，交 ⊙O 于点 E，连接 AE。若 AE = ' + a + '，BE = ' + b + '，求 BD 的长。',
+        fields: [{ type: 'num', label: 'BD =', ans: b - de }],
+        tip: '先证 △AED ∽ △BEA 得 AE² = BE·DE，求出 DE，再用 BD = BE − DE（别把 BD 当成 DE）。',
+        explain: ['∠EAC = ∠EBC（同弧 EC）= ∠ABE（BE 平分 ∠ABC），且 ∠AED = ∠BEA，所以 △AED ∽ △BEA。',
+          '由 DE/AE = AE/BE 得 DE = AE²/BE = ' + a + '²/' + b + ' = ' + frac(de) + '。',
+          'B、D、E 共线且 D 在 B、E 之间，所以 BD = BE − DE = ' + b + ' − ' + frac(de) + ' = ' + frac(b - de) + '。',
+          '坑：直接把 BD 当成 DE；或相似对应边配反写成 AE² = BE·BD。'],
+        kp: ['相似三角形', '圆周角', '角平分线']
+      };
+    }
+    return {
+      id: 'drill.angbisim', kind: 'angbisim', title: '圆内角平分线型相似',
+      prompt: '△ABC 内接于 ⊙O，BE 平分 ∠ABC 交 AC 于点 D，交 ⊙O 于点 E，连接 AE。若 AE = ' + a + '，BE = ' + b + '，求 DE 的长。',
+      fields: [{ type: 'num', label: 'DE =', ans: de }],
+      tip: '角平分线 + 同弧等角 ⇒ △AED ∽ △BEA ⇒ AE² = BE·DE。',
+      explain: ['∠EAC = ∠EBC = ∠ABE，∠AED = ∠BEA，所以 △AED ∽ △BEA。',
+        '对应边成比例：DE/AE = AE/BE，所以 DE = AE²/BE = ' + a + '²/' + b + ' = ' + frac(de) + '。',
+        '坑：把对应边配成 DE/BE = AE/AE；或忘记 D 在 BE 上。'],
+      kp: ['相似三角形', '圆周角', '角平分线']
+    };
+  }
+
+  /* 以竖直线段 CD 为直径的圆与 y 轴相切：圆心横坐标 = 半径 ⟺ |x_D| = CD/2。 */
+  function genDiamTangent(r) {
+    var T = ri(r, 1, 4), p = ri(r, -T - 2, -T - 1);
+    var q = 2 - T * T - (p + 3) * T;       /* 使 y = −x + 2 与 y = x² + px + q 的竖直线段 CD 在 x=T 处满足相切 */
+    var v = ri(r, 0, 2), yD = T * T + p * T + q, yC = -T + 2;
+    var para = poly2(1, p, q);              /* 统一用 poly2 排版，避免出现「x² + −5x」 */
+    function tpoly(b, c) { return 't² ' + (b >= 0 ? '+ ' : '− ') + Math.abs(b) + 't ' + (c >= 0 ? '+ ' : '− ') + Math.abs(c); }
+    var head = '已知抛物线 y = ' + para + '，直线 l: y = −x + 2。点 D 是抛物线上在直线 l 下方、y 轴右侧的一动点，过 D 作 CD ∥ y 轴交 l 于 C，以 CD 为直径作 ⊙E。';
+    var eqLine = '整理得 ' + tpoly(p + 3, q - 2) + ' = 0，解得 t = ' + T + ' 或 ' + d(-(p + 3) - T) + '（在 y 轴左侧，舍去）。';
+    if (v === 0) {
+      return {
+        id: 'drill.diamtangent', kind: 'diamtangent', title: '坐标圆·直径与 y 轴相切',
+        prompt: head + '当 ⊙E 与 y 轴相切时，求点 D 的横坐标。',
+        fields: [{ type: 'num', label: 'D 的横坐标 =', ans: T }],
+        tip: 'CD 竖直 ⇒ 圆心 E 的横坐标 = x_D，半径 = CD/2；与 y 轴相切 ⇒ x_D = CD/2（右侧取正）。',
+        explain: ['设 D(t, ' + para + ')，则 C(t, −t + 2)。',
+          'CD = y_C − y_D = (−t + 2) − (' + para + ')。',
+          '圆心 E 横坐标为 t，半径 = CD/2；与 y 轴相切得 t = CD/2，即 2t = CD。',
+          eqLine, '所以 D 的横坐标为 ' + T + '。'],
+        kp: ['直线与圆的位置关系', '二次函数', '坐标']
+      };
+    }
+    if (v === 1) {
+      return {
+        id: 'drill.diamtangent', kind: 'diamtangent', title: '坐标圆·直径与 y 轴相切',
+        prompt: head + '当 ⊙E 与 y 轴相切时，求直径 CD 的长。',
+        fields: [{ type: 'num', label: 'CD =', ans: 2 * T }],
+        tip: '与 y 轴相切且圆心在 y 轴右侧 ⇒ 半径 = 圆心横坐标 = x_D，所以直径 CD = 2x_D。',
+        explain: ['设 D 的横坐标为 t（t > 0）。竖直线段 CD 的中点（圆心 E）横坐标也是 t。',
+          '⊙E 与 y 轴相切 ⇒ 半径 = t，即 CD/2 = t ⇒ CD = 2t。',
+          '由 CD = y_C − y_D = ' + tpoly(-(p + 1), 2 - q) + ' = 2t，解得 t = ' + T + '（另一根为负舍去）。',
+          '所以 CD = 2 × ' + T + ' = ' + (2 * T) + '。'],
+        kp: ['直线与圆的位置关系', '二次函数', '坐标']
+      };
+    }
+    return {
+      id: 'drill.diamtangent', kind: 'diamtangent', title: '坐标圆·直径与 y 轴相切',
+      prompt: head + '当 ⊙E 与 y 轴相切时，求点 D 的纵坐标。',
+      fields: [{ type: 'num', label: 'D 的纵坐标 =', ans: yD }],
+      tip: '先用「相切 ⇒ x_D = CD/2」求出 x_D，再代回抛物线解析式求纵坐标。',
+      explain: ['设 D(t, y_D)，C(t, −t + 2)。圆心 E 横坐标为 t、半径为 CD/2，与 y 轴相切 ⇒ t = CD/2。',
+        eqLine,
+        '代回抛物线：y_D = ' + T + '² ' + (p >= 0 ? '+ ' : '− ') + Math.abs(p) + '×' + T + ' ' +
+          (q >= 0 ? '+ ' : '− ') + Math.abs(q) + ' = ' + d(yD) + '。',
+        '验算：y_C = ' + d(yC) + '，CD = ' + d(yC - yD) + ' = 2t ✓。'],
+      kp: ['直线与圆的位置关系', '二次函数', '坐标']
+    };
+  }
+
+  /* 圆上点到定直线距离最值 ⇒ 面积最大：底边 OF 固定，最大高 = d(E′,OF) + R。
+     S_max = ½·OF·(d + R) = r·v/2 + (r/2)√(h² + v²)。 */
+  function genCircleLineDist(r) {
+    var h = ri(r, 1, 4), v = ri(r, 2, 5), K = h * h + v * v;
+    var sq = Math.round(Math.sqrt(K));
+    if (sq * sq === K) v = v + 1, K = h * h + v * v;  /* 避开完全平方，保留 p + q√K 形式 */
+    var rad = pick(r, [2, 4, 6]);
+    var P = rad * v / 2, Q = rad / 2;
+    return {
+      id: 'drill.circlelinedist', kind: 'circlelinedist', title: '圆上点到直线距离最值',
+      prompt: 'O(0, 0)、H(' + d(-h) + ', 0)，过 H 作 HF ⊥ x 轴，F(' + d(-h) + ', ' + v + ')，连接 OF。⊙E′ 的圆心为 (' + rad + ', 0)，半径为 ' + rad + '（与 y 轴相切），P 是 ⊙E′ 上任意一点。当 △OFP 面积最大时，最大值可写成 p + q√' + K + ' 的形式，求 p 与 q。',
+      fields: [{ type: 'num', label: 'p =', ans: P }, { type: 'num', label: 'q =', ans: Q }],
+      tip: '底边 OF 固定，面积最大 ⟺ P 到直线 OF 的距离最大；圆上点到定直线的最大距离 = 圆心到直线的距离 + 半径。',
+      explain: ['OF = √(' + h + '² + ' + v + '²) = √' + K + '；直线 OF 过 O 与 F，方程为 ' + v + 'x + ' + h + 'y = 0。',
+        '圆心 E′(' + rad + ', 0) 到 OF 的距离 d = |' + v + '×' + rad + '|/√' + K + ' = ' + (v * rad) + '/√' + K + '。',
+        'P 到 OF 的最大距离 = d + R = ' + (v * rad) + '/√' + K + ' + ' + rad + '。',
+        'S_max = ½ × √' + K + ' × (' + (v * rad) + '/√' + K + ' + ' + rad + ') = ' + P + ' + ' + Q + '√' + K + '，即 p = ' + P + '、q = ' + Q + '。',
+        '坑：用 d − R 求的是最小距离；别忘了面积还要乘 ½ × OF。'],
+      kp: ['圆与直线', '点到直线距离', '面积最值']
+    };
+  }
+
+  /* 一般三角形内接矩形（一边在底边 BC 上）：由 △APN ∽ △ABC 得 PN/BC = (AD−PQ)/AD。
+     情境 A：PN = m·PQ 求周长；情境 B：面积最大时的 PQ 与 S_max；情境 C：给 PQ 求 PN。 */
+  var TRIREC_L = [6, 8, 9, 10, 12], TRIREC_H = [4, 5, 6, 8, 9];
+  function genTriRecMax(r) {
+    var L = pick(r, TRIREC_L), H = pick(r, TRIREC_H), v = ri(r, 0, 2);
+    if (v === 0) {
+      var m = ri(r, 1, 3), x = L * H / (L + m * H), perim = 2 * (m + 1) * x;
+      return {
+        id: 'drill.trirecmax', kind: 'trirecmax', title: '一般三角形内接矩形',
+        prompt: '在 △ABC 中，AD 是高，矩形 PQMN 的顶点 P、N 分别在边 AB、AC 上，Q、M 在边 BC 上。BC = ' + L + ' cm，AD = ' + H + ' cm。若 PN = ' + m + 'PQ，求矩形 PQMN 的周长（cm）。',
+        fields: [{ type: 'num', label: '周长 =', ans: perim, unit: 'cm' }],
+        tip: '由 PN ∥ BC 得 △APN ∽ △ABC，对应高之比 = 相似比：PN/BC = (AD − PQ)/AD。',
+        explain: ['设 PQ = x，则 PN = ' + m + 'x，△APN 的高 AE = AD − PQ = ' + H + ' − x。',
+          '△APN ∽ △ABC ⇒ PN/BC = AE/AD，即 ' + m + 'x/' + L + ' = (' + H + ' − x)/' + H + '。',
+          '解得 x = ' + frac(x) + ' cm，PN = ' + m + 'x = ' + frac(m * x) + ' cm。',
+          '周长 = 2(PQ + PN) = 2 × ' + frac(x + m * x) + ' = ' + frac(perim) + ' cm。',
+          '坑：把高之比写成 PQ/AD；或求出 PQ 就停，忘了题目要周长。'],
+        kp: ['相似三角形', 'A 型相似', '内接矩形']
+      };
+    }
+    if (v === 1) {
+      return {
+        id: 'drill.trirecmax', kind: 'trirecmax', title: '一般三角形内接矩形',
+        prompt: '在 △ABC 中，AD 是高，矩形 PQMN 的顶点 P、N 分别在边 AB、AC 上，Q、M 在边 BC 上。BC = ' + L + ' cm，AD = ' + H + ' cm。当 PQ 为多少时矩形 PQMN 的面积最大？最大面积是多少？（依次填 PQ 与最大面积）',
+        fields: [{ type: 'num', label: 'PQ =', ans: H / 2, unit: 'cm' }, { type: 'num', label: '最大面积 =', ans: L * H / 4, unit: 'cm²' }],
+        tip: '设 PQ = x，则 PN = ' + L + '(' + H + ' − x)/' + H + '，面积 S = x·PN = −(' + L + '/' + H + ')x² + ' + L + 'x，顶点在 x = H/2。',
+        explain: ['由 △APN ∽ △ABC 得 PN/BC = (AD − PQ)/AD，设 PQ = x，则 PN = ' + L + '(' + H + ' − x)/' + H + '。',
+          'S = x · ' + L + '(' + H + ' − x)/' + H + ' = −(' + d(L / H) + ')x² + ' + L + 'x。',
+          '开口向下，顶点横坐标 x = ' + H + '/2 = ' + frac(H / 2) + ' cm 时取最大值。',
+          'S_max = ' + L + ' × ' + H + ' ÷ 4 = ' + frac(L * H / 4) + ' cm²（恰为 △ABC 面积的一半）。'],
+        kp: ['相似三角形', '二次函数最值', '内接矩形']
+      };
+    }
+    var x0 = ri(r, 1, H - 1), pn = L * (H - x0) / H;
+    return {
+      id: 'drill.trirecmax', kind: 'trirecmax', title: '一般三角形内接矩形',
+      prompt: '在 △ABC 中，AD 是高，矩形 PQMN 的顶点 P、N 分别在边 AB、AC 上，Q、M 在边 BC 上。BC = ' + L + ' cm，AD = ' + H + ' cm。若 PQ = ' + x0 + ' cm，求 PN 的长（cm）。',
+      fields: [{ type: 'num', label: 'PN =', ans: pn, unit: 'cm' }],
+      tip: '不要当成「平行线分线段成比例」瞎套：先用 PN ∥ BC 得 △APN ∽ △ABC，再用高之比 AE/AD。',
+      explain: ['AE = AD − PQ = ' + H + ' − ' + x0 + ' = ' + (H - x0) + ' cm。',
+        '△APN ∽ △ABC ⇒ PN/BC = AE/AD ⇒ PN = ' + L + ' × ' + (H - x0) + '/' + H + ' = ' + frac(pn) + ' cm。',
+        '坑：误用 PQ/AD 当相似比（PQ 是矩形的高，不是小三角形的高 AE）。'],
+      kp: ['相似三角形', 'A 型相似', '内接矩形']
+    };
+  }
+
   var ENTRY = [
     {
       id: 'entry.21.1', group: '函数与图象', no: '21', title: '21(1) 求交点',
@@ -5158,7 +5560,8 @@ var MT = (function () {
         '（2026-12-20 按 12.19 数学思维课堂反馈补 5 类：相似对应边配对、圆中隐藏相似·一级结论、隐藏等角·认基础模型、从结论倒推比例式/相似与勾股辨析、相似判定 vs 全等判定对比。）' +
         '（2026-12-22 按 12 月月考失分与训练记录重合面补 8 类：中点轨迹、直角三角形内心轨迹、定角定长外心最值、开闭区间值域、铅垂高最大值、直角三角形存在性分类、文字约束与整数方案、弧中点与垂径求线段。）' +
         '（2026-12-22 按请假三天〔12.20–12.22〕学习内容补 4 类：圆中射影型相似、位似、直角三角形内接矩形最大面积、正五边形对角线。）' +
-        '【今日重点】12.19 老师反馈的 5 项与请假三天补录的 4 项全在「相似三角形」板块 15 张卡里；配套写第一组比例式的两个启动点另见「大题前两步 → 相似与比例线段」16/17。' +
+        '（2026-12-24 按第 17 周数学周练卷〔12.23〕卷面知识点补 12 类：根的定义整体代换、两期总额列式、单双循环比赛、二次函数三点比大小、反比例 k=xy 判断点、坐标判点与圆、内切圆扇形阴影、角平分线+等腰证切线、坐标圆直径与 y 轴相切、圆上点到直线距离最值、圆内角平分线型相似、一般三角形内接矩形最值。）' +
+        '【今日重点】12.19 老师反馈的 5 项与请假三天补录的 4 项全在「相似三角形」板块；配套写第一组比例式的两个启动点另见「大题前两步 → 相似与比例线段」16/17。' +
         '大题得分点（关联圆、拱桥、等腰存在性、开区间、等边外接圆弧长、平行弦、尺规找圆心、最短路径、11.25 的 16/17/18、12.02 的 13/15/16/17/18、期末 22/23、第 15 周 15、周末作业 16/17 前两步）归「大题前两步」。',
       newKp: ['最长弦与半径', '配方根号解', '首项系数≠1 因式分解', '弦切角', '圆心角求弦', '旋转路径长', '线上一点定位置', '隐圆最短距离',
         '正六边形边心距', '切线长求周长', '圆锥侧面最短路', '绕点旋转坐标', '反比例图象解不等式',
@@ -5502,7 +5905,20 @@ var MT = (function () {
             traps: ['影长必须是同一时刻测的；物高配物高、影长配影长。', '墙上影长是竖直高度，直接加回物高，不能除以影长再算一遍。', '测河宽分母是整条 PS = PQ + QS，不是 QS。'],
             model: '相似三角形应用举例（影长 / 影落墙 / 测河宽 / 镜子 / 标杆）。（教案《课程全策》第 8–9 课时。）',
             tryIt: '本板块「相似三角形应用」；A 型相似另见「隐藏等角·认基础模型」'
-          } }
+          } },
+        /* —— 2026-12-24 按第 17 周数学周练卷（12.23）卷面知识点补 12 类 —— */
+        { id: 'rootvalue', name: '根的定义·整体代换求值', group: '方程与代数', gen: genRootValue },
+        { id: 'growthsum', name: '增长率·两期总额列式', group: '方程与代数', gen: genGrowthSum },
+        { id: 'doubleloop', name: '单/双循环比赛场次', group: '方程与代数', gen: genDoubleLoop },
+        { id: 'quadcompare', name: '二次函数三点函数值比较', group: '二次函数', gen: genQuadCompare },
+        { id: 'invpoint', name: '反比例·k=xy 判断点', group: '反比例函数', gen: genInvPoint },
+        { id: 'coordptcirc', name: '坐标判断点与圆位置', group: '圆·概念与角', gen: genCoordPtCirc },
+        { id: 'incirclearea', name: '内切圆与扇形阴影面积', group: '圆·弧长面积与应用', gen: genIncircleArea },
+        { id: 'tanbisect', name: '角平分线+等腰证切线', group: '直线与圆', gen: genTanBisect },
+        { id: 'diamtangent', name: '坐标圆·直径与 y 轴相切', group: '直线与圆', gen: genDiamTangent },
+        { id: 'circlelinedist', name: '圆上点到直线距离最值', group: '圆·弧长面积与应用', gen: genCircleLineDist },
+        { id: 'angbisim', name: '圆内角平分线型相似', group: '相似三角形', gen: genAngBiSim },
+        { id: 'trirecmax', name: '一般三角形内接矩形最值', group: '相似三角形', gen: genTriRecMax }
       ]
     },
     {
@@ -5671,7 +6087,11 @@ var MT = (function () {
     /* 11.25 考点缺口补进基础快练的 5 类（2026-11-27） */
     'drill.twoans': 18, 'drill.diam45': 6, 'drill.gridcircle': 6, 'drill.shoot': 2, 'drill.eqarc': 1,
     'quiz.bsec': 12, 'quiz.bmiss': 28, 'quiz.apar': 6, 'quiz.arel': 5, 'quiz.aarch': 5,
-    'quiz.aiso': 4, 'quiz.arange': 5
+    'quiz.aiso': 4, 'quiz.arange': 5,
+    /* 2026-12-24 第 17 周周练卷新补 12 类（check-training.mjs pools 实测回填） */
+    'drill.rootvalue': 288, 'drill.growthsum': 15, 'drill.doubleloop': 22, 'drill.quadcompare': 240,
+    'drill.invpoint': 76, 'drill.coordptcirc': 56, 'drill.incirclearea': 12, 'drill.tanbisect': 15,
+    'drill.diamtangent': 24, 'drill.circlelinedist': 42, 'drill.angbisim': 61, 'drill.trirecmax': 234
   };
 
   /* ---------- 题目情境数（2026-11-23）----------
@@ -5707,7 +6127,11 @@ var MT = (function () {
     'quiz.b3': 5, 'quiz.b5': 2, 'quiz.b11': 2, 'quiz.b12': 1, 'quiz.b10': 1,
     'quiz.a8': 2, 'quiz.a15': 1, 'quiz.a16': 1, 'quiz.a17': 1, 'quiz.a18': 1,
     'quiz.bsec': 1, 'quiz.bmiss': 3, 'quiz.apar': 1, 'quiz.arel': 1, 'quiz.aarch': 1,
-    'quiz.aiso': 2, 'quiz.arange': 4
+    'quiz.aiso': 2, 'quiz.arange': 4,
+    /* 2026-12-24 第 17 周周练卷新补 12 类（情境数实测回填） */
+    'drill.rootvalue': 4, 'drill.growthsum': 1, 'drill.doubleloop': 2, 'drill.quadcompare': 36,
+    'drill.invpoint': 4, 'drill.coordptcirc': 1, 'drill.incirclearea': 1, 'drill.tanbisect': 3,
+    'drill.diamtangent': 9, 'drill.circlelinedist': 1, 'drill.angbisim': 3, 'drill.trirecmax': 3
   };
   MODULES.forEach(function (m) {
     (m.kinds || []).forEach(function (k) {
@@ -8162,10 +8586,10 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     ));
     head.appendChild(h('div', { class: 'small muted', style: 'margin-top:8px' },
       isItems
-        ? '「开始一轮」从全部得分点混抽 3 个；每个得分点可单独练 1 题；板块标题右侧按该板块每个得分点各出 1 题。「练没练过的题型」专挑还没练过的得分点。'
+        ? '「开始一轮」从全部得分点混抽 3 个；每个得分点可单独练 1 题；板块标题右侧按该板块每个得分点各出 1 题。「练没练过的题型」专挑还没练过的得分点；随机题练习可点「跳过此题（换一道）」。'
         : ('「开始一轮」按题型混抽（每次不同）；每个题型可以单独连做 3 题（专项）。' +
-           '「练没练过的题型」从还没练过的题型里各抽 1 题；题型卡的「练没见过的情境」只出固定情境题型里没见过的情境。' +
-           (showGroupHead ? '板块标题右侧「当前板块随机题练习」按该板块题型各出 1~2 题。' : '「当前板块随机题练习」按本页题型各出 1~2 题。'))
+           '「练没练过的题型」从还没练过的题型里各抽 1 题（可点「跳过此题（换一道）」换同题型新题）；题型卡的「练没见过的情境」只出固定情境题型里没见过的情境。' +
+           (showGroupHead ? '板块标题右侧「当前板块随机题练习」按该板块题型各出 1~2 题，尽量抽没做过的新题（优先新情境），不想做的可点「跳过此题（换一道）」。' : '「当前板块随机题练习」按本页题型各出 1~2 题，尽量抽没做过的新题（优先新情境），不想做的可点「跳过此题（换一道）」。'))
     ));
     var list = h('div', { style: 'margin-top:4px' });
     groups.forEach(function (g) {
@@ -8363,8 +8787,42 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     S.view = 'practice';
     nextQuestion();
   }
-  /* 当前板块随机题：每种题型先保证 1 题，再掷骰子加 1 题（1~2 次），题数 = 板块题型数 ~ 2 倍。
-     队列现场生成，「再来一轮」走 sess.replay 重放同一板块规则，不退化成全场混抽。 */
+  /* 已做过的具体题目（sig）与情境（skel）：「当前板块随机题练习」出新题用。
+     两把指纹都自带 mod.kind 前缀，直接全局收即可；老记录缺字段就当没做过，不误杀新题。 */
+  function seenOfRecs() {
+    var sig = {}, skel = {};
+    DB.recs.forEach(function (r) {
+      if (!r) return;
+      if (r.sig) sig[r.sig] = 1;
+      if (r.skel) skel[r.skel] = 1;
+    });
+    return { sig: sig, skel: skel };
+  }
+  /* 板块随机抽一道题：优先从该题型的完整题库（与覆盖率同一把尺子）里等概率随机挑
+     「没做过、且是新情境」的题；没有全新情境时退而挑「没做过的新数值题」；
+     全做过才随机 seed 兜底并避开本轮已出。不按顺序发题，所以每次点仍是随机的，只是尽量不给旧题。 */
+  function pickFreshGroupQ(mod, id, used, seen) {
+    var list = [];
+    try { list = MT.enumerateKind(mod, id) || []; } catch (e) { list = []; }
+    var t1 = [], t2 = [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (used.sig[it.key] || seen.sig[it.key]) continue;
+      if (!used.skel[it.skel] && !seen.skel[it.skel]) t1.push(it);
+      else t2.push(it);
+    }
+    var cand = t1.length ? t1 : (t2.length ? t2 : null);
+    if (cand) return cand[Math.floor(Math.random() * cand.length)].q;
+    var q, key, tries = 0;
+    do {
+      q = MT.gen(mod, id, (Math.random() * 1e9) | 0);
+      key = MT.sigOf(q);   /* 同一把指纹尺子：去重、覆盖、未覆盖都认它 */
+      tries++;
+    } while (used.sig[key] && tries < 6);
+    return q;
+  }
+  /* 当前板块随机题：每种题型先保证 1 题，再掷骰子加 1 题（1~2 次），题数 = 板块题型数 ~ 2 倍，
+     尽量抽历史没做过的新题（优先新情境）。队列现场生成，「再来一轮」走 sess.replay 重放同一板块规则。 */
   function startGroupRandom(mod, kinds) {
     if (!kinds || !kinds.length) { startSession(mod, null, 8); return; }
     var isItems = !MT.moduleById(mod).kinds;   /* 大题前两步是固定得分点：每种只出 1 题，避免同题重复 */
@@ -8373,26 +8831,63 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
       pool.push(k.id);
       if (!isItems && Math.random() < 0.5) pool.push(k.id);
     });
-    var ids = shuffle(pool), seen = {}, qs = [];
+    var ids = shuffle(pool), seen = seenOfRecs(), used = { sig: {}, skel: {} }, qs = [];
     ids.forEach(function (id) {
-      var q, key, tries = 0;
-      do {
-        q = MT.gen(mod, id, (Math.random() * 1e9) | 0);
-        key = MT.sigOf(q);   /* 同一把指纹尺子：去重、覆盖、未覆盖都认它 */
-        tries++;
-      } while (seen[key] && tries < 6);   /* 同题型出两遍时，尽量不撞同一题干 */
-      seen[key] = true;
+      var q = pickFreshGroupQ(mod, id, used, seen);
+      used.sig[MT.sigOf(q)] = true;
+      used.skel[MT.skelOf(q)] = true;
       qs.push(q);
     });
     S.mode = 'new';
     S.example = false;
     S.back = null;
     var sess = { mod: mod, kind: null, total: qs.length, done: 0, right: 0, t0: Date.now(),
-      queue: qs, groupLabel: '本板块 ' + kinds.length + (isItems ? ' 个得分点 · 各 1 题' : ' 个题型 · 每种 1~2 题') };
+      queue: qs, skippable: true, used: used, seen: seen,
+      groupLabel: '本板块 ' + kinds.length + (isItems ? ' 个得分点 · 各 1 题' : ' 个题型 · 每种 1~2 题') + ' · 新题优先' };
     sess.replay = function () { startGroupRandom(mod, kinds); };
     S.sess = sess;
     S.view = 'practice';
     nextQuestion();
+  }
+  /* 队列练习跳过（板块随机 / 没练过的题型）：不写记录、不算对错，
+     把当前位置换成同题型的另一道新题（题量与题型覆盖都不缩水）。
+     同题型没有可替换的题（如固定得分点只有 1 题）时，直接删掉这一题顺延到下一题。 */
+  function skipGroupQuestion() {
+    var s = S.sess;
+    if (!s || !s.skippable || s.done >= s.total || !S.q) return;
+    var mod = s.mod, kind = S.q.kind || (s.queue[s.done] && s.queue[s.done].kind);
+    var used = s.used = s.used || { sig: {}, skel: {} }, seen = s.seen || seenOfRecs();
+    var oldSig = MT.sigOf(S.q), oldSkel = MT.skelOf(S.q);
+    used.sig[oldSig] = true;   /* 跳过的题本轮不再出现，但没写记录，下次板块随机仍可能再抽到 */
+    used.skel[oldSkel] = true;
+    var next = null;
+    if (kind) {
+      var list = [];
+      try { list = MT.enumerateKind(mod, kind) || []; } catch (e) { list = []; }
+      var t1 = [], t2 = [];
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        if (used.sig[it.key] || seen.sig[it.key]) continue;
+        if (!used.skel[it.skel] && !seen.skel[it.skel]) t1.push(it); else t2.push(it);
+      }
+      var cand = t1.length ? t1 : (t2.length ? t2 : null);
+      if (cand) next = cand[Math.floor(Math.random() * cand.length)].q;
+    }
+    s.skipped = (s.skipped || 0) + 1;
+    if (next) {
+      var ns = MT.sigOf(next);
+      used.sig[ns] = true; used.skel[MT.skelOf(next)] = true;
+      s.queue[s.done] = next;
+      S.q = next;
+      S.res = null; S.answered = false; S.choice = {}; S.hint = false; S.draft = null; S.lastVals = null;
+      S.t0 = Date.now(); S.dontKnow = false; S.scratch = false; S.fix = null; S.walk = null; S.recapOpen = false;
+      S.early = false;
+      render();
+    } else {
+      s.queue.splice(s.done, 1); s.total--;
+      save();
+      nextQuestion();
+    }
   }
   /* 专练未覆盖的题：按题型（得分点）排队，一题一抽；某类抽空就换下一个，全空提前收尾。
      题量按「还没做过的题数」封顶，不为了凑满 8 题重复出旧题。 */
@@ -8427,11 +8922,14 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     var ids = kindIdsOf(m).filter(function (id) { return kindStat(mod, id).n === 0; });
     if (!ids.length) { startSession(mod, null, mod === 'entry' ? 3 : 8); return; }
     var qs = ids.slice(0, 8).map(function (id) { return MT.gen(mod, id, (Math.random() * 1e9) | 0); });
+    var seen = seenOfRecs(), used = { sig: {}, skel: {} };
+    qs.forEach(function (q) { used.sig[MT.sigOf(q)] = true; used.skel[MT.skelOf(q)] = true; });
     S.mode = 'new';
     S.example = false;
     S.back = null;
     var sess = { mod: mod, kind: null, total: qs.length, done: 0, right: 0, t0: Date.now(),
-      queue: qs, groupLabel: '没练过的题型 · ' + qs.length + ' 个' };
+      queue: qs, skippable: true, used: used, seen: seen,
+      groupLabel: '没练过的题型 · ' + qs.length + ' 个' };
     sess.replay = function () { startFreshKinds(mod); };
     S.sess = sess;
     S.view = 'practice';
@@ -9002,7 +9500,8 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
           startExample(mod, kind);
         } }, '例题'),
         s.single ? h('button', { class: 'btn btn-ghost btn-sm', onclick: function () { go('report'); } }, '回报告页') :
-          (S.mode === 'wrong' ? h('button', { class: 'btn btn-ghost btn-sm', onclick: skipWrong }, '跳过本题（换一道）') : null)
+          (S.mode === 'wrong' ? h('button', { class: 'btn btn-ghost btn-sm', onclick: skipWrong }, '跳过本题（换一道）') :
+            (s.skippable ? h('button', { class: 'btn btn-ghost btn-sm', onclick: skipGroupQuestion }, '跳过此题（换一道）') : null))
       ));
       card.appendChild(h('div', { class: 'small muted' }, '负号写哪儿都算对；系数位只写一个「−」也算 −1；回车提交。'));
       if (S.scratch) card.appendChild(scratchPad());
@@ -9386,13 +9885,15 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     var mins = Math.max(1, Math.round((Date.now() - s.t0) / 60000));
     /* 专练未覆盖会提前收尾：分母按实际做了几题算，别显示 5/8 好像欠了 3 题 */
     var total = s.coveredOut ? s.done : s.total;
-    /* 跳过的不算分母：否则跳过一题会把正确率拉低，孩子会以为自己做错了 */
-    var answered = Math.max(0, total - (s.skipped || 0));
+    /* 错题库跳过是「推到明天」，那道没作答，不算分母；
+       板块随机跳过已换题（或删题顺延），队列里每道最终都作答了，分母仍是 total。 */
+    var answered = s.skippable ? total : Math.max(0, total - (s.skipped || 0));
     app.appendChild(h('div', { class: 'card', style: 'text-align:center;padding:28px 18px' },
       h('div', { style: 'font-size:44px;line-height:1.1' }, s.right === total ? '🎉' : (s.right / (total || 1) >= .6 ? '👍' : '💪')),
       h('h2', { style: 'margin:8px 0 4px' }, s.right + ' / ' + (answered || total) + ' 全对'),
       h('p', { class: 'muted' }, '用时约 ' + mins + ' 分钟 · 正确率 ' + pct(s.right, answered || total || 1) + '%' +
-        (s.skipped ? ' · 跳过 ' + s.skipped + ' 题（明天再来' + (s.supplemented ? '，已顺补 ' + s.supplemented + ' 题' : '') + '）' : '') +
+        (s.skipped ? (s.skippable ? ' · 跳过 ' + s.skipped + ' 题（已换题，不计入正确率）' :
+          ' · 跳过 ' + s.skipped + ' 题（明天再来' + (s.supplemented ? '，已顺补 ' + s.supplemented + ' 题' : '') + '）') : '') +
         (s.coveredOut ? ' · 这个范围里没做过的题已经做完了' : '')),
       h('div', { class: 'row', style: 'justify-content:center;margin-top:16px' },
         h('button', { class: 'btn btn-primary', onclick: function () {
@@ -9821,7 +10322,7 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     plan: function () { return dayPlan(0, 'drill'); }, planRound: dayPlan, planPeek: planPreview,
     roundOf: roundOf, hist: histOf,
     submit: submit, submitFix: submitFix, next: next, go: go, render: render,
-    skipWrong: skipWrong
+    skipWrong: skipWrong, skipGroupQuestion: skipGroupQuestion
   };
 })();
 </script>
