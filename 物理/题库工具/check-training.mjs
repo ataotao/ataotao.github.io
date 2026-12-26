@@ -73,7 +73,9 @@ function runCore() {
      （sensoralarm/replaceRx）、draw +1（lampcircuit）。nav 模块已于 2026-12-21 删除。 */
   /* 2026-12-21 月考补漏：model +2(atom/photo2circuit)、amount +1(effratio)、
      calc +2(csolve/inforead)、read +2(datatable/average) */
-  const want = [['model', 31], ['amount', 14], ['calc', 23], ['draw', 5], ['read', 10]];
+  /* 2026-12-26 第17周 A/B 卷补题：model +4(gear/rotary/switchdesign/thermistor)、
+     calc +3(motorpower/gear/kwh) */
+  const want = [['model', 35], ['amount', 14], ['calc', 26], ['draw', 5], ['read', 10]];
   const got = PT.modules.map((m) => [m.id, (m.kinds || []).length]);
   const bad = want.filter((w, i) => !got[i] || got[i][0] !== w[0] || got[i][1] !== w[1]);
   if (got.length !== want.length || bad.length) {

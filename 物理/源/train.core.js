@@ -1383,7 +1383,7 @@ var PT = (function () {
 
   /* ---------- 电学基础（第11周周练考点：电压 / 电阻 / 导体绝缘体 / 串并联） ---------- */
   function genModelVoltage(r) {
-    var v = ri(r, 0, 3);
+    var v = ri(r, 0, 4);
     if (v === 0) {
       var n = ri(r, 2, 4), U = 1.5 * n;
       return {
@@ -1417,6 +1417,17 @@ var PT = (function () {
                   '导体里的自由电荷平时做无规则热运动，不会形成电流；加上电压后才定向移动。',
                   '要得到持续电流，还要电路闭合。'],
         kp: ['电流的形成', '定向移动']
+      };
+    }
+    if (v === 4) {
+      return {
+        id: 'model.voltage', kind: 'voltage', title: '一节新干电池的电压',
+        prompt: '一节新干电池的电压为（　）',
+        fields: [choiceField(r, '1.5 V', ['220 V', '36 V', '2 V'])],
+        tip: '记住四个常见电压：干电池 1.5 V、铅蓄电池 2 V、家庭电路 220 V、人体安全电压不高于 36 V。',
+        explain: ['一节新干电池的电压是 1.5 V；两节串联才是 3 V。',
+                  '220 V 是家庭电路电压；不高于 36 V 才是人体安全电压；2 V 是一节铅蓄电池的电压。'],
+        kp: ['电压', '常见电压']
       };
     }
     return {
@@ -1529,7 +1540,7 @@ var PT = (function () {
   }
 
   function genModelConnection(r) {
-    var v = ri(r, 0, 3);
+    var v = ri(r, 0, 4);
     if (v === 0) {
       var isSeries = r() < 0.5;
       var right = isSeries ? '串联' : '并联';
@@ -1552,6 +1563,19 @@ var PT = (function () {
         explain: ['并联电路中，L₁、L₂ 各在一条支路，互不影响。', 'L₁ 断路后，L₂ 所在支路仍是通路，所以 L₂ 仍发光。'],
         fig: { type: 'circuit', kind: 'parallel-plain' }, figBefore: true,
         kp: ['电路', '并联', '故障']
+      };
+    }
+    if (v === 4) {
+      return {
+        id: 'model.connection', kind: 'connection', title: '用电器越多，总电阻越小',
+        prompt: '教室内同时开灯的用电器越多，电路中的总电阻会（　）',
+        fields: [choiceField(r, '变小（用电器并联，相当于增加了电流通路）',
+          ['变大（用电器越多阻碍越大）', '不变（总电阻只由电源决定）', '先变大后变小'])],
+        tip: '家庭、教室里的用电器都是并联：并联支路越多，总电阻越小，干路电流越大。',
+        explain: ['教室里的灯、风扇等用电器各在一条支路，互不影响，是并联。',
+                  '并联相当于给电流多开通道：1/R总 = 1/R₁ + 1/R₂ + …，支路越多，R总越小。',
+                  '电源电压不变，总电阻变小则干路总电流变大，所以同时开大功率用电器容易过载。'],
+        kp: ['并联', '总电阻', '安全用电']
       };
     }
     if (v === 2) {
@@ -2611,7 +2635,7 @@ var PT = (function () {
   }
 
   function genModelEnergy(r) {
-    var v = ri(r, 0, 4);
+    var v = ri(r, 0, 5);
     if (v === 0) {
       return {
         id: 'model.energy', kind: 'energy', title: '充电与供电',
@@ -2659,6 +2683,21 @@ var PT = (function () {
                   '放电时它把化学能转为电能向外供电，这时才是电源。',
                   '同一条：太阳能电池板永远是电源。'],
         kp: ['电路', '用电器', '元件角色']
+      };
+    }
+    if (v === 5) {
+      return {
+        id: 'model.energy', kind: 'energy', title: '电动机：转与不转的能量去向',
+        prompt: '给微型电动机加 3 V 电压时电动机不转，加 12 V 电压时电动机正常运转并匀速提升物体。关于两种状态的能量转化，正确的是（　）',
+        fields: [choiceField(r, '不转时电能主要转化为内能；正常运转时电能主要转化为机械能（另有少量内能）',
+          ['不转时电能主要转化为机械能；正常运转时全部转化为内能',
+           '两种状态都把电能全部转化为机械能',
+           '电压越大，电动机线圈的电阻越小，所以电流反而变小'])],
+        tip: '电动机卡住不转 = 纯电阻，电能全变内能；转起来后主要输出机械能，线圈仍会发热。',
+        explain: ['电压低、电动机不转时，没有机械能输出，消耗的电能全部转化为线圈的内能，此时可用 R=U/I 求线圈电阻。',
+                  '正常运转时，电能主要转化为机械能，还有一部分转化为线圈内能：P总 = P机 + P热。',
+                  '电压变大后电流反而变小，是因为转动的线圈产生反电动势，不再是纯电阻，不能再用 R=U/I 算工作电阻。'],
+        kp: ['能量转化', '非纯电阻', '电动机']
       };
     }
     return {
@@ -2741,21 +2780,41 @@ var PT = (function () {
   }
 
   function genAmountCompare(r) {
-    var dtA = pick(r, [40, 50, 60]), dtB = pick(r, [10, 15, 20, 25, 30]);
-    if (dtA <= dtB) dtA = dtB * 2;
-    var frac = dtA / dtB;
-    var ratio = Math.round(frac * 100) / 100;
+    if (ri(r, 0, 1) === 0) {
+      var dtA = pick(r, [40, 50, 60]), dtB = pick(r, [10, 15, 20, 25, 30]);
+      if (dtA <= dtB) dtA = dtB * 2;
+      var frac = dtA / dtB;
+      var ratio = Math.round(frac * 100) / 100;
+      return {
+        id: 'amount.ccompare', kind: 'ccompare', title: '比热容比较（Q、m 相同）',
+        prompt: '质量相同的 a、b 两种液体吸收相同热量，a 升温 ' + dtA + '℃，b 升温 ' + dtB + '℃。由 Q = cmΔt 可知（　）',
+        fields: [
+          choiceField(r, 'cₐ < cᵦ', ['cₐ > cᵦ', 'cₐ = cᵦ', '无法比较']),
+          { type: 'num', label: 'cᵦ 是 cₐ 的几倍（填数字）', ans: ratio, tol: 0.01 }
+        ],
+        tip: 'Q、m 相同时 c 与 Δt 成反比：升温多的比热容小。',
+        explain: ['c = Q/(mΔt)，Q、m 相同，所以比热容与升温成反比。',
+                  'Δtₐ=' + dtA + '℃ > Δtᵦ=' + dtB + '℃，所以 cₐ < cᵦ，cᵦ/cₐ = ' + fmtNum(ratio) + '。'],
+        kp: ['比热容', '控制变量']
+      };
+    }
+    /* 第17周 B2：相同加热器，质量与初温相同，由升温相同所需时间比较比热容（纯文字自洽，不假托图像） */
+    var tA = pick(r, [3, 4, 5, 6]), tB = pick(r, [8, 10, 12, 15]);
+    if (tB <= tA) tB = tA * 2;
+    var k = Math.round(tB / tA * 100) / 100;
     return {
-      id: 'amount.ccompare', kind: 'ccompare', title: '比热容比较（Q、m 相同）',
-      prompt: '质量相同的 a、b 两种液体吸收相同热量，a 升温 ' + dtA + '℃，b 升温 ' + dtB + '℃。由 Q = cmΔt 可知（　）',
+      id: 'amount.ccompare', kind: 'ccompare', title: '相同加热器比较比热容',
+      prompt: '用两个相同的电加热器，给质量和初温都相同的甲、乙两种液体同时加热。记录升高相同温度所需的时间：甲用时 ' + tA + ' min，乙用时 ' + tB + ' min。下列说法正确的是（　）',
       fields: [
-        choiceField(r, 'cₐ < cᵦ', ['cₐ > cᵦ', 'cₐ = cᵦ', '无法比较']),
-        { type: 'num', label: 'cᵦ 是 cₐ 的几倍（填数字）', ans: ratio, tol: 0.01 }
+        choiceField(r, '乙的比热容大于甲的比热容',
+          ['甲的比热容大于乙的比热容', '甲、乙的比热容相等', '加热时间越长，吸收的热量越少']),
+        { type: 'num', label: 'c乙 是 c甲 的几倍（填数字）', ans: k, tol: 0.01 }
       ],
-      tip: 'Q、m 相同时 c 与 Δt 成反比：升温多的比热容小。',
-      explain: ['c = Q/(mΔt)，Q、m 相同，所以比热容与升温成反比。',
-                'Δtₐ=' + dtA + '℃ > Δtᵦ=' + dtB + '℃，所以 cₐ < cᵦ，cᵦ/cₐ = ' + fmtNum(ratio) + '。'],
-      kp: ['比热容', '控制变量']
+      tip: '相同加热器 = 相同时间放热相同（Q = Pt）；升高相同温度，谁加热久谁吸热多、c 就大。',
+      explain: ['相同加热器在相同时间放出的热量相同，所以加热时间越长，液体吸收的热量越多：Q乙/Q甲 = t乙/t甲。',
+                'Q = cmΔt，m、Δt 相同，故 c 与 Q（也即与加热时间 t）成正比。',
+                't乙=' + tB + ' min > t甲=' + tA + ' min，所以 c乙 > c甲，c乙/c甲 = ' + tB + '/' + tA + ' = ' + fmtNum(k) + '。'],
+      kp: ['比热容', '加热时间', '控制变量']
     };
   }
 
@@ -2956,7 +3015,7 @@ var PT = (function () {
 
   /* ---------- 热学概念辨析（第13周 A 卷第 1、3、12 题） ---------- */
   function genModelConcept(r) {
-    var v = ri(r, 0, 7);
+    var v = ri(r, 0, 8);
     if (v === 0) {
       return {
         id: 'model.concept', kind: 'concept', title: '热传递传的是热量',
@@ -3046,6 +3105,19 @@ var PT = (function () {
                   '效率是有用功占总热量的比例：放出的热量多，比例不一定高。',
                   '效率高意味着同样的有用功只需要更少的燃料。'],
         kp: ['热值', '热机效率', '四冲程']
+      };
+    }
+    if (v === 8) {
+      return {
+        id: 'model.concept', kind: 'concept', title: '物态变化与吸放热',
+        prompt: '电蚊香运行时，蚊香液会逐渐减少并变成气态扩散到空气中。这一物态变化及吸放热情况是（　）',
+        fields: [choiceField(r, '汽化，吸热',
+          ['液化，放热', '凝固，放热', '升华，放热'])],
+        tip: '液态→气态叫汽化（吸热）；气态→液态叫液化（放热）；固→气叫升华（吸热）。',
+        explain: ['蚊香液原本是液态，运行时变成气态弥漫在房间里，液态变气态是汽化。',
+                  '汽化需要吸收热量（电热片正好提供这份热量）。',
+                  '别和液化搞反：液化是气态变液态，放热；升华是固态直接变气态，也吸热。'],
+        kp: ['物态变化', '汽化', '吸热']
       };
     }
     return {
@@ -4109,11 +4181,295 @@ var PT = (function () {
     };
   }
 
+  /* ================= 第17周 A/B 卷补进正式模块的题型（2026-12-26）
+     7 类新题型：非纯电阻电动机三功率、多挡位电热器（认模型/算到底）、
+     旋钮变阻器、kW·h 单位电功、条件电路选择、热敏电阻温度计。
+     全部文字情境、零图片依赖；固定案例表 pick(r, cases)，pools 与页面枚举口径一致。 ================= */
+
+  /* ---------- B10：非纯电阻·电动机三功率 ---------- */
+  function genCalcMotorPower(r) {
+    var cases = [
+      { us: 3, is: 0.6, ur: 12, ir: 0.4 },
+      { us: 2, is: 0.4, ur: 6, ir: 0.5 },
+      { us: 4, is: 0.5, ur: 12, ir: 0.6 }
+    ];
+    var c = pick(r, cases);
+    var R = Math.round(c.us / c.is * 100) / 100;
+    var ptot = Math.round(c.ur * c.ir * 100) / 100;
+    var pheat = Math.round(c.ir * c.ir * R * 100) / 100;
+    var pmech = Math.round((ptot - pheat) * 100) / 100;
+    return {
+      id: 'calc.motorpower', kind: 'motorpower', title: '电动机三功率',
+      prompt: '微型电动机接 ' + c.us + ' V 时不转，电流表示数为 ' + c.is + ' A；接 ' + c.ur + ' V 时正常运转，电流表示数为 ' + c.ir + ' A，并匀速提升物体。忽略温度对线圈电阻的影响。求：(1)线圈电阻；(2)正常工作时的总功率、热功率和机械功率。',
+      fields: [
+        choiceField(r, '不转时是纯电阻，可用 R=U/I 求线圈电阻；转动后不能再用 R=U/I',
+          ['任何时候都能用 R=U/I 求线圈电阻', '转动后线圈电阻为零，所以热功率为零', '不转时电流为零，无法求电阻'], '第 1 步 判状态：'),
+        { type: 'num', label: '第 2 步 线圈电阻 R =', ans: R, unit: 'Ω', tol: 0.01 },
+        { type: 'num', label: '第 3 步 总功率 P总 = UI =', ans: ptot, unit: 'W', tol: 0.01 },
+        { type: 'num', label: '第 4 步 热功率 P热 = I²R =', ans: pheat, unit: 'W', tol: 0.01 },
+        { type: 'num', label: '第 5 步 机械功率 P机 = P总 − P热 =', ans: pmech, unit: 'W', tol: 0.01 }
+      ],
+      tip: '卡住不转 = 纯电阻（R=U/I）；正常运转 = 非纯电阻：P总=UI、P热=I²R、P机=P总−P热。',
+      explain: ['不转时无机械能输出，电能全变内能：R = ' + c.us + ' ÷ ' + c.is + ' = ' + fmtNum(R) + ' Ω。',
+                '正常工作总功率：P总 = UI = ' + c.ur + ' × ' + c.ir + ' = ' + fmtNum(ptot) + ' W。',
+                '线圈发热功率：P热 = I²R = ' + c.ir + '² × ' + fmtNum(R) + ' = ' + fmtNum(pheat) + ' W。',
+                '机械功率：P机 = P总 − P热 = ' + fmtNum(ptot) + ' − ' + fmtNum(pheat) + ' = ' + fmtNum(pmech) + ' W。'],
+      kp: ['非纯电阻', '电功率', '电动机']
+    };
+  }
+
+  /* ---------- B8 / B13：多挡位电热器（挡位判断） ---------- */
+  function genModelGear(r) {
+    var cases = [
+      { title: '并联增挡：S₂ 控 R₁',
+        prompt: '某电热水壶接在 220 V 电源上，电热丝 R₂=220 Ω 一直接入，R₁=44 Ω 由开关 S₂ 控制与 R₂ 并联；S₁ 是干路总开关。只闭合 S₁ 与同时闭合 S₁、S₂ 相比，正确的是（　）',
+        right: '只闭合 S₁ 是保温挡；同时闭合 S₁、S₂ 是加热挡，加热挡功率是保温挡的 6 倍',
+        wrong: ['只闭合 S₁ 是加热挡；同时闭合 S₁、S₂ 是保温挡',
+                '同时闭合 S₁、S₂ 时 R₁ 被短路，总功率变小',
+                '两挡功率相同，因为电源电压不变'],
+        ratio: 6,
+        exp: ['只闭合 S₁ 时只有 R₂ 工作：P保 = U²/R₂ = 220²/220 = 220 W。',
+              '同时闭合 S₁、S₂ 时 R₁、R₂ 并联，总功率 P加 = U²/R₂ + U²/R₁ = 220 + 1100 = 1320 W。',
+              '并联多一条支路，总电阻变小、总功率变大，所以同时闭合是加热挡；1320 ÷ 220 = 6 倍。'] },
+      { title: '串联降挡：单刀双掷',
+        prompt: '某电热器电源电压 200 V，发热电阻 R₁=25 Ω，R₂=200 Ω。开关 S 接 a 时只有 R₁ 接入电路，接 b 时 R₁ 与 R₂ 串联接入。下列说法正确的是（　）',
+        right: '接 a 是加热挡；接 b 是保温挡，加热挡功率是保温挡的 9 倍',
+        wrong: ['接 b 是加热挡，因为串联的电阻更多',
+                '接 a、接 b 功率相同，因为电源电压不变',
+                '接 b 时 R₁ 两端电压变大，所以功率更大'],
+        ratio: 9,
+        exp: ['接 a：只有 R₁=25 Ω，P加 = U²/R₁ = 200²/25 = 1600 W。',
+              '接 b：R₁、R₂ 串联，总电阻 225 Ω，P保 = U²/(R₁+R₂) = 200²/225 W。',
+              '电压一定时 P = U²/R，总电阻越大功率越小，故接 a 加热、接 b 保温；P加/P保 = (R₁+R₂)/R₁ = 225/25 = 9 倍。'] }
+    ];
+    var c = pick(r, cases);
+    return {
+      id: 'model.gear', kind: 'gear', title: c.title, prompt: c.prompt,
+      fields: [
+        choiceField(r, c.right, c.wrong, '第 1 步 判挡位：'),
+        { type: 'num', label: '第 2 步 加热挡功率 ÷ 保温挡功率 =', ans: c.ratio, tol: 0.01 }
+      ],
+      tip: '电源电压一定，P = U²/R：总电阻小的挡位功率大（加热挡），总电阻大的功率小（保温挡）。',
+      explain: c.exp,
+      kp: ['电功率', '多挡位电热器', '电路分析']
+    };
+  }
+
+  /* ---------- B13：多挡位电热器（算到底，含 Q=W=Pt） ---------- */
+  function genCalcGear(r) {
+    var cases = [
+      { U: 200, I: 8, min: 4, R: 25, P: 1600, Q: 384000 },
+      { U: 220, I: 2, min: 5, R: 110, P: 440, Q: 132000 },
+      { U: 200, I: 0.04, min: 2, R: 5000, P: 8, Q: 960 }
+    ];
+    var c = pick(r, cases), t = c.min * 60;
+    return {
+      id: 'calc.gear', kind: 'gear', title: '电热器功率、电阻与产热',
+      prompt: '某电热器接在 ' + c.U + ' V 电源上，某挡位工作电流为 ' + c.I + ' A，持续 ' + c.min + ' min。求：(1)该挡位的实际功率；(2)接入电路的电阻；(3)这段时间产生的热量（电能全部转化为内能）。',
+      fields: [
+        choiceField(r, 'P = UI，R = U/I，纯电阻放热 Q = W = Pt',
+          ['P = U/I，R = UI，Q = Pt²', 'P = I²/U，Q = UIt²', 'Q = cmΔt，必须先知道质量'], '第 1 步 选公式：'),
+        { type: 'num', label: '第 2 步 实际功率 P =', ans: c.P, unit: 'W', tol: 0.01 },
+        { type: 'num', label: '第 3 步 电阻 R =', ans: c.R, unit: 'Ω', tol: 0.01 },
+        { type: 'num', label: '第 4 步 时间 t =', ans: t, unit: 's', tol: 1 },
+        { type: 'num', label: '第 5 步 产生的热量 Q =', ans: c.Q, unit: 'J', tol: 1 }
+      ],
+      tip: '电热丝是纯电阻：P=UI、R=U/I，电能全变内能 Q=W=Pt（t 先换成秒）。',
+      explain: ['实际功率：P = UI = ' + c.U + ' × ' + c.I + ' = ' + fmtNum(c.P) + ' W。',
+                '电阻：R = U/I = ' + c.U + ' ÷ ' + c.I + ' = ' + fmtNum(c.R) + ' Ω。',
+                '时间：t = ' + c.min + ' min = ' + t + ' s。',
+                '产热：Q = W = Pt = ' + fmtNum(c.P) + ' × ' + t + ' = ' + fmtNum(c.Q) + ' J。'],
+      kp: ['电功率', '电热', 'Q=W=Pt']
+    };
+  }
+
+  /* ---------- A16(2) / B5：旋钮变阻器与电位器 ---------- */
+  function genModelRotary(r) {
+    var cases = [
+      { title: '电位器调亮台灯',
+        prompt: '台灯亮度由电位器调节，电位器接入 N、P 两个接线柱。已知滑片顺时针转动时，接入电路的电阻丝变短（接入电阻变小）。要使台灯变亮，应（　）',
+        right: '顺时针移动滑片',
+        wrong: ['逆时针移动滑片', '顺时针、逆时针效果相同', '把电位器与灯泡并联'],
+        right2: '接入电阻变小 → 电流变大 → 灯泡变亮',
+        wrong2: ['接入电阻变大 → 电流变小 → 灯泡变暗', '接入电阻不变 → 亮度不变', '电位器与灯泡并联才能调光'],
+        tip: '调光用电位器必须与灯泡串联：顺时针使接入电阻变小，则电流变大、灯变亮。',
+        exp: ['题目已告诉我们：顺时针转动时接入电阻丝变短，即接入电阻变小。',
+              '串联电路中总电阻变小 → 电流变大 → 灯泡变亮，所以选顺时针。',
+              '电位器要串联才能改变通过灯泡的电流；并联不能调光，还可能造成短路。'] },
+      { title: '旋钮变阻器与车速仪',
+        prompt: '电动汽车车速仪由电流表改装而成，它与定值电阻 R₀、旋钮变阻器串联在电源上。E、O、F 是旋钮变阻器的三个接线柱，接入 E、O 两柱；踩下"油门"时滑片逆时针转动，接入电路的电阻丝变短。下列说法正确的是（　）',
+        right: '踩下油门时接入电阻变小，电流变大，车速仪示数增大；R₀ 起保护电路作用',
+        wrong: ['踩下油门时接入电阻变大，车速仪示数减小',
+                '车速仪应由电压表并联在电源两端改装而成',
+                '变阻器与 R₀ 并联，R₀ 对电路没有保护作用'],
+        right2: '油门踩到底时变阻器接入电阻最小，R₀ 限制电流防止电流过大',
+        wrong2: ['油门踩到底时 R₀ 被短路，电路中电流无限大',
+                 '定值电阻 R₀ 的阻值越小越安全',
+                 '旋钮变阻器要与 R₀ 并联才能改变电流'],
+        tip: '旋钮变阻器仍是串联变阻：电阻丝变短 → 电阻变小 → 电流变大；串联的定值电阻防短路。',
+        exp: ['车速仪由电流表改装，串联在电路中；踩下油门逆时针转，接入电阻丝变短 → 电阻变小。',
+              '电源电压不变，总电阻变小则电流变大，所以示数增大、车速变大。',
+              '若变阻器接入阻值调到 0，电流会过大；串联的 R₀ 保证总电阻不为 0，起保护电路作用。'] }
+    ];
+    var c = pick(r, cases);
+    return {
+      id: 'model.rotary', kind: 'rotary', title: c.title, prompt: c.prompt,
+      fields: [
+        choiceField(r, c.right, c.wrong, '第 1 步 判阻值与示数：'),
+        choiceField(r, c.right2, c.wrong2, '第 2 步 判保护作用 / 接法：')
+      ],
+      tip: c.tip, explain: c.exp,
+      kp: ['滑动变阻器', '电位器', '动态电路']
+    };
+  }
+
+  /* ---------- A11 / A15(3)：kW·h / kW / h 单位下的 W=Pt ---------- */
+  function genCalcKwh(r) {
+    var cases = [
+      [0.18, 15, 12], [0.36, 30, 12], [0.6, 100, 6], [1.2, 100, 12],
+      [3.6, 600, 6], [6, 500, 12], [60, 100, 600], [30, 100, 300]
+    ];
+    var c = pick(r, cases), W = c[0], PW = c[1], t = c[2], Pkw = PW / 1000;
+    var v = ri(r, 0, 2);
+    if (v === 0) {
+      return {
+        id: 'calc.kwh', kind: 'kwh', title: '由电能与功率求时间',
+        prompt: '某设备消耗的电能为 ' + fmtNum(W) + ' kW·h，它的功率为 ' + PW + ' W。这些电能可以让它正常工作多少小时？',
+        fields: [
+          choiceField(r, 't = W/P（W 用 kW·h，P 先换成 kW，得 h）',
+            ['t = W×P', 't = P/W（直接相除，单位不用换）', 't = W/P 再把小时乘 60 得小时'], '第 1 步 选公式：'),
+          { type: 'num', label: '第 2 步 功率 P =', ans: Pkw, unit: 'kW', tol: 0.001 },
+          { type: 'num', label: '第 3 步 时间 t =', ans: t, unit: 'h', tol: 0.01 }
+        ],
+        tip: '1 kW = 1000 W；kW·h ÷ kW = h，别把 kW·h 当成 kW。',
+        explain: ['先把功率换成 kW：' + PW + ' W = ' + fmtNum(Pkw) + ' kW。',
+                  '由 W = Pt 得 t = W/P = ' + fmtNum(W) + ' ÷ ' + fmtNum(Pkw) + ' = ' + fmtNum(t) + ' h。'],
+        kp: ['电功', '电功率', '单位换算']
+      };
+    }
+    if (v === 1) {
+      return {
+        id: 'calc.kwh', kind: 'kwh', title: '由电能与时间求功率',
+        prompt: '一盏灯正常工作 ' + t + ' h，消耗电能 ' + fmtNum(W) + ' kW·h。求它的功率（分别用 kW 和 W 表示）。',
+        fields: [
+          choiceField(r, 'P = W/t（kW·h ÷ h = kW，再 ×1000 得 W）',
+            ['P = W×t', 'P = t/W', 'kW·h ÷ h 直接得 W，不用换算'], '第 1 步 选公式：'),
+          { type: 'num', label: '第 2 步 功率 P =', ans: Pkw, unit: 'kW', tol: 0.001 },
+          { type: 'num', label: '第 3 步 换算为 P =', ans: PW, unit: 'W', tol: 1 }
+        ],
+        tip: 'kW·h ÷ h = kW；1 kW = 1000 W。先算 kW，再乘 1000 得 W。',
+        explain: ['P = W/t = ' + fmtNum(W) + ' ÷ ' + t + ' = ' + fmtNum(Pkw) + ' kW。',
+                  '换算成瓦：' + fmtNum(Pkw) + ' × 1000 = ' + PW + ' W。'],
+        kp: ['电功率', '单位换算', 'W=Pt']
+      };
+    }
+    var J = Math.round(W * 3.6e6);
+    return {
+      id: 'calc.kwh', kind: 'kwh', title: '由功率与时间求电能',
+      prompt: '某用电器功率为 ' + PW + ' W，正常工作 ' + t + ' h。求它消耗的电能（分别用 kW·h 和 J 表示）。',
+      fields: [
+        choiceField(r, 'W = Pt（kW × h = kW·h；1 kW·h = 3.6×10⁶ J）',
+          ['W = P/t', '1 kW·h = 1000 J', 'W = Pt 时 t 必须用秒才能得 kW·h'], '第 1 步 选公式：'),
+          { type: 'num', label: '第 2 步 电能 W =', ans: W, unit: 'kW·h', tol: 0.001 },
+          { type: 'num', label: '第 3 步 换算为 W =', ans: J, unit: 'J', tol: 1 }
+        ],
+        tip: '算 kW·h 时 P 用 kW、t 用 h；换成焦耳乘 3.6×10⁶。',
+        explain: ['P = ' + PW + ' W = ' + fmtNum(Pkw) + ' kW。',
+                  'W = Pt = ' + fmtNum(Pkw) + ' × ' + t + ' = ' + fmtNum(W) + ' kW·h。',
+                  '1 kW·h = 1000 W × 3600 s = 3.6×10⁶ J，所以 W = ' + fmtNum(W) + ' × 3.6×10⁶ = ' + fmtNum(J) + ' J。'],
+        kp: ['电功', '单位换算', 'W=Pt']
+      };
+  }
+
+  /* ---------- A17(3)：按工作要求选择电路图 ---------- */
+  function genModelSwitchDesign(r) {
+    var cases = [
+      { title: '感应数字时钟电路',
+        prompt: '感应数字时钟要求：数显开关闭合时屏幕显示时间；环境较暗时光敏开关自动闭合，小灯泡发光照亮屏幕；数显开关断开时整个时钟都不工作。符合要求的电路是（　）',
+        right: '数显开关接在干路，数显模块与「光敏开关＋小灯泡」支路并联',
+        wrong: ['数显模块与小灯泡串联，两个开关都串在干路',
+                '数显开关只与小灯泡串联，光敏开关接在干路',
+                '光敏开关与数显模块并联，数显开关与小灯泡并联'],
+        right2: '两个用电器要能各自独立工作 → 并联；总控开关在干路，分控开关与被控灯串联',
+        wrong2: ['两个用电器必须串联才能分别控制', '总控开关与分控开关都并联在电源两端', '开关并联在用电器两端才能控制它'],
+        tip: '先判用电器：能各自独立工作 → 并联；再判开关：总控在干路，分控串在自己那条支路里。',
+        exp: ['数显模块和照明灯可以各自工作、互不影响，所以两者应并联。',
+              '数显开关断开时整个时钟都不工作，说明它在干路，控制所有支路。',
+              '光敏开关只控制照明灯，应和小灯泡串联在同一条支路上。'] },
+      { title: '两灯各自独立控制',
+        prompt: '教室里的两盏灯 L₁、L₂ 要求互不影响：开关 S₁ 只控制 L₁，开关 S₂ 只控制 L₂，断开任意一个开关时另一盏灯照常发光。符合要求的电路是（　）',
+        right: 'L₁ 与 S₁ 串联成一条支路，L₂ 与 S₂ 串联成另一条支路，两条支路并联',
+        wrong: ['L₁、L₂ 串联，S₁、S₂ 都接在干路',
+                'L₁、L₂ 并联，但 S₁、S₂ 都接在干路',
+                'L₁、L₂ 并联，S₁ 与 L₂ 串联、S₂ 与 L₁ 串联'],
+        right2: '开关与所控灯串联，且两条支路并联在电源两端',
+        wrong2: ['开关与所控灯并联，闭合时把灯短路', '两灯串联才能互不影响', '两个开关必须并联在干路上'],
+        tip: '「互不影响」= 并联；「某开关只控某灯」= 该开关与那盏灯串联在同一支路。',
+        exp: ['两灯互不影响，说明是并联，各占一条支路。',
+              'S₁ 只控制 L₁，就必须与 L₁ 串联（断开时只切断这条支路）；S₂ 同理与 L₂ 串联。',
+              '若开关接在干路，断开时会把两盏灯一起断掉，不符合要求。'] }
+    ];
+    var c = pick(r, cases);
+    return {
+      id: 'model.switchdesign', kind: 'switchdesign', title: c.title, prompt: c.prompt,
+      fields: [
+        choiceField(r, c.right, c.wrong, '第 1 步 选连接：'),
+        choiceField(r, c.right2, c.wrong2, '第 2 步 判开关位置：')
+      ],
+      tip: c.tip, explain: c.exp,
+      kp: ['电路设计', '串并联', '开关控制']
+    };
+  }
+
+  /* ---------- B11：热敏电阻温度计 ---------- */
+  function genModelThermistor(r) {
+    var cases = [
+      { title: 'PTC 温度计：电压表改装',
+        prompt: '某热敏电阻 R 的阻值随温度升高而增大（0℃ 时 50 Ω，100℃ 时 70 Ω，近似线性）。它与滑动变阻器串联在电源上，电压表并联在 R 两端，电流表串联在电路中。滑片向左移动时变阻器接入阻值变大。回答下列问题。',
+        right: '正温度系数（PTC）', wrong: ['负温度系数（NTC）', '阻值与温度无关', '0℃ 时阻值为 0 Ω'],
+        r0: 50,
+        meterRight: '电压表（温度升高 R 增大，分到的电压变大）',
+        meterWrong: ['电流表（温度升高电流变大）', '电流表（电流不变）', '两只表都无法改装'],
+        scaleRight: '不是（U = U总·R/(R+R变) 与 R 不成正比）',
+        scaleWrong: ['是（R 随温度均匀变化，电压也均匀变化）', '是（电压表刻度本来就是均匀的）', '不是（因为电源电压随温度变化）'],
+        tip: 'PTC：温度↑→R↑→串联电流↓、它分到的电压↑；电压与 R 不成正比，刻度不均匀。',
+        exp: ['R 随温度升高而增大，是正温度系数（PTC）热敏电阻；0℃ 时由图得 R=50 Ω。',
+              '变阻器接入阻值变大 → 总电阻变大 → 电流表示数变小。',
+              '温度升高时电流变小，而 R 分到的电压 U_R = U总·R/(R+R变) 变大，故改电压表刻度。',
+              'U_R 与 R 是分式关系而非正比，即使 R 随温度线性变化，温度刻度也不均匀。'] },
+      { title: 'NTC 温度计：电流表改装',
+        prompt: '某热敏电阻 R 的阻值随温度升高而减小（0℃ 时 100 Ω，100℃ 时 20 Ω，近似线性）。它与定值电阻 R₀ 串联在电源上，电压表并联在 R 两端，电流表串联在电路中。回答下列问题。',
+        right: '负温度系数（NTC）', wrong: ['正温度系数（PTC）', '阻值与温度无关', '0℃ 时阻值为 0 Ω'],
+        r0: 100,
+        meterRight: '电流表（温度升高总电阻减小，电流变大）',
+        meterWrong: ['电压表（温度升高 R 分到的电压变大）', '电压表（R 两端电压不变）', '两只表都无法改装'],
+        scaleRight: '不是（I = U/(R₀+R) 与 R 不成正比）',
+        scaleWrong: ['是（R 随温度均匀变化，电流也均匀变化）', '是（电流表刻度本来就是均匀的）', '不是（因为电源电压随温度变化）'],
+        tip: 'NTC：温度↑→R↓→串联电流↑、它分到的电压↓；电流与 R 不成正比，刻度不均匀。',
+        exp: ['R 随温度升高而减小，是负温度系数（NTC）热敏电阻；0℃ 时 R=100 Ω。',
+              '温度升高 R 减小，串联总电阻减小，电流表示数变大；R 分到的电压 U_R = U总·R/(R+R₀) 变小。',
+              '要求温度升高示数增大，应改电流表盘。',
+              'I = U/(R₀+R) 与 R 是分式关系，R 线性变化时电流并不线性变化，所以温度刻度不均匀。'] }
+    ];
+    var c = pick(r, cases);
+    return {
+      id: 'model.thermistor', kind: 'thermistor', title: c.title, prompt: c.prompt,
+      fields: [
+        choiceField(r, c.right, c.wrong, '第 1 问 温度系数：'),
+        { type: 'num', label: '第 2 问 0℃ 时 R =', ans: c.r0, unit: 'Ω' },
+        choiceField(r, c.meterRight, c.meterWrong, '第 3 问 改成哪个表的温度刻度：'),
+        choiceField(r, c.scaleRight, c.scaleWrong, '第 4 问 温度刻度是否均匀：')
+      ],
+      tip: c.tip, explain: c.exp,
+      kp: ['热敏电阻', '传感器', '串联分压']
+    };
+  }
+
   /* ================= 模块注册表：顺序 = 每日顺序 = 页签顺序 ================= */
   var MODULES = [
     {
       id: 'model', name: '认模型', icon: '🧭',
-      desc: '看图认模型：电压与电池组 / 电阻与材料 / 导体绝缘体 / 串并联 / 表位置 / 电压表测哪段 / 测力计张力 / LED / 电荷 / 四冲程 / 滑轮组；第12周补：扩散、分子力、熔化曲线、能量转化、验电器与电流方向、滑动变阻器；第13周补：电路故障判断、省力/费力杠杆（含杆秤提纽）、热学概念辨析、开关并联短路、电表位置与电压表串接、变阻器接线柱、并联两步计算；11.27 小测补：摩擦起电的正负、电阻是导体本身性质（含单位与 R=U/I）、常见物理量估测、电源短路；第14周补：定滑轮与动滑轮识别（三方向拉力相等）、探究电流与电阻关系的控制变量；12-12 欧姆定律卷补：温度对电阻的影响、三表定位与互换、开关切换/滑片的电表动态；第16周 A/B 卷补：元件限额（串联取最小电流、并联取最小电压）、比热容应用、电能与电功率辨析、热值与热机效率、亮度看实际功率、由数据表得结论；12-21 月考补漏：原子结构与带电性、吸引不能判定带电、实物图还原电路与并联电流。',
+      desc: '看图认模型：电压与电池组 / 电阻与材料 / 导体绝缘体 / 串并联 / 表位置 / 电压表测哪段 / 测力计张力 / LED / 电荷 / 四冲程 / 滑轮组；第12周补：扩散、分子力、熔化曲线、能量转化、验电器与电流方向、滑动变阻器；第13周补：电路故障判断、省力/费力杠杆（含杆秤提纽）、热学概念辨析、开关并联短路、电表位置与电压表串接、变阻器接线柱、并联两步计算；11.27 小测补：摩擦起电的正负、电阻是导体本身性质（含单位与 R=U/I）、常见物理量估测、电源短路；第14周补：定滑轮与动滑轮识别（三方向拉力相等）、探究电流与电阻关系的控制变量；12-12 欧姆定律卷补：温度对电阻的影响、三表定位与互换、开关切换/滑片的电表动态；第16周 A/B 卷补：元件限额（串联取最小电流、并联取最小电压）、比热容应用、电能与电功率辨析、热值与热机效率、亮度看实际功率、由数据表得结论；12-21 月考补漏：原子结构与带电性、吸引不能判定带电、实物图还原电路与并联电流；第17周 A/B 卷补：电动机转/不转能量去向、多挡位电热器、旋钮变阻器/电位器、条件电路选择、热敏电阻温度计，以及并联总电阻、干电池电压、物态变化变式。',
       kinds: [
         { id: 'voltage', name: '电压与电池组', gen: genModelVoltage },
         { id: 'resistance', name: '电阻与材料', gen: genModelResistance },
@@ -4145,12 +4501,16 @@ var PT = (function () {
         { id: 'dynmeter', name: '开关/滑片的电表动态', gen: genModelDynMeter },
         { id: 'circuitlimit', name: '串联/并联元件限额', gen: genModelCircuitLimit },
         { id: 'atom', name: '原子结构与电荷', gen: genModelAtom },
-        { id: 'photo2circuit', name: '实物图还原电路/并联电流', gen: genModelPhoto2Circuit }
+        { id: 'photo2circuit', name: '实物图还原电路/并联电流', gen: genModelPhoto2Circuit },
+        { id: 'gear', name: '多挡位电热器', gen: genModelGear },
+        { id: 'rotary', name: '旋钮变阻器/电位器', gen: genModelRotary },
+        { id: 'switchdesign', name: '条件电路选择', gen: genModelSwitchDesign },
+        { id: 'thermistor', name: '热敏电阻温度计', gen: genModelThermistor }
       ]
     },
     {
       id: 'amount', name: '认量', icon: '🎯',
-      desc: '先认量再动笔：热量题 m/Δt 与「升高了/升高到」、热值题「总−剩」与反求 q、滑轮组 s/h/n 与反求 h、效率题 W有/W总、反求质量 m、串联电流处处相等、并联电压相等；第12周补：比热容比较、导线对折后 L/S；第14周补：同热量比末温与热容量（质量未知时不能单独比 c）；12-21 月考补漏：吸热∶损失求效率、E 与 Q放 的比较。',
+      desc: '先认量再动笔：热量题 m/Δt 与「升高了/升高到」、热值题「总−剩」与反求 q、滑轮组 s/h/n 与反求 h、效率题 W有/W总、反求质量 m、串联电流处处相等、并联电压相等；第12周补：比热容比较、导线对折后 L/S；第14周补：同热量比末温与热容量（质量未知时不能单独比 c）；12-21 月考补漏：吸热∶损失求效率、E 与 Q放 的比较；第17周 B2 补：相同加热器温度—时间图像比 c。',
       kinds: [
         { id: 'heatmass', name: '热量题 m/Δt', gen: genAmountHeat },
         { id: 'heatrise', name: '升高了 / 升高到', gen: genAmountHeatRise },
@@ -4170,7 +4530,7 @@ var PT = (function () {
     },
     {
       id: 'calc', name: '算到底', icon: '🧮',
-      desc: '选公式 → 指认量 → 代入算到底，每步单独判分，专治「写了公式就停」；热学、功与功率、滑轮组、杠杆、欧姆定律、串并联 U/I 关系；第12周补：热机效率、熔化热、匀速行驶功率；第14周补：同偏角双量程求电阻比、单电流表测未知电阻、传感器串联分压反求定值电阻；12-12 欧姆定律卷补：气敏/压敏/身高/油量传感器综合、替换电阻反求 Rx；第16周 A/B 卷补：电功与电功率（P=UI、W=UIt、P=U²/R）；12-21 月考补漏：反求比热容、信息给予阅读（热电偶/传感器）。',
+      desc: '选公式 → 指认量 → 代入算到底，每步单独判分，专治「写了公式就停」；热学、功与功率、滑轮组、杠杆、欧姆定律、串并联 U/I 关系；第12周补：热机效率、熔化热、匀速行驶功率；第14周补：同偏角双量程求电阻比、单电流表测未知电阻、传感器串联分压反求定值电阻；12-12 欧姆定律卷补：气敏/压敏/身高/油量传感器综合、替换电阻反求 Rx；第16周 A/B 卷补：电功与电功率（P=UI、W=UIt、P=U²/R）；12-21 月考补漏：反求比热容、信息给予阅读（热电偶/传感器）；第17周 A/B 卷补：非纯电阻电动机三功率、多挡位电热器产热 Q=W=Pt、kW·h 单位下的 W=Pt。',
       kinds: [
         { id: 'qheat', name: 'Q = cmΔt', gen: genCalcHeat },
         { id: 'heatdt', name: '反求 Δt', gen: genCalcHeatDt },
@@ -4194,7 +4554,10 @@ var PT = (function () {
         { id: 'replaceRx', name: '替换电阻求 Rx', gen: genCalcReplaceRx },
         { id: 'electricpower', name: '电功与电功率 W=UIt / P=UI', gen: genCalcElectricPower },
         { id: 'csolve', name: '反求比热容 c=Q/(mΔt)', gen: genCalcCsolve },
-        { id: 'inforead', name: '信息给予阅读题', gen: genCalcInfoRead }
+        { id: 'inforead', name: '信息给予阅读题', gen: genCalcInfoRead },
+        { id: 'motorpower', name: '电动机三功率', gen: genCalcMotorPower },
+        { id: 'gear', name: '电热器功率与产热', gen: genCalcGear },
+        { id: 'kwh', name: 'kW·h 单位电功计算', gen: genCalcKwh }
       ]
     },
     {
@@ -4235,18 +4598,19 @@ var PT = (function () {
           `node 物理/题库工具/check-training.mjs pools` 会重扫并逐项比对，
           不一致时按打印出的新数字改这里，不要手估。 */
   var POOLS = {
-    'model.voltage': 6, 'model.resistance': -1, 'model.conductor': 3, 'model.connection': 6,
+    'model.voltage': 7, 'model.resistance': -1, 'model.conductor': 3, 'model.connection': 7,
     'model.tension': 19, 'model.led': 2, 'model.charge': 2, 'model.stroke': 8,
     'model.circuit': 3, 'model.meter': 5, 'model.pulley': 3, 'model.diffusion': 2,
-    'model.interforce': 2, 'model.phasegraph': 3, 'model.energy': 5, 'model.electroscope': 2,
-    'model.rheostat': 3, 'model.fault': 4, 'model.levertype': 3, 'model.concept': 8,
+    'model.interforce': 2, 'model.phasegraph': 3, 'model.energy': 6, 'model.electroscope': 2,
+    'model.rheostat': 3, 'model.fault': 4, 'model.levertype': 3, 'model.concept': 9,
     'model.rubbing': 4, 'model.resistprop': 2, 'model.estimate': 3,
     'model.fixedpulley': 5, 'model.ctrlvar': 6,
     'model.tempres': 2, 'model.meterrole': 3, 'model.dynmeter': 3, 'model.circuitlimit': 3,
     'model.atom': 5, 'model.photo2circuit': 5,
+    'model.gear': 2, 'model.rotary': 2, 'model.switchdesign': 2, 'model.thermistor': 2,
     'amount.heatmass': 48, 'amount.heatrise': 96, 'amount.fuelmass': 32, 'amount.fuelq': 12,
     'amount.pulleyamount': 8, 'amount.pulleyh': 8, 'amount.effamount': 72, 'amount.heatm': 16,
-    'amount.seriesI': 4, 'amount.parallelU': 4, 'amount.ccompare': 15, 'amount.resfold': 1,
+    'amount.seriesI': 4, 'amount.parallelU': 4, 'amount.ccompare': 31, 'amount.resfold': 1,
     'amount.heatcapacity': 12, 'amount.effratio': 9,
     'calc.qheat': 270, 'calc.heatdt': 48, 'calc.qfuel': 21, 'calc.qeff': 36, 'calc.workpower': 64,
     'calc.pulleycalc': 40, 'calc.effforce': 40, 'calc.lever': 78, 'calc.leversolve': 86,
@@ -4255,6 +4619,7 @@ var PT = (function () {
     'calc.meterratio': 3, 'calc.singleammeter': 24, 'calc.sensordivider': 4,
     'calc.sensoralarm': 4, 'calc.replaceRx': 2, 'calc.electricpower': 9,
     'calc.csolve': 73, 'calc.inforead': 28,
+    'calc.motorpower': 3, 'calc.gear': 3, 'calc.kwh': 24,
     'draw.lever': 2, 'draw.armdraw': 2, 'draw.rope': 2, 'draw.wire': 3, 'draw.lampcircuit': 2,
     'read.ammeter': 52, 'read.voltmeter': 52, 'read.thermometer': 117, 'read.spring': 23,
     'read.dualrange': 8, 'read.resistancebox': -1, 'read.iugraph': 12, 'read.sensorpoint': 3,
@@ -4269,11 +4634,11 @@ var PT = (function () {
      改题后跑 `check-*.mjs pools` 会重扫并逐项比对。 */
   var SKELS = {
     /* 认模型 */
-    'model.voltage': 4, 'model.resistance': -1, 'model.conductor': 3, 'model.connection': 5, 'model.tension': 3, 'model.led': 2, 'model.charge': 2, 'model.stroke': 5, 'model.circuit': 3, 'model.meter': 5, 'model.pulley': 2, 'model.diffusion': 2, 'model.interforce': 2, 'model.phasegraph': 3, 'model.energy': 5, 'model.electroscope': 2, 'model.rheostat': 3, 'model.fault': 4, 'model.levertype': 3, 'model.concept': 8, 'model.rubbing': 4, 'model.resistprop': 2, 'model.estimate': 3,     'model.fixedpulley': 3, 'model.ctrlvar': 5, 'model.tempres': 2, 'model.meterrole': 3, 'model.dynmeter': 3, 'model.circuitlimit': 2, 'model.atom': 5, 'model.photo2circuit': 3,
+    'model.voltage': 5, 'model.resistance': -1, 'model.conductor': 3, 'model.connection': 6, 'model.tension': 3, 'model.led': 2, 'model.charge': 2, 'model.stroke': 5, 'model.circuit': 3, 'model.meter': 5, 'model.pulley': 2, 'model.diffusion': 2, 'model.interforce': 2, 'model.phasegraph': 3, 'model.energy': 6, 'model.electroscope': 2, 'model.rheostat': 3, 'model.fault': 4, 'model.levertype': 3, 'model.concept': 9, 'model.rubbing': 4, 'model.resistprop': 2, 'model.estimate': 3,     'model.fixedpulley': 3, 'model.ctrlvar': 5, 'model.tempres': 2, 'model.meterrole': 3, 'model.dynmeter': 3, 'model.circuitlimit': 2, 'model.atom': 5, 'model.photo2circuit': 3, 'model.gear': 2, 'model.rotary': 2, 'model.switchdesign': 2, 'model.thermistor': 2,
     /* 认量 */
-    'amount.heatmass': 1, 'amount.heatrise': 2, 'amount.fuelmass': 2, 'amount.fuelq': 6, 'amount.pulleyamount': 1, 'amount.pulleyh': 1, 'amount.effamount': 1, 'amount.heatm': 2, 'amount.seriesI': 1, 'amount.parallelU': 1, 'amount.ccompare': 1, 'amount.resfold': 1, 'amount.heatcapacity': 1, 'amount.effratio': 3,
+    'amount.heatmass': 1, 'amount.heatrise': 2, 'amount.fuelmass': 2, 'amount.fuelq': 6, 'amount.pulleyamount': 1, 'amount.pulleyh': 1, 'amount.effamount': 1, 'amount.heatm': 2, 'amount.seriesI': 1, 'amount.parallelU': 1, 'amount.ccompare': 2, 'amount.resfold': 1, 'amount.heatcapacity': 1, 'amount.effratio': 3,
     /* 算到底 */
-    'calc.qheat': 3, 'calc.heatdt': 6, 'calc.qfuel': 3, 'calc.qeff': 1, 'calc.workpower': 2, 'calc.pulleycalc': 3, 'calc.effforce': 1, 'calc.lever': 1, 'calc.leversolve': 1, 'calc.ohm': 4, 'calc.seriesU': 1, 'calc.parallelI': 2, 'calc.heatengineeff': 1, 'calc.fusionheat': 1, 'calc.powerdrive': 1, 'calc.meterratio': 1, 'calc.singleammeter': 1, 'calc.sensordivider': 1,     'calc.sensoralarm': 4, 'calc.replaceRx': 2, 'calc.electricpower': 3, 'calc.csolve': 3, 'calc.inforead': 3,
+    'calc.qheat': 3, 'calc.heatdt': 6, 'calc.qfuel': 3, 'calc.qeff': 1, 'calc.workpower': 2, 'calc.pulleycalc': 3, 'calc.effforce': 1, 'calc.lever': 1, 'calc.leversolve': 1, 'calc.ohm': 4, 'calc.seriesU': 1, 'calc.parallelI': 2, 'calc.heatengineeff': 1, 'calc.fusionheat': 1, 'calc.powerdrive': 1, 'calc.meterratio': 1, 'calc.singleammeter': 1, 'calc.sensordivider': 1,     'calc.sensoralarm': 4, 'calc.replaceRx': 2, 'calc.electricpower': 3, 'calc.csolve': 3, 'calc.inforead': 3, 'calc.motorpower': 1, 'calc.gear': 1, 'calc.kwh': 3,
     /* 作图判断 */
     'draw.lever': 2, 'draw.armdraw': 2, 'draw.rope': 2, 'draw.wire': 3, 'draw.lampcircuit': 2,
     /* 读数 */
