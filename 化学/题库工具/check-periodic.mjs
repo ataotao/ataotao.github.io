@@ -372,7 +372,11 @@ eq(count(at, /<tr>/g), 21, '原子结构表行数（含表头）');
 if (!at.includes('35.5') || !at.includes('Ca²⁺') || !at.includes('2, 8, 8, 2')) fail('原子结构表内容不全');
 eq(count(PT.ionHTML(), /class="v"/g), 25, '离子页 25 个可遮格');
 if (!PT.ionHTML().includes('阳离子') || !PT.ionHTML().includes('阴离子')) fail('离子页应分阳/阴两组');
-eq(count(PT.memoHTML(), /class="card memo"/g), 12, '必背清单渲染节数');
+const memoH = PT.memoHTML();
+eq(count(memoH, /class="card memo"/g), 12, '必背清单渲染节数');
+eq(count(memoH, /class="mi-v v" role="button" tabindex="0"/g), memoItems, '必背清单每条答案都应可点击遮挡/显示');
+if (!html.includes('.mi-v.covered')) fail('必背清单缺少答案遮挡样式');
+if (!/function toggleMemoItem\(/.test(script) || !/function memoMaskAll\(/.test(script)) fail('必背清单缺少逐条/一键遮挡逻辑');
 eq(count(PT.rulesHTML(), /class="rule"/g), 9, '口诀渲染条数');
 
 /* ---------- ⑤ DOM 桩跑 init()：8 个视图 + 非法 hash 回退 ---------- */
