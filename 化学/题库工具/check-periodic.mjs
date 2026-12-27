@@ -375,6 +375,8 @@ if (!PT.ionHTML().includes('阳离子') || !PT.ionHTML().includes('阴离子')) 
 const memoH = PT.memoHTML();
 eq(count(memoH, /class="card memo"/g), 12, '必背清单渲染节数');
 eq(count(memoH, /class="mi-v v" role="button" tabindex="0"/g), memoItems, '必背清单每条答案都应可点击遮挡/显示');
+eq(count(memoH, /class="eq-arr"/g), 6, '必背清单方程式条件应渲染在箭头上方（6 处）');
+if (!memoH.includes('<span class="eq-cond">MnO₂ 催化、加热</span>')) fail('箭头上方条件内容不对');
 if (!html.includes('.mi-v.covered')) fail('必背清单缺少答案遮挡样式');
 if (!/function toggleMemoItem\(/.test(script) || !/function memoMaskAll\(/.test(script)) fail('必背清单缺少逐条/一键遮挡逻辑');
 eq(count(PT.rulesHTML(), /class="rule"/g), 9, '口诀渲染条数');
