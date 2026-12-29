@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初三物理体系梳理合集 · 知识点答案版</title>
+<style>
+
+:root{
+  --fs: 15px;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --blue: #2563eb;
+  --blue-dark: #1e3a8a;
+  --blue-soft: #eff6ff;
+  --red: #c02626;
+  --red-soft: #fef2f2;
+  --amber-soft: #fffbeb;
+  --amber-line: #fcd34d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  font-size:var(--fs); line-height:1.9;
+}
+/* 顶部栏 */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  background:rgba(255,255,255,.94); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:12px 26px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.topbar .brand{font-weight:800; color:var(--blue-dark); font-size:17px; letter-spacing:.3px; margin-right:auto}
+.topbar .brand small{font-weight:500; color:var(--muted); font-size:12px; margin-left:10px}
+.btn{
+  border:1px solid var(--line); background:#fff; color:var(--ink);
+  border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer;
+  font-family:inherit; transition:.15s;
+}
+.btn:hover{border-color:#93c5fd; background:var(--blue-soft); color:var(--blue-dark)}
+.btn.active{background:var(--blue); border-color:var(--blue); color:#fff}
+.search{
+  border:1px solid var(--line); border-radius:8px; padding:6px 12px;
+  font-size:13px; width:210px; font-family:inherit; outline:none;
+}
+.search:focus{border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+/* 布局 */
+.shell{display:flex; max-width:1440px; margin:0 auto; align-items:flex-start; gap:24px; padding:24px 26px 80px}
+.sidebar{
+  position:sticky; top:76px; flex:0 0 232px;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:16px 12px; box-shadow:0 2px 12px rgba(15,23,42,.04);
+}
+.sidebar h4{margin:2px 10px 10px; font-size:12px; color:var(--muted); letter-spacing:1px}
+.sidebar a{
+  display:flex; align-items:baseline; gap:8px; padding:8px 10px; border-radius:9px;
+  text-decoration:none; color:var(--ink); font-size:13.5px; line-height:1.45;
+}
+.sidebar a:hover,.sidebar a.cur{background:var(--blue-soft); color:var(--blue-dark)}
+.sidebar a .num{
+  flex:0 0 22px; height:22px; border-radius:7px; background:#eef2ff; color:var(--blue-dark);
+  font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center;
+}
+.sidebar a.cur .num{background:var(--blue); color:#fff}
+.sidebar .foot{margin:14px 10px 4px; padding-top:12px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); line-height:1.6}
+.swatch{display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--red); vertical-align:-1px; margin-right:4px}
+.main{flex:1; min-width:0}
+/* 说明条 */
+.intro{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:18px 24px; margin-bottom:20px; box-shadow:0 2px 12px rgba(15,23,42,.04);
+}
+.intro h1{margin:0 0 6px; font-size:23px; color:var(--blue-dark); letter-spacing:.3px}
+.intro .meta{font-size:12.5px; color:var(--muted); margin-bottom:12px}
+.notice{
+  background:var(--amber-soft); border:1px solid var(--amber-line); border-left:4px solid #f59e0b;
+  padding:10px 14px; border-radius:8px; font-size:13px; color:#78350f; margin-bottom:12px;
+}
+.legend{
+  background:var(--blue-soft); border:1px solid #bfdbfe; border-radius:8px;
+  padding:10px 14px; font-size:13px; color:#1e40af;
+}
+/* 分讲卡片 */
+.lecture{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  margin-bottom:18px; box-shadow:0 2px 12px rgba(15,23,42,.04); overflow:hidden;
+}
+.lecture>summary{
+  list-style:none; cursor:pointer; padding:15px 24px;
+  display:flex; align-items:center; gap:12px;
+  background:linear-gradient(90deg,#eff6ff 0%,#ffffff 65%);
+  border-bottom:1px solid transparent;
+}
+.lecture[open]>summary{border-bottom-color:var(--line)}
+.lecture>summary::-webkit-details-marker{display:none}
+.lecture>summary .lec-num{
+  flex:0 0 auto; background:var(--blue); color:#fff; font-size:13px; font-weight:700;
+  padding:3px 10px; border-radius:8px; letter-spacing:.5px;
+}
+.lecture>summary .lec-title{font-size:17px; font-weight:700; color:var(--blue-dark)}
+.lecture>summary .lec-pages{margin-left:auto; font-size:12px; color:var(--muted)}
+.lecture>summary .chev{color:var(--muted); font-size:12px; transition:transform .2s}
+.lecture[open]>summary .chev{transform:rotate(90deg)}
+.lec-body{padding:6px 26px 22px}
+/* 原有内容排版优化 */
+section.page{padding:14px 0 18px; border-bottom:1px dashed var(--line)}
+section.page:last-child{border-bottom:none; padding-bottom:4px}
+h2{font-size:19px; color:var(--blue-dark); margin:12px 0 10px; padding-left:12px; border-left:4px solid var(--blue); line-height:1.5}
+h3{font-size:16px; color:var(--blue); margin:18px 0 8px; padding-bottom:4px; border-bottom:1px solid #dbeafe}
+h4{font-size:14.5px; color:#334155; margin:14px 0 6px; padding-left:9px; border-left:3px solid #93c5fd}
+.pg{float:right; font-size:11.5px; font-weight:500; color:#94a3b8; background:#f8fafc; padding:1px 8px; border-radius:6px; border:1px solid var(--line)}
+p{margin:8px 0}
+ol,ul{margin:8px 0; padding-left:26px}
+li{margin:8px 0; padding-left:3px}
+.box{background:#f8fbff; border:1px solid #bfdbfe; border-radius:10px; padding:12px 16px; margin:12px 0}
+.sub{margin:8px 0 10px 16px; padding-left:14px; border-left:2px solid #cbd5e1}
+/* 答案高亮：更像"填空答案"，与原题文字区分 */
+.ans{
+  color:var(--red); font-weight:600; background:var(--red-soft);
+  border-radius:5px; padding:1px 5px; box-decoration-break:clone; -webkit-box-decoration-break:clone;
+}
+.ans b{color:var(--red)}
+.ans u{text-decoration:underline}
+.tip{color:var(--muted); font-size:12.5px}
+.ok{color:#15803d; font-weight:600}
+.bad{color:var(--red); font-weight:600}
+/* 表格：留白、斑马纹 */
+table{border-collapse:separate; border-spacing:0; width:100%; margin:12px 0 16px; font-size:13.5px; border:1px solid var(--line); border-radius:10px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); border-right:1px solid var(--line); padding:10px 13px; vertical-align:top; text-align:left; line-height:1.8}
+tr:last-child td{border-bottom:none}
+th:last-child,td:last-child{border-right:none}
+th{background:#eff6ff; color:var(--blue-dark); font-weight:700}
+tbody tr:nth-child(even) td,tr:nth-child(even) td{background:#fafcff}
+/* 方程式：独立浅底公式条，条件与上下标清晰 */
+.eq{
+  display:inline-block; font-family:"Cambria Math","Times New Roman","SimSun",serif;
+  font-size:1.08em; line-height:1.6; background:#f1f5f9; border:1px solid #e2e8f0;
+  border-radius:6px; padding:3px 10px; margin:2px 2px; vertical-align:middle;
+}
+.eq.ans{background:var(--red-soft); border-color:#fecaca}
+.rx{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 3px}
+.rx .cond{font-family:"SimSun","Microsoft YaHei",sans-serif; font-size:.72em; color:#475569; white-space:nowrap}
+.rx .arr{font-size:1.05em; line-height:1.15}
+.val{display:inline-flex; flex-direction:column; align-items:center; line-height:1; vertical-align:middle; margin:0 1px}
+.val .v{font-size:.65em; font-family:"SimSun",serif}
+sub{font-size:.72em; vertical-align:-.25em}
+sup{font-size:.72em; vertical-align:.45em}
+.eq-grid p{margin:7px 0; padding:5px 10px; background:#fafcff; border-radius:7px}
+.eq-grid b{color:var(--blue-dark)}
+/* ============ 答案隐藏 / 模糊（自测模式） ============ */
+.ans{transition:filter .18s ease, background-color .18s ease, box-shadow .18s ease}
+/* 隐藏态通用：可点、不可选中复制 */
+body.ans-off .ans{cursor:pointer; user-select:none; -webkit-user-select:none}
+body.ans-off .ans:not(.revealed):hover{box-shadow:0 0 0 2px rgba(37,99,235,.28)}
+
+/* —— 样式一：遮盖（默认）—— */
+body.ans-off.ans-mask .ans:not(.revealed){
+  background:#e2e8f0 !important; border-radius:5px; padding:1px 10px;
+  border-color:#cbd5e1 !important; box-shadow:none;
+}
+body.ans-off.ans-mask .ans:not(.revealed),
+body.ans-off.ans-mask .ans:not(.revealed) *{
+  color:transparent !important; -webkit-text-fill-color:transparent !important;
+  text-decoration:none !important; text-shadow:none !important;
+}
+body.ans-off.ans-mask .ans:not(.revealed) .eq{
+  background:transparent !important; border-color:transparent !important;
+}
+body.ans-off.ans-mask .ans:not(.revealed) .rx .cond{color:transparent !important}
+body.ans-off.ans-mask td.ans:not(.revealed){padding:10px 13px}
+
+/* —— 样式二：模糊 —— */
+body.ans-off.ans-blur .ans:not(.revealed){filter:blur(5px)}
+body.ans-off.ans-blur .ans:not(.revealed):hover{filter:blur(3.5px)}
+
+/* —— 已揭晓：恢复原样 —— */
+body.ans-off .ans.revealed{cursor:pointer; user-select:text; -webkit-user-select:text}
+body.ans-off .ans.revealed:hover{box-shadow:0 0 0 2px rgba(192,38,38,.22)}
+
+/* 顶部提示条 */
+.ans-tip{
+  display:none; align-items:center; gap:8px; flex-wrap:wrap;
+  background:#eef2ff; border:1px solid #c7d2fe; color:#3730a3;
+  border-radius:8px; padding:8px 14px; font-size:13px; margin-bottom:12px;
+}
+body.ans-off .ans-tip{display:flex}
+.ans-tip kbd{
+  background:#fff; border:1px solid #c7d2fe; border-bottom-width:2px; border-radius:5px;
+  padding:0 6px; font-family:inherit; font-size:12px; color:#4338ca;
+}
+.ans-stat{margin-left:auto; font-variant-numeric:tabular-nums; color:#4338ca; font-weight:600}
+/* 搜索隐藏 */
+.hidden-by-search{display:none !important}
+.search-count{font-size:12.5px; color:var(--muted); margin:0 0 10px}
+@media(max-width:980px){
+  .shell{display:block; padding:16px}
+  .sidebar{position:static; flex:none; margin-bottom:16px}
+  .sidebar nav{display:flex; flex-wrap:wrap; gap:4px}
+  .sidebar a{padding:6px 9px}
+  .sidebar h4,.sidebar .foot{margin-left:6px}
+}
+@media print{
+  @page{size:A4; margin:14mm 13mm}
+  body{background:#fff; font-size:11.5px; line-height:1.65}
+  .topbar,.sidebar,.search-count{display:none !important}
+  .shell{display:block; padding:0; max-width:none}
+  .intro,.lecture{border:none; box-shadow:none; margin:0; border-radius:0}
+  .intro{padding:0 0 10px}
+  .lecture>summary{padding:8px 0; background:#fff}
+  .lec-body{padding:0 0 6px}
+  section.page{padding:8px 0; border-bottom:1px dashed #e2e8f0}
+  body.ans-off .ans{filter:none !important; color:var(--red) !important; background:var(--red-soft) !important}
+  body.ans-off .ans *{color:inherit !important; -webkit-text-fill-color:currentColor !important; text-decoration:inherit !important}
+  body.ans-off .ans .eq{background:var(--red-soft) !important; border-color:#fecaca !important}
+  body.ans-off .ans .rx .cond{color:#475569 !important}
+  body.ans-off .ans.ok,body.ans-off .ans.ok *{color:#15803d !important}
+  body.ans-off .ans.bad,body.ans-off .ans.bad *{color:var(--red) !important}
+  .ans-tip{display:none !important}
+  .ans{padding:0; background:none; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  h2,h3,h4{page-break-after:avoid}
+  table,.box,.eq-grid{page-break-inside:avoid}
+}
+
+.qblk{margin:10px 0;padding-left:12px;border-left:3px solid #dbeafe}
+.qblk>p{margin:4px 0}
+.qblk>p.rows{line-height:1.55;color:#475569;font-size:.94em;margin:6px 0}
+.opt{margin-left:18px}
+.divider{background:#eef2ff;color:#3730a3;font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;margin:20px 0 12px;border:1px solid #c7d2fe}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:middle}
+.b-p0{background:#fee2e2;color:#b91c1c}
+.b-p1{background:#fef3c7;color:#92400e}
+.b-p2{background:#e2e8f0;color:#475569}
+.star{color:#d97706;font-size:12px;letter-spacing:1px}
+.fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin:12px 0}
+.fact{background:#f8fbff;border:1px solid #dbeafe;border-radius:9px;padding:9px 11px}
+.fact b{font-size:14px;color:var(--blue-dark)}
+.fact .pct{font-size:19px;font-weight:800;color:var(--red);margin:2px 0}
+.fact .desc{font-size:11.5px;color:var(--muted);line-height:1.5}
+.exam-card{border:1px solid #dbeafe;border-radius:9px;padding:10px 14px;margin:9px 0;background:#fff}
+.exam-card h4{margin:0 0 6px;font-size:14.5px;color:var(--blue-dark)}
+.exam-card .freq{font-size:11.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.exam-card p{margin:4px 0;font-size:13.5px;line-height:1.65}
+.exam-card .lb{color:#475569;font-weight:700;font-size:12px;margin-right:5px}
+table.hf td:last-child{line-height:1.6}
+.tpl{border-left:3px solid #93c5fd;padding-left:12px;margin:10px 0}
+.tpl h4{margin:0 0 5px;color:var(--blue-dark);font-size:14px}
+.tpl ol{margin:4px 0;padding-left:20px}
+.tpl li{margin:3px 0;font-size:13.5px;line-height:1.6}
+.qc{background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid #16a34a;border-radius:8px;padding:10px 14px;font-size:13px;color:#166534;margin:10px 0;line-height:1.7}
+.qc-warn{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:8px;padding:10px 14px;font-size:13px;color:#78350f;margin:10px 0;line-height:1.7}
+.index-tb td:first-child{white-space:nowrap;font-weight:600}
+
+/* ===== 侧栏可滚动修复：限高 + 独立滚动条，避免长目录无法滚动 ===== */
+.sidebar{
+  position:sticky; top:76px; flex:0 0 252px;
+  max-height:calc(100vh - 96px); overflow-y:auto; overflow-x:hidden;
+  overscroll-behavior:contain; scrollbar-gutter:stable;
+  scrollbar-width:thin; scrollbar-color:#94a3b8 transparent;
+}
+.sidebar::-webkit-scrollbar{width:8px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+.sidebar::-webkit-scrollbar-thumb:hover{background:#94a3b8;border:2px solid transparent;background-clip:padding-box}
+.sidebar h4.g{
+  position:sticky; top:0; z-index:2; background:var(--card);
+  margin:10px 0 4px; padding:7px 10px 6px; border-top:none;
+  border-bottom:1px solid var(--line); border-radius:6px 6px 0 0;
+  color:var(--blue-dark); font-weight:700; letter-spacing:.3px; font-size:12px;
+}
+.sidebar h4.g .pct{color:var(--red);font-weight:700;margin-left:4px}
+.sidebar .foot{font-size:11.5px}
+details.lecture{scroll-margin-top:74px}
+
+/* ===== 可读性优化：长答案不再是大段红字，改为分点浅底卡片 ===== */
+.qblk{margin:14px 0;padding:10px 14px;border-left:3px solid #bfdbfe;background:#fafcff;border-radius:0 8px 8px 0}
+.qblk>p{margin:5px 0;line-height:1.85}
+.qblk>p.opt{margin-left:20px}
+.qblk>p.pg{float:right;margin:2px 0 0 12px}
+.qblk .ans.long{margin:8px 0 2px}
+.ans-row{margin:8px 0}
+.exam-card{padding:12px 16px;margin:11px 0}
+.exam-card h4{margin:0 0 8px;font-size:15px}
+.exam-card p{margin:7px 0;line-height:1.75}
+.exam-card .lb{display:block;font-size:12px;color:#64748b;font-weight:700;margin-bottom:3px;letter-spacing:.3px}
+.ans.long{
+  display:block; position:relative; color:var(--ink); font-weight:400;
+  background:#f8fafc; border:1px solid #e2e8f0; border-left:3px solid var(--red);
+  border-radius:8px; padding:8px 12px; margin:4px 0 8px;
+  font-size:13.5px; line-height:1.85; letter-spacing:.1px;
+  box-decoration-break:slice; -webkit-box-decoration-break:slice;
+}
+.ans.long.tone-err{border-left-color:#d97706;background:#fffdf7}
+.ans.long.tone-sol{border-left-color:#2563eb;background:#f5f9ff}
+.ans.long .pt{display:block;position:relative;padding-left:14px;margin:2px 0}
+.ans.long .pt::before{content:'•';position:absolute;left:1px;color:var(--red);font-weight:700}
+.ans.long.tone-err .pt::before{content:'▸';color:#d97706}
+.ans.long.tone-sol .pt::before{content:'✓';color:#2563eb}
+.ans.long b{color:var(--red);font-weight:700}
+.ans.long.tone-err b{color:#b45309}
+.ans.long.tone-sol b{color:#b91c1c}
+.ans.cell{
+  display:block; position:relative; color:var(--ink); font-weight:400; background:#f8fafc;
+  border-left:3px solid #16a34a; border-radius:0 6px 6px 0;
+  padding:6px 10px; line-height:1.75; font-size:13.5px;
+}
+.ans.cell b{color:var(--red);font-weight:700}
+/* 长答案遮盖态：统一紧凑「单击揭晓」条，不出现大块灰墙 */
+body.ans-off.ans-mask .ans.long:not(.revealed),
+body.ans-off.ans-blur .ans.long:not(.revealed){
+  display:block; min-height:34px; max-height:34px; overflow:hidden;
+  background:#eef2f7 !important; border:1px dashed #cbd5e1 !important;
+  border-left:3px solid #94a3b8 !important; border-radius:8px;
+  padding:7px 12px !important; box-shadow:none;
+}
+body.ans-off.ans-mask .ans.long:not(.revealed)::after,
+body.ans-off.ans-blur .ans.long:not(.revealed)::after{
+  content:'单击揭晓 · ' attr(data-pts) ' 条要点';
+  position:absolute; left:12px; top:6px; z-index:1;
+  color:#64748b !important; -webkit-text-fill-color:#64748b !important;
+  font-size:12.5px; font-weight:600; line-height:18px; letter-spacing:.2px;
+}
+body.ans-off.ans-mask .ans.cell:not(.revealed),
+body.ans-off.ans-blur .ans.cell:not(.revealed){
+  display:block; min-height:32px; max-height:32px; overflow:hidden;
+  background:#eef2f7 !important; border:1px dashed #cbd5e1 !important;
+  border-left:3px solid #94a3b8 !important; border-radius:6px;
+  padding:6px 10px !important;
+}
+body.ans-off.ans-mask .ans.cell:not(.revealed)::after,
+body.ans-off.ans-blur .ans.cell:not(.revealed)::after{
+  content:'单击揭晓正确理解';
+  position:absolute; left:10px; top:5px; z-index:1;
+  color:#64748b !important; -webkit-text-fill-color:#64748b !important;
+  font-size:12px; font-weight:600; line-height:18px;
+}
+body.ans-off .ans.long.revealed,body.ans-off .ans.cell.revealed{max-height:none;overflow:visible}
+body.ans-off .ans.long.revealed::after,body.ans-off .ans.cell.revealed::after{display:none}
+body.ans-off .ans-cell-marker{display:none}
+/* ===== 原卷带图题：题干图 / 解析图 ===== */
+.qblk.figq{border-left-color:#93c5fd;background:#fff}
+.qblk.figq>p.figno{font-weight:700;color:var(--blue-dark);font-size:13px;margin:0 0 6px}
+.qblk.figq>p.figno span{font-weight:400;color:var(--muted);font-size:11.5px;margin-left:8px}
+img.qfig{display:block;max-width:100%;height:auto;margin:6px 0 8px;border:1px solid #e2e8f0;border-radius:6px;background:#fff}
+.ans.long.figsol{padding:6px 10px}
+.ans.long.figsol .pt{padding:0}
+.ans.long.figsol .pt::before{content:none}
+body.ans-off.ans-mask .ans.long.figsol:not(.revealed)::after,
+body.ans-off.ans-blur .ans.long.figsol:not(.revealed)::after{content:'单击揭晓 · 原卷解析图'}
+body.ans-off.ans-mask .ans.long.figsol:not(.revealed) .pt,
+body.ans-off.ans-blur .ans.long.figsol:not(.revealed) .pt{visibility:hidden}
+@media print{
+  img.qfig{max-width:100%}
+  body.ans-off.ans-mask .ans.long.figsol:not(.revealed) img{opacity:1 !important;filter:none !important}
+}
+@media(max-width:980px){
+  .sidebar{position:static; max-height:none; overflow:visible; margin-bottom:16px}
+  .sidebar h4.g{position:static}
+}
+@media print{
+  body.ans-off.ans-mask .ans.long:not(.revealed),
+  body.ans-off.ans-mask .ans.long:not(.revealed) *,
+  body.ans-off.ans-mask .ans.cell:not(.revealed),
+  body.ans-off.ans-mask .ans.cell:not(.revealed) *,
+  body.ans-off .ans.long,body.ans-off .ans.cell,
+  .ans.long,.ans.cell{color:#1e293b !important;-webkit-text-fill-color:#1e293b !important;background:#fff !important;border-color:#cbd5e1 !important;max-height:none !important;overflow:visible !important}
+  body.ans-off.ans-mask .ans.long:not(.revealed)::after,
+  body.ans-off.ans-mask .ans.cell:not(.revealed)::after,
+  .ans.long::after,.ans.cell::after{display:none !important;content:none !important}
+  .ans.long .pt::before{color:var(--red) !important;-webkit-text-fill-color:var(--red) !important}
+}
+
+</style></head><body class="ans-off ans-mask">
+<div class="topbar">
+  <div class="brand">初三物理 · 知识点答案版<small>按 6 大主板块导航 · 知识点逐空遮盖</small></div>
+  <input class="search" id="search" type="search" placeholder="搜索考点、公式、实验…">
+  <button class="btn" id="btnFold">全部折叠</button>
+  <button class="btn" id="btnAnsShow">全部显示答案</button>
+  <button class="btn" id="btnAnsHide">全部隐藏答案</button>
+  <button class="btn" id="btnAnsStyle" title="切换答案隐藏样式">样式：遮盖</button>
+  <button class="btn" id="btnMinus">A-</button>
+  <button class="btn" id="btnPlus">A+</button>
+</div>
+<div class="shell">
+  <aside class="sidebar">
+    <h4>目 录 · 按主板块</h4>
+    <nav><h4 class="g">总览 · 考情与速查 </h4><a href="#hf1" class="cur"><span class="num">1</span><span>中考考情速览与复习顺序</span></a><a href="#hf2" class=""><span class="num">2</span><span>核心公式 · 计算模板 · 易错概念清单</span></a><h4 class="g">力学 <span class="pct">· 35–42% ★★★★★</span></h4><a href="#hf3" class=""><span class="num">3</span><span>力学体系 · 力（定义、作用效果、三要素、相互作用）</span></a><a href="#hf4" class=""><span class="num">4</span><span>力学体系 · 弹力与弹簧测力计</span></a><a href="#hf5" class=""><span class="num">5</span><span>力学体系 · 重力（大小、方向、重心）</span></a><a href="#hf6" class=""><span class="num">6</span><span>力学体系 · 摩擦力（定义、影响因素、利用与防止）</span></a><a href="#hf7" class=""><span class="num">7</span><span>力学体系 · 二力平衡与相互作用力</span></a><a href="#hf8" class=""><span class="num">8</span><span>力学体系 · 牛顿第一定律与惯性</span></a><a href="#hf9" class=""><span class="num">9</span><span>力学体系 · 压强（固体压强与液体压强计算）</span></a><h4 class="g">电学 <span class="pct">· 30–37% ★★★★★</span></h4><a href="#hf10" class=""><span class="num">10</span><span>电学体系梳理 · 电路、欧姆定律、电功率与电磁</span></a><h4 class="g">实验探究 <span class="pct">· 15–30% ★★★★★</span></h4><a href="#hf11" class=""><span class="num">11</span><span>18 个 B 级必考实验速查卡（按考频排序）</span></a><a href="#hf12" class=""><span class="num">12</span><span>实验探究答题规范 · 方法、故障与误差</span></a><h4 class="g">热学 <span class="pct">· 10–19% ★★★☆☆</span></h4><a href="#hf13" class=""><span class="num">13</span><span>热学体系梳理 · 物态变化、内能与热效率</span></a><h4 class="g">光学 <span class="pct">· 9–15% ★★★☆☆</span></h4><a href="#hf14" class=""><span class="num">14</span><span>光学体系梳理 · 光现象与凸透镜成像</span></a><h4 class="g">声与能源 <span class="pct">· 4–10% ★★☆☆☆</span></h4><a href="#hf15" class=""><span class="num">15</span><span>声与能源体系梳理 · 声音三特性与能源分类</span></a><h4 class="g">附录 · 题型总表 </h4><a href="#hf16" class=""><span class="num">16</span><span>16 套题位专练题型总表与知识点归属</span></a></nav>
+    <div class="foot"><span class="swatch"></span>红色高亮与蓝色条为可揭晓答案<br>本版仅收录知识点、公式、实验结论与易错辨析<br>不含真题，做题请用原卷 PDF 或各科训练页</div>
+  </aside>
+  <main class="main">
+    <div class="intro">
+      <h1>初三物理体系梳理合集 · 知识点答案版</h1>
+      <div class="meta">按中考 6 大主板块（力学 / 电学 / 实验探究 / 热学 / 光学 / 声与能源）重组知识点；体系填空逐空补答案、18 个必考实验速查卡、核心公式与易错清单全部可遮盖自测；<b>本版不含真题</b></div>
+      <div class="fact-grid"><div class="fact"><b>力学</b> <span class="star">★★★★★</span><div class="pct">35–42%</div><div class="desc">压强浮力、杠杆滑轮、功和功率、受力分析是压轴主战场</div></div><div class="fact"><b>电学</b> <span class="star">★★★★★</span><div class="pct">30–37%</div><div class="desc">动态电路、欧姆定律、电功率、多挡位电热器与家庭电路</div></div><div class="fact"><b>实验探究</b> <span class="star">★★★★★</span><div class="pct">15–30%</div><div class="desc">湖北 2026 探究实践+综合应用 36/70 分；北京实验 28/70 分</div></div><div class="fact"><b>热学</b> <span class="star">★★★☆☆</span><div class="pct">10–19%</div><div class="desc">物态变化、比热容与热量、热机效率</div></div><div class="fact"><b>光学</b> <span class="star">★★★☆☆</span><div class="pct">9–15%</div><div class="desc">光现象识别、平面镜成像、凸透镜成像</div></div><div class="fact"><b>声与能源</b> <span class="star">★★☆☆☆</span><div class="pct">4–10%</div><div class="desc">声音三特性、能源分类，属保底得分点</div></div></div><div class="qc"><b>本版定位 · 知识点答案版</b><br>
+✅ <b>只收录知识点与答案：</b>6 大主板块体系填空（逐空补答案并遮盖）、18 个必考实验速查卡、24 条核心公式、4 类计算模板、24 条易错概念辨析。答案默认隐藏，单击灰色条 / 模糊块即可揭晓。<br>
+ℹ <b>不含真题：</b>原 PDF 的题目（含示意图与分式公式）请以教材、原卷 PDF 或本仓库各科目训练页为准；本页专注把知识点、公式、实验结论与易错点整理成可背诵、可遮盖自测的答案版。</div><div class="qc-warn"><b>复习顺序：</b>① 先背左侧 6 大主板块体系填空与 18 个必考实验速查卡 → ② 对照核心公式与计算模板，确认单位与适用条件 → ③ 用易错概念清单逐条自测，先判断对错再揭晓。</div>
+      <div class="legend"><b>核心公式：</b> <span class="eq">p = ρgh</span> &nbsp; <span class="eq">F<sub>浮</sub> = ρ<sub>液</sub>gV<sub>排</sub></span> &nbsp; <span class="eq">η = G/(nF)</span> &nbsp; <span class="eq">I = U / R</span> &nbsp; <span class="eq">P = U² / R</span> &nbsp; <span class="eq">Q = cmΔt</span></div>
+    </div>
+    <div class="ans-tip" id="ansTip"><span><b>自测模式：</b>答案已隐藏，单击<kbd>灰色条</kbd>或<kbd>灰色块</kbd>即可单独揭晓，再点一次重新隐藏；长答案按要点分行呈现，不含题目）。</span><span class="ans-stat" id="ansStat"></span></div>
+    <div class="search-count" id="searchCount"></div>
+<div class="divider" data-board="overview">overview</div>
+<details class="lecture" id="hf1" open>
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 01</span><span class="lec-title"><span class="star">★★★★★</span> 中考考情速览与复习顺序</span><span class="lec-pages">6 大主板块分值权重 · 使用说明</span><span class="chev">▶</span></summary>
+<div class="lec-body"><div class="fact-grid"><div class="fact"><b>力学</b> <span class="star">★★★★★</span><div class="pct">35–42%</div><div class="desc">压强浮力、杠杆滑轮、功和功率、受力分析是压轴主战场</div></div><div class="fact"><b>电学</b> <span class="star">★★★★★</span><div class="pct">30–37%</div><div class="desc">动态电路、欧姆定律、电功率、多挡位电热器与家庭电路</div></div><div class="fact"><b>实验探究</b> <span class="star">★★★★★</span><div class="pct">15–30%</div><div class="desc">湖北 2026 探究实践+综合应用 36/70 分；北京实验 28/70 分</div></div><div class="fact"><b>热学</b> <span class="star">★★★☆☆</span><div class="pct">10–19%</div><div class="desc">物态变化、比热容与热量、热机效率</div></div><div class="fact"><b>光学</b> <span class="star">★★★☆☆</span><div class="pct">9–15%</div><div class="desc">光现象识别、平面镜成像、凸透镜成像</div></div><div class="fact"><b>声与能源</b> <span class="star">★★☆☆☆</span><div class="pct">4–10%</div><div class="desc">声音三特性、能源分类，属保底得分点</div></div></div><div class="qc"><b>本版定位 · 知识点答案版</b><br>
+✅ <b>只收录知识点与答案：</b>6 大主板块体系填空（逐空补答案并遮盖）、18 个必考实验速查卡、24 条核心公式、4 类计算模板、24 条易错概念辨析。答案默认隐藏，单击灰色条 / 模糊块即可揭晓。<br>
+ℹ <b>不含真题：</b>原 PDF 的题目（含示意图与分式公式）请以教材、原卷 PDF 或本仓库各科目训练页为准；本页专注把知识点、公式、实验结论与易错点整理成可背诵、可遮盖自测的答案版。</div><div class="qc-warn"><b>复习顺序：</b>① 先背左侧 6 大主板块体系填空与 18 个必考实验速查卡 → ② 对照核心公式与计算模板，确认单位与适用条件 → ③ 用易错概念清单逐条自测，先判断对错再揭晓。</div></div></details>
+<details class="lecture" id="hf2">
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 02</span><span class="lec-title"><span class="star">★★★★★</span> 核心公式 · 计算模板 · 易错概念清单</span><span class="lec-pages">公式 24 条 / 模板 4 类 / 易错 24 条</span><span class="chev">▶</span></summary>
+<div class="lec-body"><h3>核心公式速查（按板块分组，单位与适用条件比公式本身更容易丢分）</h3><h4 style="margin:12px 0 6px;color:var(--blue-dark)">力学</h4><table class="hf"><thead><tr><th style="width:280px">公式</th><th>使用条件 / 要点</th></tr></thead><tbody><tr><td><span class="eq">G = mg</span></td><td>g 取 10 N/kg；重力方向竖直向下，作用点在重心</td></tr><tr><td><span class="eq">ρ = m / V</span></td><td>1 g/cm³ = 1.0×10³ kg/m³；1 mL = 1 cm³</td></tr><tr><td><span class="eq">v = s / t</span></td><td>1 m/s = 3.6 km/h；平均速度用总路程÷总时间</td></tr><tr><td><span class="eq">p = F / S</span></td><td>固体压强；F 为垂直作用在受力面积上的压力，S 为实际接触面积</td></tr><tr><td><span class="eq">p = ρgh</span></td><td>液体压强；h 为液面到该点的竖直深度，与容器形状无关</td></tr><tr><td><span class="eq">F浮 = ρ液gV排 = G排</span></td><td>阿基米德原理；完全浸没后与深度无关</td></tr><tr><td><span class="eq">漂浮/悬浮：F浮 = G物</span></td><td>漂浮 ρ物&lt;ρ液；悬浮 ρ物=ρ液；下沉 F浮&lt;G物</td></tr><tr><td><span class="eq">F₁L₁ = F₂L₂</span></td><td>杠杆平衡；L 为支点到力的作用线的垂直距离</td></tr><tr><td><span class="eq">F = (G物+G动)/n</span></td><td>滑轮组（不计绳重和摩擦）；n 为承担物重的绳子段数</td></tr><tr><td><span class="eq">W = Fs  ·  P = W/t = Fv</span></td><td>F 与 s 同方向；匀速时可用 P=Fv</td></tr><tr><td><span class="eq">η = W有用/W总 ×100%</span></td><td>竖直提升：η=Gh/Fs=G/(nF)；机械效率永远小于 1</td></tr></tbody></table><h4 style="margin:12px 0 6px;color:var(--blue-dark)">电学</h4><table class="hf"><thead><tr><th style="width:280px">公式</th><th>使用条件 / 要点</th></tr></thead><tbody><tr><td><span class="eq">I = U / R</span></td><td>欧姆定律；适用于纯电阻电路，同一段电路对应同一时刻</td></tr><tr><td><span class="eq">串联：I=I₁=I₂，U=U₁+U₂，R=R₁+R₂</span></td><td>串联分压 U₁:U₂=R₁:R₂；功率 P₁:P₂=R₁:R₂</td></tr><tr><td><span class="eq">并联：U=U₁=U₂，I=I₁+I₂，1/R=1/R₁+1/R₂</span></td><td>并联分流 I₁:I₂=R₂:R₁；功率 P₁:P₂=R₂:R₁</td></tr><tr><td><span class="eq">W = UIt = Pt  ·  P = UI</span></td><td>1 kW·h = 3.6×10⁶ J；1 kW = 1000 W</td></tr><tr><td><span class="eq">P = I²R = U²/R</span></td><td>仅纯电阻适用；串联用 I²R 比功率，并联用 U²/R 比功率</td></tr><tr><td><span class="eq">Q = I²Rt</span></td><td>焦耳定律；纯电阻电路中 Q=W，非纯电阻 Q&lt;W</td></tr><tr><td><span class="eq">多挡位判断：P=U²/R</span></td><td>电源电压一定时，总电阻越小功率越大（高温/加热挡）</td></tr></tbody></table><h4 style="margin:12px 0 6px;color:var(--blue-dark)">热学</h4><table class="hf"><thead><tr><th style="width:280px">公式</th><th>使用条件 / 要点</th></tr></thead><tbody><tr><td><span class="eq">Q吸 = cm(t−t₀)  ·  Q放 = cm(t₀−t)</span></td><td>c水=4.2×10³ J/(kg·℃)；注意「升高了」与「升高到」</td></tr><tr><td><span class="eq">Q放 = mq</span></td><td>热值 q 是燃料本身的特性，与质量、是否完全燃烧无关</td></tr><tr><td><span class="eq">η = Q吸 / Q放 ×100%</span></td><td>热效率永远小于 100%（有热量散失、容器吸热、燃料不完全燃烧）</td></tr></tbody></table><h4 style="margin:12px 0 6px;color:var(--blue-dark)">光学</h4><table class="hf"><thead><tr><th style="width:280px">公式</th><th>使用条件 / 要点</th></tr></thead><tbody><tr><td><span class="eq">凸透镜成像：u&gt;2f / u=2f / f&lt;u&lt;2f / u&lt;f</span></td><td>一倍焦距分虚实，二倍焦距分大小；物近像远像变大</td></tr></tbody></table><h4 style="margin:12px 0 6px;color:var(--blue-dark)">声学</h4><table class="hf"><thead><tr><th style="width:280px">公式</th><th>使用条件 / 要点</th></tr></thead><tbody><tr><td><span class="eq">v声 = s / t</span></td><td>15 ℃ 空气约 340 m/s；真空不能传声</td></tr></tbody></table><h4 style="margin:12px 0 6px;color:var(--blue-dark)">常数</h4><table class="hf"><thead><tr><th style="width:280px">公式</th><th>使用条件 / 要点</th></tr></thead><tbody><tr><td><span class="eq">g=10 N/kg · ρ水=1.0×10³ kg/m³ · c水=4.2×10³ J/(kg·℃)</span></td><td>家庭电压 220 V · 安全电压不高于 36 V · 光速 3.0×10⁸ m/s</td></tr></tbody></table><h3>高频计算解题模板</h3><div class="tpl"><h4>浮力·压强综合（中考力学压轴第一模型）</h4><ol><li>① 求液体压强：p=ρgh，注意 h 是液面到该点的竖直深度，单位先换 m；压力 F压=pS。</li><li>② 求浮力：漂浮/悬浮用 F浮=G；浸没用 F浮=ρ液gV排；称重法 F浮=G−F示；受力平衡列等式。</li><li>③ 浮力变化引起液面变化：Δh=ΔV排/S容，再求 Δp=ρgΔh。</li><li>④ 剪断细线/加盐/抽水后重新判断浮沉状态，再算 V排或露出体积。</li></ol></div><div class="tpl"><h4>滑轮组与机械效率</h4><ol><li>① 先数承担物重的绳子段数 n（看动滑轮上绳头数）。</li><li>② 不计绳重摩擦：F=(G物+G动)/n；s=nh；v绳=nv物。</li><li>③ η=W有/W总=Gh/Fs=G/(nF)=G/(G+G动)；有用功是提升物体，额外功是提升动滑轮、克服摩擦。</li><li>④ 水平拉动物体：W有=fs物（克服摩擦），W总=Fs绳，η=fs物/(F·ns物)=f/(nF)。</li></ol></div><div class="tpl"><h4>动态电路 / 多挡位电热器（电学压轴第一模型）</h4><ol><li>① 先画等效电路：开关断开/闭合分别对应哪个电阻接入，判断串并联。</li><li>② 滑片移动：先判总电阻变化 → I=U/R 判电流 → 串并联分压分流判各表示数。</li><li>③ 多挡位：P=U²/R，电源电压不变时总电阻最小为高温挡，最大为低温挡。</li><li>④ 电热综合：W=Pt，Q吸=cmΔt，η=Q吸/W；求时间 t=Q吸/(ηP)。</li></ol></div><div class="tpl"><h4>热机效率与热量计算</h4><ol><li>① 吸热 Q吸=cm(t−t₀)；燃料放热 Q放=mq（或 Q放=Vq，气体燃料）。</li><li>② 有用功 W有用=Fs 或 Pt；效率 η=W有用/Q放 或 η=Q吸/Q放。</li><li>③ 汽车问题常联立 v=s/t、F牵=f（匀速）、W=F牵s、η=W/(mq)。</li><li>④ 解释「效率不能达 100%」：废气带走热量、散热损失、机械摩擦、燃料不完全燃烧。</li></ol></div><h3>高频易错概念清单（先判断对错，再单击揭晓）</h3><table class="hf"><thead><tr><th style="width:44%">常见错误说法</th><th>正确理解</th></tr></thead><tbody><tr><td>速度大的物体惯性大</td><td class="ans cell">惯性只与质量有关，与速度无关</td></tr><tr><td>物体受力才运动，不受力就停止</td><td class="ans cell">力是改变运动状态的原因，不是维持运动的原因</td></tr><tr><td>压力一定等于重力</td><td class="ans cell">只有自由放在水平面上且无其他竖直外力时 <b>F=G</b></td></tr><tr><td>受力面积等于物体底面积</td><td class="ans cell">受力面积是两个物体实际接触的面积</td></tr><tr><td>浸没越深浮力越大</td><td class="ans cell">完全浸没后 V排不变，浮力与深度无关</td></tr><tr><td>漂浮时浮力大于重力</td><td class="ans cell">漂浮、悬浮均满足 F浮=G（二力平衡）</td></tr><tr><td>功率大的机械效率高</td><td class="ans cell">功率与机械效率是两个独立物理量，无必然关系</td></tr><tr><td>温度高的物体含有热量多</td><td class="ans cell">热量是过程量，只能说「吸收」或「放出」</td></tr><tr><td>0 ℃ 的冰没有内能</td><td class="ans cell">一切物体在任何温度下都有内能</td></tr><tr><td>做功一定使物体内能增加</td><td class="ans cell">外界对物体做功内能增加，物体对外做功内能减少</td></tr><tr><td>串联电阻大的用电器功率小</td><td class="ans cell">串联 I 相等，由 <b>P=I²R</b> 知 R 越大 P 越大</td></tr><tr><td>并联电阻大的用电器功率大</td><td class="ans cell">并联 U 相等，由 <b>P=U²/R</b> 知 R 越大 P 越小，电阻大的用电器功率小</td></tr><tr><td>额定功率与实际功率总相同</td><td class="ans cell">额定功率是额定电压下的功率，实际功率随实际电压变化</td></tr><tr><td>电能表测量电功率</td><td class="ans cell">电能表测消耗电能（kW·h），功率需由 W/t 求得</td></tr><tr><td>摩擦起电创造了电荷</td><td class="ans cell">摩擦起电是电荷转移，电荷守恒，不创造电荷</td></tr><tr><td>kW·h 是功率单位</td><td class="ans cell">kW·h 是电能（功）的单位，<b>1 kW·h</b>=3.6×10⁶ J</td></tr><tr><td>光线、磁感线是真实存在的</td><td class="ans cell">都是为描述规律而引入的理想模型，实际不存在</td></tr><tr><td>实像一定是放大的</td><td class="ans cell">实像可缩小/等大/放大，虚像（凸透镜）一定放大</td></tr><tr><td>漫反射不遵守反射定律</td><td class="ans cell">镜面反射与漫反射都遵守光的反射定律</td></tr><tr><td>比热容随质量、温度变化</td><td class="ans cell">比热容是物质特性，与质量、温度、吸放热多少无关</td></tr><tr><td>热值随是否完全燃烧变化</td><td class="ans cell">热值是燃料特性，只与燃料种类有关</td></tr><tr><td>热机效率可以达到 100%</td><td class="ans cell">必有废气、散热、摩擦损失，效率恒小于 <b>100%</b></td></tr><tr><td>绝缘体永远不导电</td><td class="ans cell">导体与绝缘体没有绝对界限，条件改变可转化</td></tr><tr><td>空气开关跳闸一定是短路</td><td class="ans cell">也可能是用电器总功率过大（过载）</td></tr></tbody></table></div></details>
+<div class="divider" data-board="mechanics">mechanics <span class="star">· 35–42% ★★★★★</span></div>
+<details class="lecture" id="hf3">
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 03</span><span class="lec-title"><span class="star">★★★★★</span> 力学体系 · 力（定义、作用效果、三要素、相互作用）</span><span class="lec-pages">原讲义第 1—4 页 · 逐空补答案</span><span class="chev">▶</span></summary>
+<div class="lec-body"><section class="page" data-p="3"><h3>第一章 力的四大核心基础 · 一、力</h3>
+<h4>⚫ 力（知识点梳理）</h4>
+<table>
+<tr><th style="width:16%">项目</th><th>内容</th></tr>
+<tr><td>定义</td><td>力是 <span class="ans">物体对物体的作用</span></td></tr>
+<tr><td>符号</td><td><span class="ans">F</span></td></tr>
+<tr><td>单位</td><td><span class="ans">牛顿，简称牛，符号 N</span></td></tr>
+<tr><td>产生条件</td><td>①必须有 <span class="ans">两个（施力物体和受力物体）</span> 的物体<br>②物体间必须有 <span class="ans">相互作用</span>（接触不一定有力，不接触也可能有力）</td></tr>
+</table>
+<p class="tip">要点：力不能脱离物体单独存在；一个物体是施力物体的同时也是受力物体。</p><span class="pg">原讲义 PDF 第 3 页</span></section><section class="page" data-p="4"><h4>⚫ 力的作用效果</h4>
+<div class="box">
+<p>①力可以改变物体的 <span class="ans"><b>形状</b></span>（使物体发生形变）；</p>
+<p>②力可以改变物体的 <span class="ans"><b>运动状态</b></span>（速度大小或运动方向改变）。</p>
+</div><span class="pg">原讲义 PDF 第 4 页</span></section><section class="page" data-p="5"><h4>⚫ 力的三要素和力的示意图</h4>
+<table>
+<tr><th style="width:18%">项目</th><th>内容</th></tr>
+<tr><td>力的三要素</td><td><span class="ans"><b>大小、方向、作用点</b></span>（都会影响力的作用效果）</td></tr>
+<tr><td>力的示意图</td><td>在物理学中，通常用一条 <span class="ans"><b>带箭头的线段</b></span> 表示力。<br>
+线段起点 → 表示力的 <span class="ans"><b>作用点</b></span>（力的作用点在 <span class="ans"><b>受力物体</b></span> 上）<br>
+箭头方向 → 表示力的 <span class="ans"><b>方向</b></span><br>
+线段长度 → 表示力的 <span class="ans"><b>大小</b></span></td></tr>
+</table><span class="pg">原讲义 PDF 第 5 页</span></section><section class="page" data-p="6"><h4>⚫ 力的作用是相互的</h4>
+<table>
+<tr><th style="width:16%">项目</th><th>内容</th></tr>
+<tr><td>定义</td><td>物体间力的作用是 <span class="ans"><b>相互的</b></span>；发生力的作用时，一个物体是 <span class="ans"><b>施力</b></span> 物体的同时又是一个 <span class="ans"><b>受力</b></span> 物体。<br>作用力与反作用力是一对 <span class="ans"><b>相互作用力</b></span>。</td></tr>
+<tr><td>常见现象</td><td>走路、划船、火箭升空</td></tr>
+<tr><td>特点</td><td>同时 <span class="ans"><b>产生</b></span>、同时 <span class="ans"><b>消失</b></span><br>
+<span class="ans"><b>异体</b></span>：作用在不同的物体上<br>
+<span class="ans"><b>等大</b></span>：两个力大小相等<br>
+<span class="ans"><b>反向</b></span>：两个力方向相反<br>
+<span class="ans"><b>共线</b></span>：两个力在同一条直线上</td></tr>
+</table><span class="pg">原讲义 PDF 第 6 页</span></section></div></details>
+<details class="lecture" id="hf4">
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 04</span><span class="lec-title"><span class="star">★★★★☆</span> 力学体系 · 弹力与弹簧测力计</span><span class="lec-pages">原讲义第 5—8 页 · 逐空补答案</span><span class="chev">▶</span></summary>
+<div class="lec-body"><section class="page" data-p="7"><h4>二、弹力</h4>
+<table>
+<tr><th style="width:16%">项目</th><th>内容</th></tr>
+<tr><td>形变</td><td>物体受力时形状或体积发生改变；分为 <span class="ans"><b>弹性形变</b></span>（撤去外力后能恢复原状）与 <span class="ans"><b>塑性形变</b></span>（不能恢复原状）</td></tr>
+<tr><td>弹力定义</td><td>发生 <span class="ans"><b>弹性形变</b></span> 的物体，由于要 <span class="ans"><b>恢复原状</b></span>，对与它 <span class="ans"><b>接触</b></span> 的物体会产生力的作用。<br>（拉力、压力、支持力、推力等都属于弹力）</td></tr>
+<tr><td>产生条件</td><td>①物体相互 <span class="ans"><b>接触</b></span>；②物体发生 <span class="ans"><b>弹性形变</b></span></td></tr>
+<tr><td>大小</td><td>与物体的形变程度有关，在弹性限度内形变程度越大，弹力 <span class="ans"><b>越大</b></span></td></tr>
+<tr><td>方向</td><td>与施力物体形变的方向 <span class="ans"><b>相反</b></span>（与恢复原状的方向相同）</td></tr>
+<tr><td>作用点</td><td>物体间的 <span class="ans"><b>接触面（接触点）</b></span> 上</td></tr>
+</table><span class="pg">原讲义 PDF 第 7 页</span></section><section class="page" data-p="8"><h3>弹力与弹簧测力计 <span class="pg">原讲义 PDF 第 8 页</span></h3></section><section class="page" data-p="9"><h4>弹簧测力计</h4>
+<table>
+<tr><th style="width:16%">项目</th><th>内容</th></tr>
+<tr><td>结构</td><td>弹簧、指针、刻度盘、挂钩</td></tr>
+<tr><td>原理</td><td>在弹性限度内，弹簧受到的拉力越大，弹簧的 <span class="ans"><b>伸长量</b></span> 就越长</td></tr>
+<tr><td>使用</td><td>①使用前：观察弹簧测力计的 <span class="ans"><b>量程</b></span> 和 <span class="ans"><b>分度值</b></span>，看指针是否指在零刻度线上（调零）<br>
+②使用时：要使弹簧的伸长方向与所测拉力的方向 <span class="ans"><b>一致（在同一直线上）</b></span>，避免弹簧与外壳发生 <span class="ans"><b>摩擦</b></span><br>
+③读数时视线要与刻度面 <span class="ans"><b>垂直</b></span></td></tr>
+<tr><td>读数</td><td>图中读数需按分度值读取（<span class="tip">具体数值见原讲义图；先认清量程与分度值，再数格读数</span>）</td></tr>
+</table><span class="pg">原讲义 PDF 第 9 页</span></section><section class="page" data-p="10"><h3>弹力与弹簧测力计 <span class="pg">原讲义 PDF 第 10 页</span></h3></section></div></details>
+<details class="lecture" id="hf5">
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 05</span><span class="lec-title"><span class="star">★★★★☆</span> 力学体系 · 重力（大小、方向、重心）</span><span class="lec-pages">原讲义第 9—14 页 · 逐空补答案</span><span class="chev">▶</span></summary>
+<div class="lec-body"><section class="page" data-p="11"><h4>三、重力</h4>
+<table>
+<tr><th style="width:16%">项目</th><th>内容</th></tr>
+<tr><td>由来</td><td>地球对它周围的物体有引力；万有引力定律：任何两个有质量的物体之间都存在引力</td></tr>
+<tr><td>定义</td><td><span class="ans"><b>地球附近</b></span> 的物体由于 <span class="ans"><b>地球的吸引</b></span> 而受到的力。<br><span class="tip">【注意】重力 <span class="ans">不等于</span> 地球的吸引力（重力只是地球引力的一部分）</span></td></tr>
+<tr><td>产生条件</td><td>物体在 <span class="ans"><b>地球附近（地球引力场中）</b></span></td></tr>
+<tr><td>施力物体</td><td><span class="ans"><b>地球</b></span></td></tr>
+<tr><td>符号</td><td><span class="ans"><b>G</b></span></td></tr>
+<tr><td>单位</td><td><span class="ans"><b>牛顿（N）</b></span></td></tr>
+<tr><td>三个特点</td><td>（1）普遍性（2）不等性（3）非接触性</td></tr>
+</table><span class="pg">原讲义 PDF 第 11 页</span></section><section class="page" data-p="12"><h4>重力的大小</h4>
+<div class="box">
+<p>物体所受重力的大小与其质量成 <span class="ans"><b>正比</b></span>。</p>
+<p>公式：<span class="eq ans">G = mg</span>（<span class="ans">g = 9.8 N/kg</span>，粗略计算通常取 <span class="ans">10 N/kg</span>）</p>
+<p>g 的物理意义：质量为 <span class="ans"><b>1 kg</b></span> 的物体受到的重力为 <span class="ans"><b>9.8（或 10）</b></span> N。</p>
+</div><span class="pg">原讲义 PDF 第 12 页</span></section><section class="page" data-p="13"><h4>重力的方向</h4>
+<div class="box">
+<p>重力方向：<span class="ans"><b>总是竖直向下</b></span>（<span class="tip">不是"垂直向下"，也不一定指向地心；与水平面垂直</span>）。</p>
+<p>应用：（1）铅垂线检查是否竖直；（2）水平仪检查是否水平。</p>
+</div><span class="pg">原讲义 PDF 第 13 页</span></section><section class="page" data-p="14"><h3>重力（大小、方向、重心） <span class="pg">原讲义 PDF 第 14 页</span></h3></section><section class="page" data-p="15"><h4>重心</h4>
+<table>
+<tr><th style="width:16%">项目</th><th>内容</th></tr>
+<tr><td>重心</td><td>物体各部分受到重力作用的 <span class="ans"><b>等效作用点</b></span></td></tr>
+<tr><td>五点认识</td><td>（1）形状规则、质量分布均匀的物体，重心在 <span class="ans"><b>它的几何中心</b></span><br>
+（2）质量分布不均匀的物体，其重心位置除与形状有关外，还跟质量分布有关<br>
+（3）物体重心的位置不一定都在物体上<br>
+（4）重心的位置与物体所在的位置、放置状态和运动状态无关<br>
+（5）画力的示意图时，常把力的作用点画在重心上</td></tr>
+<tr><td>确定重心方法</td><td>（1）悬挂法　（2）支撑法</td></tr>
+<tr><td>物体稳定程度</td><td>（1）与重心高低有关：<span class="ans"><b>降低重心可提高稳定程度</b></span><br>（2）与支撑面大小有关：<span class="ans"><b>支撑面越大，越稳定</b></span></td></tr>
+</table><span class="pg">原讲义 PDF 第 15 页</span></section><section class="page" data-p="16"><h3>重力（大小、方向、重心） <span class="pg">原讲义 PDF 第 16 页</span></h3></section></div></details>
+<details class="lecture" id="hf6">
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 06</span><span class="lec-title"><span class="star">★★★★★</span> 力学体系 · 摩擦力（定义、影响因素、利用与防止）</span><span class="lec-pages">原讲义第 15—21 页 · 逐空补答案</span><span class="chev">▶</span></summary>
+<div class="lec-body"><section class="page" data-p="17"><h4>四、摩擦力</h4>
+<table>
+<tr><th style="width:16%">项目</th><th>内容</th></tr>
+<tr><td>定义</td><td>两个相互接触的物体，当它们相对运动（或有相对运动趋势）时，在 <span class="ans"><b>接触面</b></span> 上会产生一种阻碍 <span class="ans"><b>相对运动</b></span>（或 <span class="ans"><b>相对运动趋势</b></span>）的力。</td></tr>
+<tr><td>符号 / 单位</td><td><span class="ans">f / 牛顿（N）</span></td></tr>
+<tr><td>产生条件</td><td>（1）物体间相互 <span class="ans"><b>接触</b></span><br>
+（2）物体间相互 <span class="ans"><b>挤压（有压力）</b></span><br>
+（3）接触面 <span class="ans"><b>粗糙</b></span><br>
+（4）物体间有 <span class="ans"><b>相对运动</b></span> 或有 <span class="ans"><b>相对运动趋势</b></span></td></tr>
+<tr><td>分类</td><td>（1）静摩擦力：两个相互接触的物体将要发生而尚未发生相对运动时产生的摩擦（推而未动）<br>
+（2）滑动摩擦力：一个物体在另一个物体表面上滑动时产生的摩擦（粗糙表面上推物体运动）<br>
+（3）滚动摩擦力：一个物体在另一个物体上滚动时产生的摩擦</td></tr>
+</table><span class="pg">原讲义 PDF 第 17 页</span></section><section class="page" data-p="18"><h3>摩擦力（定义、影响因素、利用与防止） <span class="pg">原讲义 PDF 第 18 页</span></h3></section><section class="page" data-p="19"><h3>摩擦力（定义、影响因素、利用与防止） <span class="pg">原讲义 PDF 第 19 页</span></h3></section><section class="page" data-p="20"><h4>影响滑动摩擦力大小的因素</h4>
+<table>
+<tr><th style="width:18%">项目</th><th>内容</th></tr>
+<tr><td>测量原理</td><td><span class="ans"><b>二力平衡</b></span>：沿水平方向匀速拉动木块，拉力大小等于滑动摩擦力大小</td></tr>
+<tr><td>实验方法</td><td>（1）<span class="ans"><b>控制变量法</b></span>　（2）<span class="ans"><b>转换法（由拉力测摩擦力）</b></span></td></tr>
+<tr><td>结论</td><td>滑动摩擦力的大小跟 <span class="ans"><b>压力大小</b></span> 和 <span class="ans"><b>接触面的粗糙程度</b></span> 有关。<br>
+（1）当接触面粗糙程度相同时，压力越大，滑动摩擦力越 <span class="ans"><b>大</b></span>；<br>
+（2）当压力大小一定时，接触面越粗糙，滑动摩擦力越 <span class="ans"><b>大</b></span>。<br>
+注意：滑动摩擦力的大小与 ①接触面积大小 <span class="ans"><b>无关</b></span>；②相对运动速度大小 <span class="ans"><b>无关</b></span>。</td></tr>
+</table><span class="pg">原讲义 PDF 第 20 页</span></section><section class="page" data-p="21"><h3>摩擦力（定义、影响因素、利用与防止） <span class="pg">原讲义 PDF 第 21 页</span></h3></section><section class="page" data-p="22"><h3>摩擦力（定义、影响因素、利用与防止） <span class="pg">原讲义 PDF 第 22 页</span></h3></section><section class="page" data-p="23"><h4>摩擦的利用与防止</h4>
+<table>
+<tr><th style="width:18%">项目</th><th>方法</th></tr>
+<tr><td>增大摩擦力</td><td>①增大 <span class="ans"><b>压力</b></span>；<br>②增大接触面 <span class="ans"><b>粗糙程度</b></span>；<br>③变滚动为 <span class="ans"><b>滑动</b></span></td></tr>
+<tr><td>减小摩擦力</td><td>①减小 <span class="ans"><b>压力</b></span>；<br>②减小接触面 <span class="ans"><b>粗糙程度</b></span>；<br>③变滑动为 <span class="ans"><b>滚动</b></span>；<br>④使接触面彼此 <span class="ans"><b>分离</b></span>（加润滑油、气垫船、磁悬浮列车）</td></tr>
+</table><span class="pg">原讲义 PDF 第 23 页</span></section></div></details>
+<details class="lecture" id="hf7">
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 07</span><span class="lec-title"><span class="star">★★★★★</span> 力学体系 · 二力平衡与相互作用力</span><span class="lec-pages">原讲义第 22—28 页 · 逐空补答案</span><span class="chev">▶</span></summary>
+<div class="lec-body"><section class="page" data-p="24"><h3>二力平衡与相互作用力 <span class="pg">原讲义 PDF 第 24 页</span></h3></section><section class="page" data-p="25"><h3>二力平衡与相互作用力 <span class="pg">原讲义 PDF 第 25 页</span></h3></section><section class="page" data-p="26"><h3>二力平衡与相互作用力 <span class="pg">原讲义 PDF 第 26 页</span></h3></section><section class="page" data-p="27"><h3>二力平衡与相互作用力 <span class="pg">原讲义 PDF 第 27 页</span></h3></section><section class="page" data-p="28"><h3>二力平衡与相互作用力 <span class="pg">原讲义 PDF 第 28 页</span></h3></section><section class="page" data-p="29"><h3>二力平衡与相互作用力 <span class="pg">原讲义 PDF 第 29 页</span></h3></section><section class="page" data-p="30"><h3>二力平衡与相互作用力 <span class="pg">原讲义 PDF 第 30 页</span></h3></section></div></details>
+<details class="lecture" id="hf8">
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 08</span><span class="lec-title"><span class="star">★★★★★</span> 力学体系 · 牛顿第一定律与惯性</span><span class="lec-pages">原讲义第 34—37 页 · 逐空补答案</span><span class="chev">▶</span></summary>
+<div class="lec-body"><section class="page" data-p="36"><h3>牛顿第一定律与惯性 <span class="pg">原讲义 PDF 第 36 页</span></h3></section><section class="page" data-p="37"><h3>牛顿第一定律与惯性 <span class="pg">原讲义 PDF 第 37 页</span></h3></section><section class="page" data-p="38"><h4>惯性</h4>
+<table>
+<tr><th style="width:16%">项目</th><th>内容</th></tr>
+<tr><td>定义</td><td>一切物体都有 <span class="ans"><b>保持原来运动状态不变</b></span> 的性质，我们把这种性质称为惯性。<span class="tip">【牛顿第一定律】也叫【惯性定律】</span></td></tr>
+<tr><td>理解</td><td>（1）普遍性：一切物体在任何情况下都具有惯性<br>
+（2）惯性大小的决定因素：<span class="ans"><b>只与质量有关，质量越大惯性越大</b></span>（与速度无关）<br>
+（3）惯性大小反映了物体运动状态改变的难易程度<br>
+（4）惯性的描述：可以说 <span class="ans"><b>具有惯性</b></span>、<span class="ans"><b>由于惯性</b></span>；<br>
+惯性不是力，绝不能说成 <span class="ans"><b>受到惯性</b></span>、<span class="ans"><b>惯性力</b></span>、<span class="ans"><b>受到惯性的作用</b></span></td></tr>
+<tr><td>利用</td><td>拍打尘土、利用惯性使锤头套紧、体育比赛中的各种投掷项目、助跑等</td></tr>
+<tr><td>危害</td><td>刹车倾倒、汽车超载、走路滑倒和绊倒等</td></tr>
+</table><span class="pg">原讲义 PDF 第 38 页</span></section><section class="page" data-p="39"><h3>牛顿第一定律与惯性 <span class="pg">原讲义 PDF 第 39 页</span></h3></section></div></details>
+<details class="lecture" id="hf9">
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 09</span><span class="lec-title"><span class="star">★★★★★</span> 力学体系 · 压强（固体压强与液体压强计算）</span><span class="lec-pages">原讲义第 41—44 页 · 逐空补答案</span><span class="chev">▶</span></summary>
+<div class="lec-body"><section class="page" data-p="43"><h3>压强（固体压强与液体压强计算） <span class="pg">原讲义 PDF 第 43 页</span></h3></section><section class="page" data-p="44"><h3>压强（固体压强与液体压强计算） <span class="pg">原讲义 PDF 第 44 页</span></h3></section><section class="page" data-p="45"><h4>二、液体压强计算</h4>
+<p class="tip">核心公式：<span class="eq">p = ρgh</span>（h 为液面到该点的<b>竖直深度</b>）；<span class="eq">F = pS</span>。计算时单位统一为 kg/m<sup>3</sup>、m、Pa、m<sup>2</sup>。</p><span class="pg">原讲义 PDF 第 45 页</span></section><section class="page" data-p="46"><h3>压强（固体压强与液体压强计算） <span class="pg">原讲义 PDF 第 46 页</span></h3></section></div></details>
+<div class="divider" data-board="electric">electric <span class="star">· 30–37% ★★★★★</span></div>
+<details class="lecture" id="hf10">
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 10</span><span class="lec-title"><span class="star">★★★★★</span> 电学体系梳理 · 电路、欧姆定律、电功率与电磁</span><span class="lec-pages">按中考电学 30–37% 权重整理 · 逐空遮盖</span><span class="chev">▶</span></summary>
+<div class="lec-body"><h3>一、电路与电流</h3><div class="box"><p>电路由 <span class="ans">电源、用电器、开关、导线</span> 四部分组成；电源提供 <span class="ans">电压</span>，把 <span class="ans">其他形式</span> 能转化为电能。</p><p>通路是 <span class="ans">接通</span> 的电路；断路是 <span class="ans">某处断开</span> 的电路；短路时电流不经过 <span class="ans">用电器</span> 直接从电源正极回到负极，会烧坏电源。</p><p>串联电路电流只有 <span class="ans">一</span> 条路径，各用电器 <span class="ans">相互</span> 影响，开关控制 <span class="ans">整个</span> 电路。</p><p>并联电路电流有 <span class="ans">多</span> 条路径，各支路 <span class="ans">互不</span> 影响；干路开关控制 <span class="ans">整个电路</span>，支路开关只控制 <span class="ans">本支路</span>。</p><p>电流表必须 <span class="ans">串联</span> 在被测电路中，电流从 <span class="ans">正</span> 接线柱流入、<span class="ans">负</span> 接线柱流出，<span class="ans">不允许</span> 不经过用电器直接接在电源两极。</p><p>串联 <span class="ans">I=I₁=I₂</span>；并联 <span class="ans">I=I₁+I₂</span>；电流单位是 <span class="ans">安培（A）</span>。</p></div><h3>二、电压与电阻</h3><div class="box"><p>电压表必须 <span class="ans">并联</span> 在被测用电器两端；家庭电路电压 <span class="ans">220 V</span>，对人体的安全电压 <span class="ans">不高于 36 V</span>。</p><p>串联 <span class="ans">U=U₁+U₂</span>；并联 <span class="ans">U=U₁=U₂</span>；电压单位是 <span class="ans">伏特（V）</span>。</p><p>电阻表示导体对电流 <span class="ans">阻碍作用</span> 的大小，单位 <span class="ans">欧姆（Ω）</span>；由 <span class="ans">材料、长度、横截面积、温度</span> 决定，与电压、电流 <span class="ans">无关</span>。</p><p>滑动变阻器靠改变接入电路中电阻丝的 <span class="ans">长度</span> 改变电阻，接线要 <span class="ans">一上一下</span>，闭合开关前滑片置于 <span class="ans">阻值最大</span> 处。</p></div><h3>三、欧姆定律与串并联规律</h3><div class="box"><p>欧姆定律 <span class="ans">I=U/R</span>：电流与电压成 <span class="ans">正比</span>，与电阻成 <span class="ans">反比</span>（同一段电路、同一时刻）。</p><p>串联分压 <span class="ans">U₁:U₂=R₁:R₂</span>，功率比 <span class="ans">P₁:P₂=R₁:R₂</span>；并联分流 <span class="ans">I₁:I₂=R₂:R₁</span>，功率比 <span class="ans">P₁:P₂=R₂:R₁</span>。</p></div><h3>四、电功、电功率与电热</h3><div class="box"><p>电功 <span class="ans">W=UIt=Pt</span>，单位 <span class="ans">焦耳（J）</span>；1 kW·h=<span class="ans">3.6×10⁶ J</span>；电能表测 <span class="ans">消耗的电能</span>。</p><p>电功率 <span class="ans">P=UI</span>，单位 <span class="ans">瓦（W）</span>；额定电压下的功率叫 <span class="ans">额定功率</span>，灯泡亮度由 <span class="ans">实际功率</span> 决定。</p><p>纯电阻电路 <span class="ans">P=I²R=U²/R</span>、<span class="ans">Q=I²Rt</span>，此时 Q <span class="ans">=</span> W；电动机等非纯电阻电路 Q <span class="ans">&lt;</span> W。</p><p>多挡位电热器：电源电压一定，由 <span class="ans">P=U²/R</span> 知总电阻 <span class="ans">越小</span> 为加热（高温）挡，总电阻 <span class="ans">越大</span> 为保温（低温）挡。</p></div><h3>五、家庭电路与电与磁</h3><div class="box"><p>家庭电路各用电器 <span class="ans">并联</span>；开关接在 <span class="ans">火线</span> 与用电器之间，三孔插座 <span class="ans">左零右火上接地</span>。</p><p>空气开关跳闸原因：<span class="ans">短路</span> 或 <span class="ans">用电器总功率过大（过载）</span>；测电笔氖管发光的是 <span class="ans">火线</span>。</p><p>奥斯特实验表明 <span class="ans">通电导线周围存在磁场</span>；安培定则用于判断 <span class="ans">通电螺线管的 N、S 极</span>。</p><p>电磁铁磁性强弱与 <span class="ans">电流大小、线圈匝数、有无铁芯</span> 有关；电动机依据 <span class="ans">通电导体在磁场中受力运动</span>，电能转化为 <span class="ans">机械能</span>。</p><p>电磁感应条件：<span class="ans">闭合电路</span> 的一部分导体在磁场中做 <span class="ans">切割磁感线</span> 运动；<span class="ans">发电机</span> 据此制成，机械能转化为电能。</p></div></div></details>
+<div class="divider" data-board="experiment">experiment <span class="star">· 15–30% ★★★★★</span></div>
+<details class="lecture" id="hf11">
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 11</span><span class="lec-title"><span class="star">★★★★★</span> 18 个 B 级必考实验速查卡（按考频排序）</span><span class="lec-pages">分点答案默认遮盖 · 单击揭晓</span><span class="chev">▶</span></summary>
+<div class="lec-body"><div class="exam-card"><h4><span class="star">★★★★★</span> 探究凸透镜成像规律<span class="freq">约 102 考</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="5"><span class="pt"><b>u&gt;2f</b> 倒立缩小实像（照相机）</span><span class="pt"><b>u=2f</b> 倒立等大实像</span><span class="pt"><b>f&lt;u&lt;2f</b> 倒立放大实像（投影仪）</span><span class="pt"><b>u&lt;f</b> 正立放大虚像（放大镜）。口诀：一倍焦距分虚实，二倍焦距分大小</span><span class="pt">物近像远像变大。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="4"><span class="pt">三心同高使像成在光屏中央</span><span class="pt">遮住部分透镜仍成完整像但变暗</span><span class="pt">眼镜放中间：光屏靠近透镜→远视眼镜（凸透镜），远离→近视眼镜</span><span class="pt">多次实验是为了寻找普遍规律，不能求平均值。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★★★</span> 探究水沸腾前后温度变化特点<span class="freq">约 76 考</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="3"><span class="pt">沸腾时吸热、温度保持不变</span><span class="pt">气泡上升变大（沸腾前上升变小）</span><span class="pt">沸点与气压有关，气压越低沸点越低。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="4"><span class="pt">加盖/减少水量可缩短加热时间</span><span class="pt">沸腾后继续吸热但温度不变</span><span class="pt">常与扩散现象（红墨水）组合</span><span class="pt">解释「热效率不能达 <b>100%</b>」要写出热量散失、容器吸热。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★★★</span> 测量固体密度<span class="freq">约 72 考</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="2"><span class="pt"><b>ρ=m/V</b></span><span class="pt">先用天平测质量 m，再用量筒排水法测体积 <b>V=V₂−V₁</b>。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="3"><span class="pt">先测体积后测质量→物体沾水→m 偏大→ρ 偏大</span><span class="pt">缺量筒可用天平+烧杯+水（等体积法）或弹簧测力计+浮力法</span><span class="pt">量筒读数视线与凹液面最低处相平。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★★★</span> 测量小灯泡的电功率<span class="freq">约 65 考</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="2"><span class="pt"><b>P=UI</b></span><span class="pt">额定电压下的功率为额定功率，亮度由实际功率决定。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="3"><span class="pt">不可对多次测得的实际功率求平均值</span><span class="pt">灯丝电阻随温度升高而增大，I-U 图像非线性</span><span class="pt">电压调为额定电压一半时，实际功率大于额定功率的 1/4（因电阻变小）。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★★☆</span> 测量液体密度<span class="freq">约 45 考</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="2"><span class="pt"><b>ρ=m/V</b></span><span class="pt">测烧杯+液体总质量 m₁，倒入量筒一部分测 V，再测剩余质量 m₂，<b>ρ=(m₁−m₂)/V</b>。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="3"><span class="pt">先倒空再测空杯质量会沾壁导致误差</span><span class="pt">电子秤法：悬浸物体读示数差求浮力→V排→ρ液</span><span class="pt">天平调平：左偏右调、右偏左调。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★★☆</span> 伏安法测电阻 / 测小灯泡电阻<span class="freq">高频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="3"><span class="pt"><b>R=U/I</b></span><span class="pt">定值电阻多次测量求平均值减小误差</span><span class="pt">小灯泡电阻不可求平均值。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="3"><span class="pt">闭合开关前滑片移到阻值最大处</span><span class="pt">小灯泡不亮、电流表无示数、电压表有示数→小灯泡断路</span><span class="pt">滑动变阻器作用：保护电路 + 改变/保持被测电阻两端电压。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★★☆</span> 探究电流与电压、电阻的关系<span class="freq">高频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="2"><span class="pt">电阻一定时 I 与 U 成正比</span><span class="pt">电压一定时 I 与 R 成反比。控制变量法。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="2"><span class="pt">换大电阻后电压表示数变大，需调滑片使电压回到原值（滑片向阻值增大方向移）</span><span class="pt">不能用小灯泡代替定值电阻，因其电阻随温度变化，无法控制不变。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★★☆</span> 探究滑动摩擦力影响因素<span class="freq">高频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="2"><span class="pt">压力越大、接触面越粗糙，滑动摩擦力越大</span><span class="pt">与接触面积、运动速度无关。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="3"><span class="pt">必须沿水平方向匀速拉动木块（二力平衡，<b>f=F</b>拉）</span><span class="pt">弹簧测力计示数即摩擦力</span><span class="pt">多次实验是为了寻找普遍规律。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★★☆</span> 探究杠杆的平衡条件<span class="freq">高频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="2"><span class="pt">F₁L₁=F₂L₂</span><span class="pt">力臂是支点到力的作用线的垂直距离，不是支点到作用点的距离。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="3"><span class="pt">实验前调平衡螺母使杠杆水平平衡（便于直接读力臂、消除杠杆自重影响）</span><span class="pt">竖直拉改为斜拉→力臂变小→拉力变大</span><span class="pt">多次实验寻找普遍规律。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★★☆</span> 探究平面镜成像规律<span class="freq">高频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="1"><span class="pt">像与物大小相等、到镜面距离相等、连线与镜面垂直，成的是虚像。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="4"><span class="pt">用玻璃板代替平面镜便于确定像的位置</span><span class="pt">选薄玻璃板避免重影</span><span class="pt">在较暗环境观察</span><span class="pt">用等大未点燃蜡烛与像重合比较大小（等效替代法）。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★★☆</span> 探究光的反射规律<span class="freq">高频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="3"><span class="pt">反射光线、入射光线、法线在同一平面内</span><span class="pt">两线分居法线两侧</span><span class="pt">反射角等于入射角。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="3"><span class="pt">白色硬纸板显示光的传播路径并验证三线共面</span><span class="pt">把纸板向后折看不到反射光</span><span class="pt">多次改变入射角测反射角是为了寻找普遍规律。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★★☆</span> 探究浮力大小与因素 / 阿基米德原理<span class="freq">高频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="2"><span class="pt">F浮=ρ液gV排=G排</span><span class="pt">浮力与液体密度、排开液体体积有关，与浸没深度无关。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="4"><span class="pt">称重法 F浮=G−F示</span><span class="pt">物体完全浸没后继续下沉，弹簧测力计示数不变</span><span class="pt">探究需控制变量</span><span class="pt">溢水杯须先加满水。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★☆☆</span> 测量物体运动速度（平均速度）<span class="freq">中频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="2"><span class="pt"><b>v=s/t</b></span><span class="pt">斜面坡度要小，便于测量时间。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="3"><span class="pt">先释放小车后计时→时间偏小→平均速度偏大</span><span class="pt">中段速度大于前半段（加速运动）</span><span class="pt">刻度尺读数估读到分度值下一位。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★☆☆</span> 探究感应电流产生条件<span class="freq">中频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="1"><span class="pt">闭合电路的一部分导体在磁场中做切割磁感线运动，产生感应电流（发电机原理）。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="3"><span class="pt">必须同时满足「闭合电路」与「切割磁感线」</span><span class="pt">AB 棒竖直上下运动不切割磁感线，无电流</span><span class="pt">机械能转化为电能。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★☆☆</span> 探究牛顿第一定律、用惯性解释现象<span class="freq">中频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="2"><span class="pt">一切物体不受力时保持静止或匀速直线运动</span><span class="pt">惯性只与质量有关，与速度无关。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="2"><span class="pt">斜面小车实验：表面越光滑阻力越小、运动越远→推理得出牛顿第一定律（实验+推理法）</span><span class="pt">解释惯性要写「原来…由于惯性保持…」。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★☆☆</span> 用天平测质量、用测力计测力<span class="freq">中频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="2"><span class="pt">天平：左物右码，m物=m码+m游</span><span class="pt">弹簧测力计：看量程、分度值、调零。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="3"><span class="pt">天平调平游码先归零，指针左偏平衡螺母右调</span><span class="pt">称量中只能加减砝码或移游码，不能再调平衡螺母</span><span class="pt">测力计示数不能超量程。</span></span></div></div><div class="exam-card"><h4><span class="star">★★★☆☆</span> 连接串并联电路、电流表电压表使用<span class="freq">中频</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="3"><span class="pt">电流表串联、电压表并联</span><span class="pt">电流「正进负出」</span><span class="pt">串联 I 处处相等、并联 U 各支路相等。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="4"><span class="pt">连接电路时开关必须断开</span><span class="pt">电流表不可直接接电源两极（短路）</span><span class="pt">试触选大量程</span><span class="pt">家庭电路开关接火线、三孔插座左零右火上接地。</span></span></div></div><div class="exam-card"><h4><span class="star">★★☆☆☆</span> 用刻度尺测长度、用表测时间<span class="freq">保底</span></h4><div class="ans-row"><span class="lb">核心结论</span><span class="ans long tone-concl" data-pts="2"><span class="pt">读数=准确值+估读值+单位</span><span class="pt">秒表小盘分钟、大盘秒数。</span></span></div><div class="ans-row"><span class="lb">高频设问 / 易错</span><span class="ans long tone-err" data-pts="3"><span class="pt">刻度尺有刻度线一侧紧贴被测物，视线正对刻度</span><span class="pt">测量结果必须带单位</span><span class="pt">多次测量求平均值减小误差。</span></span></div></div></div></details>
+<details class="lecture" id="hf12">
+<summary><span class="lec-num"><span class="badge b-p0">P0</span> 12</span><span class="lec-title"><span class="star">★★★★★</span> 实验探究答题规范 · 方法、故障与误差</span><span class="lec-pages">控制变量 / 转换 / 等效替代 / 故障与误差</span><span class="chev">▶</span></summary>
+<div class="lec-body"><h3>实验方法</h3><div class="box"><p>控制变量法：研究某因素影响时只改变该因素，其余因素 <span class="ans">保持不变</span>。</p><p>转换法：摩擦力用 <span class="ans">匀速拉动时弹簧测力计示数</span> 反映（二力平衡）；内能变化用 <span class="ans">温度变化</span> 反映；电磁铁磁性强弱用 <span class="ans">吸引大头针数目</span> 反映。</p><p>等效替代法：探究平面镜成像时用 <span class="ans">等大未点燃的蜡烛</span> 与像重合，确定像的位置与大小。</p></div><h3>故障与误差</h3><div class="box"><p>小灯泡不亮、电流表无示数、电压表接近电源电压 ⇒ <span class="ans">小灯泡断路</span>；电流表有示数、电压表无示数 ⇒ <span class="ans">小灯泡短路</span>。</p><p>天平调平：游码归零后指针左偏，平衡螺母向 <span class="ans">右</span> 调；量筒读数视线与 <span class="ans">凹液面最低处</span> 相平。</p><p>“多次测量求平均值”适用于 <span class="ans">测定值（测电阻、密度、长度）</span>；“多次实验”适用于 <span class="ans">探究规律（杠杆、反射、凸透镜成像）</span>，不能求平均。</p><p>凸透镜成像像不居中，原因是 <span class="ans">烛焰、透镜、光屏中心不在同一高度</span>；蜡烛变短后像向 <span class="ans">上</span> 移动。</p></div></div></details>
+<div class="divider" data-board="thermal">thermal <span class="star">· 10–19% ★★★☆☆</span></div>
+<details class="lecture" id="hf13">
+<summary><span class="lec-num"><span class="badge b-p1">P1</span> 13</span><span class="lec-title"><span class="star">★★★☆☆</span> 热学体系梳理 · 物态变化、内能与热效率</span><span class="lec-pages">物态变化 / 内能 / 比热容 / 热效率</span><span class="chev">▶</span></summary>
+<div class="lec-body"><h3>一、物态变化</h3><div class="box"><p>熔化（固→液）<span class="ans">吸热</span>、凝固（液→固）<span class="ans">放热</span>、汽化（液→气）<span class="ans">吸热</span>、液化（气→液）<span class="ans">放热</span>、升华（固→气）<span class="ans">吸热</span>、凝华（气→固）<span class="ans">放热</span>。</p><p>晶体熔化时 <span class="ans">吸热但温度不变</span>，有固定熔点；非晶体没有固定熔点。沸腾条件：达到沸点且 <span class="ans">继续吸热</span>。</p><p>影响蒸发快慢的因素：<span class="ans">温度、液体表面积、表面空气流速</span>；加快蒸发可同时从这三方面入手。</p><p>“白气”、露、雾是水蒸气 <span class="ans">液化</span> 成的小水滴；霜、雪、雾凇是 <span class="ans">凝华</span>；樟脑丸变小、干冰制冷是 <span class="ans">升华</span>。</p></div><h3>二、内能与比热容</h3><div class="box"><p>改变内能的两种方式：<span class="ans">做功</span> 和 <span class="ans">热传递</span>，二者在改变内能上 <span class="ans">等效</span>；热传递的条件是存在 <span class="ans">温度差</span>。</p><p>一切物体在任何温度下都有 <span class="ans">内能</span>；“含有热量”的说法是 <span class="ans">错误</span> 的，热量只能说吸收或放出。</p><p>比热容是物质的特性，与质量、温度变化、吸放热多少 <span class="ans">无关</span>；c水=<span class="ans">4.2×10³ J/(kg·℃)</span>。</p></div><h3>三、热量与热效率</h3><div class="box"><p>Q吸=<span class="ans">cm(t−t₀)</span>，Q放=<span class="ans">cm(t₀−t)</span>；注意“升高了”（Δt）与“升高到”（末温 t）的区别。</p><p>燃料放热 Q放=<span class="ans">mq</span>（固/液体）或 <span class="ans">Vq</span>（气体）；热值只与燃料 <span class="ans">种类</span> 有关，与是否完全燃烧无关。</p><p>热效率 η=<span class="ans">Q吸/Q放×100%</span>（或 <span class="ans">W有用/Q放×100%</span>），恒小于 100%，原因：<span class="ans">废气带走热量、散热损失、容器吸热、燃料不完全燃烧</span>。</p></div></div></details>
+<div class="divider" data-board="optics">optics <span class="star">· 9–15% ★★★☆☆</span></div>
+<details class="lecture" id="hf14">
+<summary><span class="lec-num"><span class="badge b-p1">P1</span> 14</span><span class="lec-title"><span class="star">★★★☆☆</span> 光学体系梳理 · 光现象与凸透镜成像</span><span class="lec-pages">直线传播 / 反射 / 折射 / 凸透镜</span><span class="chev">▶</span></summary>
+<div class="lec-body"><h3>一、光的直线传播</h3><div class="box"><p>光在 <span class="ans">同种均匀介质</span> 中沿直线传播；影子、日食月食、小孔成像、激光准直均由此形成。</p><p>小孔成像成 <span class="ans">倒立的实像</span>，像的大小与 <span class="ans">物距和像距</span> 有关；真空光速 c=<span class="ans">3.0×10⁸ m/s</span>，光年是 <span class="ans">长度</span> 单位。</p></div><h3>二、光的反射与平面镜</h3><div class="box"><p>反射定律：反射光线、入射光线、法线在同一平面内，两线分居法线两侧，<span class="ans">反射角等于入射角</span>；光路 <span class="ans">可逆</span>。</p><p>镜面反射与漫反射都 <span class="ans">遵守</span> 反射定律；能从各方向看到不发光物体是因为 <span class="ans">漫反射</span>。</p><p>平面镜成像：<span class="ans">正立、等大的虚像</span>，像与物到镜面距离 <span class="ans">相等</span>、连线与镜面 <span class="ans">垂直</span>，即关于镜面 <span class="ans">对称</span>。</p></div><h3>三、光的折射与透镜</h3><div class="box"><p>光从空气斜射入水中时折射光线 <span class="ans">靠近</span> 法线（折射角小于入射角）；筷子“折断”、池水变浅、海市蜃楼都是 <span class="ans">折射</span> 现象。</p><p>凸透镜对光有 <span class="ans">会聚</span> 作用、凹透镜有 <span class="ans">发散</span> 作用；近视眼配 <span class="ans">凹透镜</span>，远视眼配 <span class="ans">凸透镜</span>。</p><p>凸透镜成像：u&gt;2f 成 <span class="ans">倒立缩小实像（照相机）</span>；u=2f 成 <span class="ans">倒立等大实像</span>；f&lt;u&lt;2f 成 <span class="ans">倒立放大实像（投影仪）</span>；u&lt;f 成 <span class="ans">正立放大虚像（放大镜）</span>。</p><p>记忆口诀：<span class="ans">一倍焦距分虚实，二倍焦距分大小；物近像远像变大</span>。</p></div></div></details>
+<div class="divider" data-board="sound">sound <span class="star">· 4–10% ★★☆☆☆</span></div>
+<details class="lecture" id="hf15">
+<summary><span class="lec-num"><span class="badge b-p1">P1</span> 15</span><span class="lec-title"><span class="star">★★☆☆☆</span> 声与能源体系梳理 · 声音三特性与能源分类</span><span class="lec-pages">声三特性 / 噪声 / 能源分类</span><span class="chev">▶</span></summary>
+<div class="lec-body"><h3>一、声音的产生与传播</h3><div class="box"><p>声音由物体 <span class="ans">振动</span> 产生，振动停止 <span class="ans">发声也停止</span>；声音传播需要 <span class="ans">介质</span>，真空 <span class="ans">不能</span> 传声。</p><p>15 ℃ 空气中声速约 <span class="ans">340 m/s</span>；一般 v固 <span class="ans">&gt;</span> v液 <span class="ans">&gt;</span> v气；回声测距 s=<span class="ans">vt/2</span>。</p><p>人耳听觉频率范围 <span class="ans">20 Hz～20000 Hz</span>；高于 <span class="ans">20000 Hz</span> 是超声波，低于 <span class="ans">20 Hz</span> 是次声波。</p></div><h3>二、声音三特性与噪声</h3><div class="box"><p>音调由 <span class="ans">频率</span> 决定（频率越高音调越高）；响度由 <span class="ans">振幅和距声源远近</span> 决定；音色由发声体的 <span class="ans">材料和结构</span> 决定。</p><p>控制噪声三途径：<span class="ans">声源处防止产生、传播过程中阻断、人耳处防止进入</span>。</p><p>声的利用：传递 <span class="ans">信息</span>（B超、回声定位）与传递 <span class="ans">能量</span>（超声波清洗、碎石）。</p></div><h3>三、能源与可持续发展</h3><div class="box"><p>可再生能源：<span class="ans">太阳能、风能、水能、生物质能、地热能、潮汐能</span>；不可再生能源：<span class="ans">煤、石油、天然气、核能</span>。</p><p>一次能源 <span class="ans">直接从自然界获取</span>（煤、石油、太阳能）；二次能源 <span class="ans">由一次能源加工转换得到</span>（电能、汽油、沼气）。</p><p>核电站利用可控 <span class="ans">核裂变</span>，太阳内部发生 <span class="ans">核聚变</span>；风力发电机依据 <span class="ans">电磁感应</span> 原理发电。</p></div></div></details>
+<div class="divider" data-board="appendix">appendix</div>
+<details class="lecture" id="hf16">
+<summary><span class="lec-num"><span class="badge b-p1">P1</span> 16</span><span class="lec-title"><span class="star">★★★★☆</span> 16 套题位专练题型总表与知识点归属</span><span class="lec-pages">逐卷比对 · 6 大板块全覆盖</span><span class="chev">▶</span></summary>
+<div class="lec-body"><h3>16 套题位专练题型与知识点归属总表</h3><table class="hf index-tb"><thead><tr><th style="width:145px">卷名 / 题型</th><th style="width:125px">所属主板块</th><th>本版覆盖方式</th><th style="width:210px">对应原卷</th></tr></thead><tbody><tr><td>01 选择<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">选择·概念辨析</span></td><td>力学/电学/热学/光学/声</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】01选择.pdf（23 页）</td></tr><tr><td>02 估算<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">估测题</span></td><td>力学/生活常识</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】02估算.pdf（7 页）</td></tr><tr><td>03 物理学史<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">物理学史</span></td><td>声光热电磁</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】03物理学史.pdf（8 页）</td></tr><tr><td>04 信息<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">信息给予题</span></td><td>综合</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】04信息.pdf（9 页）</td></tr><tr><td>05 填空<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">基础填空</span></td><td>声光热电磁</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】05填空.pdf（16 页）</td></tr><tr><td>06 力学填空计算<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">力学填空+计算</span></td><td>力学</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】06力学填空计算.pdf（19 页）</td></tr><tr><td>07 电学填空计算<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">电学填空+计算</span></td><td>电学</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】07电学填空计算.pdf（16 页）</td></tr><tr><td>08 函数图像<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">图像题</span></td><td>力学/电学</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】08函数图像.pdf（17 页）</td></tr><tr><td>09 作图<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">作图题</span></td><td>力学/光学/电学</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】09作图.pdf（48 页）</td></tr><tr><td>10 基础小实验<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">基础实验</span></td><td>实验探究</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】10基础小实验.pdf（27 页）</td></tr><tr><td>11 实验探究<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">实验探究</span></td><td>实验探究</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】11实验探究.pdf（31 页）</td></tr><tr><td>12 创新型实验探究<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">创新实验</span></td><td>实验探究</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】12创新型实验探究.pdf（33 页）</td></tr><tr><td>13 力学计算<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">力学计算</span></td><td>力学</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】13力学计算.pdf（68 页）</td></tr><tr><td>14 热机效率<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">热效率计算</span></td><td>热学</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】14热机效率.pdf（28 页）</td></tr><tr><td>15 电学计算<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">电学计算</span></td><td>电学</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】15电学计算.pdf（34 页）</td></tr><tr><td>16 阅读材料<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">科普阅读</span></td><td>综合</td><td>知识点已归入对应主板块（本版不含真题）</td><td>【答案】16阅读材料.pdf（34 页）</td></tr></tbody></table></div></details>
+  </main>
+</div>
+<script>
+
+(function(){
+  var body=document.body;
+  var details=[].slice.call(document.querySelectorAll('details.lecture'));
+  var btnFold=document.getElementById('btnFold');
+  var btnShow=document.getElementById('btnAnsShow');
+  var btnHide=document.getElementById('btnAnsHide');
+  var btnStyle=document.getElementById('btnAnsStyle');
+  var ansStat=document.getElementById('ansStat');
+  var allAns=[].slice.call(document.querySelectorAll('.ans'));
+  var btnMinus=document.getElementById('btnMinus');
+  var btnPlus=document.getElementById('btnPlus');
+  var search=document.getElementById('search');
+  var count=document.getElementById('searchCount');
+  var links=[].slice.call(document.querySelectorAll('.sidebar a'));
+
+  function syncFoldLabel(){ btnFold.textContent = details.every(function(d){return d.open}) ? '全部折叠' : '全部展开'; }
+  btnFold.addEventListener('click',function(){
+    var openAll=!details.every(function(d){return d.open});
+    details.forEach(function(d){d.open=openAll});
+    syncFoldLabel();
+  });
+  details.forEach(function(d){d.addEventListener('toggle',syncFoldLabel)});
+
+  /* —— 答案隐藏 / 显示 —— */
+  function isOff(){ return body.classList.contains('ans-off'); }
+  function updateStat(){
+    if(!isOff()){ ansStat.textContent=''; return; }
+    var n=document.querySelectorAll('.ans.revealed').length;
+    ansStat.textContent='已揭晓 '+n+' / '+allAns.length;
+  }
+  function syncAnsButtons(){
+    btnShow.classList.toggle('active', !isOff());
+    btnHide.classList.toggle('active', isOff());
+    btnStyle.textContent = body.classList.contains('ans-blur') ? '样式：模糊' : '样式：遮盖';
+    btnStyle.disabled = !isOff();
+    btnStyle.style.opacity = isOff() ? '' : '.45';
+    btnStyle.style.cursor = isOff() ? '' : 'not-allowed';
+  }
+  function showAll(){
+    body.classList.remove('ans-off');
+    allAns.forEach(function(e){ e.classList.remove('revealed'); });
+    syncAnsButtons(); updateStat();
+  }
+  function hideAll(){
+    body.classList.add('ans-off');
+    allAns.forEach(function(e){ e.classList.remove('revealed'); });
+    syncAnsButtons(); updateStat();
+  }
+  btnShow.addEventListener('click', showAll);
+  btnHide.addEventListener('click', hideAll);
+  btnStyle.addEventListener('click', function(){
+    if(!isOff()) return;
+    var blur=body.classList.toggle('ans-blur');
+    body.classList.toggle('ans-mask', !blur);
+    syncAnsButtons();
+  });
+  /* 单击任意答案块 → 揭晓 / 重新隐藏 */
+  document.addEventListener('click', function(e){
+    if(!isOff()) return;
+    var t=e.target.closest ? e.target.closest('.ans') : null;
+    if(!t) return;
+    t.classList.toggle('revealed');
+    updateStat();
+  });
+  syncAnsButtons(); updateStat();
+
+  var sizes=[14,15,16,17,18], idx=1;
+  function setFont(){ document.documentElement.style.setProperty('--fs', sizes[idx]+'px'); }
+  btnMinus.addEventListener('click',function(){ if(idx>0){idx--;setFont()} });
+  btnPlus.addEventListener('click',function(){ if(idx<sizes.length-1){idx++;setFont()} });
+
+  links.forEach(function(a){
+    a.addEventListener('click',function(){
+      var id=a.getAttribute('href').slice(1);
+      var d=document.getElementById(id);
+      if(d) d.open=true;
+      links.forEach(function(x){x.classList.remove('cur')});
+      a.classList.add('cur');
+    });
+  });
+
+  search.addEventListener('input',function(){
+    var q=search.value.trim().toLowerCase();
+    var pages=[].slice.call(document.querySelectorAll('section.page'));
+    var hit=0;
+    pages.forEach(function(p){
+      var ok = !q || p.textContent.toLowerCase().indexOf(q)>=0;
+      p.classList.toggle('hidden-by-search',!ok);
+      if(ok) hit++;
+    });
+    details.forEach(function(d){
+      var any=d.querySelector('section.page:not(.hidden-by-search)');
+      d.style.display = (!q || any) ? '' : 'none';
+      if(q && any) d.open=true;
+    });
+    count.textContent = q ? ('找到 '+hit+' 页相关内容') : '';
+    syncFoldLabel();
+  });
+
+  window.addEventListener('beforeprint',function(){ details.forEach(function(d){d.open=true}) });
+  syncFoldLabel();
+})();
+
+/* 高频版搜索增强：按整讲正文匹配，速查卡/填空/例题/索引均可搜到 */
+(function(){
+  var old=document.getElementById('search');
+  var s=old.cloneNode(true);
+  old.parentNode.replaceChild(s,old);
+  var count=document.getElementById('searchCount');
+  var details=[].slice.call(document.querySelectorAll('details.lecture'));
+  var btnFold=document.getElementById('btnFold');
+  s.addEventListener('input',function(){
+    var q=s.value.trim().toLowerCase();
+    var hit=0;
+    details.forEach(function(d){
+      var body=d.querySelector('.lec-body');
+      var ok=!q || (body && body.textContent.toLowerCase().indexOf(q)>=0);
+      d.style.display=(!q||ok)?'':'none';
+      if(q&&ok){d.open=true;hit++}
+    });
+    count.textContent=q?('找到 '+hit+' 讲相关内容'):'';
+    if(btnFold) btnFold.textContent=(!q && details.every(function(d){return d.open}))?'全部折叠':'全部展开';
+  });
+  /* 侧栏滚动跟随：点击目录后确保目标讲和当前项可见 */
+  var links=[].slice.call(document.querySelectorAll('.sidebar a'));
+  links.forEach(function(a){
+    a.addEventListener('click',function(){
+      setTimeout(function(){ a.scrollIntoView({block:'nearest'}); },80);
+    });
+  });
+})();
+
+</script>
+</body></html>
