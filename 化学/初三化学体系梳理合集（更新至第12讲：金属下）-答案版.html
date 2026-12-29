@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初三化学体系梳理合集 · 答案版（排版优化）</title>
+<style>
+:root{
+  --fs: 15px;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --blue: #2563eb;
+  --blue-dark: #1e3a8a;
+  --blue-soft: #eff6ff;
+  --red: #c02626;
+  --red-soft: #fef2f2;
+  --amber-soft: #fffbeb;
+  --amber-line: #fcd34d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  font-size:var(--fs); line-height:1.9;
+}
+/* 顶部栏 */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  background:rgba(255,255,255,.94); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:12px 26px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.topbar .brand{font-weight:800; color:var(--blue-dark); font-size:17px; letter-spacing:.3px; margin-right:auto}
+.topbar .brand small{font-weight:500; color:var(--muted); font-size:12px; margin-left:10px}
+.btn{
+  border:1px solid var(--line); background:#fff; color:var(--ink);
+  border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer;
+  font-family:inherit; transition:.15s;
+}
+.btn:hover{border-color:#93c5fd; background:var(--blue-soft); color:var(--blue-dark)}
+.btn.active{background:var(--blue); border-color:var(--blue); color:#fff}
+.search{
+  border:1px solid var(--line); border-radius:8px; padding:6px 12px;
+  font-size:13px; width:210px; font-family:inherit; outline:none;
+}
+.search:focus{border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+/* 布局 */
+.shell{display:flex; max-width:1440px; margin:0 auto; align-items:flex-start; gap:24px; padding:24px 26px 80px}
+.sidebar{
+  position:sticky; top:76px; flex:0 0 232px;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:16px 12px; box-shadow:0 2px 12px rgba(15,23,42,.04);
+}
+.sidebar h4{margin:2px 10px 10px; font-size:12px; color:var(--muted); letter-spacing:1px}
+.sidebar a{
+  display:flex; align-items:baseline; gap:8px; padding:8px 10px; border-radius:9px;
+  text-decoration:none; color:var(--ink); font-size:13.5px; line-height:1.45;
+}
+.sidebar a:hover,.sidebar a.cur{background:var(--blue-soft); color:var(--blue-dark)}
+.sidebar a .num{
+  flex:0 0 22px; height:22px; border-radius:7px; background:#eef2ff; color:var(--blue-dark);
+  font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center;
+}
+.sidebar a.cur .num{background:var(--blue); color:#fff}
+.sidebar .foot{margin:14px 10px 4px; padding-top:12px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); line-height:1.6}
+.swatch{display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--red); vertical-align:-1px; margin-right:4px}
+.main{flex:1; min-width:0}
+/* 说明条 */
+.intro{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:18px 24px; margin-bottom:20px; box-shadow:0 2px 12px rgba(15,23,42,.04);
+}
+.intro h1{margin:0 0 6px; font-size:23px; color:var(--blue-dark); letter-spacing:.3px}
+.intro .meta{font-size:12.5px; color:var(--muted); margin-bottom:12px}
+.notice{
+  background:var(--amber-soft); border:1px solid var(--amber-line); border-left:4px solid #f59e0b;
+  padding:10px 14px; border-radius:8px; font-size:13px; color:#78350f; margin-bottom:12px;
+}
+.legend{
+  background:var(--blue-soft); border:1px solid #bfdbfe; border-radius:8px;
+  padding:10px 14px; font-size:13px; color:#1e40af;
+}
+/* 分讲卡片 */
+.lecture{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  margin-bottom:18px; box-shadow:0 2px 12px rgba(15,23,42,.04); overflow:hidden;
+}
+.lecture>summary{
+  list-style:none; cursor:pointer; padding:15px 24px;
+  display:flex; align-items:center; gap:12px;
+  background:linear-gradient(90deg,#eff6ff 0%,#ffffff 65%);
+  border-bottom:1px solid transparent;
+}
+.lecture[open]>summary{border-bottom-color:var(--line)}
+.lecture>summary::-webkit-details-marker{display:none}
+.lecture>summary .lec-num{
+  flex:0 0 auto; background:var(--blue); color:#fff; font-size:13px; font-weight:700;
+  padding:3px 10px; border-radius:8px; letter-spacing:.5px;
+}
+.lecture>summary .lec-title{font-size:17px; font-weight:700; color:var(--blue-dark)}
+.lecture>summary .lec-pages{margin-left:auto; font-size:12px; color:var(--muted)}
+.lecture>summary .chev{color:var(--muted); font-size:12px; transition:transform .2s}
+.lecture[open]>summary .chev{transform:rotate(90deg)}
+.lec-body{padding:6px 26px 22px}
+/* 原有内容排版优化 */
+section.page{padding:14px 0 18px; border-bottom:1px dashed var(--line)}
+section.page:last-child{border-bottom:none; padding-bottom:4px}
+h2{font-size:19px; color:var(--blue-dark); margin:12px 0 10px; padding-left:12px; border-left:4px solid var(--blue); line-height:1.5}
+h3{font-size:16px; color:var(--blue); margin:18px 0 8px; padding-bottom:4px; border-bottom:1px solid #dbeafe}
+h4{font-size:14.5px; color:#334155; margin:14px 0 6px; padding-left:9px; border-left:3px solid #93c5fd}
+.pg{float:right; font-size:11.5px; font-weight:500; color:#94a3b8; background:#f8fafc; padding:1px 8px; border-radius:6px; border:1px solid var(--line)}
+p{margin:8px 0}
+ol,ul{margin:8px 0; padding-left:26px}
+li{margin:8px 0; padding-left:3px}
+.box{background:#f8fbff; border:1px solid #bfdbfe; border-radius:10px; padding:12px 16px; margin:12px 0}
+.sub{margin:8px 0 10px 16px; padding-left:14px; border-left:2px solid #cbd5e1}
+/* 答案高亮：更像"填空答案"，与原题文字区分 */
+.ans{
+  color:var(--red); font-weight:600; background:var(--red-soft);
+  border-radius:5px; padding:1px 5px; box-decoration-break:clone; -webkit-box-decoration-break:clone;
+}
+.ans b{color:var(--red)}
+.ans u{text-decoration:underline}
+.tip{color:var(--muted); font-size:12.5px}
+.ok{color:#15803d; font-weight:600}
+.bad{color:var(--red); font-weight:600}
+/* 表格：留白、斑马纹 */
+table{border-collapse:separate; border-spacing:0; width:100%; margin:12px 0 16px; font-size:13.5px; border:1px solid var(--line); border-radius:10px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); border-right:1px solid var(--line); padding:10px 13px; vertical-align:top; text-align:left; line-height:1.8}
+tr:last-child td{border-bottom:none}
+th:last-child,td:last-child{border-right:none}
+th{background:#eff6ff; color:var(--blue-dark); font-weight:700}
+tbody tr:nth-child(even) td,tr:nth-child(even) td{background:#fafcff}
+/* 方程式：独立浅底公式条，条件与上下标清晰 */
+.eq{
+  display:inline-block; font-family:"Cambria Math","Times New Roman","SimSun",serif;
+  font-size:1.08em; line-height:1.6; background:#f1f5f9; border:1px solid #e2e8f0;
+  border-radius:6px; padding:3px 10px; margin:2px 2px; vertical-align:middle;
+}
+.eq.ans{background:var(--red-soft); border-color:#fecaca}
+.rx{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 3px}
+.rx .cond{font-family:"SimSun","Microsoft YaHei",sans-serif; font-size:.72em; color:#475569; white-space:nowrap}
+.rx .arr{font-size:1.05em; line-height:1.15}
+.val{display:inline-flex; flex-direction:column; align-items:center; line-height:1; vertical-align:middle; margin:0 1px}
+.val .v{font-size:.65em; font-family:"SimSun",serif}
+sub{font-size:.72em; vertical-align:-.25em}
+sup{font-size:.72em; vertical-align:.45em}
+.eq-grid p{margin:7px 0; padding:5px 10px; background:#fafcff; border-radius:7px}
+.eq-grid b{color:var(--blue-dark)}
+/* ============ 答案隐藏 / 模糊（自测模式） ============ */
+.ans{transition:filter .18s ease, background-color .18s ease, box-shadow .18s ease}
+/* 隐藏态通用：可点、不可选中复制 */
+body.ans-off .ans{cursor:pointer; user-select:none; -webkit-user-select:none}
+body.ans-off .ans:not(.revealed):hover{box-shadow:0 0 0 2px rgba(37,99,235,.28)}
+
+/* —— 样式一：遮盖（默认）—— */
+body.ans-off.ans-mask .ans:not(.revealed){
+  background:#e2e8f0 !important; border-radius:5px; padding:1px 10px;
+  border-color:#cbd5e1 !important; box-shadow:none;
+}
+body.ans-off.ans-mask .ans:not(.revealed),
+body.ans-off.ans-mask .ans:not(.revealed) *{
+  color:transparent !important; -webkit-text-fill-color:transparent !important;
+  text-decoration:none !important; text-shadow:none !important;
+}
+body.ans-off.ans-mask .ans:not(.revealed) .eq{
+  background:transparent !important; border-color:transparent !important;
+}
+body.ans-off.ans-mask .ans:not(.revealed) .rx .cond{color:transparent !important}
+body.ans-off.ans-mask td.ans:not(.revealed){padding:10px 13px}
+
+/* —— 样式二：模糊 —— */
+body.ans-off.ans-blur .ans:not(.revealed){filter:blur(5px)}
+body.ans-off.ans-blur .ans:not(.revealed):hover{filter:blur(3.5px)}
+
+/* —— 已揭晓：恢复原样 —— */
+body.ans-off .ans.revealed{cursor:pointer; user-select:text; -webkit-user-select:text}
+body.ans-off .ans.revealed:hover{box-shadow:0 0 0 2px rgba(192,38,38,.22)}
+
+/* 顶部提示条 */
+.ans-tip{
+  display:none; align-items:center; gap:8px; flex-wrap:wrap;
+  background:#eef2ff; border:1px solid #c7d2fe; color:#3730a3;
+  border-radius:8px; padding:8px 14px; font-size:13px; margin-bottom:12px;
+}
+body.ans-off .ans-tip{display:flex}
+.ans-tip kbd{
+  background:#fff; border:1px solid #c7d2fe; border-bottom-width:2px; border-radius:5px;
+  padding:0 6px; font-family:inherit; font-size:12px; color:#4338ca;
+}
+.ans-stat{margin-left:auto; font-variant-numeric:tabular-nums; color:#4338ca; font-weight:600}
+/* 搜索隐藏 */
+.hidden-by-search{display:none !important}
+.search-count{font-size:12.5px; color:var(--muted); margin:0 0 10px}
+@media(max-width:980px){
+  .shell{display:block; padding:16px}
+  .sidebar{position:static; flex:none; margin-bottom:16px}
+  .sidebar nav{display:flex; flex-wrap:wrap; gap:4px}
+  .sidebar a{padding:6px 9px}
+  .sidebar h4,.sidebar .foot{margin-left:6px}
+}
+@media print{
+  @page{size:A4; margin:14mm 13mm}
+  body{background:#fff; font-size:11.5px; line-height:1.65}
+  .topbar,.sidebar,.search-count{display:none !important}
+  .shell{display:block; padding:0; max-width:none}
+  .intro,.lecture{border:none; box-shadow:none; margin:0; border-radius:0}
+  .intro{padding:0 0 10px}
+  .lecture>summary{padding:8px 0; background:#fff}
+  .lec-body{padding:0 0 6px}
+  section.page{padding:8px 0; border-bottom:1px dashed #e2e8f0}
+  body.ans-off .ans{filter:none !important; color:var(--red) !important; background:var(--red-soft) !important}
+  body.ans-off .ans *{color:inherit !important; -webkit-text-fill-color:currentColor !important; text-decoration:inherit !important}
+  body.ans-off .ans .eq{background:var(--red-soft) !important; border-color:#fecaca !important}
+  body.ans-off .ans .rx .cond{color:#475569 !important}
+  body.ans-off .ans.ok,body.ans-off .ans.ok *{color:#15803d !important}
+  body.ans-off .ans.bad,body.ans-off .ans.bad *{color:var(--red) !important}
+  .ans-tip{display:none !important}
+  .ans{padding:0; background:none; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  h2,h3,h4{page-break-after:avoid}
+  table,.box,.eq-grid{page-break-inside:avoid}
+}
+</style></head><body class="ans-off ans-mask">
+<div class="topbar">
+  <div class="brand">初三化学 · 答案版<small>体系梳理合集（更新至第 12 讲：金属下）</small></div>
+  <input class="search" id="search" type="search" placeholder="搜索知识点、方程式…">
+  <button class="btn" id="btnFold">全部折叠</button>
+  <button class="btn" id="btnAnsShow" title="显示全部答案">全部显示答案</button>
+  <button class="btn" id="btnAnsHide" title="隐藏全部答案">全部隐藏答案</button>
+  <button class="btn" id="btnAnsStyle" title="切换答案隐藏样式">样式：遮盖</button>
+  <button class="btn" id="btnMinus" title="缩小字号">A-</button>
+  <button class="btn" id="btnPlus" title="放大字号">A+</button>
+</div>
+<div class="shell">
+  <aside class="sidebar">
+    <h4>目 录 · 按讲跳转</h4>
+    <nav><a href="#lec1" class="cur"><span class="num">1</span><span>变化性质、空气、氧气</span></a>
+<a href="#lec2" class=""><span class="num">2</span><span>燃烧与灭火、实验室制氧气</span></a>
+<a href="#lec3" class=""><span class="num">3</span><span>工业制氧、水的净化</span></a>
+<a href="#lec4" class=""><span class="num">4</span><span>微观世界</span></a>
+<a href="#lec5" class=""><span class="num">5</span><span>化合价 & 化学式</span></a>
+<a href="#lec6" class=""><span class="num">6</span><span>质量守恒定律</span></a>
+<a href="#lec7" class=""><span class="num">7</span><span>化学反应方程</span></a>
+<a href="#lec8" class=""><span class="num">8</span><span>燃料（上）</span></a>
+<a href="#lec9" class=""><span class="num">9</span><span>燃料（下）</span></a>
+<a href="#lec10" class=""><span class="num">10</span><span>物质、关系、方程大总结</span></a>
+<a href="#lec11" class=""><span class="num">11</span><span>金属（上）</span></a>
+<a href="#lec12" class=""><span class="num">12</span><span>金属（下）</span></a></nav>
+    <div class="foot"><span class="swatch"></span>红色高亮为补充答案<br>默认已隐藏，单击灰色块/模糊块可单独揭晓<br>顶栏可一键全部显示或隐藏</div>
+  </aside>
+  <main class="main">
+    <div class="intro">
+      <h1>初三化学体系梳理合集 · 答案版</h1>
+      <div class="meta">按原 PDF 第 1—34 页顺序编排 · 化学方程式规范书写（配平、条件标于等号上方、气体↑与沉淀↓、离子与化合价区分）</div>
+      <div class="notice"><b>使用说明：</b>全部答案由 AI 补充并以<b style="color:var(--red)">红色高亮</b>标注，供复习参考；开放性填空给出常见参考答案，请以课堂笔记和老师批改为准。原卷第 28 页"三个三角"24 个空位未标明具体转化方向，此处按三个三角给出 24 个核心方程式。</div>
+      <div class="legend"><b>书写规范示例：</b> <span class="eq">2KMnO<sub>4</sub> <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> K<sub>2</sub>MnO<sub>4</sub> + MnO<sub>2</sub> + O<sub>2</sub>↑</span> &nbsp; <span class="eq">CO<sub>2</sub> + Ca(OH)<sub>2</sub> = CaCO<sub>3</sub>↓ + H<sub>2</sub>O</span> &nbsp; 离子 <b>Na<sup>+</sup>、SO<sub>4</sub><sup>2-</sup></b>，化合价 <b><span class="val"><span class="v">+1</span>K</span>、<span class="val"><span class="v">-2</span>O</span></b></div>
+    </div>
+    <div class="ans-tip" id="ansTip"><span><b>自测模式：</b>答案已隐藏，单击任意<kbd>灰色块</kbd>或<kbd>模糊块</kbd>即可单独揭晓，再点一次可重新隐藏。</span><span class="ans-stat" id="ansStat"></span></div>
+    <div class="search-count" id="searchCount"></div>
+    <details class="lecture" id="lec1" open>
+<summary><span class="lec-num">第 1 讲</span><span class="lec-title">变化性质、空气、氧气</span><span class="lec-pages">原 PDF 第 1—2 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="1">
+<h2>一、变化性质、空气、氧气 <span class="pg">原 PDF 第 1 页</span></h2>
+
+<h3>⚫ 变化和性质 · 知识点梳理</h3>
+<div class="box">
+<p>变化：<span class="ans">化变：<b>有新物质生成</b>的变化</span>；<span class="ans">物变：<b>没有新物质生成</b>的变化</span></p>
+<p>性质：<span class="ans">化性：<b>通过化学变化</b>来体现</span>；<span class="ans">物性：<b>不需要通过化学变化（可直接观察或测量）</b>来体现</span></p>
+</div>
+
+<h3>⚫ 空气</h3>
+<ol>
+<li>空气成分口诀（<span class="ans"><b>体积</b>分数</span>）：氮 <span class="ans"><b>78%（约 4/5）</b></span>，氧 <span class="ans"><b>21%（约 1/5）</b></span>，零点九四是 <span class="ans"><b>稀有气体</b></span>；零点零三有两个，<span class="ans"><b>二氧化碳（CO<sub>2</sub>，0.03%）</b></span> 和 <span class="ans"><b>其他气体和杂质（0.03%）</b></span>。</li>
+<li>空气质量指数，越高越 <span class="ans"><b>差（空气污染越严重）</b></span>。</li>
+<li>空气污染物：<span class="ans">① <b>有害气体</b>：二氧化硫 SO<sub>2</sub>、二氧化氮 NO<sub>2</sub>、一氧化碳 CO、臭氧 O<sub>3</sub> 等；② <b>烟尘（可吸入颗粒物）</b>：PM<sub>10</sub>、PM<sub>2.5</sub>、粉尘等</span>。<span class="tip">注意：CO<sub>2</sub> 不是空气污染物。</span></li>
+<li>呼吸相关（成分差异）：<span class="ans">呼出气体与吸入空气相比，<b>氧气含量减少、二氧化碳和水蒸气含量增多</b>（氮气含量基本不变）</span>。</li>
+<li>空气中氧气含量测定（原理、操作、现象、结论）：
+  <div class="sub">
+  <p><b>原理：</b><span class="ans">利用足量红磷燃烧消耗密闭集气瓶中的氧气，生成固体五氧化二磷，使瓶内气体压强减小，冷却后打开弹簧夹，烧杯中的水被压入集气瓶，进入水的体积约等于被消耗氧气的体积。</span>
+  <span class="eq ans">4P + 5O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2P<sub>2</sub>O<sub>5</sub></span></p>
+  <p><b>操作：</b><span class="ans">在集气瓶内预先加少量水，将瓶内剩余容积 <b>五等分</b>并作标记；点燃足量红磷，迅速伸入瓶中并塞紧橡皮塞；<b>待装置冷却至室温</b>后打开弹簧夹。</span></p>
+  <p><b>现象：</b><span class="ans">红磷燃烧，产生<b>大量白烟</b>，放出热量；冷却后打开弹簧夹，水沿导管进入集气瓶，约占瓶内原空气体积的 <b>1/5</b></span>。</p>
+  <p><b>结论：</b><span class="ans">氧气约占空气总体积的 <b>1/5</b>；剩余气体主要是氮气（难溶于水、不能燃烧也不支持燃烧）</span>。</p>
+  <p><b>误差：</b><span class="ans">结果偏小——红磷不足、装置漏气、未冷却至室温就打开弹簧夹；结果偏大——点燃后伸入过慢、未夹紧弹簧夹等。</span></p>
+  </div>
+</li>
+</ol>
+</section>
+<section class="page" data-p="2">
+<h3>⚫ 氧气性质 <span class="pg">原 PDF 第 2 页</span></h3>
+<ol>
+<li>物理性质：密度 <span class="ans"><b>略大</b></span> 于空气、<span class="ans"><b>不易</b></span> 溶于水、液态（-183 ℃）及固态（-218 ℃）都为蓝色。</li>
+<li>化学性质：氧气多在反应中提供 <span class="ans"><b>氧</b></span>，使物质发生 <span class="ans"><b>氧化</b></span> 反应，具有 <span class="ans"><b>氧化</b></span> 性，是常见的 <span class="ans"><b>氧化</b></span> 剂。
+  <div class="sub">
+  <p><span class="ans"><b>剧烈氧化</b></span>（如 <span class="ans"><b>燃烧</b></span>，过程中 <span class="ans"><b>放</b></span> 热，氧气作用为 <span class="ans"><b>氧化剂</b></span>）；</p>
+  <p><span class="ans"><b>缓慢氧化</b></span>（如 <span class="ans"><b>铁生锈、动植物呼吸、食物腐烂、酒醋酿造</b></span>，过程中 <span class="ans"><b>放</b></span> 热，氧气作用为 <span class="ans"><b>氧化剂</b></span>）。</p>
+  </div>
+</li>
+<li>五大燃烧（剧烈程度与氧气浓度大小 <span class="ans"><b>有关，氧气浓度越大，燃烧越剧烈</b></span>）</li>
+</ol>
+<table>
+<tr><th style="width:16%">物质</th><th style="width:36%">化学方程式</th><th>现象</th></tr>
+<tr><td>木炭</td>
+<td><span class="eq ans">C + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> CO<sub>2</sub></span><br><span class="tip">（氧气不足：<span class="eq ans">2C + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2CO</span>）</span></td>
+<td>空气：发出 <span class="ans"><b>红</b></span> 光；氧气：发出 <span class="ans"><b>白</b></span> 光；放出热量，生成 <span class="ans"><b>二氧化碳（CO<sub>2</sub>）</b></span> 气体，该气体能 <span class="ans"><b>使澄清石灰水变浑浊</b></span>。</td></tr>
+<tr><td>硫粉</td><td><span class="eq ans">S + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> SO<sub>2</sub></span></td>
+<td>空气：发出 <span class="ans"><b>淡蓝</b></span> 色火焰；氧气：发出 <span class="ans"><b>明亮的蓝紫</b></span> 色火焰；放出热量，生成 <span class="ans"><b>有刺激性气味的 SO<sub>2</sub></b></span> 气体。</td></tr>
+<tr><td>红磷</td><td><span class="eq ans">4P + 5O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2P<sub>2</sub>O<sub>5</sub></span></td>
+<td>在空气中，生成大量 <span class="ans"><b>白烟</b></span>（<span class="ans"><b>固</b></span> 态），放出热量。</td></tr>
+<tr><td>铁丝</td><td><span class="eq ans">3Fe + 2O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> Fe<sub>3</sub>O<sub>4</sub></span></td>
+<td>空气：<span class="ans"><b>红热，不燃烧</b></span>；<br>氧气：剧烈燃烧，<span class="ans"><b>火星四射</b></span>，放出热量，生成 <span class="ans"><b>黑色固体（Fe<sub>3</sub>O<sub>4</sub>）</b></span>。</td></tr>
+<tr><td>镁带</td><td><span class="eq ans">2Mg + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2MgO</span></td>
+<td>空气中，剧烈燃烧，发出 <span class="ans"><b>耀眼的白光</b></span>，放出热量，生成 <span class="ans"><b>白色固体（MgO）</b></span>。</td></tr>
+<tr><td>注意事项</td>
+<td>硫燃烧：集气瓶底装少量 <span class="ans"><b>水</b></span>；作用：吸收 <span class="ans"><b>生成的二氧化硫（SO<sub>2</sub>）</b></span>，防止 <span class="ans"><b>污染空气</b></span>（<span class="tip">不可用细沙代替</span>）。</td>
+<td>铁丝燃烧：① 集气瓶底部装少量 <span class="ans"><b>水</b></span> 或 <span class="ans"><b>细沙</b></span>，作用：防止 <span class="ans"><b>高温熔融物溅落炸裂瓶底</b></span>；② 铁丝点燃前要用砂纸打磨、绕成螺旋状，作用：使铁丝 <span class="ans"><b>受热均匀、预热以利于持续燃烧</b></span>，且增大与氧气的 <span class="ans"><b>接触面积</b></span>。</td></tr>
+</table>
+</section>
+</div>
+</details>
+<details class="lecture" id="lec2" open>
+<summary><span class="lec-num">第 2 讲</span><span class="lec-title">燃烧与灭火、实验室制氧气</span><span class="lec-pages">原 PDF 第 3—5 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="3">
+<h2>二、燃烧与灭火、实验室制氧气 <span class="pg">原 PDF 第 3 页</span></h2>
+<h3>⚫ 燃烧与灭火</h3>
+<ol>
+<li>（1）燃烧三要素：<span class="ans"><b>可燃物</b></span>、<span class="ans"><b>与氧气（空气）接触</b></span>、<span class="ans"><b>温度达到着火点</b></span>（<span class="ans"><b>三者同时满足，缺一不可</b></span>）</li>
+<li>（2）灭火方法：破坏燃烧的 <span class="ans"><b>任一个</b></span> 条件：<br>
+  1）<span class="ans"><b>清除或隔离</b></span> 可燃物；2）<span class="ans"><b>降低温度到着火点以下</b></span>；3）<span class="ans"><b>隔绝</b></span> 氧气（或空气）。</li>
+<li>注：1）吹灭利用的是 <span class="ans"><b>降低温度到可燃物着火点以下</b></span> 原理；<br>
+  2）洒水灭火利用的是 <span class="ans"><b>降低温度到可燃物着火点以下（兼有隔绝空气）</b></span> 原理；<br>
+  3）着火点是物质的 <span class="ans"><b>固有属性</b></span>，<span class="ans"><b>不能</b></span> 改变。</li>
+</ol>
+<p><b>【例】下列常见灭火的处理方法及灭火原理有误的是（ <span class="ans">B、C、E</span> ）</b></p>
+<table>
+<tr><th>选项</th><th>常见灭火</th><th>处理方法</th><th>灭火原理</th><th>判断</th></tr>
+<tr><td>A</td><td>森林火灾</td><td>设置隔离带</td><td>清除可燃物</td><td class="ok ans">√</td></tr>
+<tr><td>B</td><td>蜡烛燃烧</td><td>嘴吹灭蜡烛</td><td>降低可燃物着火点</td><td class="bad ans">× 应为降温至着火点以下</td></tr>
+<tr><td>C</td><td>吸烟引燃被褥</td><td>用水浇灭</td><td>降低可燃物着火点</td><td class="bad ans">× 应为降温至着火点以下</td></tr>
+<tr><td>D</td><td>少量酒精在桌面燃烧</td><td>用湿毛巾盖灭</td><td>降温到着火点以下并隔绝空气</td><td class="ok ans">√</td></tr>
+<tr><td>E</td><td>住宅失火</td><td>高压水枪灭火</td><td>隔绝氧气</td><td class="bad ans">× 主要是降温至着火点以下</td></tr>
+<tr><td>F</td><td>炒菜时油锅着火</td><td>盖上锅盖</td><td>隔绝氧气</td><td class="ok ans">√</td></tr>
+<tr><td>G</td><td>煤气泄露着火</td><td>切断煤气</td><td>移除可燃物</td><td class="ok ans">√</td></tr>
+</table>
+</section>
+<section class="page" data-p="4">
+<h3>⚫ 实验室制氧气 <span class="pg">原 PDF 第 4 页</span></h3>
+<h4>1. 总述</h4>
+<div class="sub">
+<p><span class="ans"><b>发生</b></span> 装置——选择依据：<span class="ans"><b>反应物的状态</b></span> 和 <span class="ans"><b>反应条件（是否需要加热）</b></span></p>
+<p><span class="ans"><b>收集</b></span> 装置——选择依据：气体的 <span class="ans"><b>密度（与空气比较）</b></span> 和 <span class="ans"><b>溶解性（及是否与水反应）</b></span></p>
+<p>图 1：<span class="ans"><b>固固加热</b></span> 型 + <span class="ans"><b>排水</b></span> 法；&nbsp;&nbsp; 图 2：<span class="ans"><b>固液不加热</b></span> 型 + <span class="ans"><b>向上排空气</b></span> 法</p>
+</div>
+<h4>2. 三方案</h4>
+<p>（1）<span class="ans"><b>加热高锰酸钾（KMnO<sub>4</sub>）</b></span> 制氧气</p>
+<div class="sub">
+<p>化学方程式：<span class="eq ans">2KMnO<sub>4</sub> <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> K<sub>2</sub>MnO<sub>4</sub> + MnO<sub>2</sub> + O<sub>2</sub>↑</span></p>
+<p>发生装置：<span class="ans"><b>固固加热</b></span> 型（试管口 <span class="ans"><b>略向下倾斜</b></span>）</p>
+<p>注意事项：<span class="ans"><b>在试管口放一小团棉花</b></span>（防止高锰酸钾粉末进入导管）、<span class="ans"><b>先预热后集中用外焰加热；实验结束时先把导管移出水面，再熄灭酒精灯</b></span>（防水倒吸炸裂试管）。</p>
+</div>
+<p>（2）<span class="ans"><b>过氧化氢（H<sub>2</sub>O<sub>2</sub>）溶液在二氧化锰催化下分解</b></span> 制氧气</p>
+<div class="sub">
+<p>化学方程式：<span class="eq ans">2H<sub>2</sub>O<sub>2</sub> <span class="rx"><span class="cond">MnO<sub>2</sub></span><span class="arr">=</span></span> 2H<sub>2</sub>O + O<sub>2</sub>↑</span></p>
+<p>发生装置：<span class="ans"><b>固液不加热</b></span> 型</p>
+<p>MnO<sub>2</sub> 作用：<span class="ans"><b>催化作用（作催化剂，加快反应速率）</b></span></p>
+<p>注意事项：长颈漏斗下端应该 <span class="ans"><b>伸入液面以下</b></span>，形成 <span class="ans"><b>液封</b></span>，防止 <span class="ans"><b>生成的氧气从长颈漏斗口逸出</b></span>。</p>
+</div>
+</section>
+<section class="page" data-p="5">
+<p>（3）<span class="ans"><b>加热氯酸钾（KClO<sub>3</sub>）与二氧化锰的混合物</b></span> 制氧气 <span class="pg">原 PDF 第 5 页</span></p>
+<div class="sub">
+<p>化学方程式：<span class="eq ans">2KClO<sub>3</sub> <span class="rx"><span class="cond">MnO<sub>2</sub>、△</span><span class="arr">=</span></span> 2KCl + 3O<sub>2</sub>↑</span></p>
+<p>发生装置：<span class="ans"><b>固固加热</b></span> 型（试管口 <span class="ans"><b>略向下倾斜</b></span>）</p>
+<p>MnO<sub>2</sub> 作用：<span class="ans"><b>催化作用（作催化剂）</b></span></p>
+</div>
+<h4>3. 验氧气</h4>
+<p>核心原理：氧气有 <span class="ans"><b>助燃性</b></span>，可以使带火星的木条 <span class="ans"><b>复燃</b></span>。</p>
+<div class="sub">
+<p><span class="ans"><b>检验</b></span>：将带火星的木条 <span class="ans"><b>伸入集气瓶内</b></span>，发现木条复燃，证明是氧气；</p>
+<p><span class="ans"><b>验满</b></span>：将带火星的木条 <span class="ans"><b>放在集气瓶口</b></span>，发现木条复燃，证明氧气已满。</p>
+<p>实验探究内核：<span class="ans"><b>"检验"伸入瓶内，"验满"放在瓶口；二者依据的都是氧气的助燃性，操作位置不同</b></span>。</p>
+</div>
+<h4>4. 催化剂</h4>
+<p>概念：在化学反应中能改变 <span class="ans"><b>其他物质的化学反应速率</b></span>（<span class="ans"><b>加快</b></span> 或 <span class="ans"><b>减慢</b></span>）的物质，且在反应前后该物质的 <span class="ans"><b>质量</b></span> 和 <span class="ans"><b>化学性质</b></span> 不变。</p>
+<p>注意：① 催化剂 <span class="ans"><b>不参加</b></span>（参加 or 不参加）反应；<span class="tip">（初中口径；实质上参与反应历程，但不写入总反应方程式）</span><br>
+② 催化剂不决定 <span class="ans"><b>反应能否发生</b></span>，也无法改变 <span class="ans"><b>生成物的质量（产量）</b></span>；<br>
+③ 催化剂必须针对 <span class="ans"><b>某个具体的化学反应</b></span> 而言；<br>
+④ 某反应的催化剂 <span class="ans"><b>不唯一（可以有多种）</b></span>。</p>
+</section>
+</div>
+</details>
+<details class="lecture" id="lec3" open>
+<summary><span class="lec-num">第 3 讲</span><span class="lec-title">工业制氧、水的净化</span><span class="lec-pages">原 PDF 第 6—8 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="6">
+<h2>三、工业制氧、水的净化 <span class="pg">原 PDF 第 6 页</span></h2>
+<h3>⚫ 工业制氧</h3>
+<ol>
+<li>原理：利用液氧和液氮的 <span class="ans"><b>沸点</b></span> 不同（<span class="ans"><b>分离液态空气法</b></span>）：空气经 <span class="ans"><b>加压、降温</b></span> 液化成液态空气，再升温，<span class="ans"><b>氮气（沸点 -196 ℃）先汽化逸出</b></span>，剩下 <span class="ans"><b>液氧（沸点 -183 ℃）</b></span>。</li>
+<li>注意：该过程是 <span class="ans"><b>物理</b></span> 变化。</li>
+</ol>
+<h3>⚫ 水资源</h3>
+<p>总量多（<span class="ans"><b>约 71% 的地表被水覆盖；淡水约占 2.53%</b></span>），可用少（&lt; <span class="ans"><b>1</b></span>%），我国淡水分布 <span class="ans"><b>不均（南多北少、东多西少）</b></span>，人均 <span class="ans"><b>少（约为世界人均的 1/4）</b></span>。</p>
+<p>海中 <span class="ans"><b>水（H<sub>2</sub>O）</b></span> 物质最多，<span class="ans"><b>氧（O）</b></span> 元素最多，<span class="ans"><b>钠（Na）</b></span> 金属元素最多。</p>
+<h3>⚫ 水的净化 · 四大净水方法</h3>
+<p>净化效果由弱到强：<span class="ans"><b>沉淀 → 过滤 → 吸附 → 蒸馏</b></span></p>
+<p>（1）沉淀：药品 <span class="ans"><b>明矾</b></span>（一般用 <span class="ans"><b>明矾</b></span>）；原理：溶于水形成 <span class="ans"><b>胶状物</b></span>，吸附杂质，使难溶性杂质 <span class="ans"><b>凝聚沉降</b></span>。</p>
+</section>
+<section class="page" data-p="7">
+<p>（2）过滤 <span class="pg">原 PDF 第 7 页</span></p>
+<div class="sub">
+<p>功能：除 <span class="ans"><b>难溶性（不溶性固体）</b></span> 杂质；&nbsp; 原理：<span class="ans"><b>利用滤纸孔隙将不溶性固体与液体分离（固液分离）</b></span>。</p>
+<p>仪器：<span class="ans"><b>铁架台（带铁圈）、烧杯、漏斗、玻璃棒</b></span>（玻璃棒作用 <span class="ans"><b>引流</b></span>）。</p>
+<p>操作"一贴二低三靠"：<br>
+<span class="ans"><b>一贴：滤纸紧贴漏斗内壁</b></span>；<br>
+<span class="ans"><b>二低：滤纸边缘低于漏斗边缘；液面低于滤纸边缘</b></span>；<br>
+<span class="ans"><b>三靠：烧杯口紧靠玻璃棒；玻璃棒下端轻靠三层滤纸处；漏斗下端管口紧靠烧杯内壁</b></span>。</p>
+<p>误操：不"一贴"——<span class="ans"><b>滤纸与漏斗壁间有气泡，过滤速率变慢</b></span>；<br>
+不"二低"——<span class="ans"><b>液面高于滤纸边缘，液体从滤纸与漏斗之间流下，滤液仍浑浊</b></span>；<br>
+不"三靠"——<span class="ans"><b>易冲破滤纸或造成液滴飞溅</b></span>。</p>
+<p>仍然浑浊原因：① 烧杯 <span class="ans"><b>不干净</b></span>；② 液面 <span class="ans"><b>高于滤纸边缘</b></span>；③ 滤纸 <span class="ans"><b>破损</b></span>。<br>
+仍然浑浊咋办：<span class="ans"><b>换洁净烧杯、更换滤纸后重新过滤</b></span>。</p>
+</div>
+<p>（3）吸附：功能：除 <span class="ans"><b>色素</b></span> 和 <span class="ans"><b>异味</b></span>；原理：利用 <span class="ans"><b>活性炭</b></span> 的 <span class="ans"><b>疏松多孔结构</b></span> 而产生的 <span class="ans"><b>吸附</b></span> 作用；注意：该过程是 <span class="ans"><b>物理</b></span> 变化。</p>
+<p>（4）蒸馏：功能：一步到位，得到 <span class="ans"><b>蒸馏水（纯净物，净化程度最高）</b></span>；常考：加 <span class="ans"><b>沸石（碎瓷片）</b></span> 防 <span class="ans"><b>暴沸</b></span>，<span class="ans"><b>下</b></span> 端通入自来水（冷凝水<b>下进上出</b>）。</p>
+</section>
+<section class="page" data-p="8">
+<h3>➢ 两大净水应用 <span class="pg">原 PDF 第 8 页</span></h3>
+<h4>1. 简易净水器</h4>
+<ol>
+<li>过滤应由 <span class="ans"><b>上</b></span> 到 <span class="ans"><b>下</b></span>（即由 <span class="ans"><b>粗</b></span> 到 <span class="ans"><b>细</b></span>）；</li>
+<li>小卵石、石英砂都是起 <span class="ans"><b>过滤</b></span> 作用；</li>
+<li>活性炭主要起 <span class="ans"><b>吸附</b></span> 作用，能够除色素和异味；</li>
+<li>纱布主要起 <span class="ans"><b>隔离（分隔滤料、辅助过滤）</b></span> 作用；</li>
+<li>膨松棉主要起 <span class="ans"><b>过滤（防止活性炭等滤料漏下）</b></span> 作用。</li>
+</ol>
+<h4>2. 自来水生产过程</h4>
+<ol start="2">
+<li>加 <span class="ans"><b>明矾</b></span>：使悬浮颗粒杂质被吸附凝聚；</li>
+<li><span class="ans"><b>沉淀</b></span>：在沉淀池中沉降分离，使水澄清；</li>
+<li><span class="ans"><b>过滤</b></span>：通入过滤池中，进一步除去不溶性杂质；</li>
+<li><span class="ans"><b>吸附</b></span>：引入活性炭吸附池中，除去臭味和色素；</li>
+<li><span class="ans"><b>投药消毒（通入氯气 Cl<sub>2</sub> / 二氧化氯 ClO<sub>2</sub> / 臭氧 O<sub>3</sub>）</b></span>：杀菌、消毒。</li>
+</ol>
+<p>注意：① 自来水是 <span class="ans"><b>混合</b></span> 物，因为 <span class="ans"><b>其中仍含有可溶性矿物质、消毒剂等杂质</b></span>；<br>
+② 以上 7 步全是利用物理变化，除了 <span class="ans"><b>投药消毒（杀菌消毒）</b></span>，因为该过程中，病菌变成其他物质，属化学变化。</p>
+<h4>➢ 硬水软化</h4>
+<p>定义：硬水是含有较多可溶性 <span class="ans"><b>钙、镁（Ca<sup>2+</sup>、Mg<sup>2+</sup>）</b></span> 化合物的水，例如 <span class="ans"><b>井水、泉水、海水（含 Ca(HCO<sub>3</sub>)<sub>2</sub>、Mg(HCO<sub>3</sub>)<sub>2</sub> 等）</b></span>。</p>
+<p>鉴别：加入 <span class="ans"><b>肥皂水</b></span>，硬水 <span class="ans"><b>浮渣</b></span> 多 <span class="ans"><b>泡沫</b></span> 少，软水与之相反。</p>
+<p>硬水软化：生活中——<span class="ans"><b>煮沸</b></span>，实验室——<span class="ans"><b>蒸馏</b></span>。</p>
+</section>
+</div>
+</details>
+<details class="lecture" id="lec4" open>
+<summary><span class="lec-num">第 4 讲</span><span class="lec-title">微观世界</span><span class="lec-pages">原 PDF 第 9—12 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="9">
+<h2>四、微观世界 <span class="pg">原 PDF 第 9 页</span></h2>
+<p>关系图右侧两空：<span class="ans"><b>宏观（元素——组成物质）</b></span>；<span class="ans"><b>微观（分子、原子、离子——构成物质）</b></span>。</p>
+<h3>➢ 分子 &amp; 原子</h3>
+<h4>1. 基本概念辨析</h4>
+<table>
+<tr><th style="width:18%"></th><th>分子</th><th>原子</th></tr>
+<tr><td>共性</td><td colspan="2" style="text-align:center"><span class="ans"><b>质量和体积都很小、不断运动、粒子之间有间隔</b></span></td></tr>
+<tr><td>联系及区别</td><td colspan="2">分子由 <span class="ans"><b>原子</b></span> 构成，化学变化中，<span class="ans"><b>分子</b></span> 可分，<span class="ans"><b>原子</b></span> 不可分。<br>化学变化：<span class="ans"><b>分子 → 原子 → 新分子（新物质）</b></span>；物理变化：<span class="ans"><b>分子间隔（排列方式）</b></span> 的变化（分子本身不变）。</td></tr>
+<tr><td>化学性质的保持</td><td colspan="2"><span class="ans"><b>由分子构成的物质，分子保持其化学性质（谁构成，谁保持）</b></span></td></tr>
+<tr><td>原子构成的物质</td><td colspan="2">
+<span class="ans"><b>金属单质</b></span>：铁、铜、铝、汞、银等<br>
+<span class="ans"><b>稀有气体单质</b></span>：氦气、氖气、氩气、氪气等<br>
+<span class="ans"><b>固态非金属单质</b></span>：碳、硫、硅、磷等（"石"字旁，除了碘）</td></tr>
+</table>
+</section>
+<section class="page" data-p="10">
+<h4>2. 原子结构 <span class="pg">原 PDF 第 10 页</span></h4>
+<p>（结构图括号：<span class="ans"><b>原子核（由质子、中子构成）</b></span> 与 <span class="ans"><b>核外电子</b></span>）</p>
+<ol>
+<li>在原子中：<span class="ans"><b>核电荷数 = 质子数 = 核外电子数 = 原子序数</b></span></li>
+<li>在原子中，质子数与中子数 <span class="ans"><b>没有必然相等</b></span> 关系（可能相等，也可能不等）。</li>
+<li><span class="ans"><b>不是</b></span> 所有原子核内都有中子（<span class="ans"><b>普通氢（氕 <sup>1</sup><sub>1</sub>H）</b></span> 原子无中子）。</li>
+</ol>
+<h4>3. 原子结构示意图（前 20 号元素原子核外电子排布规律）</h4>
+<ol>
+<li>从 <span class="ans"><b>内</b></span> 往 <span class="ans"><b>外</b></span> 排；</li>
+<li>第一层最多容纳 <span class="ans"><b>2</b></span> 个电子；</li>
+<li>第二层最多容纳 <span class="ans"><b>8</b></span> 个电子；</li>
+<li>第三层最多容纳 <span class="ans"><b>8</b></span> 个电子（最外层最多不超过 8 个；第一层为最外层时不超过 2 个）。</li>
+</ol>
+<h4>4. 相对原子质量</h4>
+<p>定义式：<span class="ans"><b>某原子的实际质量 ÷（碳-12 原子质量 × 1/12）</b></span></p>
+<p>近似式：<span class="ans"><b>质子数</b></span> + <span class="ans"><b>中子数</b></span></p>
+<p>原理：原子的质量主要集中于 <span class="ans"><b>原子核</b></span>，且 <span class="ans"><b>质子</b></span> 与 <span class="ans"><b>中子</b></span> 质量基本相等。</p>
+<p>注：相对原子质量是个 <span class="ans"><b>比（比值）</b></span>，单位为 <span class="ans"><b>1</b></span>，一般不写。</p>
+</section>
+<section class="page" data-p="11">
+<h3>➢ 离子 <span class="pg">原 PDF 第 11 页</span></h3>
+<ol>
+<li>概念：<span class="ans"><b>带电</b></span> 的 <span class="ans"><b>原子</b></span> 或 <span class="ans"><b>原子团</b></span>。</li>
+<li>形成：原子通过得失电子形成 <span class="ans"><b>相对稳定（最外层 8 电子，第一层为最外层时 2 电子）</b></span> 结构（最外层电子数达到 <span class="ans"><b>8（或第一层 2）</b></span>）。<br>
+  硫原子（+16，2 8 6）示意图两空：<span class="ans"><b>失去电子 → 阳离子</b></span>；<span class="ans"><b>得到 2 个电子 → 阴离子 S<sup>2-</sup>（2 8 8）</b></span>。</li>
+</ol>
+<p>得失电子数由 <span class="ans"><b>最外层电子数</b></span> 决定，因此元素的化学性质由 <span class="ans"><b>最外层电子数</b></span> 决定。</p>
+<p>因此，当两种原子的最外层电子数相同时，其化学性质 <span class="ans"><b>相似</b></span>（特例：<span class="ans"><b>氦（He）</b></span> 原子与 <span class="ans"><b>镁（Mg）</b></span> 原子，最外层均为 2 个电子但性质不相似）。</p>
+<p>3. 书写：所 <span class="ans"><b>带电荷数</b></span> 即所 <span class="ans"><b>得失电子数</b></span>，数字 1 <span class="ans"><b>省略不写</b></span>（标在元素符号右上角，先数字后正负号，如 Na<sup>+</sup>、Al<sup>3+</sup>、O<sup>2-</sup>）。</p>
+<p>4. NaCl 的诞生：钠离子 <span class="ans"><b>Na<sup>+</sup></b></span>，氯离子 <span class="ans"><b>Cl<sup>-</sup></b></span>；钠原子失去 1 个电子、氯原子得到 1 个电子，两种离子靠静电作用结合成 NaCl。</p>
+<h3>➢ 元素</h3>
+<p>1. 定义：具有相同 <span class="ans"><b>核电荷数（即质子数）</b></span> 的一类原子的总称。</p>
+</section>
+<section class="page" data-p="12">
+<h4>2. 元素与原子的比较 <span class="pg">原 PDF 第 12 页</span></h4>
+<table>
+<tr><th style="width:14%"></th><th>元　素</th><th>原　子</th></tr>
+<tr><td>含义</td><td><span class="ans"><b>宏观</b></span> 概念，只讲种类不讲 <span class="ans"><b>个数</b></span></td><td><span class="ans"><b>微观</b></span> 概念，既讲种类又讲个数</td></tr>
+<tr><td>适用范围</td><td>从宏观描述物质的 <span class="ans"><b>组</b></span> 成<br>如：氧气由 <span class="ans"><b>氧元素</b></span> 组成</td><td>从微观描述物质（或分子）的 <span class="ans"><b>构</b></span> 成<br>如：氧气分子由 <span class="ans"><b>2 个氧原子</b></span> 构成<br>铁由 <span class="ans"><b>铁原子</b></span> 构成</td></tr>
+</table>
+<h4>3. 元素周期表</h4>
+<p>周期数 = <span class="ans"><b>电子层数</b></span>；&nbsp; 主族数 = <span class="ans"><b>最外层电子数</b></span>。</p>
+<h3>➢ 初中物质分类</h3>
+<div class="sub">
+<p>混合物：宏观——由不同种物质组成；微观——由不同种 <span class="ans"><b>分子（微粒）</b></span> 构成。</p>
+<p>纯净物：宏观——由一种物质组成；微观——由一种 <span class="ans"><b>分子（微粒）</b></span> 构成。</p>
+<p>&nbsp;&nbsp;├ 单质：由 <span class="ans"><b>同种元素</b></span> 组成的 <span class="ans"><b>纯净物</b></span></p>
+<p>&nbsp;&nbsp;└ 化合物：由 <span class="ans"><b>不同种元素</b></span> 组成的 <span class="ans"><b>纯净物</b></span></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├ 氧化物：由 <span class="ans"><b>两种元素</b></span> 组成、其中一种是 <span class="ans"><b>氧元素</b></span> 的化合物</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ 酸、碱、盐</p>
+</div>
+</section>
+</div>
+</details>
+<details class="lecture" id="lec5" open>
+<summary><span class="lec-num">第 5 讲</span><span class="lec-title">化合价 & 化学式</span><span class="lec-pages">原 PDF 第 13—15 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="13">
+<h2>五、化合价 &amp; 化学式 <span class="pg">原 PDF 第 13 页</span></h2>
+<h3>➢ 化学式</h3>
+<p>1. 啥玩意：<span class="ans"><b>元素符号 + 表示原子个数比的数字</b></span>（用元素符号和数字表示物质组成的式子）。</p>
+<p>2. 能干啥：<span class="ans"><b>表示物质的组成及其宏观、微观意义</b></span>。</p>
+<p>（1）由分子构成的物质 CO<sub>2</sub>：</p>
+<div class="sub">
+<p>宏观 ①表示 <span class="ans"><b>二氧化碳这种物质</b></span>；②表示 <span class="ans"><b>二氧化碳由碳元素和氧元素组成</b></span>；</p>
+<p>微观 ③表示 <span class="ans"><b>一个二氧化碳分子</b></span>；④表示 <span class="ans"><b>一个二氧化碳分子由 1 个碳原子和 2 个氧原子构成</b></span>。</p>
+</div>
+<p>（2）由原子构成的物质 Cu：</p>
+<div class="sub">
+<p>宏观 ①表示 <span class="ans"><b>铜这种物质</b></span>；②表示 <span class="ans"><b>铜由铜元素组成</b></span>；</p>
+<p>微观 ③表示 <span class="ans"><b>一个铜原子</b></span>。</p>
+</div>
+<p><b>注意：</b></p>
+<div class="sub">
+<p>① 描述化学式意义时，要 <span class="ans"><b>宏观</b></span> 对应、要 <span class="ans"><b>微观</b></span> 对应、不要 <span class="ans"><b>宏观与微观混搭（如"一个分子由碳元素和氧元素组成"错误）</b></span>；</p>
+<p>② 只有 <span class="ans"><b>纯净物</b></span> 能写出化学式，因为其组成成分是固定的；</p>
+<p>③ 一个化学式 <span class="ans"><b>不一定只代表一种物质</b></span>，如 P = <span class="ans"><b>红磷</b></span> or <span class="ans"><b>白磷</b></span>，C = <span class="ans"><b>金刚石</b></span> or <span class="ans"><b>石墨</b></span>。</p>
+</div>
+<h3>➢ 化合价</h3>
+<p>1. 啥玩意：<span class="ans"><b>元素在形成化合物时表现出的结合能力（原子个数比的性质，有正负之分）</b></span>。</p>
+<p>2. 咋么写：位置在 <span class="ans"><b>元素符号正上方</b></span>，所 <span class="ans"><b>带正负电荷数</b></span> 即所 <span class="ans"><b>标化合价</b></span>，数字 1 <span class="ans"><b>不能省略</b></span>（正负号在前、数字在后，如 <span class="val"><span class="v">+1</span>K</span>、<span class="val"><span class="v">-2</span>O</span>；离子符号则数字在前、正负号在后）。</p>
+<p><b>【例】</b>钾离子 <span class="ans"><b>K<sup>+</sup></b></span>，对应化合价的钾元素 <span class="ans"><b><span class="val"><span class="v">+1</span>K</span></b></span>；铝离子 <span class="ans"><b>Al<sup>3+</sup></b></span>，对应化合价的铝元素 <span class="ans"><b><span class="val"><span class="v">+3</span>Al</span></b></span>；<br>
+氧离子 <span class="ans"><b>O<sup>2-</sup></b></span>，对应化合价的氧元素 <span class="ans"><b><span class="val"><span class="v">-2</span>O</span></b></span>；钙离子 <span class="ans"><b>Ca<sup>2+</sup></b></span>，对应化合价的钙元素 <span class="ans"><b><span class="val"><span class="v">+2</span>Ca</span></b></span>。</p>
+</section>
+<section class="page" data-p="14">
+<p>3. 能干啥：用来 <span class="ans"><b>书写（推断）化合物的化学式，并检验化学式是否正确</b></span> <span class="pg">原 PDF 第 14 页</span></p>
+<table>
+<tr><th style="width:30%">常见的几种离子</th><td>① H<sup>+</sup>&nbsp;&nbsp;② K<sup>+</sup>&nbsp;&nbsp;③ Mg<sup>2+</sup>&nbsp;&nbsp;④ O<sup>2-</sup>&nbsp;&nbsp;⑤ NO<sub>3</sub><sup>-</sup>&nbsp;&nbsp;⑥ SO<sub>4</sub><sup>2-</sup></td></tr>
+<tr><td>对应元素及原子团在化合物中的化合价</td>
+<td><span class="ans">① <b><span class="val"><span class="v">+1</span>H</span></b>&nbsp;&nbsp;② <b><span class="val"><span class="v">+1</span>K</span></b>&nbsp;&nbsp;③ <b><span class="val"><span class="v">+2</span>Mg</span></b>&nbsp;&nbsp;④ <b><span class="val"><span class="v">-2</span>O</span></b>&nbsp;&nbsp;⑤ <b><span class="val"><span class="v">-1</span>NO<sub>3</sub></span></b>&nbsp;&nbsp;⑥ <b><span class="val"><span class="v">-2</span>SO<sub>4</sub></span></b></span></td></tr>
+<tr><td>所能形成化合物的化学式</td>
+<td><span class="ans">①④ <b>H<sub>2</sub>O</b></span>&nbsp;&nbsp;&nbsp;<span class="ans">③④ <b>MgO</b></span>&nbsp;&nbsp;&nbsp;<span class="ans">②④ <b>K<sub>2</sub>O</b></span><br>
+<span class="ans">②⑥ <b>K<sub>2</sub>SO<sub>4</sub></b></span>&nbsp;&nbsp;&nbsp;<span class="ans">①⑤ <b>HNO<sub>3</sub></b></span>&nbsp;&nbsp;&nbsp;<span class="ans">③⑤ <b>Mg(NO<sub>3</sub>)<sub>2</sub></b></span></td></tr>
+</table>
+<p>书写习惯：<span class="ans"><b>正价元素（金属、氢、铵根）</b></span> 前 <span class="ans"><b>负价元素（非金属、原子团）</b></span> 后；&nbsp; 配数原理：化合物中元素化合价之和 = <span class="ans"><b>0</b></span>。</p>
+<h4>4. 初中必背化合价</h4>
+<div class="box">
+<p><span class="ans"><b>钾钠银氢</b></span> 正一价，<span class="ans"><b>氟氯</b></span> 溴碘负一价，<span class="ans"><b>钙镁钡锌</b></span> 正二价；</p>
+<p><span class="ans"><b>铝</b></span> 正三（来）<span class="ans"><b>氧</b></span> 负二，亚铜正一铜 <span class="ans"><b>正二</b></span>，亚铁 <span class="ans"><b>正二</b></span> 铁 <span class="ans"><b>正三</b></span>。</p>
+<p class="ans"><b>勿忘单质是 <u>0</u> 价</b></p>
+</div>
+<h4>五大"根离子"（初涉酸碱盐）</h4>
+<table>
+<tr><th>氢氧根离子</th><th>硝酸根离子</th><th>碳酸根离子</th><th>硫酸根离子</th><th>铵根离子</th></tr>
+<tr><td class="ans"><b>OH<sup>-</sup></b>（-1 价）</td><td class="ans"><b>NO<sub>3</sub><sup>-</sup></b>（-1 价）</td><td class="ans"><b>CO<sub>3</sub><sup>2-</sup></b>（-2 价）</td><td class="ans"><b>SO<sub>4</sub><sup>2-</sup></b>（-2 价）</td><td class="ans"><b>NH<sub>4</sub><sup>+</sup></b>（+1 价）</td></tr>
+</table>
+<p><b>【例】写出下列物质化学式</b><br>
+碳酸钡 <span class="ans"><b>BaCO<sub>3</sub></b></span>；氯化银 <span class="ans"><b>AgCl</b></span>；硝酸铁 <span class="ans"><b>Fe(NO<sub>3</sub>)<sub>3</sub></b></span>；硫酸铵 <span class="ans"><b>(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub></b></span>；硫酸铝 <span class="ans"><b>Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></b></span>。</p>
+</section>
+<section class="page" data-p="15">
+<h3>➢ 数字 <span class="pg">原 PDF 第 15 页</span></h3>
+<div class="sub">
+<p>②表示元素的 <span class="ans"><b>化合价</b></span>；<span class="val"><span class="v">-2</span>S</span> 表示 <span class="ans"><b>硫元素的化合价为 -2 价</b></span>；数字为 1 时 <span class="ans"><b>不能</b></span> 省略。</p>
+<p>①表示 <span class="ans"><b>微粒的个数（化学式前面的系数）</b></span>：<br>
+2Ba —— <span class="ans"><b>2 个钡原子</b></span>；3NH<sub>3</sub> —— <span class="ans"><b>3 个氨分子</b></span>；4NH<sub>4</sub><sup>+</sup> —— <span class="ans"><b>4 个铵根离子</b></span>。</p>
+<p>③表示 <span class="ans"><b>一个离子所带的电荷数（元素符号右上角的数字）</b></span>：<br>
+Ca<sup>2+</sup> —— <span class="ans"><b>一个钙离子带 2 个单位的正电荷</b></span>；数字为 1 时 <span class="ans"><b>能</b></span> 省略（如 Na<sup>+</sup>）。</p>
+<p>④表示 <span class="ans"><b>一个（该）微粒中所含</b></span> <span class="ans"><b>原子的个数（右下角数字）</b></span>：<br>
+CO<sub>2</sub> 中的 2 —— <span class="ans"><b>一个二氧化碳分子中含有 2 个氧原子</b></span>；<br>
+NH<sub>3</sub> 中的 3 —— <span class="ans"><b>一个氨分子中含有 3 个氢原子</b></span>；<br>
+SO<sub>4</sub><sup>2-</sup> 中的 4 —— <span class="ans"><b>一个硫酸根离子中含有 4 个氧原子</b></span>。</p>
+</div>
+<h3>➢ 化学式计算（相对原子质量：S-32，O-16）</h3>
+<div class="box">
+<p><b>【例】SO<sub>2</sub> 的五大基本信息</b></p>
+<p>信息一：求原子个数比 → <span class="ans"><b>N(S) : N(O) = 1 : 2</b></span></p>
+<p>信息二：求相对分子质量 → <span class="ans"><b>M<sub>r</sub>(SO<sub>2</sub>) = 32 + 16 × 2 = 64</b></span></p>
+<p>信息三：求元素质量比 → <span class="ans"><b>m(S) : m(O) = 32 : (16 × 2) = 1 : 1</b></span></p>
+<p>信息四：求元素质量分数 → <span class="ans"><b>w(S) = 32/64 × 100% = 50%（w(O) = 50%）</b></span></p>
+<p>信息五：求物质中某元素质量 → <span class="ans"><b>100 g SO<sub>2</sub> 中 m(S) = 100 g × 50% = 50 g</b></span></p>
+</div>
+</section>
+</div>
+</details>
+<details class="lecture" id="lec6" open>
+<summary><span class="lec-num">第 6 讲</span><span class="lec-title">质量守恒定律</span><span class="lec-pages">原 PDF 第 16—17 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="16">
+<h2>六、质量守恒定律 <span class="pg">原 PDF 第 16 页</span></h2>
+<h3>⚫ 水的电解实验</h3>
+<p>4. 化学方程式：<span class="eq ans">2H<sub>2</sub>O <span class="rx"><span class="cond">通电</span><span class="arr">=</span></span> 2H<sub>2</sub>↑ + O<sub>2</sub>↑</span></p>
+<p>5. 产生位置：原理 <span class="ans"><b>正氧负氢（正极产生 O<sub>2</sub>，负极产生 H<sub>2</sub>）</b></span>；图中 a 管（<span class="ans"><b>负</b></span> 极）产生 H<sub>2</sub>，b 管（<span class="ans"><b>正</b></span> 极）产生 O<sub>2</sub>。</p>
+<p>6. 体积比：（同条件下，气体体积比 = <span class="ans"><b>分子个数比（化学计量数之比）</b></span>）<span class="ans"><b>V(H<sub>2</sub>) : V(O<sub>2</sub>) = 2 : 1</b></span></p>
+<p>7. 质量比：<span class="ans"><b>m(H<sub>2</sub>) : m(O<sub>2</sub>) = (2 × 2) : 32 = 1 : 8</b></span></p>
+<p>8. 检验：O<sub>2</sub> —— 出气口置一根 <span class="ans"><b>带火星</b></span> 的木条 —— 现象：<span class="ans"><b>木条复燃</b></span>；<br>
+H<sub>2</sub> —— 出气口置一根 <span class="ans"><b>燃着</b></span> 的木条 —— 现象：<span class="ans"><b>气体燃烧，产生淡蓝色火焰（可能发出轻微爆鸣声）</b></span>。</p>
+<p>9. 结论：① 水是由 <span class="ans"><b>氢元素和氧元素</b></span> 组成的；② <span class="ans"><b>水分子</b></span> 是由 <span class="ans"><b>氢原子和氧原子</b></span> 构成的。</p>
+<p>10. 注意：① 电源种类必须为 <span class="ans"><b>直流电</b></span>，否则 <span class="ans"><b>两极气体混合，无法分别检验且有爆炸危险</b></span>；<br>
+② 水中添加少量氢氧化钠，增强水的 <span class="ans"><b>导电性</b></span>。</p>
+</section>
+<section class="page" data-p="17">
+<h3>⚫ 质量守恒定律 <span class="pg">原 PDF 第 17 页</span></h3>
+<div class="box">
+<p><b>六不变：</b></p>
+<p>微观：原子的 <span class="ans"><b>种类</b></span> 不变、原子的 <span class="ans"><b>数目</b></span> 不变、原子的 <span class="ans"><b>质量</b></span> 不变；</p>
+<p>宏观：物质的 <span class="ans"><b>总质量</b></span> 不变、元素的 <span class="ans"><b>种类</b></span> 不变、元素的 <span class="ans"><b>质量</b></span> 不变。</p>
+<p><b>两变：</b><span class="ans"><b>物质的种类</b></span> 一定改变（宏观）；<span class="ans"><b>分子的种类</b></span> 一定改变（微观）。</p>
+<p>在电解水实验中，<span class="ans"><b>参加反应的水的质量 = 生成的氢气与氧气的质量之和</b></span>。</p>
+<p>版本一：在 <span class="ans"><b>化学反应</b></span> 中，m(<span class="ans"><b>参加反应的各物质质量总和</b></span>) = m(<span class="ans"><b>反应后生成的各物质质量总和</b></span>)。</p>
+<p>版本二：在 <span class="ans"><b>密闭体系中的化学反应</b></span> 中，m(<span class="ans"><b>反应前各物质总质量</b></span>) = m(<span class="ans"><b>反应后各物质总质量</b></span>)。</p>
+</div>
+<p><b>【例】32 g 硫粉在 50 g 氧气中燃烧，生成二氧化硫 82 g？</b></p>
+<div class="sub">
+<p><span class="ans"><span class="eq">S + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> SO<sub>2</sub></span>：32 g S 恰好与 32 g O<sub>2</sub> 反应生成 64 g SO<sub>2</sub>，氧气剩余 18 g。</span></p>
+<p><span class="ans"><b>答：不能生成 82 g SO<sub>2</sub>，只能生成 64 g SO<sub>2</sub>。</b></span>质量守恒中的质量是指"<b>参加反应</b>"的物质质量，未反应的 18 g O<sub>2</sub> 不计入。</p>
+<p>反应物情况：1. <span class="ans"><b>恰好完全反应（各反应物均无剩余）</b></span>；2. <span class="ans"><b>某种反应物过量（有剩余，剩余部分不计入守恒式）</b></span>。</p>
+</div>
+</section>
+</div>
+</details>
+<details class="lecture" id="lec7" open>
+<summary><span class="lec-num">第 7 讲</span><span class="lec-title">化学反应方程</span><span class="lec-pages">原 PDF 第 18—19 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="18">
+<h2>七、化学反应方程 <span class="pg">原 PDF 第 18 页</span></h2>
+<p>➢ 本质：一个建立在 <span class="ans"><b>质量守恒定律</b></span> 之上，用 <span class="ans"><b>化学式</b></span> 书写而成，用以记录 <span class="ans"><b>化学反应</b></span> 的等式。</p>
+<p>➢ 意义：<span class="ans"><b>质的方面和量的方面</b></span></p>
+<table>
+<tr><th style="width:14%"></th><th style="width:36%"></th><th>以 <span class="eq">2H<sub>2</sub>O<sub>2</sub> <span class="rx"><span class="cond">MnO<sub>2</sub></span><span class="arr">=</span></span> 2H<sub>2</sub>O + O<sub>2</sub>↑</span> 为例</th></tr>
+<tr><td>质的方面</td><td><span class="ans"><b>反应物</b></span>、<span class="ans"><b>生成物</b></span> 和 <span class="ans"><b>反应条件</b></span></td>
+<td><span class="ans">① 反应物是 <b>过氧化氢（H<sub>2</sub>O<sub>2</sub>）</b>；<br>② 生成物是 <b>水（H<sub>2</sub>O）和氧气（O<sub>2</sub>）</b>；<br>③ 反应条件是 <b>二氧化锰作催化剂</b>（过氧化氢在 MnO<sub>2</sub> 催化下分解生成水和氧气）。</span></td></tr>
+<tr><td>量的方面</td><td>反应物、生成物之间的 <span class="ans"><b>质量</b></span> 比</td><td><span class="eq">2H<sub>2</sub>O<sub>2</sub> <span class="rx"><span class="cond">MnO<sub>2</sub></span><span class="arr">=</span></span> 2H<sub>2</sub>O + O<sub>2</sub>↑</span><br><span class="ans"><b>68 : 36 : 32（= 17 : 9 : 8）</b></span></td></tr>
+<tr><td>量的方面</td><td>反应物、生成物之间的 <span class="ans"><b>分子（微粒）个数</b></span> 比；<br>用途：<span class="ans"><b>表示各物质间的质量关系，用于根据化学方程式进行计算</b></span></td><td><span class="eq">2H<sub>2</sub>O<sub>2</sub> <span class="rx"><span class="cond">MnO<sub>2</sub></span><span class="arr">=</span></span> 2H<sub>2</sub>O + O<sub>2</sub>↑</span><br><span class="ans"><b>2 : 2 : 1</b></span></td></tr>
+</table>
+<h3>➢ 书写（铁的燃烧为例）</h3>
+<div class="sub">
+<p>（1）<span class="ans"><b>写</b></span>：写反应物和生成物的化学式：<span class="eq ans">Fe + O<sub>2</sub> = Fe<sub>3</sub>O<sub>4</sub></span></p>
+<p>（2）<span class="ans"><b>配</b></span>：配 <span class="ans"><b>平（化学计量数）</b></span>，数字满足 <span class="ans"><b>质量守恒定律（等号两边各元素原子个数相等）</b></span>：<span class="eq ans">3Fe + 2O<sub>2</sub> = Fe<sub>3</sub>O<sub>4</sub></span></p>
+<p>（3）<span class="ans"><b>注</b></span>：注明 <span class="ans"><b>反应条件</b></span> 和 <span class="ans"><b>生成物状态</b></span>（气体用"<span class="ans"><b>↑</b></span>"、沉淀用"<span class="ans"><b>↓</b></span>"）：<span class="eq ans">3Fe + 2O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> Fe<sub>3</sub>O<sub>4</sub></span></p>
+<p>1）"△"表示用 <span class="ans"><b>酒精灯</b></span> 加热的温度，若要更高温度，则条件为"<span class="ans"><b>高温</b></span>"；</p>
+<p>2）"↑"使用：反应物 <span class="ans"><b>没有</b></span> 气体，生成物 <span class="ans"><b>有</b></span> 气体（才标 ↑）；</p>
+<p>3）"↓"使用：在 <span class="ans"><b>溶液</b></span> 中，反应物 <span class="ans"><b>没有</b></span> 沉淀，生成物 <span class="ans"><b>有</b></span> 沉淀（才标 ↓）。</p>
+</div>
+</section>
+<section class="page" data-p="19">
+<h3>➢ 配平（三个初中常用方法） <span class="pg">原 PDF 第 19 页</span></h3>
+<ol>
+<li>瞪眼法：<span class="eq ans">Fe + 2HCl = FeCl<sub>2</sub> + H<sub>2</sub>↑</span>（系数依次为 <span class="ans"><b>1、2、1、1</b></span>）</li>
+<li>定"1"法（<span class="ans"><b>最复杂的有机物（含元素种类最多的物质）</b></span> 定 1）：<br>
+<span class="eq ans">C<sub>2</sub>H<sub>5</sub>CHO + 4O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 3CO<sub>2</sub> + 3H<sub>2</sub>O</span>（系数 <span class="ans"><b>1、4、3、3</b></span>）</li>
+<li>讲故事法：<br>
+<span class="eq ans">3CO + Fe<sub>2</sub>O<sub>3</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2Fe + 3CO<sub>2</sub></span>（系数 <span class="ans"><b>3、1、2、3</b></span>）</li>
+</ol>
+<h3>➢ 基本计算</h3>
+<p><b>【例】</b>在化学反应 <span class="eq">2A + B<sub>2</sub> = 2C</span> 中，已知 20 g A 和足量 B<sub>2</sub> 充分反应后，生成 30 g C；已知 B<sub>2</sub> 的相对分子质量为 32，则 C 的相对分子质量是 <span class="ans"><b>48</b></span>。</p>
+<div class="sub">
+<p><span class="ans">m(B<sub>2</sub>) = 30 g - 20 g = 10 g；设 M<sub>r</sub>(C) = x，<br>
+2x / 32 = 30 g / 10 g ⟹ 2x = 96 ⟹ <b>x = 48</b>。</span></p>
+</div>
+<p><b>【练】</b>在反应 <span class="eq">X + 2Y = R + 2M</span> 中，已知 R 和 M 的相对分子质量之比为 22 : 9，当 1.6 g X 与一定量 Y 完全反应，生成 4.4 g R，则在此反应中 Y 与 M 的质量比为 <span class="ans"><b>16 : 9</b></span>。</p>
+<div class="sub">
+<p><span class="ans">设 M<sub>r</sub>(R) = 22k、M<sub>r</sub>(M) = 9k，则 n(R) : n(M) = 1 : 2，<br>
+m(M) = 4.4 g × (2 × 9k) / 22k = <b>3.6 g</b>；<br>
+由质量守恒：m(Y) = (4.4 + 3.6) - 1.6 = <b>6.4 g</b>；<br>
+故 m(Y) : m(M) = 6.4 : 3.6 = <b>16 : 9</b>。</span></p>
+</div>
+</section>
+</div>
+</details>
+<details class="lecture" id="lec8" open>
+<summary><span class="lec-num">第 8 讲</span><span class="lec-title">燃料（上）</span><span class="lec-pages">原 PDF 第 20—23 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="20">
+<h2>八、燃料（上） <span class="pg">原 PDF 第 20 页</span></h2>
+<h3>⚫ 氢气</h3>
+<p>1. 物理性质：<span class="ans"><b>无色</b></span>、<span class="ans"><b>无味</b></span> 的气体，<span class="ans"><b>难</b></span> 溶于水，密度比空气 <span class="ans"><b>小</b></span>。</p>
+<p>2. 化学性质：<span class="ans"><b>可燃</b></span> 性和 <span class="ans"><b>还原</b></span> 性。</p>
+<p>（1）可燃性（燃烧实验）</p>
+<div class="sub">
+<p>现象：<span class="ans"><b>淡蓝</b></span> 火焰，放出大量热，烧杯内壁出现 <span class="ans"><b>水雾（水珠）</b></span>；</p>
+<p>方程：<span class="eq ans">2H<sub>2</sub> + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2H<sub>2</sub>O</span>；</p>
+<p>结论：证明氢气 <span class="ans"><b>具有可燃性（燃烧产物是水）</b></span>，证明水是由 <span class="ans"><b>氢、氧</b></span> 元素 <span class="ans"><b>组</b></span> 成；</p>
+<p>注意：所有可燃性气体使用前必须 <span class="ans"><b>验纯</b></span>。当空气里混有氢气的体积为总体积的 4%～74.2% 时点燃会发生爆炸，这个范围叫做氢气的 <span class="ans"><b>爆炸极限</b></span>。验纯时，听到"噗"的一声，氢气 <span class="ans"><b>较纯（可点燃）</b></span>；听到尖锐的爆鸣声，氢气 <span class="ans"><b>不纯</b></span>。</p>
+</div>
+<p>（2）还原性（氢气还原氧化铜实验）</p>
+<div class="sub">
+<p>现象：① 固体颜色由 <span class="ans"><b>黑色</b></span> 逐渐变 <span class="ans"><b>红色（紫红色）</b></span>；② 试管内出现 <span class="ans"><b>水珠（水雾）</b></span>；</p>
+<p>方程：<span class="eq ans">H<sub>2</sub> + CuO <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> Cu + H<sub>2</sub>O</span>；</p>
+<p>H<sub>2</sub> 在反应中 <span class="ans"><b>得到</b></span> 氧，作 <span class="ans"><b>还原</b></span> 剂；CuO 在反应中 <span class="ans"><b>失去</b></span> 氧，作 <span class="ans"><b>氧化</b></span> 剂。</p>
+<p>操作：<span class="ans"><b>先通 H<sub>2</sub> — 点燃酒精灯（加热） — 停止加热 — 继续通 H<sub>2</sub> 至试管冷却 — 停止通 H<sub>2</sub></b></span>（口诀："氢早出晚归，灯后点先灭"）。</p>
+<p>氢气特点：<span class="ans"><b>可燃性（与空气混合受热易爆炸）</b></span>，目的是 <span class="ans"><b>实验开始时先通 H<sub>2</sub> 排尽装置内空气，防止加热时爆炸</b></span>；<br>
+<span class="ans"><b>还原性（生成的铜在高温下易被重新氧化）</b></span>，目的是 <span class="ans"><b>反应结束后继续通 H<sub>2</sub> 至冷却，防止生成的铜被空气重新氧化</b></span>。</p>
+</div>
+<p>3. 用途：高能燃料、冶炼金属、化工原料。</p>
+</section>
+<section class="page" data-p="21">
+<h4>4. 实验室制备 <span class="pg">原 PDF 第 21 页</span></h4>
+<div class="sub">
+<p>最佳原料：<span class="ans"><b>锌粒（Zn）和稀硫酸（H<sub>2</sub>SO<sub>4</sub>）</b></span>；&nbsp; 反应原理：<span class="eq ans">Zn + H<sub>2</sub>SO<sub>4</sub> = ZnSO<sub>4</sub> + H<sub>2</sub>↑</span></p>
+<p>发生装置：<span class="ans"><b>固液不加热</b></span> 型；&nbsp; 收集方法：<span class="ans"><b>排水法（或向下排空气法）</b></span></p>
+<p>注意事项：不用浓盐酸（主要成分 HCl）的原因是其具有 <span class="ans"><b>挥发</b></span> 性，制取的氢气会 <span class="ans"><b>混有 HCl 气体而不纯</b></span>；不可用浓硫酸或硝酸，因为浓硫酸和硝酸有 <span class="ans"><b>强氧化</b></span> 性（与金属反应不生成 H<sub>2</sub>）。</p>
+</div>
+<h3>⚫ 碳 · 各种单质</h3>
+<h4>1. 金刚石、石墨</h4>
+<table>
+<tr><th style="width:14%"></th><th>金刚石</th><th>石墨</th></tr>
+<tr><td>外观</td><td>无色透明、正八面体</td><td>深灰色、细鳞片状、有金属光泽</td></tr>
+<tr><td>硬度</td><td>硬度大（<span class="ans"><b>天然物质</b></span> 中最硬的物质）</td><td>质软</td></tr>
+<tr><td>导电性</td><td><span class="ans"><b>不导电</b></span></td><td><span class="ans"><b>能导电（导电性良好）</b></span></td></tr>
+<tr><td>结论</td><td colspan="2">同种元素可组成不同单质，如金刚石和石墨、<span class="ans"><b>红磷</b></span> 和 <span class="ans"><b>白磷</b></span>（或 O<sub>2</sub> 与 O<sub>3</sub>）等；因为 <span class="ans"><b>碳原子的排列方式</b></span> 不同，导致它们的 <span class="ans"><b>物理性质</b></span> 不同（化学性质相似）。</td></tr>
+<tr><td>拓展</td><td colspan="2">石墨在一定条件下能转化为金刚石，此变化是 <span class="ans"><b>化学</b></span> 变化（有新物质生成）。</td></tr>
+</table>
+</section>
+<section class="page" data-p="22">
+<p>2. C<sub>60</sub> 是由 <span class="ans"><b>C<sub>60</sub> 分子（足球烯分子，每个分子由 60 个碳原子构成）</b></span> 构成的。<span class="pg">原 PDF 第 22 页</span></p>
+<p>3. 单质衍生物——无定形碳：由 <span class="ans"><b>石墨</b></span> 的微小晶体和少量 <span class="ans"><b>杂质</b></span> 组成，是 <span class="ans"><b>混合</b></span> 物，如活性炭、木炭、焦炭、炭黑等。<br>
+活性炭、木炭具有 <span class="ans"><b>吸附</b></span> 性，可用于除去 <span class="ans"><b>色素和异味（部分气体）</b></span> 等；焦炭用于 <span class="ans"><b>冶炼金属（作还原剂和燃料）</b></span>；炭黑加到橡胶里能够增加轮胎的 <span class="ans"><b>耐磨性</b></span>。</p>
+<h3>➢ 化学性质</h3>
+<p>1. <span class="ans"><b>常温</b></span> 下的稳定性：碳元素的原子结构示意图为 <span class="ans"><b>(+6) 2 4</b></span>，最外层电子数 <span class="ans"><b>4</b></span>，既不易 <span class="ans"><b>得电子</b></span>，也不易 <span class="ans"><b>失电子</b></span>，所以在常温下，碳的化学性质 <span class="ans"><b>稳定（不活泼）</b></span>。因此古代用墨书写的字画不易褪色。</p>
+<p>2. 可燃性：</p>
+<div class="sub">
+<p>（1）<span class="ans"><b>充分</b></span> 燃烧（氧气充足）：<span class="eq ans">C + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> CO<sub>2</sub></span></p>
+<p>（2）<span class="ans"><b>不充分</b></span> 燃烧（氧气不足）：<span class="eq ans">2C + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2CO</span></p>
+</div>
+<p>3. 还原性：</p>
+<div class="sub">
+<p>（1）碳还原氧化铜实验（条件 <span class="ans"><b>高温</b></span>）<br>
+现象：固体颜色由 <span class="ans"><b>黑色</b></span> 逐渐变 <span class="ans"><b>红色（紫红色）</b></span>，澄清石灰水 <span class="ans"><b>变浑浊</b></span>；<br>
+方程：<span class="eq ans">C + 2CuO <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2Cu + CO<sub>2</sub>↑</span>；<br>
+C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>氧化</b></span> 剂，反应类型为 <span class="ans"><b>置换反应</b></span>。</p>
+<p>（2）碳还原二氧化碳实验（条件 <span class="ans"><b>高温</b></span>）<br>
+方程：<span class="eq ans">C + CO<sub>2</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2CO</span></p>
+</div>
+</section>
+<section class="page" data-p="23">
+<h3>⚫ 一氧化碳 <span class="pg">原 PDF 第 23 页</span></h3>
+<p>1. 基本信息：<span class="ans"><b>无色</b></span>、<span class="ans"><b>无味</b></span> 的气体，密度比空气 <span class="ans"><b>略小</b></span>，<span class="ans"><b>难</b></span> 溶于水。</p>
+<p>2. 可燃性：方程 <span class="eq ans">2CO + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2CO<sub>2</sub></span><br>
+现象：CO 在空气中燃烧，发出 <span class="ans"><b>蓝</b></span> 色火焰，放出热量，生成 <span class="ans"><b>能使澄清石灰水变浑浊的二氧化碳（CO<sub>2</sub>）</b></span> 气体。</p>
+<p>延伸：H<sub>2</sub> 在空气中燃烧，发出 <span class="ans"><b>淡蓝</b></span> 色火焰，CH<sub>4</sub> 在空气中燃烧，发出 <span class="ans"><b>明亮的蓝</b></span> 色火焰；故鉴别 H<sub>2</sub>、CO、CH<sub>4</sub> 等可燃性的气体，不可根据 <span class="ans"><b>火焰颜色</b></span>，要看 <span class="ans"><b>燃烧产物（检验生成的水和二氧化碳）</b></span>。</p>
+<p>3. 还原性：</p>
+<div class="sub">
+<p>（1）CO 还原 CuO：<br>
+方程 <span class="eq ans">CO + CuO <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> Cu + CO<sub>2</sub></span><br>
+现象：固体颜色由 <span class="ans"><b>黑色</b></span> 逐渐变 <span class="ans"><b>红色（紫红色）</b></span>，产生的气体能 <span class="ans"><b>使澄清石灰水变浑浊</b></span>。</p>
+<p>（2）CO 还原 Fe<sub>2</sub>O<sub>3</sub>：<br>
+条件：<span class="ans"><b>高温</b></span>；方程 <span class="eq ans">3CO + Fe<sub>2</sub>O<sub>3</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2Fe + 3CO<sub>2</sub></span><br>
+现象：固体颜色由 <span class="ans"><b>红棕（红褐）</b></span> 色逐渐变 <span class="ans"><b>黑</b></span> 色，产生的气体能 <span class="ans"><b>使澄清石灰水变浑浊</b></span>。</p>
+</div>
+<p>4. 毒性：CO 易与血液里的 <span class="ans"><b>血红蛋白</b></span> 结合，使其不能很好地跟氧气结合，导致缺氧窒息。因此在冬季用煤炉来取暖时，要注意房间的 <span class="ans"><b>通风（保持空气流通，防止 CO 中毒）</b></span>。</p>
+</section>
+</div>
+</details>
+<details class="lecture" id="lec9" open>
+<summary><span class="lec-num">第 9 讲</span><span class="lec-title">燃料（下）</span><span class="lec-pages">原 PDF 第 24—27 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="24">
+<h2>九、燃料（下） <span class="pg">原 PDF 第 24 页</span></h2>
+<h3>⚫ 二氧化碳</h3>
+<p>➢ 物理性质：通常二氧化碳是一种 <span class="ans"><b>无色</b></span>、<span class="ans"><b>无味</b></span> 的气体，密度比空气 <span class="ans"><b>大</b></span>，<span class="ans"><b>能</b></span> 溶于水（约 1 : 1）。</p>
+<h3>➢ 化学性质</h3>
+<p>1. 基本属性：<span class="ans"><b>不能燃烧，也不支持燃烧，不能供给呼吸，无毒（浓度过高会使人窒息）</b></span>。</p>
+<p>2. 与水反应：<br>
+化学反应方程：<span class="eq ans">CO<sub>2</sub> + H<sub>2</sub>O = H<sub>2</sub>CO<sub>3</sub></span><br>
+反应产物名称：<span class="ans"><b>碳酸</b></span>，与其他酸一样，都能使紫色石蕊试液变 <span class="ans"><b>红</b></span>；<br>
+反应产物不稳定易分解，对应化学反应方程：<span class="eq ans">H<sub>2</sub>CO<sub>3</sub> = H<sub>2</sub>O + CO<sub>2</sub>↑</span>。</p>
+<p>3. 与碱反应：</p>
+<div class="sub">
+<p>（1）与澄清石灰水反应：<br>
+化学反应方程：<span class="eq ans">CO<sub>2</sub> + Ca(OH)<sub>2</sub> = CaCO<sub>3</sub>↓ + H<sub>2</sub>O</span>；<br>
+化学反应现象：<span class="ans"><b>澄清石灰水变浑浊</b></span>；该现象常用于：<span class="ans"><b>检验二氧化碳气体</b></span>。</p>
+<p>（2）与 NaOH 溶液反应：<br>
+化学反应方程：<span class="eq ans">CO<sub>2</sub> + 2NaOH = Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O</span>；此性质可用于：<span class="ans"><b>吸收（除去）二氧化碳气体</b></span>。</p>
+</div>
+<p>4. 与 C 反应：<span class="eq ans">CO<sub>2</sub> + C <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2CO</span></p>
+</section>
+<section class="page" data-p="25">
+<h3>➢ 用途及影响 <span class="pg">原 PDF 第 25 页</span></h3>
+<p>可用于灭火，既利用其化学性质（<span class="ans"><b>不能</b></span> 燃烧，<span class="ans"><b>也不</b></span> 支持燃烧），又利用其物理性质（密度比空气 <span class="ans"><b>大</b></span>）。</p>
+<p>可用于人工降雨、可作制冷剂，利用干冰（固态 CO<sub>2</sub>）升华时 <span class="ans"><b>吸收大量热，使周围温度降低</b></span> 的原理。</p>
+<p>会造成 <span class="ans"><b>温室效应</b></span>（此外还有 <span class="ans"><b>酸雨、臭氧层破坏、光化学烟雾、粉尘污染等环境问题</b></span>）。</p>
+<h3>➢ 实验室制备</h3>
+<div class="sub">
+<p>最佳原料：<span class="ans"><b>大理石（或石灰石）和稀盐酸</b></span>；</p>
+<p>反应原理：<span class="eq ans">CaCO<sub>3</sub> + 2HCl = CaCl<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub>↑</span>；</p>
+<p>发生装置：<span class="ans"><b>固液不加热</b></span> 型；收集方法：<span class="ans"><b>向上排空气法</b></span>；</p>
+<p>检验方法：将制得的气体通入 <span class="ans"><b>澄清石灰水</b></span>，如能 <span class="ans"><b>使澄清石灰水变浑浊</b></span>，则是二氧化碳；</p>
+<p>验满方法：用点燃的木条，放在 <span class="ans"><b>集气瓶口</b></span>，木条熄灭，证明已集满二氧化碳气体；</p>
+<p>注意事项：不用浓盐酸因其有 <span class="ans"><b>挥发</b></span> 性，使制得的 CO<sub>2</sub> 不纯（混有 HCl 气体）；<br>
+不用硫酸因其反应时会生成微溶于水的 <span class="ans"><b>硫酸钙（CaSO<sub>4</sub>）</b></span>，覆盖在反应物表面，阻碍反应持续进行；<br>
+不用碳酸钙粉末因其与酸的 <span class="ans"><b>接触面积（反应速率）</b></span> 大，使 <span class="ans"><b>反应速率太快</b></span>，不便于收集。</p>
+</div>
+<h3>➢ 工业制备</h3>
+<div class="sub">
+<p>方法：<span class="ans"><b>高温煅烧石灰石</b></span>；原理：<span class="eq ans">CaCO<sub>3</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> CaO + CO<sub>2</sub>↑</span></p>
+<p>延伸：CaO 俗称 <span class="ans"><b>生石灰</b></span>，能与水发生反应，化学方程式为 <span class="eq ans">CaO + H<sub>2</sub>O = Ca(OH)<sub>2</sub></span>，反应 <span class="ans"><b>放出</b></span> 大量热量，产物俗称 <span class="ans"><b>熟石灰（消石灰）</b></span>。</p>
+<p>注意：石灰石（大理石）是 <span class="ans"><b>混合</b></span> 物，生石灰是 <span class="ans"><b>纯净</b></span> 物，熟石灰是 <span class="ans"><b>纯净</b></span> 物。</p>
+</div>
+</section>
+<section class="page" data-p="26">
+<h3>⚫ 化石燃料 <span class="pg">原 PDF 第 26 页</span></h3>
+<p>➢ 三大化石燃料：<span class="ans"><b>煤</b></span>、<span class="ans"><b>石油</b></span>、<span class="ans"><b>天然气</b></span>（<span class="ans"><b>不可</b></span> 再生能源）</p>
+<p>1. 煤与石油类别：<span class="ans"><b>混合</b></span> 物（混合 or 纯净）</p>
+<p>2. 天然气（广泛应用的清洁能源）：俗称沼气、坑气、瓦斯，主要成分是 <span class="ans"><b>甲烷（CH<sub>4</sub>）</b></span>，属于 <span class="ans"><b>混合</b></span> 物。</p>
+<div class="sub">
+<p>物理性质：通常状况下是一种 <span class="ans"><b>无色无味</b></span> 的气体，<span class="ans"><b>难</b></span> 溶于水，密度比空气 <span class="ans"><b>小</b></span>。</p>
+<p>化学性质：可燃性（主要化学方程式：<span class="eq ans">CH<sub>4</sub> + 2O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> CO<sub>2</sub> + 2H<sub>2</sub>O</span>）</p>
+<p>现象：发出 <span class="ans"><b>明亮的蓝</b></span> 色火焰，放热，烧杯内壁有 <span class="ans"><b>水雾（水珠）</b></span>，烧杯内注入澄清的石灰水 <span class="ans"><b>变浑浊</b></span>。</p>
+</div>
+<p>3. 对环境的影响：燃烧不充分，产生 CO；燃烧放出 SO<sub>2</sub>、NO<sub>2</sub>，造成 <span class="ans"><b>酸雨</b></span>；未燃烧颗粒，形成浮尘。</p>
+<h3>➢ 能源的开发与利用 · 化石燃料的综合利用</h3>
+<p>（1）煤的综合利用：<span class="ans"><b>煤的干馏（焦化）</b></span>（<span class="ans"><b>化学</b></span> 变化）：隔绝空气加强热使煤分解。</p>
+</section>
+<section class="page" data-p="27">
+<p>（2）石油的综合利用：<span class="ans"><b>石油的分馏</b></span>（<span class="ans"><b>物理</b></span> 变化），利用组成成分的 <span class="ans"><b>沸点</b></span> 不同，经加热蒸馏而分开。<span class="pg">原 PDF 第 27 页</span></p>
+<p>2. 两种绿色可再生能源：乙醇燃烧的化学方程式 <span class="eq ans">C<sub>2</sub>H<sub>5</sub>OH + 3O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2CO<sub>2</sub> + 3H<sub>2</sub>O</span></p>
+<p>3. 可燃冰：是 <span class="ans"><b>甲烷（天然气，CH<sub>4</sub>）</b></span> 被水分子包裹，在海底低温与高压作用下形成的（甲烷水合物）。</p>
+<p>4. 新能源：目前正在开发的新能源有 <span class="ans"><b>太阳能</b></span>、<span class="ans"><b>氢能</b></span>、<span class="ans"><b>可燃冰（或乙醇、波浪能等，合理即可）</b></span>、风能、潮汐能、地热能、生物能和核能等。</p>
+<h3>➢ 能量转化</h3>
+<div class="sub">
+<p>燃　烧：<span class="ans"><b>化学</b></span> 能 → <span class="ans"><b>热（内）</b></span> 能；</p>
+<p>电　池：<span class="ans"><b>化学</b></span> 能 → <span class="ans"><b>电</b></span> 能；</p>
+<p>电 解 水：<span class="ans"><b>电</b></span> 能 → <span class="ans"><b>化学</b></span> 能；</p>
+<p>光合作用：<span class="ans"><b>光（太阳）</b></span> 能 → <span class="ans"><b>化学</b></span> 能。</p>
+</div>
+</section>
+</div>
+</details>
+<details class="lecture" id="lec10" open>
+<summary><span class="lec-num">第 10 讲</span><span class="lec-title">物质、关系、方程大总结</span><span class="lec-pages">原 PDF 第 28—29 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="28">
+<h2>十、初三物质、关系、方程大总结（不含金属、酸碱盐） <span class="pg">原 PDF 第 28 页</span></h2>
+<p>➢ 核心：三个三角（C—CO—CO<sub>2</sub>；CaO—CaCO<sub>3</sub>—Ca(OH)<sub>2</sub>；H<sub>2</sub>O—H<sub>2</sub>O<sub>2</sub>—O<sub>2</sub>）。原卷 24 个空位未指明具体转化方向，下面按三个三角给出 24 个核心方程式（书写均符合规范）：</p>
+<div class="eq-grid">
+<p><b>【三角一：C、CO、CO<sub>2</sub>】</b></p>
+<p>(1) <span class="eq ans">C + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> CO<sub>2</sub></span></p>
+<p>(2) <span class="eq ans">2C + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2CO</span></p>
+<p>(3) <span class="eq ans">2CO + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2CO<sub>2</sub></span></p>
+<p>(4) <span class="eq ans">CO<sub>2</sub> + C <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2CO</span></p>
+<p>(5) <span class="eq ans">C + 2CuO <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2Cu + CO<sub>2</sub>↑</span></p>
+<p>(6) <span class="eq ans">CO + CuO <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> Cu + CO<sub>2</sub></span></p>
+<p>(7) <span class="eq ans">3CO + Fe<sub>2</sub>O<sub>3</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2Fe + 3CO<sub>2</sub></span></p>
+<p>(8) <span class="eq ans">CO<sub>2</sub> + Ca(OH)<sub>2</sub> = CaCO<sub>3</sub>↓ + H<sub>2</sub>O</span></p>
+<p>(9) <span class="eq ans">CO<sub>2</sub> + 2NaOH = Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O</span></p>
+<p>(10) <span class="eq ans">CO<sub>2</sub> + H<sub>2</sub>O = H<sub>2</sub>CO<sub>3</sub></span></p>
+<p><b>【三角二：CaO、CaCO<sub>3</sub>、Ca(OH)<sub>2</sub>】</b></p>
+<p>(11) <span class="eq ans">CaCO<sub>3</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> CaO + CO<sub>2</sub>↑</span></p>
+<p>(12) <span class="eq ans">CaO + H<sub>2</sub>O = Ca(OH)<sub>2</sub></span></p>
+<p>(13) <span class="eq ans">Ca(OH)<sub>2</sub> + CO<sub>2</sub> = CaCO<sub>3</sub>↓ + H<sub>2</sub>O</span></p>
+<p>(14) <span class="eq ans">CaCO<sub>3</sub> + 2HCl = CaCl<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub>↑</span></p>
+<p>(15) <span class="eq ans">CaO + 2HCl = CaCl<sub>2</sub> + H<sub>2</sub>O</span></p>
+<p>(16) <span class="eq ans">Ca(OH)<sub>2</sub> + 2HCl = CaCl<sub>2</sub> + 2H<sub>2</sub>O</span></p>
+<p>(17) <span class="eq ans">Ca(OH)<sub>2</sub> + Na<sub>2</sub>CO<sub>3</sub> = CaCO<sub>3</sub>↓ + 2NaOH</span></p>
+<p>(18) <span class="eq ans">CaCO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub> = Ca(HCO<sub>3</sub>)<sub>2</sub></span></p>
+<p>(19) <span class="eq ans">Ca(HCO<sub>3</sub>)<sub>2</sub> <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> CaCO<sub>3</sub>↓ + H<sub>2</sub>O + CO<sub>2</sub>↑</span></p>
+<p><b>【三角三：H<sub>2</sub>O、H<sub>2</sub>O<sub>2</sub>、O<sub>2</sub>】</b></p>
+<p>(20) <span class="eq ans">2H<sub>2</sub>O<sub>2</sub> <span class="rx"><span class="cond">MnO<sub>2</sub></span><span class="arr">=</span></span> 2H<sub>2</sub>O + O<sub>2</sub>↑</span></p>
+<p>(21) <span class="eq ans">2H<sub>2</sub>O <span class="rx"><span class="cond">通电</span><span class="arr">=</span></span> 2H<sub>2</sub>↑ + O<sub>2</sub>↑</span></p>
+<p>(22) <span class="eq ans">2H<sub>2</sub> + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2H<sub>2</sub>O</span></p>
+<p>(23) <span class="eq ans">2KMnO<sub>4</sub> <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> K<sub>2</sub>MnO<sub>4</sub> + MnO<sub>2</sub> + O<sub>2</sub>↑</span></p>
+<p>(24) <span class="eq ans">2KClO<sub>3</sub> <span class="rx"><span class="cond">MnO<sub>2</sub>、△</span><span class="arr">=</span></span> 2KCl + 3O<sub>2</sub>↑</span></p>
+</div>
+</section>
+<section class="page" data-p="29">
+<h3>【应用】物质推断题 <span class="pg">原 PDF 第 29 页</span></h3>
+<p><b>破题：</b>E 与血红蛋白的结合力约为氧气的 200～300 倍 ⟹ <span class="ans"><b>E = CO（一氧化碳）</b></span>；D ⇄ E 且 F（固体）→ D、E ⟹ <span class="ans"><b>D = CO<sub>2</sub>，F = C（碳）</b></span>；结合 A、B、C 均为固体且有 A ⇄ B、B → C → A、A ⇄ D ⟹ <span class="ans"><b>A = CaCO<sub>3</sub>，B = CaO，C = Ca(OH)<sub>2</sub></b></span>。</p>
+<ol>
+<li>F 为 <span class="ans"><b>C（碳）</b></span>；D（CO<sub>2</sub>）在工农业生产、生活中的主要用途有（写出一条）<span class="ans"><b>灭火（或作气体肥料、化工原料、制碳酸饮料、人工降雨等）</b></span>；</li>
+<li>A→B 的化学方程式：<span class="eq ans">CaCO<sub>3</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> CaO + CO<sub>2</sub>↑</span>；</li>
+<li>A→D 的化学方程式：<span class="eq ans">CaCO<sub>3</sub> + 2HCl = CaCl<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub>↑</span>；</li>
+<li>C→A 的反应可用作 <span class="ans"><b>检验二氧化碳气体（澄清石灰水变浑浊）</b></span>。</li>
+</ol>
+<p>➢ 拓展：初中阶段学习化学反应方程，三个层次：<span class="ans"><b>① 会写（正确书写并配平，注明条件及 ↑、↓）；② 会读（理解"质"与"量"两方面意义）；③ 会用（根据方程式进行计算、解释现象、解决实际问题）</b></span>。</p>
+</section>
+</div>
+</details>
+<details class="lecture" id="lec11" open>
+<summary><span class="lec-num">第 11 讲</span><span class="lec-title">金属（上）</span><span class="lec-pages">原 PDF 第 30—32 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="30">
+<h2>十一、金属（上） <span class="pg">原 PDF 第 30 页</span></h2>
+<h3>⚫ 补点常识 · 金属元素</h3>
+<ol>
+<li>地壳含量最多金属 <span class="ans"><b>铝（Al）</b></span>，海洋含量最多金属 <span class="ans"><b>钠（Na）</b></span>，人体中含量最多金属 <span class="ans"><b>钙（Ca）</b></span>。</li>
+<li>最常用的金属（按人类使用顺序）<span class="ans"><b>铜（Cu）、铁（Fe）、铝（Al）</b></span>。</li>
+<li>年产量高的金属（由高到低排前三）<span class="ans"><b>铁（Fe） &gt; 铝（Al） &gt; 铜（Cu）</b></span>。</li>
+</ol>
+<h3>⚫ 金属材料</h3>
+<p>1. 纯金属（90 多种）：常温下一般为固态（<span class="ans"><b>汞（Hg）</b></span> 为液态），有金属光泽；大多数呈 <span class="ans"><b>银白</b></span> 色（铜为 <span class="ans"><b>紫红（红）</b></span> 色，金为 <span class="ans"><b>黄</b></span> 色）；有良好的 <span class="ans"><b>导电</b></span> 性、<span class="ans"><b>导热</b></span> 性、<span class="ans"><b>延展</b></span> 性。</p>
+<p>2. 合金（几千种）：定义：合金是一种金属，跟 <span class="ans"><b>一种或几种其他金属</b></span>、<span class="ans"><b>非金属</b></span> 熔合而成的物质，具有 <span class="ans"><b>金属特征（金属性能）</b></span>。</p>
+<p>归类：合金是 <span class="ans"><b>混合</b></span> 物，属于 <span class="ans"><b>金属</b></span> 材料。</p>
+<p>特点：一般来说，合金与各成分比，硬度 <span class="ans"><b>更大</b></span>，抗腐蚀性 <span class="ans"><b>更强</b></span>，熔点 <span class="ans"><b>更低</b></span>。</p>
+<div class="sub">
+<p>举例：铁合金：<br>
+钢 —— 含 <span class="ans"><b>碳</b></span> 量 <span class="ans"><b>0.03%～2%</b></span>；生铁 —— 含 <span class="ans"><b>碳</b></span> 量 <span class="ans"><b>2%～4.3%</b></span>。</p>
+<p>铜合金：<br>
+青铜 —— <span class="ans"><b>铜、锡</b></span> 合金；黄铜 —— <span class="ans"><b>铜、锌</b></span> 合金。</p>
+</div>
+</section>
+<section class="page" data-p="31">
+<h3>⚫ 建立认知 <span class="pg">原 PDF 第 31 页</span></h3>
+<p>➢ 关于金属化学性质（活动性）的强弱：<br>
+<span class="ans"><b>K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au</b></span>（由强到弱）</p>
+<p>➢ 关于酸、碱、盐的初步识别（基于化学式）：</p>
+<div class="sub">
+<p>酸：<span class="ans">电离时阳离子全部是 H<sup>+</sup> 的化合物，如 HCl、H<sub>2</sub>SO<sub>4</sub>、H<sub>2</sub>CO<sub>3</sub>、HNO<sub>3</sub></span>；</p>
+<p>碱：<span class="ans">电离时阴离子全部是 OH<sup>-</sup> 的化合物，如 NaOH、Ca(OH)<sub>2</sub>、KOH</span>；</p>
+<p>盐：<span class="ans">由金属离子（或 NH<sub>4</sub><sup>+</sup>）与酸根离子构成的化合物，如 NaCl、CaCO<sub>3</sub>、K<sub>2</sub>SO<sub>4</sub>、NH<sub>4</sub>NO<sub>3</sub></span>。</p>
+<p>书写规律：酸 <span class="ans"><b>前 H 后酸根</b></span>；碱 <span class="ans"><b>前金属（或铵根）后氢氧根</b></span>；盐 <span class="ans"><b>前金属（或铵根）后酸根</b></span>。</p>
+<p>五大根离子：硫酸根 <span class="ans"><b>SO<sub>4</sub><sup>2-</sup></b></span>、氢氧根 <span class="ans"><b>OH<sup>-</sup></b></span>、碳酸根 <span class="ans"><b>CO<sub>3</sub><sup>2-</sup></b></span>、铵根 <span class="ans"><b>NH<sub>4</sub><sup>+</sup></b></span>、硝酸根 <span class="ans"><b>NO<sub>3</sub><sup>-</sup></b></span>。</p>
+</div>
+<h3>⚫ 掌握核心 · 置换反应</h3>
+<p>定义：<span class="ans"><b>由一种单质与一种化合物反应，生成另一种单质与另一种化合物的反应</b></span></p>
+<p>通式：<span class="ans"><b>A + BC → AC + B</b></span></p>
+<p>本质：<span class="ans"><b>活动性强的单质把活动性弱的元素从其化合物里置换出来（"强换弱"），发生电子得失 / 原子（离子）重新组合</b></span>。</p>
+</section>
+<section class="page" data-p="32">
+<h3>➢ 金属置换 <span class="pg">原 PDF 第 32 页</span></h3>
+<p>1. 金属 + 酸：本质 <span class="ans"><b>活泼金属（氢前金属）</b></span> 置换 <span class="ans"><b>酸中的氢</b></span>；通式：强金 + 酸 → <span class="ans"><b>盐</b></span> + <span class="ans"><b>氢气（H<sub>2</sub>↑）</b></span>。<br>
+例：<span class="eq ans">Zn + H<sub>2</sub>SO<sub>4</sub> = ZnSO<sub>4</sub> + H<sub>2</sub>↑</span>；<span class="eq ans">Fe + 2HCl = FeCl<sub>2</sub> + H<sub>2</sub>↑</span></p>
+<p>2. 金属 + 盐：本质 <span class="ans"><b>活动性强的金属</b></span> 置换 <span class="ans"><b>盐溶液中活动性弱的金属</b></span>；通式：强金 + 弱盐 → <span class="ans"><b>新盐</b></span> + <span class="ans"><b>新金属（弱金）</b></span>。<br>
+例：<span class="eq ans">Fe + CuSO<sub>4</sub> = FeSO<sub>4</sub> + Cu</span>；<span class="eq ans">Cu + 2AgNO<sub>3</sub> = Cu(NO<sub>3</sub>)<sub>2</sub> + 2Ag</span></p>
+<p>3. 补充信息：</p>
+<div class="sub">
+<p>（1）<span class="ans"><b>钾（K）、钙（Ca）、钠（Na）</b></span> 不参与强金置换弱金（先与水反应）；</p>
+<p>（2）Fe 在参加置换反应时，生成 <span class="ans"><b>+2</b></span> 价的 <span class="ans"><b>亚铁</b></span> 盐；</p>
+<p>（3）CuSO<sub>4</sub> 溶液为 <span class="ans"><b>蓝</b></span> 色，FeSO<sub>4</sub> 溶液为 <span class="ans"><b>浅绿</b></span> 色，Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> 溶液为 <span class="ans"><b>黄</b></span> 色。</p>
+</div>
+</section>
+</div>
+</details>
+<details class="lecture" id="lec12" open>
+<summary><span class="lec-num">第 12 讲</span><span class="lec-title">金属（下）</span><span class="lec-pages">原 PDF 第 33—34 页</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="33">
+<h2>十二、金属（下） <span class="pg">原 PDF 第 33 页</span></h2>
+<ol>
+<li>铁生锈条件：与 <span class="ans"><b>氧气和水（水蒸气）同时</b></span> 接触（铁锈的主要成分：<span class="ans"><b>Fe<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O（以 Fe<sub>2</sub>O<sub>3</sub> 为主，氧化铁的水合物）</b></span>）。</li>
+<li>铁锈很 <span class="ans"><b>疏松（多孔）</b></span>，不能阻碍里层的铁继续与氧气、水蒸气反应，因此铁制品可以 <span class="ans"><b>全部锈蚀（一直锈蚀下去）</b></span>。</li>
+<li><span class="ans"><b>盐（如 NaCl）、酸</b></span> 等电解质能加速铁的锈蚀。</li>
+<li>铝与氧气反应生成 <span class="ans"><b>致密的氧化铝（Al<sub>2</sub>O<sub>3</sub>）薄膜</b></span>，从而阻止铝进一步氧化，因此，铝具有很好的 <span class="ans"><b>抗腐蚀</b></span> 性能。<span class="eq ans">4Al + 3O<sub>2</sub> = 2Al<sub>2</sub>O<sub>3</sub></span></li>
+<li>铜生铜绿的条件：铜与 <span class="ans"><b>氧气、水和二氧化碳（O<sub>2</sub>、H<sub>2</sub>O、CO<sub>2</sub>）</b></span> 接触（铜绿的化学式：Cu<sub>2</sub>(OH)<sub>2</sub>CO<sub>3</sub>）。</li>
+<li>防锈措施：保持铁制品表面的 <span class="ans"><b>洁净和干燥</b></span> —— 防水；表面涂 <span class="ans"><b>保护层（油、漆、电镀、烤蓝等）</b></span> —— 防氧气；制成 <span class="ans"><b>合金（如不锈钢）</b></span> —— 换东西。</li>
+<li>除锈方法：物理方法：用 <span class="ans"><b>砂纸（钢丝球）</b></span> 打磨；化学方法：用 <span class="ans"><b>稀盐酸（或稀硫酸）</b></span> 清洗。<br>
+相关方程：<span class="eq ans">Fe<sub>2</sub>O<sub>3</sub> + 6HCl = 2FeCl<sub>3</sub> + 3H<sub>2</sub>O</span>（或 <span class="eq ans">Fe<sub>2</sub>O<sub>3</sub> + 3H<sub>2</sub>SO<sub>4</sub> = Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 3H<sub>2</sub>O</span>）；注意：不能 <span class="ans"><b>长时间浸泡（酸过量会继续腐蚀铁：Fe + 2HCl = FeCl<sub>2</sub> + H<sub>2</sub>↑）</b></span>。<br>
+<span class="ans">流程质量排序：<b>B（锈蚀铁钉） &gt; A（光亮铁钉） &gt; C（稀盐酸除锈后的无锈铁钉）</b></span>（生锈结合氧和水使质量增大；除锈时铁锈连同部分铁被溶解除去，质量小于原光亮铁钉）。</li>
+<li>金属资源保护：<br>
+防：防止金属 <span class="ans"><b>腐蚀</b></span>；收：回收利用 <span class="ans"><b>废旧金属</b></span>；开：<span class="ans"><b>有计划、合理地</b></span> 开采矿物；寻：寻找 <span class="ans"><b>金属的代用品（替代材料）</b></span>。</li>
+</ol>
+</section>
+<section class="page" data-p="34">
+<h4>9. 实验室炼铁 <span class="pg">原 PDF 第 34 页</span></h4>
+<div class="sub">
+<p>装置涉及方程式：<br>
+硬质玻璃管内：<span class="eq ans">3CO + Fe<sub>2</sub>O<sub>3</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2Fe + 3CO<sub>2</sub></span><br>
+澄清石灰水中：<span class="eq ans">CO<sub>2</sub> + Ca(OH)<sub>2</sub> = CaCO<sub>3</sub>↓ + H<sub>2</sub>O</span><br>
+尾气处理（点燃）：<span class="eq ans">2CO + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2CO<sub>2</sub></span></p>
+<p>现象：<span class="ans"><b>红棕（红褐）</b></span> 色粉末逐渐变为 <span class="ans"><b>黑</b></span> 色，产生的气体能使澄清的石灰水变浑浊。</p>
+<p>注意：① 实验前（气密性已检查），先 <span class="ans"><b>通入一氧化碳（CO）</b></span>，目的：<span class="ans"><b>排尽装置内的空气，防止加热时 CO 与空气混合发生爆炸</b></span>；<br>
+② 实验时，先通 CO 再点燃酒精喷灯；<br>
+③ 实验后，先熄灭酒精喷灯再停 CO（防止生成的铁在高温下被重新氧化，并防止石灰水倒吸）。</p>
+</div>
+<h4>10. 高炉炼铁</h4>
+<div class="sub">
+<p>设备：高炉；原料：铁矿石（赤铁矿，主要成分 <span class="ans"><b>Fe<sub>2</sub>O<sub>3</sub></b></span>）、<span class="ans"><b>焦炭（C）</b></span>、<span class="ans"><b>石灰石（CaCO<sub>3</sub>）</b></span>、<span class="ans"><b>空气</b></span>。</p>
+<p>其中石灰石主要作用为除去铁矿石中的 <span class="ans"><b>脉石（主要成分二氧化硅 SiO<sub>2</sub> 等杂质）</b></span>。</p>
+<p>原理：在 <span class="ans"><b>高温</b></span> 条件下，利用 <span class="ans"><b>一氧化碳（CO）</b></span>（<span class="ans"><b>二氧化碳（CO<sub>2</sub>）</b></span> 与碳反应生成：<span class="eq ans">CO<sub>2</sub> + C <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2CO</span>），把铁从铁矿石里还原出来：<span class="eq ans">3CO + Fe<sub>2</sub>O<sub>3</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2Fe + 3CO<sub>2</sub></span>。</p>
+<p>造渣：<span class="eq ans">CaCO<sub>3</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> CaO + CO<sub>2</sub>↑</span>，<span class="eq ans">CaO + SiO<sub>2</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> CaSiO<sub>3</sub></span>。</p>
+<p>与实验室炼铁区别：实验室炼铁产物为 <span class="ans"><b>纯铁（Fe，铁粉）</b></span>，高炉炼铁产物为 <span class="ans"><b>生铁（含碳 2%～4.3% 的铁合金）</b></span>。</p>
+</div>
+<h4>11. 金属冶炼方法整理</h4>
+<div class="sub">
+<p>a. <span class="ans"><b>电解法</b></span>（K、Ca、Na、Mg、Al 等活泼金属）：<span class="eq ans">2Al<sub>2</sub>O<sub>3</sub> <span class="rx"><span class="cond">通电（熔融）</span><span class="arr">=</span></span> 4Al + 3O<sub>2</sub>↑</span></p>
+<p>b. <span class="ans"><b>热还原法</b></span>（Zn、Fe、Sn、Pb、Cu 等较活泼金属）：<span class="eq ans">3CO + Fe<sub>2</sub>O<sub>3</sub> <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2Fe + 3CO<sub>2</sub></span>（或 <span class="eq ans">C + 2CuO <span class="rx"><span class="cond">高温</span><span class="arr">=</span></span> 2Cu + CO<sub>2</sub>↑</span>）</p>
+<p>c. <span class="ans"><b>热分解法</b></span>（Hg、Ag 等不活泼金属）：<span class="eq ans">2HgO <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> 2Hg + O<sub>2</sub>↑</span>（或 <span class="eq ans">2Ag<sub>2</sub>O <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> 4Ag + O<sub>2</sub>↑</span>）</p>
+</div>
+</section>
+</div>
+</details>
+  </main>
+</div>
+<script>
+(function(){
+  var body=document.body;
+  var details=[].slice.call(document.querySelectorAll('details.lecture'));
+  var btnFold=document.getElementById('btnFold');
+  var btnShow=document.getElementById('btnAnsShow');
+  var btnHide=document.getElementById('btnAnsHide');
+  var btnStyle=document.getElementById('btnAnsStyle');
+  var ansStat=document.getElementById('ansStat');
+  var allAns=[].slice.call(document.querySelectorAll('.ans'));
+  var btnMinus=document.getElementById('btnMinus');
+  var btnPlus=document.getElementById('btnPlus');
+  var search=document.getElementById('search');
+  var count=document.getElementById('searchCount');
+  var links=[].slice.call(document.querySelectorAll('.sidebar a'));
+
+  function syncFoldLabel(){ btnFold.textContent = details.every(function(d){return d.open}) ? '全部折叠' : '全部展开'; }
+  btnFold.addEventListener('click',function(){
+    var openAll=!details.every(function(d){return d.open});
+    details.forEach(function(d){d.open=openAll});
+    syncFoldLabel();
+  });
+  details.forEach(function(d){d.addEventListener('toggle',syncFoldLabel)});
+
+  /* —— 答案隐藏 / 显示 —— */
+  function isOff(){ return body.classList.contains('ans-off'); }
+  function updateStat(){
+    if(!isOff()){ ansStat.textContent=''; return; }
+    var n=document.querySelectorAll('.ans.revealed').length;
+    ansStat.textContent='已揭晓 '+n+' / '+allAns.length;
+  }
+  function syncAnsButtons(){
+    btnShow.classList.toggle('active', !isOff());
+    btnHide.classList.toggle('active', isOff());
+    btnStyle.textContent = body.classList.contains('ans-blur') ? '样式：模糊' : '样式：遮盖';
+    btnStyle.disabled = !isOff();
+    btnStyle.style.opacity = isOff() ? '' : '.45';
+    btnStyle.style.cursor = isOff() ? '' : 'not-allowed';
+  }
+  function showAll(){
+    body.classList.remove('ans-off');
+    allAns.forEach(function(e){ e.classList.remove('revealed'); });
+    syncAnsButtons(); updateStat();
+  }
+  function hideAll(){
+    body.classList.add('ans-off');
+    allAns.forEach(function(e){ e.classList.remove('revealed'); });
+    syncAnsButtons(); updateStat();
+  }
+  btnShow.addEventListener('click', showAll);
+  btnHide.addEventListener('click', hideAll);
+  btnStyle.addEventListener('click', function(){
+    if(!isOff()) return;
+    var blur=body.classList.toggle('ans-blur');
+    body.classList.toggle('ans-mask', !blur);
+    syncAnsButtons();
+  });
+  /* 单击任意答案块 → 揭晓 / 重新隐藏 */
+  document.addEventListener('click', function(e){
+    if(!isOff()) return;
+    var t=e.target.closest ? e.target.closest('.ans') : null;
+    if(!t) return;
+    t.classList.toggle('revealed');
+    updateStat();
+  });
+  syncAnsButtons(); updateStat();
+
+  var sizes=[14,15,16,17,18], idx=1;
+  function setFont(){ document.documentElement.style.setProperty('--fs', sizes[idx]+'px'); }
+  btnMinus.addEventListener('click',function(){ if(idx>0){idx--;setFont()} });
+  btnPlus.addEventListener('click',function(){ if(idx<sizes.length-1){idx++;setFont()} });
+
+  links.forEach(function(a){
+    a.addEventListener('click',function(){
+      var id=a.getAttribute('href').slice(1);
+      var d=document.getElementById(id);
+      if(d) d.open=true;
+      links.forEach(function(x){x.classList.remove('cur')});
+      a.classList.add('cur');
+    });
+  });
+
+  search.addEventListener('input',function(){
+    var q=search.value.trim().toLowerCase();
+    var pages=[].slice.call(document.querySelectorAll('section.page'));
+    var hit=0;
+    pages.forEach(function(p){
+      var ok = !q || p.textContent.toLowerCase().indexOf(q)>=0;
+      p.classList.toggle('hidden-by-search',!ok);
+      if(ok) hit++;
+    });
+    details.forEach(function(d){
+      var any=d.querySelector('section.page:not(.hidden-by-search)');
+      d.style.display = (!q || any) ? '' : 'none';
+      if(q && any) d.open=true;
+    });
+    count.textContent = q ? ('找到 '+hit+' 页相关内容') : '';
+    syncFoldLabel();
+  });
+
+  window.addEventListener('beforeprint',function(){ details.forEach(function(d){d.open=true}) });
+  syncFoldLabel();
+})();
+</script>
+</body></html>
