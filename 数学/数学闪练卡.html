@@ -4844,6 +4844,102 @@ var MT = (function () {
         '∠EAF = ∠CAE（同一个角，F 在 AC 上），∠AEF = 60° = ∠ACE ⟹ △AEF ∽ △ACE。',
         '由相似 AE/AC = AF/AE ⟹ AE² = AF·AC ⟹ AD² = AF·AC。'],
       kp: ['相似三角形', '等线段代换', '等边三角形']
+    },
+    /* ---- 12.30 周三限时练习卷的解答题启动点（2026-12-31 补，该卷解答 8/52） ---- */
+    {
+      id: 'entry.m1230q13a', group: '建模与应用', no: '13', title: '13(1) 篱笆围圃·设边长',
+      prompt: '用长 30m 的篱笆围一面靠墙（墙最长可用 10m）的矩形花圃，中间还有一道平行于 AB 的篱笆（竖直方向共 3 道篱笆）。设 AB = x m。<br><span class="muted small">第一个得分点：把 BC 用 x 表示——花圃面积 = AB × BC。</span>',
+      fields: [{ type: 'num', label: 'BC = 30 − k·x，k =', ans: 3 }],
+      tip: '篱笆总长 = 3 道竖直的（各 x）+ 1 道水平的 BC。',
+      explain: ['竖直方向有 AB、中间隔栏、CD 共 3 道，各长 x，共用去 3x。', '所以 BC = 30 − 3x，面积 = x(30 − 3x)。', '坑：竖直方向是 3 道不是 2 道——中隔也是篱笆。'],
+      kp: ['一元二次方程', '建模']
+    },
+    {
+      id: 'entry.m1230q13b', group: '建模与应用', no: '13', title: '13(2) 解出并检验墙长',
+      prompt: '接 13(1)：x(30 − 3x) = 63 的解是 x₁ = 3、x₂ = 7。墙最长可用 10m，AB 应取多少？',
+      fields: [{ type: 'choice', label: '', ans: 1, options: ['x = 3', 'x = 7'] }],
+      tip: '两个根都要代回检验实际约束：BC = 30 − 3x 不能超过墙长 10。',
+      explain: ['x = 3 时 BC = 30 − 9 = 21 > 10，墙不够长，舍去。', 'x = 7 时 BC = 9 ≤ 10，符合题意，AB = 7m。', '应用题取根必检验——检验的是题目里的实际约束（墙长、总料、人数为正整数等）。'],
+      kp: ['一元二次方程', '检验取舍']
+    },
+    {
+      id: 'entry.m1230q14a', group: '图形与变换', no: '14', title: '14(1) 旋转得等腰直角',
+      prompt: '△ABC 绕点 A 逆时针旋转 90° 得到 △ADE，点 D 在 BC 的延长线上，∠BAC = 25°。<br><span class="muted small">第一个得分点：由旋转写出 AB = AD、∠BAD = 90°，求 ∠ABD。</span>',
+      fields: [{ type: 'num', label: '∠ABD =', ans: 45, unit: '°' }],
+      tip: '旋转 ⟹ 对应边相等、对应角相等、旋转角 90°：△ABD 是等腰直角三角形。',
+      explain: ['旋转性质：AB = AD，旋转角 ∠BAD = 90°，⟹ △ABD 是等腰直角三角形。', '∠ABD = ∠ADB = 45°。', '接下去：∠BCA = 180° − 25° − 45° = 110°，由旋转 ∠AED = ∠ACB = 110°。'],
+      kp: ['旋转', '等腰直角三角形']
+    },
+    {
+      id: 'entry.m1230q14b', group: '图形与变换', no: '14', title: '14(2) 证直角再算面积',
+      prompt: '接 14(2)：BC = 2，CD = 7。第一步：由旋转写出 DE 和 ∠ADE，证 ∠CDE = 90°。',
+      fields: [
+        { type: 'num', label: 'DE =', ans: 2 },
+        { type: 'num', label: '∠CDE =', ans: 90, unit: '°' }
+      ],
+      tip: '旋转 ⟹ DE = BC、∠ADE = ∠ABC = 45°；∠CDE = ∠ADB + ∠ADE。',
+      explain: ['DE = BC = 2，∠ADE = ∠ABC = 45°（对应角相等）。', '∠ADB = 45°（14(1) 已证），∠CDE = 45° + 45° = 90° ⟹ △CDE 是直角三角形。', 'S△CDE = ½ × CD × DE = ½ × 7 × 2 = 7。'],
+      kp: ['旋转', '面积']
+    },
+    {
+      id: 'entry.m1230q15a', group: '函数与解析式', no: '15', title: '15(1) 反比例求 m',
+      prompt: '矩形 OABC 中，A、C 两点分别在 x 轴负半轴和 y 轴正半轴上，反比例函数 y = m/x (m≠0) 的图象经过点 B(−1, 2)。<br><span class="muted small">第一个得分点：k = x·y，直接写出解析式。</span>',
+      fields: [{ type: 'num', label: 'm =', ans: -2 }],
+      tip: '图象上的点代入：m = x·y。点在第二象限 ⟹ m 是负数。',
+      explain: ['m = (−1) × 2 = −2。', '反比例解析式为 y = −2/x。'],
+      kp: ['反比例函数']
+    },
+    {
+      id: 'entry.m1230q15b', group: '函数与图象', no: '15', title: '15(2) 图象比大小',
+      prompt: '接 15(1)：y = −2/x 与一次函数 y = −x + 1 交于 B(−1, 2)、D(2, −1)。一次函数值大于反比例函数值时，x 的取值范围是？',
+      fields: [{ type: 'choice', label: '', ans: 2, options: ['x < −1', '0 < x < 2', 'x < −1 或 0 < x < 2', '−1 < x < 2'] }],
+      tip: '按交点横坐标分四段，每段代一个数比较两图象的高低。',
+      explain: ['交点横坐标 −1、2 把 x 轴分四段。', '直线在双曲线上方的两段：x < −1（第二象限）与 0 < x < 2（第四象限）。', '坑：反比例要看两支，别只答一段——0 < x < 2 是右支、x < −1 是左支。'],
+      kp: ['反比例函数', '一次函数', '图象']
+    },
+    {
+      id: 'entry.m1230q15c', group: '函数与图象', no: '15', title: '15(3) 面积启动·定 D 与 S△BCD',
+      prompt: '接 15(3)：D 的横坐标为 2（D 在 y = −2/x 上），矩形给 C(0, 2)、B(−1, 2)。<br><span class="muted small">第一个得分点：写出 D 的坐标，算出 S△BCD。</span>',
+      fields: [
+        { type: 'num', label: 'D 的纵坐标 =', ans: -1 },
+        { type: 'num', label: 'S△BCD =', ans: 1.5 }
+      ],
+      tip: 'D 在反比例图象上 ⟹ 代横坐标求纵坐标；△BCD 以 BC 为底，高是 D 到直线 BC（y=2）的距离。',
+      explain: ['D(2, −2/2) = (2, −1)。', 'BC 从 (−1, 2) 到 (0, 2)，长 1；D 到直线 y = 2 的距离 = 2 − (−1) = 3。', 'S△BCD = ½ × 1 × 3 = 3/2。下一步设 P(a, −2/a)，用 S△PAB = 4S△BCD = 6 列方程。'],
+      kp: ['反比例函数', '面积']
+    },
+    {
+      id: 'entry.m1230q16a', group: '函数与图象', no: '16', title: '16(1) 交点与待定系数',
+      prompt: 'y₁ = −x² + 2x + 3 与 x 轴交于 A、B（A 在右），与 y 轴交于 C；y₂ = x² + bx + c 经过 A、C。<br><span class="muted small">第一个得分点：求 A、B、C 的坐标。</span>',
+      fields: [
+        { type: 'num', label: 'A 的横坐标 =', ans: 3 },
+        { type: 'num', label: 'B 的横坐标 =', ans: -1 }
+      ],
+      tip: '令 y = 0 解方程得与 x 轴交点；令 x = 0 得与 y 轴交点。',
+      explain: ['−x² + 2x + 3 = 0 ⟹ x² − 2x − 3 = 0 ⟹ (x − 3)(x + 1) = 0 ⟹ x = 3 或 −1。A 在右 ⟹ A(3, 0)、B(−1, 0)。', 'x = 0 ⟹ C(0, 3)。'],
+      kp: ['二次函数', '待定系数法']
+    },
+    {
+      id: 'entry.m1230q16b', group: '函数与解析式', no: '16', title: '16(1) 求 b、c',
+      prompt: '接 16(1)：y₂ = x² + bx + c 经过 A(3, 0) 和 C(0, 3)，求 b、c。',
+      fields: [
+        { type: 'num', label: 'c =', ans: 3 },
+        { type: 'num', label: 'b =', ans: -4 }
+      ],
+      tip: 'C 在 y 轴上 ⟹ c 直接可读；再把 A 代进去求 b。',
+      explain: ['C(0, 3) ⟹ c = 3。', 'A(3, 0)：9 + 3b + 3 = 0 ⟹ 3b = −12 ⟹ b = −4。', 'y₂ = x² − 4x + 3 = (x − 1)(x − 3)，对称轴 x = 2——16(2) 要用它。'],
+      kp: ['二次函数', '待定系数法']
+    },
+    {
+      id: 'entry.m1230q17a', group: '圆与扇形', no: '17', title: '17(1) 直径对直角',
+      prompt: 'AB 是 ⊙O 的直径，C 是圆上一点（不与 A、B 重合）。<br><span class="muted small">17(1)① 的第一个得分点：∠ACB 是多少度？依据是什么？</span>',
+      fields: [
+        { type: 'choice', label: '依据', ans: 0, options: ['直径所对的圆周角是直角', '圆内接四边形对角互补', '同弧所对的圆周角相等', '垂径定理'] },
+        { type: 'num', label: '∠ACB =', ans: 90, unit: '°' }
+      ],
+      tip: '见直径 → 直径所对的圆周角是 90°。这是附加题第 (1) 问白送的第一分。',
+      explain: ['AB 是直径 ⟹ ∠ACB = 90°（直径所对的圆周角是直角）。', '这一步是后面全部证明的地基：连 AB、出现 90°，等腰直角和全等才有地方接。'],
+      kp: ['圆周角定理', '直径']
     }
   ];
 
@@ -5549,6 +5645,142 @@ var MT = (function () {
      数组顺序 = 每天的练习顺序 = 页签顺序 = 卡片顺序：基础快练（热身）→ 写解析式 → 大题前两步。
      改顺序只改这里；不要在别处硬编码顺序。
      题型上的 group 只影响模块页的分组标题（同 group 的卡片排在一起）；不写 group 就不分组。 */
+  /* =====================================================================
+     2026-12-31 按 12.30 周三限时练习卷补 4 类基础题型（该卷 32/100，选择 20/32、填空 4/16）：
+     ① chorddyn  选择 8 的计算底子：圆上动点 → 角速度定转角 → 弦长 = √k·R
+     ② segint    填空 12 的基础版：抛物线 y=(x−m)²−s² 与 x 轴上线段只有一个公共点，求 m
+     ③ invquad   选择 5 的底子：菱形 + 反比例，用「对角线垂直平分」求另一顶点
+     ④ regmix    选择 7 的底子：两个内接正多边形共顶点，圆心角差 → 正 n 边形
+     ===================================================================== */
+
+  /* ① 圆上动点：AB 是直径 ⟹ 半圆 180°；匀速 ⟹ 圆心角与时间成正比；
+     弦长走 chordfac 的口径：AP = √k·R，k 只填根号里的数 */
+  var DYN_HALF = [3, 6, 9, 12, 15, 18];      /* 180 的约数，保证转角是整数 */
+  var DYN_CHORD = [[60, 1], [90, 2], [120, 3]];   /* [圆心角, AP=√k·R 的 k] */
+  function genChordDyn(r) {
+    if (r() < 0.5) {
+      var half = pick(r, DYN_HALF);
+      var div = pick(r, [2, 3, 6]);
+      var T = half * div, t = half;
+      var ang = 180 / div;
+      return {
+        id: 'drill.chorddyn', kind: 'chorddyn', title: '圆上动点·转角与弦长',
+        prompt: '⊙O 中，A、B 是直径的两端。动点 P 从 A 出发沿圆匀速运动，走到 B 共用 ' + T + ' 秒。<br><span class="muted small">P 走到第 ' + t + ' 秒时（还在途中），转过的圆心角 ∠AOP 是多少？</span>',
+        fields: [{ type: 'num', label: '∠AOP =', ans: ang, unit: '°' }],
+        tip: '匀速 ⟹ 圆心角和时间成正比：从 A 到 B 转过半圆 180°，用时 ' + T + ' 秒。',
+        explain: ['A、B 是直径两端 ⟹ 从 A 沿圆到 B 转过的圆心角是 180°（半圆）。',
+          '匀速：每秒转 180° ÷ ' + T + ' = ' + frac(180 / T) + '°。',
+          '第 ' + t + ' 秒时转过 ' + frac(180 / T) + '° × ' + t + ' = ' + ang + '°，即 ∠AOP = ' + ang + '°。'],
+        kp: ['圆的基本性质', '动点问题']
+      };
+    }
+    var dd = pick(r, DYN_CHORD);
+    var theta = dd[0], k = dd[1];
+    return {
+      id: 'drill.chorddyn', kind: 'chorddyn', title: '圆上动点·转角与弦长',
+      prompt: '⊙O 的半径为 R，动点 P 从定点 A 出发沿圆运动，转过的圆心角 ∠AOP = ' + theta + '°。<br><span class="muted small">弦 AP = √k · R，求 k（k 填根号里的数）。</span>',
+      fields: [
+        basisField(r, 'perp', '依据'),
+        { type: 'num', label: 'k =', ans: k }
+      ],
+      tip: '过 O 作 OM ⊥ AP：∠AOM = 半个圆心角，AM = R·sin(∠AOM)，AP = 2AM。',
+      explain: ['作 OM ⊥ AP 于 M。垂径定理 ⟹ AM = ½AP，∠AOM = ½ × ' + theta + '° = ' + frac(theta / 2) + '°。',
+        'Rt△AOM 中 AM = R·sin(' + frac(theta / 2) + '°)，AP = 2R·sin(' + frac(theta / 2) + '°)。',
+        '三个常用角直接记：圆心角 60° ⟹ AP = R（k=1）；90° ⟹ AP = √2·R（k=2）；120° ⟹ AP = √3·R（k=3）。本题 k = ' + k + '。'],
+      kp: ['垂径定理', '动点问题']
+    };
+  }
+
+  /* ② 抛物线 y = (x−m)² − s² 与 x 轴上线段 AB 只有一个公共点：
+     两根 m−s、m+s，恰有一个落在 [a,b] ⟺ m ∈ [a−s, a+s) ∪ (b−s, b+s]（b−a ≥ 2s 时） */
+  function genSegInt(r) {
+    var a = ri(r, -3, 1);
+    var s = ri(r, 1, 3);
+    var b = a + 2 * s + ri(r, 0, 2);        /* b−a ≥ 2s，两根能同时进段，挖掉的洞真实存在 */
+    var lo1 = a - s, hi1 = a + s, lo2 = b - s, hi2 = b + s;
+    var right = lo1 + ' ≤ m < ' + hi1 + ' 或 ' + lo2 + ' < m ≤ ' + hi2;
+    var opts = shuffle(r, [
+      right,
+      lo1 + ' ≤ m ≤ ' + hi1 + ' 或 ' + lo2 + ' ≤ m ≤ ' + hi2,
+      hi1 + ' ≤ m ≤ ' + lo2,
+      'm ≤ ' + lo1 + ' 或 m ≥ ' + hi2
+    ]);
+    return {
+      id: 'drill.segint', kind: 'segint', title: '抛物线与线段·唯一公共点',
+      prompt: '线段 AB 的端点是 A(' + a + ', 0)、B(' + b + ', 0)。抛物线 y = (x − m)² − ' + (s * s) + ' 与线段 AB 只有一个公共点，求 m 的取值范围。<br><span class="muted small">提示：令 y = 0，两个根是 m − √' + (s * s) + ' 和 m + √' + (s * s) + '。</span>',
+      fields: [{ type: 'choice', label: '', ans: opts.indexOf(right), options: opts }],
+      tip: '两个交点横坐标是 m − s 和 m + s（s = ' + s + '）。「只有一个公共点」= 恰有一个根落在 [' + a + ', ' + b + '] 里。',
+      explain: ['令 y = 0：x = m − ' + s + ' 或 x = m + ' + s + '（两根关于 m 对称，相距 2s）。',
+        '两个根都进段（m ∈ [' + hi1 + ', ' + lo2 + ']）是两个公共点，必须挖掉——所以 ' + hi1 + ' 和 ' + lo2 + ' 处取不到。',
+        '只有左根在段内：m ∈ [' + lo1 + ', ' + hi1 + ')；只有右根在段内：m ∈ (' + lo2 + ', ' + hi2 + ']。答案 = 两段并集。'],
+      kp: ['二次函数', '分类讨论']
+    };
+  }
+
+  /* ③ 菱形 + 反比例：O、C 是相对顶点 ⟹ 对角线 OC 与 AB 互相垂直平分。
+     参数族：C = (m, n)（n = k/m），A = ((m²+n²)/2m, 0) 恰在 x 轴正半轴，B = ((m²−n²)/2m, n) */
+  var INV_DIAMOND = [[4, 2], [8, 4], [8, 2], [12, 6], [16, 8]];
+  function genInvQuad(r) {
+    var dd = pick(r, INV_DIAMOND);
+    var m = dd[0], n = dd[1], k = m * n;
+    var ax = (m * m + n * n) / (2 * m), bx = (m * m - n * n) / (2 * m);
+    var askA = r() < 0.4;
+    var basisRight = '菱形对角线互相垂直平分';
+    var basisOpts = shuffle(r, [basisRight, '菱形的对角线相等', '菱形对角线的交点到四个顶点的距离相等', '菱形的对角线平分对角且相等']);
+    return {
+      id: 'drill.invquad', kind: 'invquad', title: '菱形 + 反比例求顶点',
+      prompt: '菱形 OABC 按顶点顺序 O→A→C→B 排列，O 是原点，A 在 x 轴正半轴上，C(' + m + ', ' + n + ') 在反比例函数 y = ' + k + '/x 的图象上。求点 ' + (askA ? 'A' : 'B') + ' 的坐标。',
+      fields: [
+        { type: 'choice', label: '依据', ans: basisOpts.indexOf(basisRight), options: basisOpts },
+        { type: 'num', label: (askA ? 'A' : 'B') + ' 的横坐标 =', ans: askA ? ax : bx },
+        { type: 'num', label: (askA ? 'A' : 'B') + ' 的纵坐标 =', ans: askA ? 0 : n }
+      ],
+      tip: 'O 与 C 是相对顶点 ⟹ 对角线 OC、AB 互相垂直平分，交点 M 是 OC 中点。先取 M，再沿过 M 且垂直于 OC 的方向找顶点。',
+      explain: ['M = OC 中点 = (' + frac(m / 2) + ', ' + frac(n / 2) + ')，对角线 AB 过 M 且 AB ⊥ OC。',
+        askA
+          ? 'A 还在 x 轴上：由「垂直 + 平分」解出 A(' + frac(ax) + ', 0)。'
+          : '由对称性可先得 A(' + frac(ax) + ', 0)；B 在 M 另一侧等距处，解出 B(' + frac(bx) + ', ' + n + ')。',
+        '检验：|OA| = |AC| = |CB| = |BO| = ' + frac(ax) + '，四边相等 ⟹ 确实是菱形。'],
+      kp: ['反比例函数', '菱形性质']
+    };
+  }
+
+  /* ④ 两个内接正多边形共顶点：每条边对圆心角 360°/n，两点圆心角相减 ⟹ DF 弧 = 360°/n */
+  var REG_PAIRS = [[3, 4], [3, 6], [4, 6], [4, 8], [6, 8], [5, 10], [6, 12], [8, 12]];
+  function genRegMix(r) {
+    var pr = pick(r, REG_PAIRS);
+    var a = pr[0], b = pr[1];
+    var cands = [];
+    for (var k1 = 1; k1 < a; k1++) for (var j1 = 1; j1 < b; j1++) {
+      var diff = Math.abs(360 * k1 / a - 360 * j1 / b);
+      var minor = Math.min(diff, 360 - diff);       /* 弦 PQ 只看劣弧 */
+      var n = 360 / minor;
+      if (Math.abs(n - Math.round(n)) < 1e-9 && Math.round(n) >= 4 && Math.round(n) <= 30)
+        cands.push({ k: k1, j: j1, n: Math.round(n) });
+    }
+    if (!cands.length) { cands.push({ k: 3, j: 2, n: 12 }); a = 4; b = 3; }
+    var c = pick(r, cands);
+    var stepA = 360 / a, stepB = 360 / b;
+    var basisRight = '正 n 边形每条边所对的圆心角 = 360° ÷ n';
+    var basisOpts = shuffle(r, [basisRight,
+      '正 n 边形每个内角 = 360° ÷ n',
+      '圆周角等于同弧所对圆心角的两倍',
+      '正 n 边形的边心距 = 360° ÷ n']);
+    return {
+      id: 'drill.regmix', kind: 'regmix', title: '内接正多边形组合求 n',
+      prompt: '⊙O 的内接正 ' + a + ' 边形与内接正 ' + b + ' 边形共顶点 A。从 A 出发沿同一方向，P 是正 ' + a + ' 边形在 A 之后的第 ' + c.k + ' 个顶点，Q 是正 ' + b + ' 边形在 A 之后的第 ' + c.j + ' 个顶点。若 PQ 恰好是同圆内接正 n 边形的一条边，求 n。',
+      fields: [
+        { type: 'choice', label: '依据', ans: basisOpts.indexOf(basisRight), options: basisOpts },
+        { type: 'num', label: 'n =', ans: c.n }
+      ],
+      tip: '先算两个顶点各自对应的圆心角：360°/a 的 ' + c.k + ' 倍、360°/b 的 ' + c.j + ' 倍，相减就是 PQ 对的圆心角。',
+      explain: ['正 ' + a + ' 边形每边对圆心角 360° ÷ ' + a + ' = ' + frac(stepA) + '°，P 对应 ∠AOP = ' + frac(stepA) + '° × ' + c.k + ' = ' + frac(stepA * c.k) + '°。',
+        '正 ' + b + ' 边形每边对圆心角 360° ÷ ' + b + ' = ' + frac(stepB) + '°，Q 对应 ∠AOQ = ' + frac(stepB) + '° × ' + c.j + ' = ' + frac(stepB * c.j) + '°。',
+        'P、Q 之间的圆心角差 = |' + frac(stepA * c.k) + '° − ' + frac(stepB * c.j) + '°| = ' + frac(360 / c.n) + '°，所以 n = 360 ÷ ' + frac(360 / c.n) + ' = ' + c.n + '。'],
+      kp: ['正多边形与圆', '圆心角']
+    };
+  }
+
   var MODULES = [
     {
       id: 'drill', name: '基础快练', icon: '⚡',
@@ -5561,13 +5793,15 @@ var MT = (function () {
         '（2026-12-22 按 12 月月考失分与训练记录重合面补 8 类：中点轨迹、直角三角形内心轨迹、定角定长外心最值、开闭区间值域、铅垂高最大值、直角三角形存在性分类、文字约束与整数方案、弧中点与垂径求线段。）' +
         '（2026-12-22 按请假三天〔12.20–12.22〕学习内容补 4 类：圆中射影型相似、位似、直角三角形内接矩形最大面积、正五边形对角线。）' +
         '（2026-12-24 按第 17 周数学周练卷〔12.23〕卷面知识点补 12 类：根的定义整体代换、两期总额列式、单双循环比赛、二次函数三点比大小、反比例 k=xy 判断点、坐标判点与圆、内切圆扇形阴影、角平分线+等腰证切线、坐标圆直径与 y 轴相切、圆上点到直线距离最值、圆内角平分线型相似、一般三角形内接矩形最值。）' +
+        '（2026-12-31 按 12.30 周三限时练习卷〔32/100〕补 4 类：圆上动点·转角与弦长〔选择 8 底子〕、抛物线与线段·唯一公共点〔填空 12 底子〕、菱形+反比例求顶点〔选择 5 底子〕、内接正多边形组合求 n〔选择 7 底子〕。）' +
         '【今日重点】12.19 老师反馈的 5 项与请假三天补录的 4 项全在「相似三角形」板块；配套写第一组比例式的两个启动点另见「大题前两步 → 相似与比例线段」16/17。' +
         '大题得分点（关联圆、拱桥、等腰存在性、开区间、等边外接圆弧长、平行弦、尺规找圆心、最短路径、11.25 的 16/17/18、12.02 的 13/15/16/17/18、期末 22/23、第 15 周 15、周末作业 16/17 前两步）归「大题前两步」。',
       newKp: ['最长弦与半径', '配方根号解', '首项系数≠1 因式分解', '弦切角', '圆心角求弦', '旋转路径长', '线上一点定位置', '隐圆最短距离',
         '正六边形边心距', '切线长求周长', '圆锥侧面最短路', '绕点旋转坐标', '反比例图象解不等式',
         '相似对应线段比', 'X 型周长比', 'A/X 型面积比', '组合图形相似面积', '平行四边形内嵌最值',
         '相似对应边配对', '圆中隐藏相似·一级结论', '隐藏等角·基础模型', '倒推比例式·相似与勾股辨析', '相似与全等判定对比',
-        '圆中射影型相似', '位似·画法与坐标', '内接矩形最大面积', '正五边形对角线'],
+        '圆中射影型相似', '位似·画法与坐标', '内接矩形最大面积', '正五边形对角线',
+        '圆上动点·转角与弦长', '抛物线与线段唯一公共点', '菱形+反比例求顶点', '内接正多边形组合'],
       kinds: [
         /* group 只决定模块页怎么分组显示；数组顺序 = 「开始一轮」的混抽顺序 = 今日轮换顺序 */
         /* —— 方程与代数 —— */
@@ -5609,10 +5843,12 @@ var MT = (function () {
         { id: 'verticalheight', name: '二次函数铅垂高最大值', group: '二次函数', gen: genVerticalHeight },
         { id: 'righttriexist', name: '直角三角形存在性分类', group: '二次函数', gen: genRightTriExist },
         { id: 'wordbudget', name: '文字约束与整数方案', group: '二次函数', gen: genWordBudget },
+        { id: 'segint', name: '抛物线与线段·唯一公共点', group: '二次函数', gen: genSegInt },
         { id: 'fxeq', name: '二次函数与一元二次方程', group: '二次函数', gen: genFxEq },
         /* —— 反比例函数 —— */
         { id: 'invprop', name: '反比例·性质', group: '反比例函数', gen: genInvProp },
         { id: 'invarea', name: '反比例·面积', group: '反比例函数', gen: genInvArea },
+        { id: 'invquad', name: '菱形 + 反比例求顶点', group: '反比例函数', gen: genInvQuad },
         /* —— 圆：概念 → 三条辅助线 → 两个易忘推论 → 29.2–29.3 的弧与扇形 —— */
         { id: 'circledef', name: '圆的基本概念', group: '圆·概念与角', gen: genCircleDef },
         { id: 'longchord', name: '最长弦与半径', group: '圆·概念与角', gen: genLongChord,
@@ -5639,6 +5875,7 @@ var MT = (function () {
         { id: 'circangle', name: '圆周角定理', group: '圆·圆周角与张角', gen: genCircAngle },
         { id: 'twoans', name: '弦与半径求圆周角（两解）', group: '圆·圆周角与张角', gen: genTwoAns, teach: 'C' },
         { id: 'shoot', name: '射门角度比较', group: '圆·圆周角与张角', gen: genShoot },
+        { id: 'chorddyn', name: '圆上动点·转角与弦长', group: '圆·圆周角与张角', gen: genChordDyn },
         { id: 'arcchord', name: '弧、弦、圆心角', group: '圆·弦与垂径', gen: genArcChord },
         { id: 'chordfac', name: '圆心角求弦长', group: '圆·弦与垂径', gen: genChordFac,
           learn: {
@@ -5687,6 +5924,7 @@ var MT = (function () {
         { id: 'tanlen', name: '切线长定理', group: '直线与圆', gen: genTanLen },
         { id: 'incircle', name: '三角形的内切圆', group: '直线与圆', gen: genIncircle },
         { id: 'regular', name: '正多边形与圆', group: '直线与圆', gen: genRegular },
+        { id: 'regmix', name: '内接正多边形组合求 n', group: '直线与圆', gen: genRegMix },
         /* —— 图形与变换 —— */
         { id: 'rot', name: '旋转后坐标', group: '图形与变换', gen: genRot },
         { id: 'sym', name: '中心对称点', group: '图形与变换', gen: genSym },
@@ -5937,8 +6175,8 @@ var MT = (function () {
     },
     {
       id: 'entry', name: '大题前两步', icon: '🚪',
-      desc: '只写每道大题的前 1–2 个得分点，不求解。补的是「大题空白」这一断点；来源：期中卷 20–25、第 11/12 周卷、错题本、12.02 周三练习的隐圆轨迹/尺规作圆/切线证明/旋转全等/分类讨论，以及 2026-12-19 周末作业 16/17 页的相似证明启动点（三点定形、等线段代换）。按板块分组，可单题专项，也可板块随机。',
-      newKp: ['隐圆轨迹', '尺规作圆 + 切线判定', '切线证明第一步', '矩形取线段', '垂直平分 + 矩形', '旋转全等', '分类讨论', '三点定形写比例式', '等线段代换写相似'],
+      desc: '只写每道大题的前 1–2 个得分点，不求解。补的是「大题空白」这一断点；来源：期中卷 20–25、第 11/12 周卷、错题本、12.02 周三练习的隐圆轨迹/尺规作圆/切线证明/旋转全等/分类讨论，以及 2026-12-19 周末作业 16/17 页的相似证明启动点（三点定形、等线段代换）。2026-12-31 新补 12.30 周三限时练习卷的 10 个启动点（13 篱笆建模 / 14 旋转等腰直角 / 15 反比例综合 / 16 二次函数待定系数 / 17 直径对直角）——12.30 卷解答题 8/52，先把这张卷子每道大题的入口练到见题就写。按板块分组，可单题专项，也可板块随机。',
+      newKp: ['隐圆轨迹', '尺规作圆 + 切线判定', '切线证明第一步', '矩形取线段', '垂直平分 + 矩形', '旋转全等', '分类讨论', '三点定形写比例式', '等线段代换写相似', '12·30 卷启动点'],
       items: ENTRY
     },
     /* ---------- 小测错题：两周错题合并（2026-11-27 起，取代临时项目「本周错题」） ----------
@@ -6091,7 +6329,14 @@ var MT = (function () {
     /* 2026-12-24 第 17 周周练卷新补 12 类（check-training.mjs pools 实测回填） */
     'drill.rootvalue': 288, 'drill.growthsum': 15, 'drill.doubleloop': 22, 'drill.quadcompare': 240,
     'drill.invpoint': 76, 'drill.coordptcirc': 56, 'drill.incirclearea': 12, 'drill.tanbisect': 15,
-    'drill.diamtangent': 24, 'drill.circlelinedist': 42, 'drill.angbisim': 61, 'drill.trirecmax': 234
+    'drill.diamtangent': 24, 'drill.circlelinedist': 42, 'drill.angbisim': 61, 'drill.trirecmax': 234,
+    /* 2026-12-31 按 12.30 周三限时练习卷补 4 类（check-training.mjs pools 实测回填） */
+    'drill.chorddyn': 21, 'drill.segint': 45, 'drill.invquad': 10, 'drill.regmix': 112,
+    /* 12.30 周三限时练习卷的解答题启动点（10 个固定得分点，2026-12-31） */
+    'entry.entry.m1230q13a': 1, 'entry.entry.m1230q13b': 1, 'entry.entry.m1230q14a': 1,
+    'entry.entry.m1230q14b': 1, 'entry.entry.m1230q15a': 1, 'entry.entry.m1230q15b': 1,
+    'entry.entry.m1230q15c': 1, 'entry.entry.m1230q16a': 1, 'entry.entry.m1230q16b': 1,
+    'entry.entry.m1230q17a': 1
   };
 
   /* ---------- 题目情境数（2026-11-23）----------
@@ -6122,6 +6367,11 @@ var MT = (function () {
     'write.vertex': -1, 'write.intercept': -1, 'write.inverse': -1, 'write.profit': -1, 'write.segment': -1, 'write.piece': -1, 'write.arch': 1, 'write.axis': -1,
     /* 大题前两步 */
     'entry.entry.21.1': 1, 'entry.entry.21.2': 1, 'entry.entry.21.3': 1, 'entry.entry.22.1': 1, 'entry.entry.22.2': 1, 'entry.entry.23.1': 1, 'entry.entry.23.2': 1, 'entry.entry.20.1': 1, 'entry.entry.20.2': 1, 'entry.entry.24.1': 1, 'entry.entry.25.1': 1, 'entry.entry.25.2': 1, 'entry.entry.13.1': 1, 'entry.entry.13.3': 1, 'entry.entry.13.5': 1, 'entry.entry.14.1': 1, 'entry.entry.15.1': 1, 'entry.entry.16.1': 1, 'entry.entry.16.2': 1, 'entry.entry.17.1': 1, 'entry.entry.t01': 1, 'entry.entry.t02': 1, 'entry.entry.t03': 1, 'entry.entry.t05': 1, 'entry.entry.t06': 1, 'entry.entry.t08': 1, 'entry.entry.t11': 1, 'entry.entry.t12': 1, 'entry.entry.t13': 1, 'entry.entry.t21': 1, 'entry.entry.t22': 1, 'entry.entry.w12q7': 1, 'entry.entry.w12q12': 1, 'entry.entry.w12q16': 1, 'entry.entry.w12q17a': 1, 'entry.entry.w12q17b': 1, 'entry.entry.w12q15': 1, 'entry.entry.w13q16': 1, 'entry.entry.w13q17': 1, 'entry.entry.w13q18': 1, 'entry.entry.m1202q13': 1, 'entry.entry.m1202q15': 1, 'entry.entry.m1202q16a': 1, 'entry.entry.m1202q16b': 1, 'entry.entry.m1202q17': 1,     'entry.entry.m1202q18a': 1, 'entry.entry.m1202q18b': 1, 'entry.entry.q122a': 1, 'entry.entry.q123a': 1, 'entry.entry.w15q15a': 1, 'entry.entry.simthreepoint': 1, 'entry.entry.simequiv': 1,
+    /* 12.30 周三限时练习卷的解答题启动点（10 个固定得分点，2026-12-31） */
+    'entry.entry.m1230q13a': 1, 'entry.entry.m1230q13b': 1, 'entry.entry.m1230q14a': 1,
+    'entry.entry.m1230q14b': 1, 'entry.entry.m1230q15a': 1, 'entry.entry.m1230q15b': 1,
+    'entry.entry.m1230q15c': 1, 'entry.entry.m1230q16a': 1, 'entry.entry.m1230q16b': 1,
+    'entry.entry.m1230q17a': 1,
     /* 小测错题 */
     /* 小测错题（两周合并，2026-11-27） */
     'quiz.b3': 5, 'quiz.b5': 2, 'quiz.b11': 2, 'quiz.b12': 1, 'quiz.b10': 1,
@@ -6131,7 +6381,9 @@ var MT = (function () {
     /* 2026-12-24 第 17 周周练卷新补 12 类（情境数实测回填） */
     'drill.rootvalue': 4, 'drill.growthsum': 1, 'drill.doubleloop': 2, 'drill.quadcompare': 36,
     'drill.invpoint': 4, 'drill.coordptcirc': 1, 'drill.incirclearea': 1, 'drill.tanbisect': 3,
-    'drill.diamtangent': 9, 'drill.circlelinedist': 1, 'drill.angbisim': 3, 'drill.trirecmax': 3
+    'drill.diamtangent': 9, 'drill.circlelinedist': 1, 'drill.angbisim': 3, 'drill.trirecmax': 3,
+    /* 2026-12-31 按 12.30 周三限时练习卷补 4 类（情境数实测回填） */
+    'drill.chorddyn': 2, 'drill.segint': 3, 'drill.invquad': 2, 'drill.regmix': 1
   };
   MODULES.forEach(function (m) {
     (m.kinds || []).forEach(function (k) {
@@ -8483,6 +8735,16 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     );
     app.appendChild(stats);
 
+    /* 无效刷题提醒（2026-12-31）：8 秒内点完且答错、没看提示的题，练了等于没练 */
+    var spamN = tr.filter(function (r) { return r.spam; }).length;
+    if (spamN >= 3) {
+      app.appendChild(h('div', { class: 'card', style: 'margin-top:12px;border-color:var(--warn,#c00)' },
+        h('div', { class: 'small' }, h('b', null, '⚠️ 今天有 ' + spamN + ' 题是「无效练习」')),
+        h('div', { class: 'small muted', style: 'margin-top:4px' },
+          '这些题在 8 秒内点完、没看提示还答错——快没有用，考试不会因为点得快给分。' +
+          '建议：停下来，每题至少读完题目再动笔；不会就点「不会」看分步讲，再重做。')))
+    }
+
     var mods = h('div', { class: 'grid', style: 'margin-top:16px' });
     MT.modules.forEach(function (m) {
       var cm = coverOfMod(m);
@@ -9793,8 +10055,11 @@ window.__ltSync = { carrierSnapshot: carrierSnapshot, syncPlan: syncPlan, subjec
     var recMod = s.mod === 'wrong' ? (S.q.mod || 'drill') : s.mod;
     /* qid 要和历史记录兼容：entry 的 kind 现在是得分点 id，拼进去会把老记录拆成两条 */
     var qid = recMod + '.' + (q.mod === 'entry' ? '' : (q.kind || '')) + '.' + String(q.title || '');
+    /* 无效刷题标记（2026-12-31）：8 秒内点完、没看提示、还答错——12.24 出现过 23 题均值 8 秒的打卡式乱刷。
+       只做标记给首页提醒用，不改变判分与错题回炉（答错照旧进错题本，但首页会亮出来）。 */
+    var spam = sec <= 8 && !res.ok && !S.hint;
     DB.recs.push({ ts: Date.now(), mod: recMod, kind: q.kind, kn: q.title, ok: res.ok, got: res.got, total: res.total, sec: sec, hint: S.hint, mode: S.mode, daily: !!s.daily,
-      qid: qid, sig: MT.sigOf(q), skel: MT.skelOf(q), round: s.round || 0 });
+      qid: qid, sig: MT.sigOf(q), skel: MT.skelOf(q), round: s.round || 0, spam: spam });
     /* 记住这个模块最近练的题型：模块页「先看例题」用它，别随机抽到别的题型 */
     if (q.kind) { DB.meta.lastKind = DB.meta.lastKind || {}; DB.meta.lastKind[recMod] = q.kind; }
     snapAdd(s.mod === 'wrong' ? (S.q.mod || 'drill') : s.mod, q, res, sec);

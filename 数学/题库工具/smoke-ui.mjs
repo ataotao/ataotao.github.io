@@ -268,8 +268,8 @@ ok(textOf(app).includes('按题型混抽'), '模块页没有混抽说明');
 M.go('drill');
 ok((textOf(app).match(/当前板块随机题练习/g) || []).length >= 7, '基础快练不是每个分组都有随机按钮');
 /* 讲题档位覆盖量（2026-12-07）：模块页头部报 C 档数，题型卡标「图解讲题」 */
-ok(/讲题档位：图解讲题（C 档）7 \/ 101 个题型/.test(textOf(app)),
-  '基础快练页没报「C 档 7 / 101」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
+ok(/讲题档位：图解讲题（C 档）7 \/ 105 个题型/.test(textOf(app)),
+  '基础快练页没报「C 档 7 / 105」，实际：' + (textOf(app).match(/讲题档位[^\n]*/) || ['（没有）'])[0]);
 const cBadges = badges(app, 'figbadge c');
 ok(cBadges.length === 7, '题型卡上的 C 档「图」标识不是 7 个，实际 ' + cBadges.length);
 ok(cBadges.every((e) => textOf(e) === '图'), 'C 档标识不是一个字「图」（四字会在题型卡里换行）');
@@ -419,7 +419,9 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
      2026-12-22 按 12 月月考补 4 类圆题（中点轨迹、内心轨迹、外心最值、弧中点垂径），
      四组总数 29 → 33，弦与垂径 10 → 11；板块随机仍逐类覆盖，上限放宽到 12。
      2026-12-24 按第 17 周周练卷补 3 类圆题（坐标判点与圆、内切圆扇形阴影、圆上点到直线最值），
-     四组总数 33 → 36，相似三角形 16 → 18。 */
+     四组总数 33 → 36，相似三角形 16 → 18。
+     2026-12-31 按 12.30 周三限时练习卷补 1 类圆题（圆上动点·转角与弦长，进「圆·圆周角与张角」），
+     四组总数 36 → 37。 */
   const circleGroups = [...new Set(dm.kinds.map((k) => k.group))].filter((g) => g.indexOf('圆·') === 0);
   ok(circleGroups.length === 4, '圆板块数不是 4，是 ' + circleGroups.length);
   let circleTotal = 0;
@@ -434,7 +436,7 @@ ok(/这一科还没铺 C 档/.test(textOf(app)), '写解析式页应报「还没
     ok(qs2.length >= grp.length && qs2.length <= 2 * grp.length, g + ' 板块随机题数超范围：' + qs2.length);
     ok(Object.keys(gc).length === grp.length && Object.values(gc).every((c) => c === 1 || c === 2), g + ' 板块随机覆盖不全或次数超限');
   });
-  ok(circleTotal === 36, '圆四个板块题型总数不是 36，是 ' + circleTotal);
+  ok(circleTotal === 37, '圆四个板块题型总数不是 37，是 ' + circleTotal);
   /* 11.25 小测补的 5 类必须在基础快练里（换数字也练得会），不能只留在「小测错题」 */
   ['twoans', 'diam45', 'gridcircle', 'shoot', 'eqarc'].forEach((id) => {
     ok(dm.kinds.some((k) => k.id === id), '11.25 的考点没补进基础快练：' + id);
