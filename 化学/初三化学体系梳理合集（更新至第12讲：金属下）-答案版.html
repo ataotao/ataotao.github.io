@@ -225,6 +225,16 @@ body.ans-off .ans-tip{display:flex}
   padding:0 6px; font-family:inherit; font-size:12px; color:#4338ca;
 }
 .ans-stat{margin-left:auto; font-variant-numeric:tabular-nums; color:#4338ca; font-weight:600}
+/* 每讲开头的精简考点条 */
+.kt{background:#f8fbff; border:1px solid #dbeafe; border-left:3px solid var(--blue); border-radius:7px; padding:6px 11px; font-size:12.5px; color:#334155; margin:8px 0; line-height:1.65}
+.kt b{color:var(--blue-dark); margin-right:6px}
+/* 第10讲：三个三角转化图与考法导读 */
+.tri-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0}
+.tri-card{background:#f8fbff; border:1px solid #dbeafe; border-radius:10px; padding:10px 8px 8px; page-break-inside:avoid}
+.tri-card h4{margin:0 0 4px; text-align:center; border:none; padding:0; font-size:14px; color:var(--blue-dark)}
+.tri-card svg{display:block; width:100%; height:auto; max-width:360px; margin:0 auto}
+.tri-note{font-size:12px; color:var(--muted); text-align:center; margin:2px 0 0}
+@media(max-width:980px){.tri-grid{grid-template-columns:1fr}}
 /* 搜索隐藏 */
 .hidden-by-search{display:none !important}
 .search-count{font-size:12.5px; color:var(--muted); margin:0 0 10px}
@@ -277,17 +287,16 @@ body.ans-off .ans-tip{display:flex}
 <a href="#lec1" class="cur"><span class="num">1</span><span>变化性质、空气、氧气</span></a>
 <a href="#lec2" class=""><span class="num">2</span><span>燃烧与灭火、实验室制氧气</span></a>
 <a href="#lec3" class=""><span class="num">3</span><span>工业制氧、水的净化</span></a>
-<h4 class="g">微观与化学用语 <span class="pct">· 12–18% ★★★★☆</span></h4>
+<h4 class="g">化学用语与微观 <span class="pct">· 12–18% ★★★★☆</span></h4>
 <a href="#lec4" class=""><span class="num">4</span><span>微观世界</span></a>
 <a href="#lec5" class=""><span class="num">5</span><span>化合价 & 化学式</span></a>
 <h4 class="g">守恒与方程式 <span class="pct">· 14–20% ★★★★★</span></h4>
 <a href="#lec6" class=""><span class="num">6</span><span>质量守恒定律</span></a>
 <a href="#lec7" class=""><span class="num">7</span><span>化学反应方程</span></a>
+<a href="#lec10" class=""><span class="num">10</span><span>物质、关系、方程大总结</span></a>
 <h4 class="g">碳·燃料·能源 <span class="pct">· 10–16% ★★★☆☆</span></h4>
 <a href="#lec8" class=""><span class="num">8</span><span>燃料（上）</span></a>
 <a href="#lec9" class=""><span class="num">9</span><span>燃料（下）</span></a>
-<h4 class="g">推断与方程总复盘 <span class="pct">· 14–20% ★★★★☆</span></h4>
-<a href="#lec10" class=""><span class="num">10</span><span>物质、关系、方程大总结</span></a>
 <h4 class="g">金属与冶炼 <span class="pct">· 10–16% ★★★★★</span></h4>
 <a href="#lec11" class=""><span class="num">11</span><span>金属（上）</span></a>
 <a href="#lec12" class=""><span class="num">12</span><span>金属（下）</span></a>
@@ -302,9 +311,9 @@ body.ans-off .ans-tip{display:flex}
     <div class="intro">
       <h1>初三化学体系梳理合集 · 答案版</h1>
       <div class="meta">第 1—12 讲按原 PDF 第 1—34 页顺序编排，第 13—16 讲补编人教版九下溶液、酸和碱、盐与化肥 · 中考考频星级与分值比重卡片 · 化学方程式规范书写（配平、条件标于等号上方、气体↑与沉淀↓、离子与化合价区分）</div>
-      <div class="fact-grid"><div class="fact"><b>化学用语与微观</b> <span class="star">★★★★☆</span><div class="pct">12–18%</div><div class="desc">分子原子离子、元素与物质分类、化合价与化学式、化学式计算；微观示意图与元素周期表高频</div><div class="lec">对应第 4–5 讲</div></div><div class="fact"><b>守恒与方程式</b> <span class="star">★★★★★</span><div class="pct">14–20%</div><div class="desc">电解水、质量守恒、书写配平、方程式计算与物质推断；中考直接考方程式约 5 分</div><div class="lec">对应第 6–7、10 讲</div></div><div class="fact"><b>空气·氧气·水</b> <span class="star">★★★☆☆</span><div class="pct">10–16%</div><div class="desc">氧含量测定、氧气性质与制取、燃烧与灭火、净水与过滤；基础保底＋必考实验</div><div class="lec">对应第 1–3 讲</div></div><div class="fact"><b>碳·燃料·能源</b> <span class="star">★★★☆☆</span><div class="pct">10–16%</div><div class="desc">C / CO / CO₂ 性质与制取、化石燃料、碳中和与能量转化；真实情境常客</div><div class="lec">对应第 8–9 讲</div></div><div class="fact"><b>金属与冶炼</b> <span class="star">★★★★★</span><div class="pct">10–16%</div><div class="desc">金属材料、金属活动性顺序、置换反应、锈蚀防护、炼铁流程与工艺题</div><div class="lec">对应第 11–12 讲</div></div><div class="fact"><b>实验探究与计算</b> <span class="star">★★★★★</span><div class="pct">25–30%</div><div class="desc">湖北 2026 实验题约 30%，方程式计算约 10–14%；能力维度，与上述知识板块交叉不累加</div><div class="lec">跨讲 · 全卷渗透</div></div><div class="fact"><b>酸碱盐与溶液</b> <span class="star">★★★★★</span><div class="pct">24–30%</div><div class="desc">溶解度曲线与溶质质量分数、酸碱通性与中和、复分解与离子检验、粗盐提纯与工艺流程压轴</div><div class="lec">对应第 13–16 讲</div></div></div>
-      <div class="qc-warn"><b>复习侧重：</b>按分值权重＋区分度，优先 ① <b>酸碱盐与溶液（24–30%，五星：溶解度、中和、复分解与离子检验、粗盐提纯与废液探究，压轴主战场）</b>＋ 守恒与方程式、金属与冶炼（五星）→ ② 化学用语与微观、制氧/CO₂ 实验 → ③ 空气氧气、碳与燃料的基础保底。<b>覆盖说明：</b>第 13—16 讲已补齐九下溶液与酸碱盐化肥，六大主干知识板块齐备。</div>
-      <div class="notice"><b>使用说明：</b>全部答案由 AI 补充并以<b style="color:var(--red)">红色高亮</b>标注，供复习参考；开放性填空给出常见参考答案，请以课堂笔记和老师批改为准。第 13—16 讲为按人教版九下第 9—11 单元口径整理的补编，不对应原 PDF 页码。原卷第 28 页"三个三角"24 个空位未标明具体转化方向，此处按三个三角给出 24 个核心方程式。</div>
+      <div class="fact-grid"><div class="fact"><b>化学用语与微观</b> <span class="star">★★★★☆</span><div class="pct">12–18%</div><div class="desc">分子原子离子、元素与物质分类、化合价与化学式、化学式计算；微观示意图与元素周期表高频</div><div class="lec">对应第 4–5 讲</div></div><div class="fact"><b>守恒与方程式</b> <span class="star">★★★★★</span><div class="pct">14–20%</div><div class="desc">电解水、质量守恒、书写配平、方程式计算与物质推断；中考直接考方程式约 5 分</div><div class="lec">对应第 6–7、10 讲</div></div><div class="fact"><b>空气·氧气·水</b> <span class="star">★★★☆☆</span><div class="pct">10–16%</div><div class="desc">氧含量测定、氧气性质与制取、燃烧与灭火、净水与过滤；基础保底＋必考实验</div><div class="lec">对应第 1–3 讲</div></div><div class="fact"><b>碳·燃料·能源</b> <span class="star">★★★☆☆</span><div class="pct">10–16%</div><div class="desc">C / CO / CO₂ 性质与制取、化石燃料、碳中和与能量转化；真实情境常客</div><div class="lec">对应第 8–9 讲</div></div><div class="fact"><b>金属与冶炼</b> <span class="star">★★★★★</span><div class="pct">10–16%</div><div class="desc">金属材料、金属活动性顺序、置换反应、锈蚀防护、炼铁流程与工艺题</div><div class="lec">对应第 11–12 讲</div></div><div class="fact"><b>酸碱盐与溶液</b> <span class="star">★★★★★</span><div class="pct">24–30%</div><div class="desc">溶解度曲线与溶质质量分数、酸碱通性与中和、复分解与离子检验、粗盐提纯与工艺流程压轴</div><div class="lec">对应第 13–16 讲</div></div><div class="fact"><b>实验探究与计算</b> <span class="star">★★★★★</span><div class="pct">25–30%</div><div class="desc">湖北 2026 实验题约 30%，方程式计算约 10–14%；能力维度，与上述知识板块交叉不累加</div><div class="lec">跨讲 · 全卷渗透</div></div></div>
+      <div class="qc-warn"><b>复习侧重：</b>按分值权重＋区分度，优先 ① <b>酸碱盐与溶液（24–30%，五星：溶解度、中和、复分解与离子检验、粗盐提纯与废液探究，压轴主战场）</b>＋ 守恒与方程式、金属与冶炼（五星）→ ② 化学用语与微观、制氧/CO₂ 实验 → ③ 空气氧气、碳与燃料的基础保底。</div>
+      <div class="notice"><b>使用说明：</b>全部答案由 AI 补充并以<b style="color:var(--red)">红色高亮</b>标注，供复习参考；开放性填空给出常见参考答案，请以课堂笔记和老师批改为准。第 13—16 讲为按人教版九下第 9—11 单元口径整理的补编，不对应原 PDF 页码。第 10 讲「三个三角」已补转化图与分层背诵清单。</div>
       <div class="legend"><b>书写规范示例：</b> <span class="eq">2KMnO<sub>4</sub> <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> K<sub>2</sub>MnO<sub>4</sub> + MnO<sub>2</sub> + O<sub>2</sub>↑</span> &nbsp; <span class="eq">CO<sub>2</sub> + Ca(OH)<sub>2</sub> = CaCO<sub>3</sub>↓ + H<sub>2</sub>O</span> &nbsp; 离子 <b>Na<sup>+</sup>、SO<sub>4</sub><sup>2-</sup></b>，化合价 <b><span class="val"><span class="v">+1</span>K</span>、<span class="val"><span class="v">-2</span>O</span></b></div>
     </div>
     <div class="ans-tip" id="ansTip"><span><b>自测模式：</b>答案已隐藏，单击任意<kbd>灰色块</kbd>或<kbd>模糊块</kbd>即可单独揭晓，再点一次可重新隐藏。</span><span class="ans-stat" id="ansStat"></span></div>
@@ -314,24 +323,24 @@ body.ans-off .ans-tip{display:flex}
 <div class="lec-body">
 <section class="page" data-p="0">
 <h2>中考化学板块比重与 16 讲考频对照</h2>
-<div class="qc-warn"><b>覆盖说明：</b>第 1—12 讲对应原 PDF 第 1—34 页（九上全册＋金属），第 13—16 讲按人教版九下第 9—11 单元口径补编溶液、酸和碱、常见的盐与复分解、化肥与综合推断，至此六大主干知识板块齐备，可按下方星级表统筹复习优先级。</div>
-<table class="freq-tb"><thead><tr><th style="width:72px">讲次</th><th style="width:150px">所属板块</th><th style="width:110px">考频星级</th><th>复习侧重与常见题型</th></tr></thead><tbody>
-<tr><td>第 1 讲</td><td>空气·氧气·水</td><td><span class="star">★★★☆☆</span></td><td>物理变化与化学变化、性质辨析、空气中氧气含量测定、氧气性质（基础选择＋必考实验）</td></tr>
-<tr><td>第 2 讲</td><td>空气·氧气·水</td><td><span class="star">★★★★☆</span></td><td>燃烧条件与灭火原理、实验室制氧气（装置选择、方程式、验满与操作顺序）</td></tr>
-<tr><td>第 3 讲</td><td>空气·氧气·水</td><td><span class="star">★★★☆☆</span></td><td>工业制氧、水资源与四大净水方法（沉淀/过滤/吸附/蒸馏），过滤操作常考</td></tr>
-<tr><td>第 4 讲</td><td>化学用语与微观</td><td><span class="star">★★★★☆</span></td><td>分子/原子/离子辨析、元素周期表信息、物质分类、微观反应示意图</td></tr>
-<tr><td>第 5 讲</td><td>化学用语与微观</td><td><span class="star">★★★★☆</span></td><td>化合价与化学式互推、化学式中数字含义、相对分子质量与元素质量分数计算</td></tr>
-<tr><td>第 6 讲</td><td>守恒与方程式</td><td><span class="star">★★★★★</span></td><td>电解水实验、质量守恒定律的宏观/微观解释、守恒法推物质组成与质量</td></tr>
-<tr><td>第 7 讲</td><td>守恒与方程式</td><td><span class="star">★★★★★</span></td><td>方程式书写与配平（条件、↑↓）、根据化学方程式的计算（设方关比答）</td></tr>
-<tr><td>第 8 讲</td><td>碳·燃料·能源</td><td><span class="star">★★★☆☆</span></td><td>氢气、碳单质与一氧化碳的还原性，反应条件与实验现象辨析</td></tr>
-<tr><td>第 9 讲</td><td>碳·燃料·能源</td><td><span class="star">★★★★☆</span></td><td>CO₂ 实验室制法与性质、碳中和/碳捕集科普阅读、化石燃料与能量转化</td></tr>
-<tr><td>第 10 讲</td><td>守恒与方程式</td><td><span class="star">★★★★☆</span></td><td>物质转化关系、24 个核心方程式总复盘、物质推断题（与酸碱盐联动）</td></tr>
-<tr><td>第 11 讲</td><td>金属与冶炼</td><td><span class="star">★★★★★</span></td><td>合金与金属材料、金属活动性顺序、置换反应、滤液滤渣与质量变化分析</td></tr>
-<tr><td>第 12 讲</td><td>金属与冶炼</td><td><span class="star">★★★★★</span></td><td>铁锈蚀条件与防锈除锈、实验室炼铁与高炉炼铁、工艺流程与金属冶炼方法</td></tr>
-<tr><td>第 13 讲</td><td>酸碱盐与溶液</td><td><span class="star">★★★★☆</span></td><td>溶解度曲线与饱和溶液、溶质质量分数配制与稀释、结晶方法、粗盐提纯（选择＋填空＋计算）</td></tr>
-<tr><td>第 14 讲</td><td>酸碱盐与溶液</td><td><span class="star">★★★★★</span></td><td>指示剂与 pH、浓酸特性与稀释、酸碱通性、NaOH/Ca(OH)₂ 变质、中和反应与数字化实验探究</td></tr>
-<tr><td>第 15 讲</td><td>酸碱盐与溶液</td><td><span class="star">★★★★★</span></td><td>常见盐俗名用途、复分解条件与溶解性、离子共存与检验、粗盐水除杂精制（压轴高频）</td></tr>
-<tr><td>第 16 讲</td><td>酸碱盐与溶液</td><td><span class="star">★★★★☆</span></td><td>化肥分类与铵根检验、物质推断题眼、反应后溶质判断、综合计算与图像拐点</td></tr>
+<p class="tip">各讲具体考点与常考题型已直接标在对应讲次开头，这里只保留板块归属与考频星级，便于排复习顺序。</p>
+<table class="freq-tb"><thead><tr><th style="width:72px">讲次</th><th style="width:150px">所属板块</th><th style="width:110px">考频星级</th></tr></thead><tbody>
+<tr><td>第 1 讲</td><td>空气·氧气·水</td><td><span class="star">★★★☆☆</span></td></tr>
+<tr><td>第 2 讲</td><td>空气·氧气·水</td><td><span class="star">★★★★☆</span></td></tr>
+<tr><td>第 3 讲</td><td>空气·氧气·水</td><td><span class="star">★★★☆☆</span></td></tr>
+<tr><td>第 4 讲</td><td>化学用语与微观</td><td><span class="star">★★★★☆</span></td></tr>
+<tr><td>第 5 讲</td><td>化学用语与微观</td><td><span class="star">★★★★☆</span></td></tr>
+<tr><td>第 6 讲</td><td>守恒与方程式</td><td><span class="star">★★★★★</span></td></tr>
+<tr><td>第 7 讲</td><td>守恒与方程式</td><td><span class="star">★★★★★</span></td></tr>
+<tr><td>第 8 讲</td><td>碳·燃料·能源</td><td><span class="star">★★★☆☆</span></td></tr>
+<tr><td>第 9 讲</td><td>碳·燃料·能源</td><td><span class="star">★★★★☆</span></td></tr>
+<tr><td>第 10 讲</td><td>守恒与方程式</td><td><span class="star">★★★★☆</span></td></tr>
+<tr><td>第 11 讲</td><td>金属与冶炼</td><td><span class="star">★★★★★</span></td></tr>
+<tr><td>第 12 讲</td><td>金属与冶炼</td><td><span class="star">★★★★★</span></td></tr>
+<tr><td>第 13 讲</td><td>酸碱盐与溶液</td><td><span class="star">★★★★☆</span></td></tr>
+<tr><td>第 14 讲</td><td>酸碱盐与溶液</td><td><span class="star">★★★★★</span></td></tr>
+<tr><td>第 15 讲</td><td>酸碱盐与溶液</td><td><span class="star">★★★★★</span></td></tr>
+<tr><td>第 16 讲</td><td>酸碱盐与溶液</td><td><span class="star">★★★★☆</span></td></tr>
 </tbody></table>
 <div class="qc"><b>复习顺序建议：</b>① 先攻五星：第 6、7、11、12、14、15 讲（守恒方程式、金属冶炼、酸碱通性与复分解——直接对接工艺流程、实验探究与压轴推断）→ ② 再过四星：第 2、4、5、9、10、13、16 讲（制氧/CO₂ 实验、化学用语、溶解度与质量分数、物质推断与计算）→ ③ 三星快速扫盲：第 1、3、8 讲（概念辨析与基础实验，求稳不耗时）。</div>
 <p class="freq-note"><b>百分比口径与来源：</b>以《义务教育化学课程标准（2022 年版）》五大学习主题为纲，参照 2025 年湖北中考化学真题（50 分卷：选择题 18 分＋非选择题 32 分）逐题统计、2026 年湖北中考化学备考指导（实验题约 30%、直接书写化学方程式约 5 分）及 2025—2026 年全国中考酸碱盐/溶液专题命题统计（酸碱盐约 12–18%、溶液约 8–12%、化肥约 2–3%，合并为 24–30%）。<b>非官方分值表</b>：知识板块按互斥口径估算（各取中值约合 98%，综合题一问常跨板块，故为区间而非精确分值）；「实验探究与计算」属能力/题型维度，与知识板块交叉，<b>不可与知识板块相加</b>。星级综合分值权重、考频与区分度，仅用于排复习优先级，跨省卷面结构会有差异。</p>
@@ -343,6 +352,7 @@ body.ans-off .ans-tip{display:flex}
 <div class="lec-body">
 <section class="page" data-p="1">
 <h2>一、变化性质、空气、氧气 <span class="pg">原 PDF 第 1 页</span></h2>
+<div class="kt"><b>考点</b>物理变化与化学变化、性质辨析、空气中氧气含量测定、氧气性质（基础选择＋必考实验）</div>
 
 <h3>⚫ 变化和性质 · 知识点梳理</h3>
 <div class="box">
@@ -405,6 +415,7 @@ body.ans-off .ans-tip{display:flex}
 <div class="lec-body">
 <section class="page" data-p="3">
 <h2>二、燃烧与灭火、实验室制氧气 <span class="pg">原 PDF 第 3 页</span></h2>
+<div class="kt"><b>考点</b>燃烧条件与灭火原理、实验室制氧气（装置选择、方程式、验满与操作顺序）</div>
 <h3>⚫ 燃烧与灭火</h3>
 <ol>
 <li>（1）燃烧三要素：<span class="ans"><b>可燃物</b></span>、<span class="ans"><b>与氧气（空气）接触</b></span>、<span class="ans"><b>温度达到着火点</b></span>（<span class="ans"><b>三者同时满足，缺一不可</b></span>）</li>
@@ -477,6 +488,7 @@ body.ans-off .ans-tip{display:flex}
 <div class="lec-body">
 <section class="page" data-p="6">
 <h2>三、工业制氧、水的净化 <span class="pg">原 PDF 第 6 页</span></h2>
+<div class="kt"><b>考点</b>工业制氧、水资源与四大净水方法（沉淀/过滤/吸附/蒸馏），过滤操作常考</div>
 <h3>⚫ 工业制氧</h3>
 <ol>
 <li>原理：利用液氧和液氮的 <span class="ans"><b>沸点</b></span> 不同（<span class="ans"><b>分离液态空气法</b></span>）：空气经 <span class="ans"><b>加压、降温</b></span> 液化成液态空气，再升温，<span class="ans"><b>氮气（沸点 -196 ℃）先汽化逸出</b></span>，剩下 <span class="ans"><b>液氧（沸点 -183 ℃）</b></span>。</li>
@@ -539,6 +551,7 @@ body.ans-off .ans-tip{display:flex}
 <div class="lec-body">
 <section class="page" data-p="9">
 <h2>四、微观世界 <span class="pg">原 PDF 第 9 页</span></h2>
+<div class="kt"><b>考点</b>分子/原子/离子辨析、元素周期表信息、物质分类、微观反应示意图</div>
 <p>关系图右侧两空：<span class="ans"><b>宏观（元素——组成物质）</b></span>；<span class="ans"><b>微观（分子、原子、离子——构成物质）</b></span>。</p>
 <h3>➢ 分子 &amp; 原子</h3>
 <h4>1. 基本概念辨析</h4>
@@ -614,6 +627,7 @@ body.ans-off .ans-tip{display:flex}
 <div class="lec-body">
 <section class="page" data-p="13">
 <h2>五、化合价 &amp; 化学式 <span class="pg">原 PDF 第 13 页</span></h2>
+<div class="kt"><b>考点</b>化合价与化学式互推、化学式中数字含义、相对分子质量与元素质量分数计算</div>
 <h3>➢ 化学式</h3>
 <p>1. 啥玩意：<span class="ans"><b>元素符号 + 表示原子个数比的数字</b></span>（用元素符号和数字表示物质组成的式子）。</p>
 <p>2. 能干啥：<span class="ans"><b>表示物质的组成及其宏观、微观意义</b></span>。</p>
@@ -694,6 +708,7 @@ SO<sub>4</sub><sup>2-</sup> 中的 4 —— <span class="ans"><b>一个硫酸根
 <div class="lec-body">
 <section class="page" data-p="16">
 <h2>六、质量守恒定律 <span class="pg">原 PDF 第 16 页</span></h2>
+<div class="kt"><b>考点</b>电解水实验、质量守恒定律的宏观/微观解释、守恒法推物质组成与质量</div>
 <h3>⚫ 水的电解实验</h3>
 <p>4. 化学方程式：<span class="eq ans">2H<sub>2</sub>O <span class="rx"><span class="cond">通电</span><span class="arr">=</span></span> 2H<sub>2</sub>↑ + O<sub>2</sub>↑</span></p>
 <p>5. 产生位置：原理 <span class="ans"><b>正氧负氢（正极产生 O<sub>2</sub>，负极产生 H<sub>2</sub>）</b></span>；图中 a 管（<span class="ans"><b>负</b></span> 极）产生 H<sub>2</sub>，b 管（<span class="ans"><b>正</b></span> 极）产生 O<sub>2</sub>。</p>
@@ -730,6 +745,7 @@ H<sub>2</sub> —— 出气口置一根 <span class="ans"><b>燃着</b></span> �
 <div class="lec-body">
 <section class="page" data-p="18">
 <h2>七、化学反应方程 <span class="pg">原 PDF 第 18 页</span></h2>
+<div class="kt"><b>考点</b>方程式书写与配平（条件、↑↓）、根据化学方程式的计算（设方关比答）</div>
 <p>➢ 本质：一个建立在 <span class="ans"><b>质量守恒定律</b></span> 之上，用 <span class="ans"><b>化学式</b></span> 书写而成，用以记录 <span class="ans"><b>化学反应</b></span> 的等式。</p>
 <p>➢ 意义：<span class="ans"><b>质的方面和量的方面</b></span></p>
 <table>
@@ -779,6 +795,7 @@ m(M) = 4.4 g × (2 × 9k) / 22k = <b>3.6 g</b>；<br>
 <div class="lec-body">
 <section class="page" data-p="20">
 <h2>八、燃料（上） <span class="pg">原 PDF 第 20 页</span></h2>
+<div class="kt"><b>考点</b>氢气、碳单质与一氧化碳的还原性，反应条件与实验现象辨析</div>
 <h3>⚫ 氢气</h3>
 <p>1. 物理性质：<span class="ans"><b>无色</b></span>、<span class="ans"><b>无味</b></span> 的气体，<span class="ans"><b>难</b></span> 溶于水，密度比空气 <span class="ans"><b>小</b></span>。</p>
 <p>2. 化学性质：<span class="ans"><b>可燃</b></span> 性和 <span class="ans"><b>还原</b></span> 性。</p>
@@ -863,6 +880,7 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 <div class="lec-body">
 <section class="page" data-p="24">
 <h2>九、燃料（下） <span class="pg">原 PDF 第 24 页</span></h2>
+<div class="kt"><b>考点</b>CO₂ 实验室制法与性质、碳中和/碳捕集科普阅读、化石燃料与能量转化</div>
 <h3>⚫ 二氧化碳</h3>
 <p>➢ 物理性质：通常二氧化碳是一种 <span class="ans"><b>无色</b></span>、<span class="ans"><b>无味</b></span> 的气体，密度比空气 <span class="ans"><b>大</b></span>，<span class="ans"><b>能</b></span> 溶于水（约 1 : 1）。</p>
 <h3>➢ 化学性质</h3>
@@ -938,8 +956,43 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 <div class="lec-body">
 <section class="page" data-p="28">
 <h2>十、初三物质、关系、方程大总结（不含金属、酸碱盐） <span class="pg">原 PDF 第 28 页</span></h2>
-<p>➢ 核心：三个三角（C—CO—CO<sub>2</sub>；CaO—CaCO<sub>3</sub>—Ca(OH)<sub>2</sub>；H<sub>2</sub>O—H<sub>2</sub>O<sub>2</sub>—O<sub>2</sub>）。原卷 24 个空位未指明具体转化方向，下面按三个三角给出 24 个核心方程式（书写均符合规范）：</p>
-<div class="eq-grid">
+<div class="box"><b>➢ 这一节到底要你掌握什么：</b>原卷本是一张<b>填空式三角转化图</b>——三个三角（碳三角 C—CO—CO<sub>2</sub>、钙三角 CaCO<sub>3</sub>—CaO—Ca(OH)<sub>2</sub>、氧三角 H<sub>2</sub>O<sub>2</sub>—H<sub>2</sub>O—O<sub>2</sub>），24 个空位填 24 条方程式；因原卷未标明箭头方向，下面按三角给出规范写法。<b>不是让你把 24 条孤立公式一字不差全背</b>，而是建立「谁在什么条件下能变成谁」的转化网络：9 条是三角骨架，其余 15 条是中考常一起考的延伸反应（还原金属氧化物、CO<sub>2</sub> 与碱、实验室制氧、碳酸氢钙等）。</div>
+<div class="tri-grid">
+<div class="tri-card"><h4>碳三角</h4>
+<svg viewBox="0 0 320 196" role="img" xmlns="http://www.w3.org/2000/svg"><title>碳三角转化关系</title>
+<defs><marker id="ah-carbon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L9 5L2 9" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<line x1="135" y1="58" x2="86" y2="134" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ah-carbon)"/><text x="68" y="88" text-anchor="middle" font-size="11.5" fill="#475569" font-family="PingFang SC,Microsoft YaHei,sans-serif">O₂不足·点燃</text><line x1="185" y1="58" x2="234" y2="134" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ah-carbon)"/><text x="254" y="88" text-anchor="middle" font-size="11.5" fill="#475569" font-family="PingFang SC,Microsoft YaHei,sans-serif">O₂充足·点燃</text><line x1="116" y1="146" x2="204" y2="146" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ah-carbon)"/><text x="160" y="118" text-anchor="middle" font-size="11" fill="#475569" font-family="PingFang SC,Microsoft YaHei,sans-serif">点燃 / 还原 CuO、Fe₂O₃</text><line x1="204" y1="160" x2="116" y2="160" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ah-carbon)"/><text x="160" y="178" text-anchor="middle" font-size="11.5" fill="#475569" font-family="PingFang SC,Microsoft YaHei,sans-serif">+C 高温</text>
+<rect x="110" y="22" width="100" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="160" y="40" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1e3a8a" font-family="Cambria Math,Times New Roman,SimSun,serif">C</text>
+<rect x="22" y="134" width="92" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="68" y="152" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1e3a8a" font-family="Cambria Math,Times New Roman,SimSun,serif">CO</text>
+<rect x="206" y="134" width="92" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="252" y="152" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1e3a8a" font-family="Cambria Math,Times New Roman,SimSun,serif">CO₂</text>
+</svg><p class="tri-note">箭头即方程式的转化方向</p></div>
+<div class="tri-card"><h4>钙三角</h4>
+<svg viewBox="0 0 320 196" role="img" xmlns="http://www.w3.org/2000/svg"><title>钙三角转化关系</title>
+<defs><marker id="ah-calcium" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L9 5L2 9" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<line x1="135" y1="58" x2="86" y2="134" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ah-calcium)"/><text x="68" y="88" text-anchor="middle" font-size="11.5" fill="#475569" font-family="PingFang SC,Microsoft YaHei,sans-serif">高温煅烧</text><line x1="116" y1="146" x2="204" y2="146" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ah-calcium)"/><text x="160" y="140" text-anchor="middle" font-size="11.5" fill="#475569" font-family="PingFang SC,Microsoft YaHei,sans-serif">+H₂O（放热）</text><line x1="234" y1="134" x2="185" y2="58" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ah-calcium)"/><text x="254" y="88" text-anchor="middle" font-size="11.5" fill="#475569" font-family="PingFang SC,Microsoft YaHei,sans-serif">+CO₂（检验）</text>
+<rect x="110" y="22" width="100" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="160" y="40" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1e3a8a" font-family="Cambria Math,Times New Roman,SimSun,serif">CaCO₃</text>
+<rect x="22" y="134" width="92" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="68" y="152" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1e3a8a" font-family="Cambria Math,Times New Roman,SimSun,serif">CaO</text>
+<rect x="206" y="134" width="92" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="252" y="152" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1e3a8a" font-family="Cambria Math,Times New Roman,SimSun,serif">Ca(OH)₂</text>
+</svg><p class="tri-note">三物质构成循环，推断题高频</p></div>
+<div class="tri-card"><h4>氧三角</h4>
+<svg viewBox="0 0 320 196" role="img" xmlns="http://www.w3.org/2000/svg"><title>氧三角转化关系</title>
+<defs><marker id="ah-oxygen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L9 5L2 9" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<line x1="135" y1="58" x2="86" y2="134" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ah-oxygen)"/><text x="68" y="88" text-anchor="middle" font-size="11.5" fill="#475569" font-family="PingFang SC,Microsoft YaHei,sans-serif">MnO₂ 催化</text><line x1="185" y1="58" x2="234" y2="134" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ah-oxygen)"/><text x="254" y="88" text-anchor="middle" font-size="11.5" fill="#475569" font-family="PingFang SC,Microsoft YaHei,sans-serif">MnO₂ 催化</text><line x1="116" y1="146" x2="204" y2="146" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ah-oxygen)"/><text x="160" y="140" text-anchor="middle" font-size="11.5" fill="#475569" font-family="PingFang SC,Microsoft YaHei,sans-serif">通电分解</text><line x1="204" y1="160" x2="116" y2="160" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ah-oxygen)"/><text x="160" y="178" text-anchor="middle" font-size="11.5" fill="#475569" font-family="PingFang SC,Microsoft YaHei,sans-serif">+H₂ 点燃</text>
+<rect x="110" y="22" width="100" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="160" y="40" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1e3a8a" font-family="Cambria Math,Times New Roman,SimSun,serif">H₂O₂</text>
+<rect x="22" y="134" width="92" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="68" y="152" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1e3a8a" font-family="Cambria Math,Times New Roman,SimSun,serif">H₂O</text>
+<rect x="206" y="134" width="92" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="252" y="152" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1e3a8a" font-family="Cambria Math,Times New Roman,SimSun,serif">O₂</text>
+</svg><p class="tri-note">制氧三反应＋水的组成</p></div>
+</div>
+<p class="tip">图中箭头为三角骨架（共 9 条主干）；下方 24 条中其余反应为常一起考的延伸，按编号对照即可。</p><div class="eq-grid">
 <p><b>【三角一：C、CO、CO<sub>2</sub>】</b></p>
 <p>(1) <span class="eq ans">C + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> CO<sub>2</sub></span></p>
 <p>(2) <span class="eq ans">2C + O<sub>2</sub> <span class="rx"><span class="cond">点燃</span><span class="arr">=</span></span> 2CO</span></p>
@@ -968,6 +1021,28 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 <p>(23) <span class="eq ans">2KMnO<sub>4</sub> <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> K<sub>2</sub>MnO<sub>4</sub> + MnO<sub>2</sub> + O<sub>2</sub>↑</span></p>
 <p>(24) <span class="eq ans">2KClO<sub>3</sub> <span class="rx"><span class="cond">MnO<sub>2</sub>、△</span><span class="arr">=</span></span> 2KCl + 3O<sub>2</sub>↑</span></p>
 </div>
+
+<h3>➢ 怎么背：分层背诵清单（不必 24 条平均用力）</h3>
+<table>
+<thead><tr><th>层次</th><th>对应编号</th><th>达标要求</th><th>记忆抓手</th></tr></thead>
+<tbody>
+<tr><td>① 必默写<br><span class="tip">约 15 条 · 基础分</span></td><td>(1)(2)(3)(4)(6)(8)(9)(11)(12)(13)(14)(16)(17)(20)(21)；制氧 (23)(24) 与 (20) 归为一组</td><td>配平、反应条件、↑↓ 一个不能错，闭卷直接写</td><td>三张三角的全部箭头 ＋ CO<sub>2</sub> 与碱、石灰石制 CO<sub>2</sub>、实验室制氧</td></tr>
+<tr><td>② 会读会推<br><span class="tip">约 6 条</span></td><td>(5) C 还原 CuO、(7) CO 炼铁、(15) CaO+HCl、(22) H<sub>2</sub> 燃烧</td><td>见到题干能认出、能配平，不必单独背卡片</td><td>还原反应看「黑色/红色固体变色 ＋ 澄清石灰水变浑浊」</td></tr>
+<tr><td>③ 了解即可<br><span class="tip">2 条 · 拓展</span></td><td>(18)(19) Ca(HCO<sub>3</sub>)<sub>2</sub> 生成与分解</td><td>溶洞、硬水情境里能看懂，部分省市才考</td><td>「石灰岩＋水＋CO<sub>2</sub> ⇄ 可溶碳酸氢钙」</td></tr>
+</tbody></table>
+<div class="qc"><b>高效记法：</b>拿白纸默画上面三张三角，每个箭头写出「反应物 → 生成物 ＋ 条件」，再补三条高频延伸（CO 还原 CuO/Fe<sub>2</sub>O<sub>3</sub>、CO<sub>2</sub>+NaOH、KMnO<sub>4</sub> 制氧）。能默画出来，24 条自然覆盖——<b>考的是关系，不是编号顺序</b>。</div>
+
+<h3>➢ 怎么考：中考常见题型与解题路径</h3>
+<p>紧接下一页的「【应用】物质推断题」就是原题示范：用「E 与血红蛋白结合力约为氧气 200～300 倍」定出 E = CO，再由 D ⇄ E、固体 F → D、E 定出 D = CO<sub>2</sub>、F = C，最后由 A ⇄ B、B → C → A 定出 A = CaCO<sub>3</sub>、B = CaO、C = Ca(OH)<sub>2</sub>——<b>把碳三角和钙三角拼在一道题里</b>，再问方程式、现象与用途。</p>
+<table>
+<thead><tr><th>题型</th><th>卷面怎么给</th><th>靠什么破题</th></tr></thead>
+<tbody>
+<tr><td>① 框图推断题<br><span class="tip">最主</span></td><td>给 A~F 的转化箭头 ＋ 一两个「题眼」（改良酸性土壤、使石灰水变浑浊、组成元素相同的两种液体、黑色/红色固体、使带火星木条复燃等），问物质、方程式、现象、用途</td><td>先找题眼定 1 个物质 → 顺三角推其余 → 代回框图逐条验证。例：2024 河南「红旗渠石灰石烧生石灰」即钙三角变式；2020 齐齐哈尔把氧三角＋碳三角＋Ca(OH)<sub>2</sub> 揉进一题</td></tr>
+<tr><td>② 「能否一步实现」选择题</td><td>「下列物质间转化均能通过一步反应实现的是」</td><td>核对箭头方向是否真成立、反应条件与复分解条件。例：2023 广西真题</td></tr>
+<tr><td>③ 价类二维图 / 分类转化图</td><td>横轴物质类别、纵轴化合价，把三角藏进坐标系</td><td>抓住「含同一种元素的物质」，先认类别再套三角。例：2024 河南同卷题型</td></tr>
+<tr><td>④ 实验探究与计算</td><td>CO 还原 CuO/Fe<sub>2</sub>O<sub>3</sub> 的现象与尾气处理、石灰石煅烧或加酸制 CO<sub>2</sub> 的气体质量计算、CO<sub>2</sub> 通入澄清石灰水过量问题</td><td>方程式写对是前提，再配现象、实验步骤与质量关系</td></tr>
+</tbody></table>
+<div class="qc-warn"><b>复习动作（建议按顺序）：</b>① 默画三张三角图（30 秒能画完）→ ② 默写 15 条必背方程式并核对条件与 ↑↓ → ③ 做 2～3 道框图推断，练「找题眼 → 顺藤摸瓜 → 代回验证」。<b>提示：</b>本讲不含金属与酸碱盐；到第 11—16 讲，铁三角、钠/铜转化与酸碱盐沉淀反应会继续挂到这张转化网上。</div>
 </section>
 <section class="page" data-p="29">
 <h3>【应用】物质推断题 <span class="pg">原 PDF 第 29 页</span></h3>
@@ -987,6 +1062,7 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 <div class="lec-body">
 <section class="page" data-p="30">
 <h2>十一、金属（上） <span class="pg">原 PDF 第 30 页</span></h2>
+<div class="kt"><b>考点</b>合金与金属材料、金属活动性顺序、置换反应、滤液滤渣与质量变化分析</div>
 <h3>⚫ 补点常识 · 金属元素</h3>
 <ol>
 <li>地壳含量最多金属 <span class="ans"><b>铝（Al）</b></span>，海洋含量最多金属 <span class="ans"><b>钠（Na）</b></span>，人体中含量最多金属 <span class="ans"><b>钙（Ca）</b></span>。</li>
@@ -1042,6 +1118,7 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 <div class="lec-body">
 <section class="page" data-p="33">
 <h2>十二、金属（下） <span class="pg">原 PDF 第 33 页</span></h2>
+<div class="kt"><b>考点</b>铁锈蚀条件与防锈除锈、实验室炼铁与高炉炼铁、工艺流程与金属冶炼方法</div>
 <ol>
 <li>铁生锈条件：与 <span class="ans"><b>氧气和水（水蒸气）同时</b></span> 接触（铁锈的主要成分：<span class="ans"><b>Fe<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O（以 Fe<sub>2</sub>O<sub>3</sub> 为主，氧化铁的水合物）</b></span>）。</li>
 <li>铁锈很 <span class="ans"><b>疏松（多孔）</b></span>，不能阻碍里层的铁继续与氧气、水蒸气反应，因此铁制品可以 <span class="ans"><b>全部锈蚀（一直锈蚀下去）</b></span>。</li>
@@ -1090,6 +1167,7 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 <div class="lec-body">
 <section class="page" data-p="补1">
 <h2>十三、溶液、溶解度与溶质质量分数 <span class="pg">补编 · 人教版九下第 9 单元</span></h2>
+<div class="kt"><b>考点</b>溶解度曲线与饱和溶液、溶质质量分数配制与稀释、结晶方法、粗盐提纯（选择＋填空＋计算）</div>
 <h3>⚫ 溶液的形成与组成</h3>
 <p>1. 溶液定义：一种或一种以上的物质分散到另一种物质里，形成 <span class="ans"><b>均一、稳定</b></span> 的 <span class="ans"><b>混合</b></span> 物。均一指各部分性质相同，稳定指外界条件不变时不会分层。</p>
 <p>2. 溶质与溶剂：被溶解的物质叫 <span class="ans"><b>溶质</b></span>，能溶解其他物质的物质叫 <span class="ans"><b>溶剂</b></span>；<span class="ans"><b>水</b></span> 是最常用的溶剂，酒精、汽油也可作溶剂。</p>
@@ -1146,6 +1224,7 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 <div class="lec-body">
 <section class="page" data-p="补3">
 <h2>十四、常见的酸和碱、中和反应 <span class="pg">补编 · 人教版九下第 10 单元</span></h2>
+<div class="kt"><b>考点</b>指示剂与 pH、浓酸特性与稀释、酸碱通性、NaOH/Ca(OH)₂ 变质、中和反应与数字化实验探究</div>
 <h3>⚫ 酸碱指示剂与 pH</h3>
 <p>1. 紫色石蕊溶液：遇酸性溶液变 <span class="ans"><b>红</b></span> 色，遇中性溶液呈 <span class="ans"><b>紫</b></span> 色，遇碱性溶液变 <span class="ans"><b>蓝</b></span> 色。</p>
 <p>2. 无色酚酞溶液：遇酸性和中性溶液 <span class="ans"><b>不变色（无色）</b></span>，遇碱性溶液变 <span class="ans"><b>红</b></span> 色；酚酞 <span class="ans"><b>不能</b></span> 区分酸性溶液与中性溶液。</p>
@@ -1206,6 +1285,7 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 <div class="lec-body">
 <section class="page" data-p="补5">
 <h2>十五、常见的盐与复分解反应 <span class="pg">补编 · 人教版九下第 11 单元</span></h2>
+<div class="kt"><b>考点</b>常见盐俗名用途、复分解条件与溶解性、离子共存与检验、粗盐水除杂精制（压轴高频）</div>
 <h3>⚫ 盐的定义与常见盐</h3>
 <p>1. 盐：由 <span class="ans"><b>金属离子（或 NH<sub>4</sub><sup>+</sup>）与酸根离子</b></span> 构成的化合物。盐 <span class="ans"><b>不一定</b></span> 含金属元素（如 NH<sub>4</sub>Cl），盐溶液 <span class="ans"><b>不一定</b></span> 显中性（Na<sub>2</sub>CO<sub>3</sub> 溶液显碱性，NH<sub>4</sub>Cl 溶液显酸性）。</p>
 <table class="freq-tb"><thead><tr><th style="width:130px">物质</th><th style="width:130px">俗称 / 主要成分</th><th>用途与关键点</th></tr></thead><tbody>
@@ -1258,6 +1338,7 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 <div class="lec-body">
 <section class="page" data-p="补7">
 <h2>十六、化肥与酸碱盐综合推断、计算 <span class="pg">补编 · 人教版九下第 11 单元</span></h2>
+<div class="kt"><b>考点</b>化肥分类与铵根检验、物质推断题眼、反应后溶质判断、综合计算与图像拐点</div>
 <h3>⚫ 化学肥料</h3>
 <p>1. 植物生长需要 N、P、K 三种主要营养元素；只含其中一种的分别叫 <span class="ans"><b>氮肥、磷肥、钾肥</b></span>，含两种或两种以上的叫 <span class="ans"><b>复合肥</b></span>。</p>
 <table class="freq-tb"><thead><tr><th style="width:90px">种类</th><th style="width:220px">常见化肥</th><th>作用与缺乏症状</th></tr></thead><tbody>
