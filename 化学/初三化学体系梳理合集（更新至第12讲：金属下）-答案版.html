@@ -49,10 +49,18 @@ body{
 /* 布局 */
 .shell{display:flex; max-width:1440px; margin:0 auto; align-items:flex-start; gap:24px; padding:24px 26px 80px}
 .sidebar{
-  position:sticky; top:76px; flex:0 0 232px;
+  position:sticky; top:76px; flex:0 0 252px;
+  max-height:calc(100vh - 96px); overflow-y:auto; overflow-x:hidden;
+  overscroll-behavior:contain; scrollbar-gutter:stable;
+  scrollbar-width:thin; scrollbar-color:#94a3b8 transparent;
   background:var(--card); border:1px solid var(--line); border-radius:14px;
   padding:16px 12px; box-shadow:0 2px 12px rgba(15,23,42,.04);
 }
+.sidebar::-webkit-scrollbar{width:8px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:#cbd5e1; border-radius:8px; border:2px solid transparent; background-clip:padding-box}
+.sidebar::-webkit-scrollbar-thumb:hover{background:#94a3b8; border:2px solid transparent; background-clip:padding-box}
+details.lecture{scroll-margin-top:74px}
 .sidebar h4{margin:2px 10px 10px; font-size:12px; color:var(--muted); letter-spacing:1px}
 .sidebar a{
   display:flex; align-items:baseline; gap:8px; padding:8px 10px; border-radius:9px;
@@ -65,8 +73,34 @@ body{
 }
 .sidebar a.cur .num{background:var(--blue); color:#fff}
 .sidebar .foot{margin:14px 10px 4px; padding-top:12px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); line-height:1.6}
+.sidebar h4.g{
+  position:sticky; top:0; z-index:2; background:var(--card);
+  margin:10px 0 4px; padding:7px 10px 6px; border-bottom:1px solid var(--line);
+  border-radius:6px 6px 0 0; color:var(--blue-dark);
+  font-weight:700; letter-spacing:.3px; font-size:12px;
+}
+.sidebar h4.g .pct{color:var(--red); font-weight:700; margin-left:4px; letter-spacing:0}
 .swatch{display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--red); vertical-align:-1px; margin-right:4px}
 .main{flex:1; min-width:0}
+/* 中考考频卡片（参考物理体系梳理合集） */
+.star{color:#d97706; font-size:12px; letter-spacing:1px; white-space:nowrap}
+.fact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:8px; margin:12px 0}
+.fact{background:#f8fbff; border:1px solid #dbeafe; border-radius:9px; padding:9px 11px}
+.fact b{font-size:14px; color:var(--blue-dark)}
+.fact .pct{font-size:19px; font-weight:800; color:var(--red); margin:2px 0}
+.fact .desc{font-size:11.5px; color:var(--muted); line-height:1.5}
+.fact .lec{font-size:11px; color:var(--blue); margin-top:5px; font-weight:600}
+.fact.gap{background:#fffbeb; border-color:#fde68a}
+.fact.gap b{color:#92400e}
+.fact.gap .lec{color:#b45309}
+.qc{background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; border-radius:8px; padding:10px 14px; font-size:13px; color:#166534; margin:10px 0; line-height:1.7}
+.qc-warn{background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #f59e0b; border-radius:8px; padding:10px 14px; font-size:13px; color:#78350f; margin:10px 0; line-height:1.7}
+table.freq-tb{width:100%; border-collapse:collapse; font-size:13px; margin:10px 0}
+table.freq-tb th,table.freq-tb td{border:1px solid var(--line); padding:6px 10px; text-align:left; line-height:1.6}
+table.freq-tb th{background:#eff6ff; color:var(--blue-dark); font-weight:700}
+table.freq-tb td:first-child{white-space:nowrap; font-weight:700; color:var(--blue-dark)}
+table.freq-tb td:nth-child(3){white-space:nowrap}
+.freq-note{font-size:12px; color:var(--muted); line-height:1.7; margin:8px 0 0}
 /* 说明条 */
 .intro{
   background:var(--card); border:1px solid var(--line); border-radius:14px;
@@ -196,10 +230,12 @@ body.ans-off .ans-tip{display:flex}
 .search-count{font-size:12.5px; color:var(--muted); margin:0 0 10px}
 @media(max-width:980px){
   .shell{display:block; padding:16px}
-  .sidebar{position:static; flex:none; margin-bottom:16px}
+  .sidebar{position:static; flex:none; max-height:none; overflow:visible; margin-bottom:16px}
   .sidebar nav{display:flex; flex-wrap:wrap; gap:4px}
   .sidebar a{padding:6px 9px}
   .sidebar h4,.sidebar .foot{margin-left:6px}
+  .sidebar h4.g{position:static; flex:0 0 100%; margin:8px 0 2px}
+  .fact-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 }
 @media print{
   @page{size:A4; margin:14mm 13mm}
@@ -235,32 +271,66 @@ body.ans-off .ans-tip{display:flex}
 </div>
 <div class="shell">
   <aside class="sidebar">
-    <h4>目 录 · 按讲跳转</h4>
-    <nav><a href="#lec1" class="cur"><span class="num">1</span><span>变化性质、空气、氧气</span></a>
+    <h4>目 录 · 按板块与考频</h4>
+    <nav><a href="#exam" class=""><span class="num">★</span><span>中考考情速览与复习优先级</span></a>
+<h4 class="g">空气·氧气·水 <span class="pct">· 10–16% ★★★☆☆</span></h4>
+<a href="#lec1" class="cur"><span class="num">1</span><span>变化性质、空气、氧气</span></a>
 <a href="#lec2" class=""><span class="num">2</span><span>燃烧与灭火、实验室制氧气</span></a>
 <a href="#lec3" class=""><span class="num">3</span><span>工业制氧、水的净化</span></a>
+<h4 class="g">微观与化学用语 <span class="pct">· 12–18% ★★★★☆</span></h4>
 <a href="#lec4" class=""><span class="num">4</span><span>微观世界</span></a>
 <a href="#lec5" class=""><span class="num">5</span><span>化合价 & 化学式</span></a>
+<h4 class="g">守恒与方程式 <span class="pct">· 14–20% ★★★★★</span></h4>
 <a href="#lec6" class=""><span class="num">6</span><span>质量守恒定律</span></a>
 <a href="#lec7" class=""><span class="num">7</span><span>化学反应方程</span></a>
+<h4 class="g">碳·燃料·能源 <span class="pct">· 10–16% ★★★☆☆</span></h4>
 <a href="#lec8" class=""><span class="num">8</span><span>燃料（上）</span></a>
 <a href="#lec9" class=""><span class="num">9</span><span>燃料（下）</span></a>
+<h4 class="g">推断与方程总复盘 <span class="pct">· 14–20% ★★★★☆</span></h4>
 <a href="#lec10" class=""><span class="num">10</span><span>物质、关系、方程大总结</span></a>
+<h4 class="g">金属与冶炼 <span class="pct">· 10–16% ★★★★★</span></h4>
 <a href="#lec11" class=""><span class="num">11</span><span>金属（上）</span></a>
 <a href="#lec12" class=""><span class="num">12</span><span>金属（下）</span></a></nav>
-    <div class="foot"><span class="swatch"></span>红色高亮为补充答案<br>默认已隐藏，单击灰色块/模糊块可单独揭晓<br>顶栏可一键全部显示或隐藏</div>
+    <div class="foot"><span class="swatch"></span>红色高亮为补充答案<br>默认已隐藏，单击灰色块/模糊块可单独揭晓<br>板块百分比为备考估算，详见「中考考情速览」</div>
   </aside>
   <main class="main">
     <div class="intro">
       <h1>初三化学体系梳理合集 · 答案版</h1>
-      <div class="meta">按原 PDF 第 1—34 页顺序编排 · 化学方程式规范书写（配平、条件标于等号上方、气体↑与沉淀↓、离子与化合价区分）</div>
+      <div class="meta">按原 PDF 第 1—34 页顺序编排 · 新增中考考频星级与分值比重卡片 · 化学方程式规范书写（配平、条件标于等号上方、气体↑与沉淀↓、离子与化合价区分）</div>
+      <div class="fact-grid"><div class="fact"><b>化学用语与微观</b> <span class="star">★★★★☆</span><div class="pct">12–18%</div><div class="desc">分子原子离子、元素与物质分类、化合价与化学式、化学式计算；微观示意图与元素周期表高频</div><div class="lec">对应第 4–5 讲</div></div><div class="fact"><b>守恒与方程式</b> <span class="star">★★★★★</span><div class="pct">14–20%</div><div class="desc">电解水、质量守恒、书写配平、方程式计算与物质推断；中考直接考方程式约 5 分</div><div class="lec">对应第 6–7、10 讲</div></div><div class="fact"><b>空气·氧气·水</b> <span class="star">★★★☆☆</span><div class="pct">10–16%</div><div class="desc">氧含量测定、氧气性质与制取、燃烧与灭火、净水与过滤；基础保底＋必考实验</div><div class="lec">对应第 1–3 讲</div></div><div class="fact"><b>碳·燃料·能源</b> <span class="star">★★★☆☆</span><div class="pct">10–16%</div><div class="desc">C / CO / CO₂ 性质与制取、化石燃料、碳中和与能量转化；真实情境常客</div><div class="lec">对应第 8–9 讲</div></div><div class="fact"><b>金属与冶炼</b> <span class="star">★★★★★</span><div class="pct">10–16%</div><div class="desc">金属材料、金属活动性顺序、置换反应、锈蚀防护、炼铁流程与工艺题</div><div class="lec">对应第 11–12 讲</div></div><div class="fact"><b>实验探究与计算</b> <span class="star">★★★★★</span><div class="pct">25–30%</div><div class="desc">湖北 2026 实验题约 30%，方程式计算约 10–14%；能力维度，与上述知识板块交叉不累加</div><div class="lec">跨讲 · 全卷渗透</div></div><div class="fact gap"><b>未收录·酸碱盐与溶液</b> <span class="star">★★★★★</span><div class="pct">20–28%</div><div class="desc">中和反应、除杂鉴别、滤液成分、溶解度曲线与工艺流程压轴；本合集暂缺，须另用专项材料补</div><div class="lec">本合集未覆盖</div></div></div>
+      <div class="qc-warn"><b>复习侧重：</b>优先 ① 守恒与方程式 + 金属与冶炼（本合集五星，直接连着方程式书写、工艺流程与压轴推断）→ ② 化学用语与微观、制氧/CO₂ 实验 → ③ 空气氧气、碳与燃料的基础保底。<b>注意：</b>本合集更新至第 12 讲（金属下），尚未收录<b>酸碱盐与溶液（约 20–28%）</b>，中考复习必须另补该板块。</div>
       <div class="notice"><b>使用说明：</b>全部答案由 AI 补充并以<b style="color:var(--red)">红色高亮</b>标注，供复习参考；开放性填空给出常见参考答案，请以课堂笔记和老师批改为准。原卷第 28 页"三个三角"24 个空位未标明具体转化方向，此处按三个三角给出 24 个核心方程式。</div>
       <div class="legend"><b>书写规范示例：</b> <span class="eq">2KMnO<sub>4</sub> <span class="rx"><span class="cond">△</span><span class="arr">=</span></span> K<sub>2</sub>MnO<sub>4</sub> + MnO<sub>2</sub> + O<sub>2</sub>↑</span> &nbsp; <span class="eq">CO<sub>2</sub> + Ca(OH)<sub>2</sub> = CaCO<sub>3</sub>↓ + H<sub>2</sub>O</span> &nbsp; 离子 <b>Na<sup>+</sup>、SO<sub>4</sub><sup>2-</sup></b>，化合价 <b><span class="val"><span class="v">+1</span>K</span>、<span class="val"><span class="v">-2</span>O</span></b></div>
     </div>
     <div class="ans-tip" id="ansTip"><span><b>自测模式：</b>答案已隐藏，单击任意<kbd>灰色块</kbd>或<kbd>模糊块</kbd>即可单独揭晓，再点一次可重新隐藏。</span><span class="ans-stat" id="ansStat"></span></div>
     <div class="search-count" id="searchCount"></div>
+    <details class="lecture" id="exam" open>
+<summary><span class="lec-num">考情</span><span class="lec-title"><span class="star">★★★★★</span> 中考考情速览与复习优先级</span><span class="lec-pages">板块分值比重 · 12 讲考频星级</span><span class="chev">▶</span></summary>
+<div class="lec-body">
+<section class="page" data-p="0">
+<h2>中考化学板块比重与 12 讲考频对照</h2>
+<div class="qc-warn"><b>先看覆盖缺口：</b>本合集对应原 PDF 第 1—34 页（九上全册＋金属），覆盖约 <b>70–75%</b> 的中考知识分值；<b>酸碱盐与溶液（约 20–28%）</b> 尚未收录，且恰是压轴综合题主战场，复习时务必另配专项材料，不要只看本合集。</div>
+<table class="freq-tb"><thead><tr><th style="width:72px">讲次</th><th style="width:150px">所属板块</th><th style="width:110px">考频星级</th><th>复习侧重与常见题型</th></tr></thead><tbody>
+<tr><td>第 1 讲</td><td>空气·氧气·水</td><td><span class="star">★★★☆☆</span></td><td>物理变化与化学变化、性质辨析、空气中氧气含量测定、氧气性质（基础选择＋必考实验）</td></tr>
+<tr><td>第 2 讲</td><td>空气·氧气·水</td><td><span class="star">★★★★☆</span></td><td>燃烧条件与灭火原理、实验室制氧气（装置选择、方程式、验满与操作顺序）</td></tr>
+<tr><td>第 3 讲</td><td>空气·氧气·水</td><td><span class="star">★★★☆☆</span></td><td>工业制氧、水资源与四大净水方法（沉淀/过滤/吸附/蒸馏），过滤操作常考</td></tr>
+<tr><td>第 4 讲</td><td>化学用语与微观</td><td><span class="star">★★★★☆</span></td><td>分子/原子/离子辨析、元素周期表信息、物质分类、微观反应示意图</td></tr>
+<tr><td>第 5 讲</td><td>化学用语与微观</td><td><span class="star">★★★★☆</span></td><td>化合价与化学式互推、化学式中数字含义、相对分子质量与元素质量分数计算</td></tr>
+<tr><td>第 6 讲</td><td>守恒与方程式</td><td><span class="star">★★★★★</span></td><td>电解水实验、质量守恒定律的宏观/微观解释、守恒法推物质组成与质量</td></tr>
+<tr><td>第 7 讲</td><td>守恒与方程式</td><td><span class="star">★★★★★</span></td><td>方程式书写与配平（条件、↑↓）、根据化学方程式的计算（设方关比答）</td></tr>
+<tr><td>第 8 讲</td><td>碳·燃料·能源</td><td><span class="star">★★★☆☆</span></td><td>氢气、碳单质与一氧化碳的还原性，反应条件与实验现象辨析</td></tr>
+<tr><td>第 9 讲</td><td>碳·燃料·能源</td><td><span class="star">★★★★☆</span></td><td>CO₂ 实验室制法与性质、碳中和/碳捕集科普阅读、化石燃料与能量转化</td></tr>
+<tr><td>第 10 讲</td><td>守恒与方程式</td><td><span class="star">★★★★☆</span></td><td>物质转化关系、24 个核心方程式总复盘、物质推断题（与酸碱盐联动）</td></tr>
+<tr><td>第 11 讲</td><td>金属与冶炼</td><td><span class="star">★★★★★</span></td><td>合金与金属材料、金属活动性顺序、置换反应、滤液滤渣与质量变化分析</td></tr>
+<tr><td>第 12 讲</td><td>金属与冶炼</td><td><span class="star">★★★★★</span></td><td>铁锈蚀条件与防锈除锈、实验室炼铁与高炉炼铁、工艺流程与金属冶炼方法</td></tr>
+</tbody></table>
+<div class="qc"><b>复习顺序建议：</b>① 先攻五星：第 6、7、11、12 讲（守恒＋方程式＋金属冶炼，直接对接工艺流程、实验探究与压轴推断）→ ② 再过四星：第 2、4、5、9、10 讲（制氧/CO₂ 实验、化学用语、物质推断，决定基础分是否零失分）→ ③ 三星快速扫盲：第 1、3、8 讲（概念辨析与基础实验，求稳不耗时）→ ④ 另补本合集未收录的<b>酸碱盐与溶液</b>。</div>
+<p class="freq-note"><b>百分比口径与来源：</b>以《义务教育化学课程标准（2022 年版）》五大学习主题为纲，参照 2025 年湖北中考化学真题（50 分卷：选择题 18 分＋非选择题 32 分）逐题统计与 2026 年湖北中考化学备考指导（实验题约 30%、直接书写化学方程式约 5 分），并结合河南、陕西、安徽等省市试卷评析归纳。<b>非官方分值表</b>：知识板块按互斥口径估算（各取中值约合 95%，综合题一问常跨板块，故为区间而非精确分值）；「实验探究与计算」属能力/题型维度，与知识板块交叉，<b>不可与知识板块相加</b>。星级综合分值权重、考频与区分度，仅用于排复习优先级，跨省卷面结构会有差异。</p>
+</section>
+</div>
+</details>
     <details class="lecture" id="lec1" open>
-<summary><span class="lec-num">第 1 讲</span><span class="lec-title">变化性质、空气、氧气</span><span class="lec-pages">原 PDF 第 1—2 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 1 讲</span><span class="lec-title"><span class="star">★★★☆☆</span> 变化性质、空气、氧气</span><span class="lec-pages">原 PDF 第 1—2 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="1">
 <h2>一、变化性质、空气、氧气 <span class="pg">原 PDF 第 1 页</span></h2>
@@ -322,7 +392,7 @@ body.ans-off .ans-tip{display:flex}
 </div>
 </details>
 <details class="lecture" id="lec2" open>
-<summary><span class="lec-num">第 2 讲</span><span class="lec-title">燃烧与灭火、实验室制氧气</span><span class="lec-pages">原 PDF 第 3—5 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 2 讲</span><span class="lec-title"><span class="star">★★★★☆</span> 燃烧与灭火、实验室制氧气</span><span class="lec-pages">原 PDF 第 3—5 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="3">
 <h2>二、燃烧与灭火、实验室制氧气 <span class="pg">原 PDF 第 3 页</span></h2>
@@ -394,7 +464,7 @@ body.ans-off .ans-tip{display:flex}
 </div>
 </details>
 <details class="lecture" id="lec3" open>
-<summary><span class="lec-num">第 3 讲</span><span class="lec-title">工业制氧、水的净化</span><span class="lec-pages">原 PDF 第 6—8 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 3 讲</span><span class="lec-title"><span class="star">★★★☆☆</span> 工业制氧、水的净化</span><span class="lec-pages">原 PDF 第 6—8 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="6">
 <h2>三、工业制氧、水的净化 <span class="pg">原 PDF 第 6 页</span></h2>
@@ -456,7 +526,7 @@ body.ans-off .ans-tip{display:flex}
 </div>
 </details>
 <details class="lecture" id="lec4" open>
-<summary><span class="lec-num">第 4 讲</span><span class="lec-title">微观世界</span><span class="lec-pages">原 PDF 第 9—12 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 4 讲</span><span class="lec-title"><span class="star">★★★★☆</span> 微观世界</span><span class="lec-pages">原 PDF 第 9—12 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="9">
 <h2>四、微观世界 <span class="pg">原 PDF 第 9 页</span></h2>
@@ -531,7 +601,7 @@ body.ans-off .ans-tip{display:flex}
 </div>
 </details>
 <details class="lecture" id="lec5" open>
-<summary><span class="lec-num">第 5 讲</span><span class="lec-title">化合价 & 化学式</span><span class="lec-pages">原 PDF 第 13—15 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 5 讲</span><span class="lec-title"><span class="star">★★★★☆</span> 化合价 & 化学式</span><span class="lec-pages">原 PDF 第 13—15 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="13">
 <h2>五、化合价 &amp; 化学式 <span class="pg">原 PDF 第 13 页</span></h2>
@@ -611,7 +681,7 @@ SO<sub>4</sub><sup>2-</sup> 中的 4 —— <span class="ans"><b>一个硫酸根
 </div>
 </details>
 <details class="lecture" id="lec6" open>
-<summary><span class="lec-num">第 6 讲</span><span class="lec-title">质量守恒定律</span><span class="lec-pages">原 PDF 第 16—17 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 6 讲</span><span class="lec-title"><span class="star">★★★★★</span> 质量守恒定律</span><span class="lec-pages">原 PDF 第 16—17 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="16">
 <h2>六、质量守恒定律 <span class="pg">原 PDF 第 16 页</span></h2>
@@ -647,7 +717,7 @@ H<sub>2</sub> —— 出气口置一根 <span class="ans"><b>燃着</b></span> �
 </div>
 </details>
 <details class="lecture" id="lec7" open>
-<summary><span class="lec-num">第 7 讲</span><span class="lec-title">化学反应方程</span><span class="lec-pages">原 PDF 第 18—19 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 7 讲</span><span class="lec-title"><span class="star">★★★★★</span> 化学反应方程</span><span class="lec-pages">原 PDF 第 18—19 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="18">
 <h2>七、化学反应方程 <span class="pg">原 PDF 第 18 页</span></h2>
@@ -696,7 +766,7 @@ m(M) = 4.4 g × (2 × 9k) / 22k = <b>3.6 g</b>；<br>
 </div>
 </details>
 <details class="lecture" id="lec8" open>
-<summary><span class="lec-num">第 8 讲</span><span class="lec-title">燃料（上）</span><span class="lec-pages">原 PDF 第 20—23 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 8 讲</span><span class="lec-title"><span class="star">★★★☆☆</span> 燃料（上）</span><span class="lec-pages">原 PDF 第 20—23 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="20">
 <h2>八、燃料（上） <span class="pg">原 PDF 第 20 页</span></h2>
@@ -780,7 +850,7 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 </div>
 </details>
 <details class="lecture" id="lec9" open>
-<summary><span class="lec-num">第 9 讲</span><span class="lec-title">燃料（下）</span><span class="lec-pages">原 PDF 第 24—27 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 9 讲</span><span class="lec-title"><span class="star">★★★★☆</span> 燃料（下）</span><span class="lec-pages">原 PDF 第 24—27 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="24">
 <h2>九、燃料（下） <span class="pg">原 PDF 第 24 页</span></h2>
@@ -855,7 +925,7 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 </div>
 </details>
 <details class="lecture" id="lec10" open>
-<summary><span class="lec-num">第 10 讲</span><span class="lec-title">物质、关系、方程大总结</span><span class="lec-pages">原 PDF 第 28—29 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 10 讲</span><span class="lec-title"><span class="star">★★★★☆</span> 物质、关系、方程大总结</span><span class="lec-pages">原 PDF 第 28—29 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="28">
 <h2>十、初三物质、关系、方程大总结（不含金属、酸碱盐） <span class="pg">原 PDF 第 28 页</span></h2>
@@ -904,7 +974,7 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 </div>
 </details>
 <details class="lecture" id="lec11" open>
-<summary><span class="lec-num">第 11 讲</span><span class="lec-title">金属（上）</span><span class="lec-pages">原 PDF 第 30—32 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 11 讲</span><span class="lec-title"><span class="star">★★★★★</span> 金属（上）</span><span class="lec-pages">原 PDF 第 30—32 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="30">
 <h2>十一、金属（上） <span class="pg">原 PDF 第 30 页</span></h2>
@@ -959,7 +1029,7 @@ C 是 <span class="ans"><b>还原</b></span> 剂，CuO 是 <span class="ans"><b>
 </div>
 </details>
 <details class="lecture" id="lec12" open>
-<summary><span class="lec-num">第 12 讲</span><span class="lec-title">金属（下）</span><span class="lec-pages">原 PDF 第 33—34 页</span><span class="chev">▶</span></summary>
+<summary><span class="lec-num">第 12 讲</span><span class="lec-title"><span class="star">★★★★★</span> 金属（下）</span><span class="lec-pages">原 PDF 第 33—34 页</span><span class="chev">▶</span></summary>
 <div class="lec-body">
 <section class="page" data-p="33">
 <h2>十二、金属（下） <span class="pg">原 PDF 第 33 页</span></h2>
